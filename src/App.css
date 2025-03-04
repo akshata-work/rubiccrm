@@ -1,0 +1,23 @@
+*
+{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+body
+{
+  font-family: "Work Sans", sans-serif!important;
+}
+
+/* Form */
+.form-control
+{
+  border: 1px solid #BBBBBB;
+  border-radius: 8px;
+}
+
+.form-control::placeholder
+{
+  color: #CBCBCB!important;
+}
