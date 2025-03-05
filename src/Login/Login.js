@@ -9,6 +9,12 @@ import google_icon from '../assets/google_icon.png'
 import linkedin_icon from '../assets/linkedin_icon.png'
 import login_logo from '../assets/login_logo.png'
 
+//React Redux
+import { useDispatch } from 'react-redux'
+
+import { name_val,token_val,role_val } from '../authSlice'
+import { useNavigate } from 'react-router-dom'
+
 function Login() {
   const [errors,setErrors] = useState({})
   //local data
@@ -47,6 +53,8 @@ function Login() {
   }
   
   //On Submitt
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
   const onSubmit_fun = (e) =>
   {
     const formErrors = validate();
@@ -57,7 +65,11 @@ function Login() {
     }
     else
     {
-      console.log('Form Submitted')
+      //Updating the state in the redux
+      dispatch(name_val('Preeti'));
+      dispatch(token_val('Testing'))
+      dispatch(role_val('superadmin'))
+      navigate('/dashboard')
     }
   }
 
@@ -82,7 +94,7 @@ function Login() {
 
     return newErrors
   }
-
+  
   return (
     <>
     <section className={styles.login_section}>

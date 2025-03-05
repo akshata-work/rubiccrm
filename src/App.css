@@ -10,6 +10,10 @@ body
   font-family: "Work Sans", sans-serif!important;
 }
 
+:root {
+  --border-radius: 10px;
+}
+
 /* Form */
 .form-control
 {
@@ -20,4 +24,21 @@ body
 .form-control::placeholder
 {
   color: #CBCBCB!important;
+}
+
+/* Common css */
+.dashboard
+{
+  background: #F9FAFB;
+  min-height: 100vh;
+}
+
+.app_main_content_div
+{
+  margin-inline-start: 17.4rem;
+}
+
+.app_content_div
+{
+  padding: 30px 40px;
 }

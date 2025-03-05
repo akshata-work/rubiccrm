@@ -1,0 +1,290 @@
+.sidebar_main_div
+{
+    width: 280px;
+    height: 100vh;
+    background-color: #FFFFFF;
+    border-right: 1px solid #EDF1F5;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Custom Scrollbar */
+/* width */
+.sidebar_main_div::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  /* Track */
+   
+  /* Handle */
+ .sidebar_main_div::-webkit-scrollbar-thumb {
+    background: #EDF1F5; 
+    border-radius: var(--border-radius);
+  }
+
+/* End of Custom Scroll bar */
+
+.sidebar_logo_div
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border-bottom: 1px solid #EDF1F5
+}
+
+.sidebar_logo
+{
+    /* width: 217.7505645751953px;
+    height: 61px; */
+    width: 130px;
+    height: 50px;
+}
+
+.sidebar_content_main_div
+{
+    padding: 20px;
+}
+
+.sidebar_search
+{
+    width: 100%;
+    height: 48px;
+    margin-bottom: 30px;
+}
+
+.sidebar_search span
+{
+    border-width: 1px;
+    background: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    color: #A6A9AC;
+    font-size: 16px;
+    border-radius: var(--border-radius);
+    border-right: 0px;
+}
+
+.sidebar_search input
+{
+    padding-top: 8px;
+    padding-right: 12px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+    border-width: 1px;
+    background: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    border-radius: var(--border-radius);
+    border-left: 0px;
+}
+
+.sidebar_menu_title
+{
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    color: #A6A9AC;
+    padding: 0px 10px;
+}
+
+.sidebar_menu_ul
+{
+    padding: 0px;
+    margin: 0px;
+    list-style: none;
+}
+
+.sidebar_menu_ul li
+{
+    margin-bottom: 5px;
+}
+
+.sidebar_link ,.sidebar_drp_link
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    height: 50px;
+    padding: 0px 10px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    color: #858789;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: 1s;
+}
+
+.sidebar_active_link
+{
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
+}
+
+.sidebar_icon
+{
+    color: #858789;
+    font-size: 16px;
+}
+
+.sidebar_link:hover
+{
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
+}
+
+
+/* Dropdown */
+.sidebar_drp_li
+{
+    position: relative;
+}
+
+.sidebar_drp_main_div
+{
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    height: 50px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    color: #858789;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    padding-right: 10px;
+    transition: 1s;
+}
+
+.sidebar_drp_main_div:hover
+{
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
+}
+
+.sidebar_drp_ul
+{
+    display: none;
+    margin-top: 60px;
+    /* position: absolute;
+    top: 60px;
+    left: 0; */
+    list-style: none;
+    width: 100%;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.sidebar_drp_link
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    height: 50px;
+    padding: 0px 10px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    color: #858789;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: 1s;
+}
+
+.sidebar_active_drp_link
+{
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
+}
+
+.sidebar_drp_link:hover
+{
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
+}
+
+.sidebar_display_drp
+{
+    display: block;
+}
+/* End of DropDown */
+
+/* Marketing Teams */
+.sidebar_marketing_main_div
+{
+    padding: 20px;
+    border-top: 1px solid #EDF1F5
+}
+
+.sidebar_mark_info_div
+{
+    padding: 10px;
+    border: 1px solid #EDF1F5;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.sidebar_mark_info
+{
+    width: 30px;
+    height: 30px;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #EDF1F5;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 4%;
+    color: #2D2E2E;
+    margin-bottom: 0px;
+}
+
+.sidebar_mark_subtitle
+{
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0px;
+    color: #858789;
+    margin-bottom: 1px;
+}
+
+.sidebar_mark_title
+{
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    color: #2D2E2E;
+    margin-bottom: 0px;
+}
+
+.sidebar_mark_icon
+{
+    font-size: 24px;
+    color: #858789;
+}
