@@ -16,13 +16,10 @@ import { FaAngleDown } from 'react-icons/fa';
 import { GoDotFill } from "react-icons/go";
 
 import { IoSettingsOutline } from "react-icons/io5";
+import { AiOutlineCloseCircle } from "react-icons/ai";
 
-function Sidebar({main_list,setting_list}) {
+function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOpenDropdown}) {
 
-    //Display drp
-  const drp_ref = useRef([]);
-  const drp_title_ref = useRef([]);
-  const [openDropdown, setOpenDropdown] = useState(null);
 
   //Toggle Drp
   const toggle_drp_fun = (index) =>
@@ -77,12 +74,21 @@ function Sidebar({main_list,setting_list}) {
       }
     })
   }
-
+  
+  //Mobile sidebar
+  const toggle_mob_fun = () =>
+  {
+    //Toggling sidebar
+    sidebar_ref.current.classList.toggle(styles.mob_sidebar_main_div)
+  }
   return (
     <>
-      <div className={styles.sidebar_main_div}>
+      <div className={styles.sidebar_main_div} ref={sidebar_ref}>
         <div className={styles.sidebar_logo_div}>
            <img src={logo} alt='logo' className={styles.sidebar_logo}/>
+
+           {/* close icon */}
+           <AiOutlineCloseCircle className={styles.close_icon} onClick={()=>toggle_mob_fun()}/>
         </div>
 
         <div className={styles.sidebar_content_main_div}>
@@ -116,7 +122,7 @@ function Sidebar({main_list,setting_list}) {
              <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
              </p>
    
-             <FaAngleDown className={styles.sidebar_icon}/>
+             <FaAngleDown className={styles.sidebar_drp_angle_icon}/>
             </div>
             <ul className={styles.sidebar_drp_ul}
                ref={(el) => drp_ref.current[index] = el}>

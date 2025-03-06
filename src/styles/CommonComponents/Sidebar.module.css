@@ -1,6 +1,6 @@
 .sidebar_main_div
 {
-    width: 280px;
+    width: var(--sidebar-width);
     height: 100vh;
     background-color: #FFFFFF;
     border-right: 1px solid #EDF1F5;
@@ -11,6 +11,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: 0.5s;
 }
 
 /* Custom Scrollbar */
@@ -147,9 +148,10 @@
 
 
 /* Dropdown */
-.sidebar_drp_li
+.sidebar_drp_angle_icon
 {
-    position: relative;
+    color: #858789;
+    font-size: 16px;
 }
 
 .sidebar_drp_main_div
@@ -182,9 +184,6 @@
 {
     display: none;
     margin-top: 60px;
-    /* position: absolute;
-    top: 60px;
-    left: 0; */
     list-style: none;
     width: 100%;
     padding-left: 0;
@@ -288,3 +287,205 @@
     font-size: 24px;
     color: #858789;
 }
+
+.close_icon
+{
+   font-size: 25px;
+   color: #1992BC;
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   display: none;
+}
+
+/* Close Sidebar */
+.active_sidebar_main_div
+{
+    width: 100px;
+    z-index: 9;
+}
+
+.active_sidebar_main_div .sidebar_logo_div
+{
+    display: none;
+}
+
+.active_sidebar_main_div .sidebar_search
+{
+    display: none;
+}
+
+.active_sidebar_main_div .sidebar_drp_li span
+{
+    display: none;
+}
+
+.active_sidebar_main_div .sidebar_drp_li .sidebar_drp_angle_icon
+{
+    display: none;
+}
+
+.active_sidebar_main_div .sidebar_link span
+{
+    display: none;
+}
+
+.active_sidebar_main_div .sidebar_link
+{
+    justify-content: center;
+}
+
+.active_sidebar_main_div .sidebar_drp_main_div
+{
+    justify-content: center;
+    padding-right: 0px;
+}
+
+.active_sidebar_main_div .sidebar_marketing_main_div
+{
+    display: none;
+}
+
+.active_sidebar_main_div .sidebar_display_drp
+{
+    display: none;
+}
+
+/* Hover */
+.active_sidebar_main_div:hover.sidebar_main_div
+{
+    width: var(--sidebar-width);
+    z-index: 9;
+}
+
+.active_sidebar_main_div:hover .sidebar_logo_div
+{
+    display: block;
+}
+
+.active_sidebar_main_div:hover .sidebar_search
+{
+    display: flex;
+}
+
+.active_sidebar_main_div:hover .sidebar_drp_li span
+{
+    display: block;
+}
+
+.active_sidebar_main_div:hover .sidebar_drp_li .sidebar_drp_angle_icon
+{
+    display: block;
+}
+
+.active_sidebar_main_div:hover .sidebar_link span
+{
+    display: block;
+}
+
+.active_sidebar_main_div:hover .sidebar_link
+{
+    justify-content: start;
+}
+
+.active_sidebar_main_div:hover .sidebar_drp_main_div
+{
+    justify-content: space-between;
+    padding-right: 10px;
+}
+
+.active_sidebar_main_div:hover .sidebar_marketing_main_div
+{
+    display: block;
+}
+
+.active_sidebar_main_div:hover .sidebar_display_drp
+{
+    display: block;
+}
+
+/* End of Close Sidebar */
+
+/* Mobile View */
+@media only screen and (max-width: 500px)
+{
+    .sidebar_main_div
+    {
+        transform: translateX(-100%);
+        z-index: 9;
+    }
+
+    .mob_sidebar_main_div
+    {
+        transform: none;
+       
+    }
+
+    .sidebar_logo_div
+    {
+       position: relative;
+    }
+
+    .close_icon
+    {
+       display: block;
+    }
+    
+}
+/* End of Mobile View */
+
+/* Tablet View */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    .sidebar_main_div
+    {
+        transform: translateX(-100%);
+        z-index: 9;
+    }
+
+    .mob_sidebar_main_div
+    {
+        transform: none;
+       
+    }
+
+    .sidebar_logo_div
+    {
+       position: relative;
+    }
+
+    .close_icon
+    {
+       display: block;
+    }
+    
+}
+/* End of Tablet View */
+
+/* Mini Screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+    .sidebar_main_div
+    {
+        transform: translateX(-100%);
+        z-index: 9;
+    }
+
+    .mob_sidebar_main_div
+    {
+        transform: none;
+       
+    }
+
+    .sidebar_logo_div
+    {
+       position: relative;
+    }
+
+    .close_icon
+    {
+       display: block;
+    }
+    
+}
+/* End of Mini Screen */

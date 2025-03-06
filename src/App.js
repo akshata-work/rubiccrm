@@ -14,11 +14,20 @@ import { SAMainMenuList } from './SuperAdmin/SASidebarList/SAMainMenuList';
 import Navbar from './CommonComponents/Navbar';
 import SADashboard from './SuperAdmin/SADashboard/SADashboard';
 import { SASettingList } from './SuperAdmin/SASidebarList/SASettingList';
+import { useRef, useState } from 'react';
 
 function App() {
   //Redux
   const user_role = useSelector((state)=> state.authData.role)
   const user_token = useSelector((state)=> state.authData.token)
+
+  //Sidebar Compress
+  const main_content_div_ref = useRef(null);
+  const sidebar_ref = useRef(null);
+  const drp_ref = useRef([]);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const drp_title_ref = useRef([]);
+
   return (
     <div className="App">
     <Router>
@@ -33,9 +42,19 @@ function App() {
                  element={
                   <ProtectedRoute>
                     <div className='dashboard'>
-                      <Sidebar main_list={SAMainMenuList} setting_list={SASettingList}/>
-                      <div className='app_main_content_div'>
-                         <Navbar/>
+                      <Sidebar main_list={SAMainMenuList} 
+                               setting_list={SASettingList}
+                               sidebar_ref={sidebar_ref}
+                               drp_ref={drp_ref}
+                               drp_title_ref={drp_title_ref}
+                               openDropdown={openDropdown}
+                               setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_main_content_div' ref={main_content_div_ref}>
+                         <Navbar main_content_div_ref={main_content_div_ref}
+                                 sidebar_ref={sidebar_ref}
+                                 drp_ref={drp_ref}
+                                 openDropdown={openDropdown}
+                                 setOpenDropdown={setOpenDropdown}/>
                       <div className='app_content_div'>
                         <Outlet/>
                       </div>

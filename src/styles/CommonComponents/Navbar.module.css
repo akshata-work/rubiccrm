@@ -1,0 +1,131 @@
+.nav_main_div
+{
+    height: 72px;
+    border-bottom-width: 1px;
+    padding-right: 16px;
+    padding-left: 16px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EDF1F5;
+    position: sticky;
+    top: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav_icon_div
+{
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius);;
+    border-width: 1px;
+    padding: 8px;
+    background: #FFFFFF;
+    border: 1px solid #EDF1F5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: #858789;
+    cursor: pointer;
+}
+
+.nav_notif_prof_main_div
+{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav_notif_icon
+{
+    color: #A6A9AC;
+    font-size: 19px;
+}
+
+.nav_divider
+{
+    background-color: #EDF1F5;
+    height: 51px;
+    width: 1px;
+}
+
+.nav_prof_main_div
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav_prof_div
+{
+    width: 32px;
+    height: 31.979145050048828px;
+    background: #DCE0E4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: -2%;
+    vertical-align: middle;
+    color: #A6A9AC;
+    border-radius: 50px;
+}
+
+.nav_prof_main_div svg
+{
+    color: #A6A9AC;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.nav_icon_mob_div
+{
+    display: none
+}
+/* Mobile View */
+@media only screen and (max-width: 500px)
+{
+    .nav_side_icon_desk_div
+    {
+        display: none;
+    }
+
+    .nav_icon_mob_div
+    {
+        display: flex
+    }
+}
+/* End of Mobile View */
+
+/* Tablet Screen */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    .nav_side_icon_desk_div
+    {
+        display: none;
+    }
+
+    .nav_icon_mob_div
+    {
+        display: flex
+    }
+}
+/* End of Tablet Screen */
+
+/* Mini Screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+    .nav_side_icon_desk_div
+    {
+        display: none;
+    }
+
+    .nav_icon_mob_div
+    {
+        display: flex
+    }
+}
+/* End of Mini Screen */

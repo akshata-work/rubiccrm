@@ -12,6 +12,7 @@ body
 
 :root {
   --border-radius: 10px;
+  --sidebar-width: 280px;
 }
 
 /* Form */
@@ -42,3 +43,55 @@ body
 {
   padding: 30px 40px;
 }
+
+/* Close Sidebar */
+.main_content_div_close
+{
+  margin-inline-start: 6.31rem;
+}
+/* End of Claose Sidebar */
+
+/* Mobile View */
+@media only screen and (max-width: 500px)
+{
+  .app_main_content_div
+  {
+    margin-inline-start: 0rem;
+  }
+  
+  .app_content_div
+  {
+    padding: 10px;
+  }
+}
+/* End of Mobile View */
+
+/* Tablet View */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+  .app_main_content_div
+  {
+    margin-inline-start: 0rem;
+  }
+  
+  .app_content_div
+  {
+    padding: 10px;
+  }
+}
+/* End of Tablet View */
+
+/* Mini Screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+  .app_main_content_div
+  {
+    margin-inline-start: 0rem;
+  }
+  
+  .app_content_div
+  {
+    padding: 10px;
+  }
+}
+/* End of Mini Screen */
