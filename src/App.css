@@ -58,7 +58,7 @@ body
     border-color: #1992BC!important;
 }
 
-.form-check .form-check-input
+.form-check-input[type=checkbox]
 {
    cursor: pointer!important;
 }

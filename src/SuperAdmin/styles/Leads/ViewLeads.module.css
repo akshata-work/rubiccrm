@@ -99,8 +99,13 @@
 {
     background-color: #FFFFFF;
     border: 1px solid #EFF3F5;
-    padding: 10px;
+    padding: 10px 10px 0px 10px;
     margin-top: 20px;
+}
+
+.list_main_table
+{
+    border-color: #EFF3F5;
 }
 
 .list_main_table tr th
@@ -110,6 +115,11 @@
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C99;
+}
+
+.list_main_table tbody tr:last-child
+{
+    border-color: transparent;
 }
 
 .list_info_img_div
@@ -174,6 +184,12 @@
     line-height: 20px;
     letter-spacing: 0.42px;
     color: #6C757D;
+}
+
+.list_angle
+{
+    font-size: 10px;
+    cursor: pointer;
 }
 /* End of List Div */
 
