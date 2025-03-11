@@ -11,7 +11,7 @@ import InputGroup from 'react-bootstrap/InputGroup';
 import { IoIosSearch } from "react-icons/io";
 
 
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { FaAngleDown } from 'react-icons/fa';
 import { GoDotFill } from "react-icons/go";
 
@@ -22,8 +22,11 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
 
 
   //Toggle Drp
-  const toggle_drp_fun = (index) =>
+  const navigate = useNavigate()
+  const toggle_drp_fun = (index,first_path) =>
   {
+      navigate(first_path);
+
       if(openDropdown === index)
       {
         drp_ref.current[index].classList.remove(styles.sidebar_display_drp)
@@ -73,6 +76,8 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
         el.classList.remove(styles.sidebar_active_drp_link)
       }
     })
+
+    setOpenDropdown(null); //Clear the open dropdown value
   }
   
   //Mobile sidebar
@@ -117,7 +122,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
             <li className={styles.sidebar_drp_li} key={index}>
             <div className={styles.sidebar_drp_main_div}
                   ref={(el) => drp_title_ref.current[index] = el}
-                  onClick={(e)=>toggle_drp_fun(index)}>
+                  onClick={(e)=>toggle_drp_fun(index,val.sub_menu_arr[0].menu_path)}>
              <p className={`${styles.sidebar_drp_link} m-0`}>
              <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
              </p>

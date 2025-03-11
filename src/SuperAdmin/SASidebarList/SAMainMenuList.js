@@ -41,11 +41,16 @@ export const SAMainMenuList = [
         sub_menu_arr: [
         {
             id: 1,
+            menu_name: 'Overview',
+            menu_path: '/overview-leads',
+        },
+        {
+            id: 2,
             menu_name: 'View Leads',
             menu_path: '/view-leads',
         },
         {
-            id: 2,
+            id: 3,
             menu_name: 'Follow-ups',
             menu_path: '/follow-ups',
         }

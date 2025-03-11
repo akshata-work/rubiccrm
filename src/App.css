@@ -41,7 +41,7 @@ body
 
 .app_content_div
 {
-  padding: 30px 40px;
+  padding: 10px;
 }
 
 /* Close Sidebar */
@@ -50,6 +50,115 @@ body
   margin-inline-start: 6.31rem;
 }
 /* End of Claose Sidebar */
+
+/* check Box */
+.form-check-input:checked
+{
+    background-color: #1992BC!important;
+    border-color: #1992BC!important;
+}
+
+.form-check .form-check-input
+{
+   cursor: pointer!important;
+}
+
+.form-check-input:focus
+{
+    border-color: #1992bc4a!important;
+    box-shadow: 0 0 0 .25rem #1992bc4a!important;
+}
+/* End of Check Box */
+
+/* Filter table button */
+.tbl_filter_btn_main_div
+{
+  position: relative;
+}
+
+.tbl_filter_btn
+{
+  width: 102px;
+  height: 40px;
+  border-radius: 8px;
+  border-width: 1px;
+  background-color: #FFFFFF;
+  border: 1px solid #8399AF4D;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.6px;
+  color: #2A2A3C;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: 1s;
+}
+
+.tbl_filter_btn:hover
+{
+  background-color: #1992BC;
+  border: 1px solid #8399AF4D;
+  color: #FFFFFF;
+  box-shadow: 0px 2px 4px 0px #00000008;
+}
+/* End of filter table button */
+
+/* Add Button */
+.tbl_add_btn
+{
+  width: 171px;
+  height: 40px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  border-radius: 8px;
+  border-width: 1px;
+  background: #1992BC;
+  border: 1px solid;
+  border-image-source: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: -4px 4px 6px 0px #FFFFFF0F inset;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: -0.6px;
+  color: #FFFFFF;
+  transition: 1s;
+}
+
+.tbl_add_btn:hover
+{
+   background-color: #FFFFFF;
+   color: #1992BC;
+   border: 1px solid #1992BC;
+}
+/* End of Add Button */
+
+/* Common Action Select */
+.tbl_common_action
+{
+  width: 112px;
+  height: 40px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 18px;
+  border-radius: 8px;
+  border-width: 1px;
+  border: 1px solid #8399AF4D;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: -0.6%;
+  color: #2A2A3C;
+
+}
+/* End of Common ACtion Select */
 
 /* Mobile View */
 @media only screen and (max-width: 500px)

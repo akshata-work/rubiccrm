@@ -15,6 +15,8 @@ import Navbar from './CommonComponents/Navbar';
 import SADashboard from './SuperAdmin/SADashboard/SADashboard';
 import { SASettingList } from './SuperAdmin/SASidebarList/SASettingList';
 import { useRef, useState } from 'react';
+import OverView from './SuperAdmin/Leads/OverView';
+import ViewLeads from './SuperAdmin/Leads/ViewLeads';
 
 function App() {
   //Redux
@@ -38,7 +40,7 @@ function App() {
         {/* Conditional Routing */}
         {
           user_role === 'superadmin' && user_token !== '' &&
-          <Route path='/dashboard/*'
+          <Route path='/*'
                  element={
                   <ProtectedRoute>
                     <div className='dashboard'>
@@ -62,7 +64,9 @@ function App() {
                     </div>
                   </ProtectedRoute>
                  }>
-          <Route path='' element={<SADashboard/>}/>
+          <Route path='dashboard' element={<SADashboard/>}/>
+          <Route path='overview-leads' element={<OverView/>}/>
+          <Route path='view-leads' element={<ViewLeads/>}/>
           </Route>
         }
 
