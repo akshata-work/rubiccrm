@@ -1,0 +1,297 @@
+/* Top Bar */
+.top_bar_main_div
+{
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top_bar_arrow
+{
+    color: #000000;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.dummy_img
+{
+    width: 50px;
+    height: 50px;
+   border-radius: 50px;
+   object-fit: cover;
+   object-position: top; 
+}
+
+.top_bar_lead_name
+{
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: -2.5px;
+    color: #A5A5A5;
+    margin-bottom: 5px;
+}
+
+.top_bar_lead_name span
+{
+    font-weight: 600;
+    font-size: 24px;
+    color: #000000;
+    margin-right: 5px;
+}
+
+.top_bar_lead_date
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -2.5px;
+    color: #A2A2A2;
+    margin-bottom: 0px;
+}
+
+.top_bar_edit_btn
+{
+    width: 62px;
+    height: 40px;
+    gap: 8px;
+    border-radius: 8px;
+    border-width: 1px;
+    padding-top: 10px;
+    padding-right: 16px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #8399AF4D;
+    box-shadow: 0px 2px 4px 0px #00000008;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.6px;
+    color: #2A2A3C;
+    transition: 1s;
+}
+
+.top_bar_edit_btn:hover
+{
+    background-color: #2A2A3C;
+    border-color: #2A2A3C;
+    color: #FFFFFF;
+}
+
+/* End of Top Bar */
+
+/* Content */
+.detail_content_main_div
+{
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    padding: 10px;
+    margin-top: 15px;
+}
+
+
+.detail_content_title
+{
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    color: #808080;
+}
+
+.detail_content_info
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #808080;
+}
+
+.details_last_update
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #D2D2D2;
+    text-align: end;
+}
+
+.detail_content_main_title
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #A6A9AC;
+}
+/* End of Content */
+
+/* Timeline */
+.detail_timeline_meeting_main_div
+{
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.detail_timeline_data_div
+{
+    display: flex;
+    gap: 10px;
+}
+
+.timeline_dot_main_div
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeline_dots_div
+{
+    width: 10px;
+    height: 10px;
+    background-color: #A6A9AC;
+    border-radius: 50px;
+}
+
+.timeline_dot_divider
+{
+    width: 2px;
+    background-color: #A6A9AC;
+    height: 100%
+}
+
+.timeline_title
+{
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #000000;
+    margin-bottom: 5px;
+}
+
+.timeline_title span
+{
+    font-weight: 400;
+    color: #848484;
+}
+
+.timeline_by
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #D4D4D4;
+    margin-bottom: 20px;
+}
+
+.timeline_info_img_div
+{
+    width: 30px;
+    height: 30px;
+    border-radius: 50px;
+    background-color: #D9D9D9;
+}
+
+.timeline_info_title
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #222B45;
+    margin-bottom: 5px;
+}
+
+.timeline_info_lead
+{
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #858789;
+    margin-bottom: 0px;
+}
+
+.timeline_add_note
+{
+    background-color: transparent;
+    border: none;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #227F9F;
+}
+/* End of TimeLine */
+
+/* Meeting */
+.meeting_data_main_div
+{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.meeting_data_main_div:last-child
+{
+    margin-bottom: 0px;
+}
+
+.meeting_dot_div
+{
+    width: 10px;
+    height: 10px;
+    border-radius: 50px;
+    margin-top: 3px;
+}
+
+.meeting_time
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #96A5B8;
+    margin-bottom: 5px;
+}
+
+.meeting_title
+{
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #222B45;
+    margin-bottom: 0px;
+}
+
+/* End of Meeting */
+
+/* Mobile Screen */
+@media only screen and (max-width: 500px)
+{
+    /* Top Bar */
+    .top_bar_main_div
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    /* End of Top Bar */
+}
+/* End of Mobile Screen */

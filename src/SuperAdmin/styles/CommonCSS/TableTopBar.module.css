@@ -1,3 +1,4 @@
+
 /* Top Bar */
 .top_bar_main_div
 {
@@ -191,8 +192,41 @@
     font-size: 10px;
     cursor: pointer;
 }
+
+.list_info_img_cursor_div
+{
+    cursor: pointer;
+}
 /* End of List Div */
 
+/* View Leads Chart*/
+.chart_main_div
+{
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+    background-color: #FFFFFF;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.view_lead_chart
+{
+    width: 300px!important;
+    height: 300px!important;
+}
+
+.view_lead_chart_title
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 110.00000000000001%;
+    letter-spacing: -2px;
+    text-align: center;
+    color: #A6A9AC;
+}
+/* End of View Leads Chart */
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
@@ -209,6 +243,15 @@
     }
 
     /* End of Top Bar */
+
+
+    /* View Leads Chart */
+    .chart_main_div
+    {
+       flex-direction: column;
+        align-items: center;
+    }
+    /* End of View Leads Charts */
 }
 /* End of Mobile Screen */
 
@@ -222,5 +265,13 @@
          gap: 20px;
      }
      /* End of Top Bar */
+
+      /* View Leads Chart */
+    .chart_main_div
+    {
+       flex-wrap: wrap;
+       justify-content: center;
+    }
+    /* End of View Leads Charts */
 }
 /* End of Tablet Screen */

@@ -3,7 +3,7 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
 //Css
-import styles from "../styles/Leads/ViewLeads.module.css"
+import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
@@ -11,6 +11,14 @@ import { FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
+import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
+import { useNavigate } from 'react-router-dom';
+
+//Chart
+import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
+ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
     const dummy_leads = [
@@ -26,17 +34,13 @@ function ViewLeads() {
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
-    const handleHeaderCheckbox = () => {
-        if (selectAll) {
-            setSelectedRows([]);  // Uncheck all rows
-        } else {
-            setSelectedRows(leads.map((lead,index) => index)); // Check all rows
-        }
+    const handleHeaderCheckbox_fun = () => {
+        handleHeaderCheckbox(leads,setSelectedRows,selectAll)
         setSelectAll(!selectAll);
     };
 
-    const handleRowCheckbox = (id) => {
-        setSelectedRows([id]);//adding it to the array
+    const handleRowCheckbox_fun = (id) => {
+        handleRowCheckbox(id,setSelectedRows)
         setSelectAll(false);  // Uncheck header checkbox
     };
 
@@ -44,20 +48,175 @@ function ViewLeads() {
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
     const handleSort = (column) => {
-
-        const direction = sortConfig.key === column && sortConfig.direction === 'asc' ? 'desc' : 'asc';
-
-    const sortedLeads = [...leads].sort((a, b) =>
-        direction === 'asc'
-            ? a[column].localeCompare(b[column]) //return the asc array
-            : b[column].localeCompare(a[column]) //return desc array
-    );
-
-    setSortConfig({ key: column, direction }); //Storing the column value and the direction
+    const sortedLeads = GetTableSortColumn(leads,column,sortConfig, setSortConfig)
     setLeads(sortedLeads);
     };
+
+    const navigate = useNavigate()
+
+    // Detail page
+    const lead_detail_fun = (id) =>
+    {
+       navigate('/lead-details')
+    }
+
+    // Doughnut Chart
+    // const data = {
+    //     labels: ['Hotel', 'Organic', 'PM', 'SEO','LinkedIn'],//Same for all the charts
+    //     datasets: [
+    //       {
+    //         //label: 'Payment Breakdown',
+    //         data: [453, 359, 20, 53],
+    //         backgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED','#21D373'],
+    //         hoverBackgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED','#21D373']
+    //       }
+    //     ]
+    // };
+
+    const baseDataConfig = {
+        labels: ['Hotel', 'Organic', 'PM', 'SEO', 'LinkedIn'],
+        datasets: [
+            {
+                backgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373'],
+                hoverBackgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373']
+            }
+        ]
+    };
+
+   
+    const options = {
+        plugins: {
+            legend: {
+                display: true,
+                position: 'bottom',
+                labels: {
+                    boxWidth: 10,
+                    boxHeight: 10,
+                    usePointStyle: true,
+                    pointStyle: 'circle',
+                    font: { size: 9.79 },
+                    color: '#404040',
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    // label: function (tooltipItem) {
+                    //     const labels = ['First Option', 'Second Option', 'Third Option', 'Fourth Option'];
+                    //     return `${labels[tooltipItem.dataIndex]}: ${tooltipItem.raw}%`;
+                    // }
+                },
+                backgroundColor: '#ffffff', // Change background color
+                titleColor: '#282828',      // Title text color
+                bodyColor: '#282828',       // Body text color
+                borderColor: '#ffffff',     // Border color
+                borderWidth: 2,             // Border width
+                cornerRadius: 8,           // Rounded corners
+                displayColors: false        // Hide color boxes in tooltip
+            }
+        },
+        cutout: '80%'
+    };
+    
+    const doughnutLabel = {
+        id: 'doughnutLabel',
+        afterDatasetsDraw(chart, args, plugins) {
+            const { ctx } = chart;
+            const centerX = chart.getDatasetMeta(0).data[0].x;
+            const centerY = chart.getDatasetMeta(0).data[0].y;
+            
+           // Correct way to access custom text
+        const mainText = chart.config.options.customText?.main || 'Default Main';
+        const subText = chart.config.options.customText?.sub || 'Default Sub';
+
+            ctx.save();
+            ctx.font = '500 18px "Work Sans", sans-serif';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+    
+            // Display "2,300" and "Industry" on two separate lines
+            ctx.fillText(mainText, centerX, centerY - 10); // First line
+            ctx.font = '500 12px "Work Sans", sans-serif'; // Smaller font for second line
+            ctx.fillText(subText, centerX, centerY + 15);  // Second line
+            // ctx.fillText("2,300", centerX, centerY - 10); // First line
+            // ctx.font = '500 12px "Work Sans", sans-serif';              // Smaller font for second line
+            // ctx.fillText("Industry", centerX, centerY + 15); // Second line
+        }
+    };
+    
+    //The different Data for all the three doughnut
+    const chart1Data = { ...baseDataConfig, 
+                         datasets: [{ ...baseDataConfig.datasets[0], data: [453, 359, 20, 53,45] }],
+                         customText: { main: '2,300', sub: 'Industry' }
+                        };
+
+    const chart2Data = { ...baseDataConfig, 
+                         datasets: [{ ...baseDataConfig.datasets[0], data: [120, 240, 60, 80,85] }],
+                         customText: { main: '2,300', sub: 'Source' }
+                        };
+
+    const chart3Data = { ...baseDataConfig, 
+                         datasets: [{ ...baseDataConfig.datasets[0], data: [300, 400, 150, 200,100] }],
+                         customText: { main: '2,300', sub: 'Leads' }
+                        };
+
+    const options1 = {
+              ...options,
+           customText: { main: '2,300', sub: 'Industry' }
+   };
+
+   const options2 = {
+    ...options,
+    customText: { main: '2,300', sub: 'Source' }
+    };
+
+   const options3 = {
+    ...options,
+    customText: { main: '2,300', sub: 'Leads' }
+   };
+    
   return (
     <>
+
+    {/* Donghnut Chart */}
+    <div className={styles.chart_main_div}>
+        {/* Lead Industry */}
+        <div>
+    <Doughnut data={chart1Data} options={options1} plugins={[
+                    doughnutLabel
+                   ]}
+                    className={styles.view_lead_chart} />
+    
+    <p className={styles.view_lead_chart_title}>
+    Lead Industry    
+    </p>
+    </div>
+
+    {/* Lead Source */}
+    <div>
+    <Doughnut data={chart2Data} options={options2} plugins={[
+                    doughnutLabel
+                   ]}
+                    className={styles.view_lead_chart} />
+    
+    <p className={styles.view_lead_chart_title}>
+    Lead Source    
+    </p>
+    </div>
+
+     {/* Lead Services */}
+     <div>
+    <Doughnut data={chart3Data} options={options3} plugins={[
+                    doughnutLabel
+                   ]}
+                    className={styles.view_lead_chart} />
+    
+    <p className={styles.view_lead_chart_title}>
+    Lead Services    
+    </p>
+    </div>
+    </div>
+    {/* End of Donghnut */}
       {/* Top Bar */}
       <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
@@ -103,7 +262,7 @@ function ViewLeads() {
 
             {/* Add New Lead */}
             <div>
-                <button className='tbl_add_btn'>
+                <button className='tbl_add_btn' onClick={()=>navigate('/add-lead')}>
                  <FaPlus/> Add New Lead
                 </button>
             </div>
@@ -133,7 +292,7 @@ function ViewLeads() {
                         <Form.Check
                             type='checkbox'
                             checked={selectAll}
-                            onChange={handleHeaderCheckbox}
+                            onChange={handleHeaderCheckbox_fun}
                         />
                     </th>
                     <th>
@@ -186,11 +345,11 @@ function ViewLeads() {
                             <Form.Check
                                 type='checkbox'
                                 checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox(index)}
+                                onChange={() => handleRowCheckbox_fun(index)}
                             />
                         </td>
                         <td>
-                            <div className={styles.list_info_img_div}>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(lead.id)}>
                                 <div className={styles.list_img_div}></div>
                                 <p>
                             {lead.name !== 'undefined' && lead.name !== null ? lead.name : ''}

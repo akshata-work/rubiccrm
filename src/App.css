@@ -27,6 +27,17 @@ body
   color: #CBCBCB!important;
 }
 
+.form-control:focus
+{
+  box-shadow: 0 0 0 .25rem #1992bc4a!important;
+}
+
+.form-select:focus {
+  border-color: #86b7fe;
+  outline: 0;
+  box-shadow: 0 0 0 .25rem #1992bc4a!important;
+}
+
 /* Common css */
 .dashboard
 {
@@ -159,6 +170,15 @@ body
 
 }
 /* End of Common ACtion Select */
+
+/* Form Error Msg */
+.error_form_msg
+{
+  margin-top: .25rem;
+  font-size: .875em;
+  color: #dc3545;
+}
+/* End of Form Error Msg */
 
 /* Mobile View */
 @media only screen and (max-width: 500px)

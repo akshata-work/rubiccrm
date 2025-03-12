@@ -17,6 +17,10 @@ import { SASettingList } from './SuperAdmin/SASidebarList/SASettingList';
 import { useRef, useState } from 'react';
 import OverView from './SuperAdmin/Leads/OverView';
 import ViewLeads from './SuperAdmin/Leads/ViewLeads';
+import FollowUp from './SuperAdmin/Leads/FollowUp';
+import AddLead from './SuperAdmin/Leads/AddLead';
+import LeadDetails from './SuperAdmin/Leads/LeadDetails';
+import EditLead from './SuperAdmin/Leads/EditLead';
 
 function App() {
   //Redux
@@ -67,6 +71,10 @@ function App() {
           <Route path='dashboard' element={<SADashboard/>}/>
           <Route path='overview-leads' element={<OverView/>}/>
           <Route path='view-leads' element={<ViewLeads/>}/>
+          <Route path='follow-ups' element={<FollowUp/>}/>
+          <Route path='add-lead' element={<AddLead/>}/>
+          <Route path='lead-details' element={<LeadDetails/>}/>
+          <Route path='edit-lead' element={<EditLead/>}/>
           </Route>
         }
 
