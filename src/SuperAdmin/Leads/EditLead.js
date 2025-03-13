@@ -7,7 +7,7 @@ import { AddLeadIndustry } from '../../CommonData/AddLeadIndustry'
 import Select from 'react-select';
 import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { useNavigate } from 'react-router-dom';
-import CloseModal from './CloseModal';
+import CloseModal from '../../CommonModal/CloseModal';
 
 function EditLead() {
      //Industry

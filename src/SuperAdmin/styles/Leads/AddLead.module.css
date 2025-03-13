@@ -116,6 +116,11 @@
     color: #2D2E2E;
 }
 
+.add_form_label span
+{
+    color: red;
+}
+
 .add_form_input
 {
     width: 100%;

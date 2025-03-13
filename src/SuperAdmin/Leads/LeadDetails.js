@@ -9,8 +9,7 @@ import { useNavigate } from 'react-router-dom';
 
 //Image
 import user_img_dummy from '../../assets/dummy_user_img.jpeg'
-import { Col, FormSelect, Row } from 'react-bootstrap';
-import AddNoteModal from './TimeLineMeeting/AddNoteModal';
+import { Col, Form, FormSelect, Row } from 'react-bootstrap';
 import AddMeeting from './TimeLineMeeting/AddMeeting';
 
 function LeadDetails() {
@@ -47,8 +46,6 @@ function LeadDetails() {
     }
    ]
 
-   //Add Note
-   const [addNote_modal,setAddNote_modal] = useState(false)
 
    //Add Meeting
    const [addMeeting_modal,setAddMeeting_modal] = useState(false)
@@ -58,6 +55,9 @@ function LeadDetails() {
    {
     navigate('/edit-lead')
    }
+
+   //Add Note
+      const [add_note,setAdd_note] = useState(false)
   return (
     <>
       {/* Top Bar */}
@@ -577,10 +577,21 @@ function LeadDetails() {
           {/* End of TimeLine */}
 
           {/* Add Note */}
-          <button className={styles.timeline_add_note}
-                  onClick={()=> setAddNote_modal(true)}>
-            Add Note
-          </button>
+        <button className={styles.timeline_add_note}
+                onClick={()=> setAdd_note(!add_note)}>
+          Add Note
+        </button>
+
+        {/* Add Note */}
+       {
+        add_note &&
+        <Form.Group className={styles.add_form_grp}>
+            <Form.Control name='add_note'
+                          placeholder='Enter Note'
+                         className={styles.add_form_input}/>
+          </Form.Group>
+       }
+
         </div>
 
         {/* Meeting */}
@@ -653,10 +664,6 @@ function LeadDetails() {
       {/* End of Content */}
 
         {/* Modal */}
-        <AddNoteModal
-        show={addNote_modal}
-        onHide={() => setAddNote_modal(false)}
-        />
         <AddMeeting
         show={addMeeting_modal}
         onHide={() => setAddMeeting_modal(false)}

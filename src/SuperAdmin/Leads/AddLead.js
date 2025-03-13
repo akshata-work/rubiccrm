@@ -7,7 +7,7 @@ import { AddLeadIndustry } from '../../CommonData/AddLeadIndustry'
 import Select from 'react-select';
 import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { useNavigate } from 'react-router-dom';
-import CloseModal from './CloseModal';
+import CloseModal from '../../CommonModal/CloseModal';
 
 function AddLead() {
     //Industry
@@ -29,14 +29,12 @@ function AddLead() {
     const [formData,setFormData] = useState({
         company_name: '',
         full_name: '',
-        phone_no: '',
         email: '',
         mobile_no: '',
         website_url: '',
         industry: '',
-        number_employee: '',
-        annual_revenue: '',
         reffered_by: '',
+        source: '',
         street: '',
         zip: '',
         city: '',
@@ -54,35 +52,11 @@ function AddLead() {
     {
        const {name,value} = e.target
        const newData = {...formData}
-       if((name === 'phone_no') || (name === 'mobile_no') || 
-          (name === 'number_employee') || (name === 'zip'))
+       if((name === 'mobile_no') || (name === 'zip'))
         {
             const val = e.target.value.replace(/[^0-9]/g,'')
             newData[name] = val;
             setFormData(newData)
-        }
-        else if(name === 'annual_revenue')
-        {
-            if(value === '')
-                {
-                    newData[name] = '';
-                    setFormData(newData)
-                  return
-                }
-                else
-                {
-                  const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                  if ((numericValue.match(/\./g) || []).length > 1) {
-                    e.target.value = ''
-                    return; // Prevent the change if there's more than one dot
-                  }
-                  else
-                  {
-                    newData[name] = numericValue;
-                    setFormData(newData) 
-                  }
-    
-                }
         }
         else
         {
@@ -123,14 +97,11 @@ function AddLead() {
         const {
             company_name,
             full_name,
-            phone_no,
             email,
             mobile_no,
             website_url,
             industry,
-            number_employee,
-            annual_revenue,
-            reffered_by,
+            source,
             street,
             zip,
             city,
@@ -151,10 +122,6 @@ function AddLead() {
 
         if(full_name === '') {newErrors.full_name = 'Please enter the full name'}
 
-        if(phone_no === '') {newErrors.phone_no = 'Please enter the phone no'}
-
-        if(phone_no !== '' && phone_no.length < 10) {newErrors.phone_no = 'Please enter the valid phone no'}
-
         if(email === '') {newErrors.email = 'Please enter email'}
     
         if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
@@ -169,11 +136,7 @@ function AddLead() {
 
         if(industry === '') {newErrors.industry = 'Please select industry'}
 
-        if(number_employee === '') {newErrors.number_employee = 'Please enter the number of employee'}
-
-        if(annual_revenue === '' || annual_revenue === '.') {newErrors.annual_revenue = 'Please enter the annual revenue'}
-
-        if(reffered_by === '') {newErrors.reffered_by = 'Please enter the reffered by'}
+        if(source === '') {newErrors.source = 'Please select the source'}
 
         if(street === '') {newErrors.street = 'Please enter the street'}
 
@@ -252,7 +215,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Company Name
+            Company Name <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='company_name'
@@ -270,7 +233,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Full Name
+            Full Name <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='full_name'
@@ -288,26 +251,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Phone No
-            </Form.Label>
-            <Form.Control type='text'
-                          name='phone_no'
-                          maxLength={10}
-                          placeholder='Enter Phone No'
-                          className={styles.add_form_input}
-                          value={formData.phone_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.phone_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.phone_no}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Email
+            Email <span>*</span>
             </Form.Label>
             <Form.Control type='email'
                           name='email'
@@ -325,7 +269,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Mobile No
+            Mobile No <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='mobile_no'
@@ -344,7 +288,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Website URL
+            Website URL <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='website_url'
@@ -362,7 +306,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Industry
+            Industry <span>*</span>
             </Form.Label>
             <Form.Select name='industry'
                          className={styles.add_form_input}
@@ -385,42 +329,6 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Number of Employees
-            </Form.Label>
-            <Form.Control type='text'
-                          name='number_employee'
-                          placeholder='Enter Number of Employees'
-                          className={styles.add_form_input}
-                          value={formData.number_employee}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.number_employee}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.number_employee}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Annual Revenue
-            </Form.Label>
-            <Form.Control type='text'
-                          name='annual_revenue'
-                          placeholder='Enter Annual Revenue'
-                          className={styles.add_form_input}
-                          value={formData.annual_revenue}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.annual_revenue}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.annual_revenue}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
             Reffered By
             </Form.Label>
             <Form.Control type='text'
@@ -436,6 +344,25 @@ function AddLead() {
           </Form.Group>
           </Col>
 
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Source <span>*</span>
+            </Form.Label>
+            <Form.Select name='source'
+                         className={styles.add_form_input}
+                         value={formData.source}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.source}>
+                        <option value='' disabled>Select</option>
+                        <option value='Source1'>Source1</option>
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.source}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
         </Row>
         </>
         {/* End Lead info */}
@@ -446,10 +373,10 @@ function AddLead() {
         Address Information
         </p>
         <Row>
-          <Col lg={8} md={6}>
+          <Col lg={12}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Street
+            Street <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='street'
@@ -464,39 +391,22 @@ function AddLead() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Zip
-            </Form.Label>
-            <Form.Control type='text'
-                          name='zip'
-                          maxLength={6}
-                          placeholder='Enter Zip'
-                          className={styles.add_form_input}
-                          value={formData.zip}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.zip}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.zip}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
           </Row>
           
           <Row className='mb-3'>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            City
+            City <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
-                          name='city'
-                          placeholder='Enter City'
-                          className={styles.add_form_input}
-                          value={formData.city}
+            <Form.Select name='city'
+                         className={styles.add_form_input}
+                         value={formData.city}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}/>
+                          isInvalid={!!errors.city}>
+                        <option value='' disabled>Select</option>
+                        <option value='Panjim'>Panjim</option>
+            </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.city}
             </Form.Control.Feedback>
@@ -506,7 +416,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            State
+            State <span>*</span>
             </Form.Label>
             <Form.Select name='state'
                          className={styles.add_form_input}
@@ -518,6 +428,26 @@ function AddLead() {
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Zip Code <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='zip'
+                          maxLength={6}
+                          placeholder='Enter Zip Code'
+                          className={styles.add_form_input}
+                          value={formData.zip}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.zip}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.zip}
             </Form.Control.Feedback>
           </Form.Group>
           </Col>
@@ -535,7 +465,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Service
+            Service <span>*</span>
             </Form.Label>
             <Select
                 isMulti
@@ -559,7 +489,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Lead Status
+            Lead Status <span>*</span>
             </Form.Label>
             <Form.Select name='lead_status'
                          className={styles.add_form_input}
@@ -583,7 +513,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Lead Tag
+            Lead Tag <span>*</span>
             </Form.Label>
             <Form.Select name='lead_tag'
                          className={styles.add_form_input}
@@ -612,7 +542,7 @@ function AddLead() {
           <Col lg={12}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Note
+            Note <span>*</span>
             </Form.Label>
             <Form.Control as='textarea'
                           rows={3}
@@ -643,7 +573,7 @@ function AddLead() {
       <CloseModal
         show={close_modal}
         onHide={() => setClose_modal(false)}
-      />
+        path= "/view-leads"/>
     </>
   )
 }

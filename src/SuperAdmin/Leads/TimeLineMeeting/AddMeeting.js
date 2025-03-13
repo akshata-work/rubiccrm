@@ -130,7 +130,7 @@ function AddMeeting(props) {
        {/* Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Date
+            Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
                           name='date'
@@ -147,7 +147,7 @@ function AddMeeting(props) {
         {/* Time */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Time
+            Time <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='time'
@@ -164,7 +164,7 @@ function AddMeeting(props) {
         {/* Title */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Title
+            Title <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='title'
@@ -181,7 +181,7 @@ function AddMeeting(props) {
            {/* Client */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Client
+            Client <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='client'
@@ -198,7 +198,7 @@ function AddMeeting(props) {
        {/* Remark */}
       <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Remark
+            Remark <span>*</span>
             </Form.Label>
             <Form.Control as='textarea'
                           rows={3}

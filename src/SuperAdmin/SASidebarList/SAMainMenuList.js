@@ -22,13 +22,13 @@ export const SAMainMenuList = [
         sub_menu_arr: [
         {
             id: 1,
-            menu_name: 'CRM1',
-            menu_path: '/crm1',
+            menu_name: 'View All Clients',
+            menu_path: '/view-clients',
         },
         {
             id: 2,
-            menu_name: 'CRM2',
-            menu_path: '/crm2',
+            menu_name: 'Add Client',
+            menu_path: '/add-client',
         }
         ]
     },

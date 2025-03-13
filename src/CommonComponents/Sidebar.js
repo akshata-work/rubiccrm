@@ -123,7 +123,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
             <div className={styles.sidebar_drp_main_div}
                   ref={(el) => drp_title_ref.current[index] = el}
                   onClick={(e)=>toggle_drp_fun(index,val.sub_menu_arr[0].menu_path)}>
-             <p className={`${styles.sidebar_drp_link} m-0`}>
+             <p className='ps-2 m-0'>
              <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
              </p>
    

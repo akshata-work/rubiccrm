@@ -21,6 +21,10 @@ import FollowUp from './SuperAdmin/Leads/FollowUp';
 import AddLead from './SuperAdmin/Leads/AddLead';
 import LeadDetails from './SuperAdmin/Leads/LeadDetails';
 import EditLead from './SuperAdmin/Leads/EditLead';
+import ViewClients from './SuperAdmin/CRM/ViewClients';
+import AddClient from './SuperAdmin/CRM/AddClient';
+import ClientDetails from './SuperAdmin/CRM/ClientDetails';
+import EditClient from './SuperAdmin/CRM/EditClient';
 
 function App() {
   //Redux
@@ -69,12 +73,18 @@ function App() {
                   </ProtectedRoute>
                  }>
           <Route path='dashboard' element={<SADashboard/>}/>
+          {/* Leads */}
           <Route path='overview-leads' element={<OverView/>}/>
           <Route path='view-leads' element={<ViewLeads/>}/>
           <Route path='follow-ups' element={<FollowUp/>}/>
           <Route path='add-lead' element={<AddLead/>}/>
           <Route path='lead-details' element={<LeadDetails/>}/>
           <Route path='edit-lead' element={<EditLead/>}/>
+          {/* CRM */}
+          <Route path='view-clients' element={<ViewClients/>}/>
+          <Route path='add-client' element={<AddClient/>}/>
+          <Route path='cilent-details' element={<ClientDetails/>}/>
+          <Route path='edit-client' element={<EditClient/>}/>
           </Route>
         }
 

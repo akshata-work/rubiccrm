@@ -1,7 +1,7 @@
 import Modal from 'react-bootstrap/Modal';
 
 //Css
-import styles from '../styles/Leads/CloseModal.module.css'
+import styles from '../styles/CloseModal.module.css'
 import { useNavigate } from 'react-router-dom';
 
 function CloseModal(props) {
@@ -26,7 +26,7 @@ function CloseModal(props) {
         
         <div className='d-flex gap-2 justify-content-center'>
         <button className={styles.close_modal_yes_btn}
-                onClick={()=>navigate("/view-leads")}>
+                onClick={()=>navigate(props.path)}>
            Yes
         </button>
 

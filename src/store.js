@@ -1,6 +1,6 @@
 import {configureStore} from '@reduxjs/toolkit'
 import { persistStore, persistReducer } from 'redux-persist';
-import storage from 'redux-persist/lib/storage/session'; // sessionStorage
+import storage from 'redux-persist/lib/storage'; // sessionStorage mention storage/session and for localstorage just mention storage
 
 import authReducer from './authSlice'
 
