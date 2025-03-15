@@ -668,7 +668,7 @@ const dummy_data = [
        Lead Funnel
        </p>
 
-       <Bar data={funnel_data} options={funnel_options} />
+       {/* <Bar data={funnel_data} options={funnel_options} /> */}
       </div>
 
       {/* Meetings */}
