@@ -298,6 +298,7 @@ function ViewLeads() {
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
                                 </div>

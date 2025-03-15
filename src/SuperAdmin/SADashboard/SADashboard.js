@@ -1,10 +1,760 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+
+//CSS
+import styles from '../styles/SADashboard/SADashboard.module.css'
+
+//Images
+import growth_inc from '../../assets/growth_inc.svg'
+import growth_desc from '../../assets/growth_desc.svg'
+
+//Date Range
+import DateRangePicker from 'react-bootstrap-daterangepicker';
+import 'bootstrap/dist/css/bootstrap.css';
+import 'bootstrap-daterangepicker/daterangepicker.css';
+
+//Line Chart
+import { Line } from 'react-chartjs-2';
+
+//Tabs
+import Tab from 'react-bootstrap/Tab';
+import Tabs from 'react-bootstrap/Tabs';
+
+import {
+    Chart as ChartJS,
+    LineElement,
+    PointElement,
+    LinearScale,
+    Title,
+    Tooltip,
+    Legend,
+    CategoryScale
+} from 'chart.js';
+import { Col, Form, InputGroup, Row, Table } from 'react-bootstrap';
+import { FaAngleDown, FaAngleUp, FaCalendarAlt } from 'react-icons/fa';
+
+//Doughnut
+import { ArcElement, plugins } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
+
+//Bar Graph
+import { Bar } from 'react-chartjs-2';
+import { BarElement} from 'chart.js';
+import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
+import WeekTeamPerformance from './Component/WeekTeamPerformance';
+import MonthlyPerformance from './Component/MonthlyPerformance';
+import YearPerformance from './Component/YearPerformance';
+
+ChartJS.register(
+    LineElement,
+    PointElement,
+    LinearScale,
+    Title,
+    Tooltip,
+    Legend,
+    CategoryScale,
+    ArcElement, Tooltip, Legend,
+    BarElement,
+);
+
+
 
 function SADashboard() {
+
+  //Date Range
+  const [dateRange, setDateRange] = useState({ start: '', end: '' });
+
+  // Function to handle date selection
+  const handleEvent = (event, picker) => {
+    // setDateRange({
+    //   start: picker.startDate.format('MM/DD/YYYY'),
+    //   end: picker.endDate.format('MM/DD/YYYY')
+    // });
+
+    setDateRange(
+      `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
+    );
+  };
+
+  //Line chart
+const data = {
+  labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  datasets: [
+      {
+          label: '2025',
+          data: [5, 10, 15, 12, 20, 30, 25, 28, 26, 27, 22, 18],
+          borderColor: '#1992BC',
+          backgroundColor: '#1992BC',
+          tension: 0.4, // Curved Line
+          pointRadius: 0, //Remove the point on line
+          pointHoverRadius: 0,//Remove the point on line
+      },
+      {
+          label: '2024',
+          data: [4, 8, 12, 11, 18, 20, 19, 21, 20, 22, 19, 17],
+          borderColor: '#000000',
+          backgroundColor: '#000000)',
+          tension: 0.4, // Curved Line
+          pointRadius: 0, //Remove the point on line
+          pointHoverRadius: 0,//Remove the point on line
+      }
+  ]
+};
+
+const options = {
+  responsive: true,
+  plugins: {
+      tooltip: {
+          enabled: true,
+          mode: 'index',  // Display data for both lines when hovering
+          intersect: false,
+          backgroundColor: '#ffffff', // Change background color
+          titleColor: '#282828',      // Title text color
+          bodyColor: '#282828',       // Body text color
+          borderColor: '#ffffff',     // Border color
+          borderWidth: 2,             // Border width
+          cornerRadius: 8,           // Rounded corners
+      },
+      legend: {
+        display: false, // Hides the legend (removes labels)
+      },
+  },
+  elements: {
+      line: {
+          borderWidth: 2
+      }
+  }
+};
+
+//End of Line Chart
+
+
+//Doughnut Chart
+const doughnut_options = {
+  plugins: {
+    legend: {
+      display: false, // Hides the legend (removes labels)
+    },
+   tooltip: {
+    backgroundColor: '#ffffff', // Change background color
+    titleColor: '#282828',      // Title text color
+    bodyColor: '#282828',       // Body text color
+    borderColor: '#ffffff',     // Border color
+    borderWidth: 2,             // Border width
+    cornerRadius: 8,           // Rounded corners
+    displayColors: false        // Hide color boxes in tooltip
+}
+  },
+  // cutout : '100%'
+}
+ 
+const doughnutLabel = {
+  id: 'doughnutLabel',
+  afterDatasetsDraw(chart, args, plugins){
+     const {ctx} = chart;
+     //Getting X and Y coordinate bcoz need to print the data in the center
+     //console.log(chart.getDatasetMeta(0).data[0])
+     const centerX = chart.getDatasetMeta(0).data[0].x;
+     const centerY = chart.getDatasetMeta(0).data[0].y;
+
+     //Text
+     ctx.save();
+     ctx.font = '600 12px "Work Sans", sans-serif';
+     ctx.fillStyle = '#898989';
+     ctx.textAlign = 'center';
+     ctx.textBaseAlign = 'middle'
+     ctx.fillText('₹4,09,911',centerX,centerY)
+     //If we want to print data instead of text
+     //ctx.fillText(`$ ${data.datasets[0].data[0]}`,centerX,centerY)
+  }
+}
+
+const doughnut_data = {
+  labels: ['Staah', 'D&H', 'W&M', 'DM'],
+  datasets: [
+    {
+      label: 'Department',
+      data: [15, 15, 15, 53],
+      backgroundColor: ['#713FFF', '#E3E72D', '#21D373', '#31CBED'],
+      hoverBackgroundColor: ['#713FFF', '#E3E72D', '#21D373', '#31CBED']
+    }
+  ]
+};
+//End of Doughnut chart
+
+// Bar Chart
+const bar_data = {
+  labels: ['Staah', 'D&H', 'W&M', 'DM'],
+  datasets: [
+      {
+          label: '2024',
+          data: [10, 45, 20, 35],
+          backgroundColor: '#1888AF',
+          // barThickness: 6, // Thinner bars width
+          borderRadius: 6, // Rounded corners
+      },
+      {
+          label: '2025',
+          data: [30, 55, 25, 40],
+          backgroundColor: '#2DCFF5',
+          // barThickness: 6, // Thinner bars width
+          borderRadius: 6, // Rounded corners
+      },
+      {
+          label: '2026',
+          data: [15, 50, 18, 38],
+          backgroundColor: '#135E78',
+          // barThickness: 6, // Thinner bars width
+          borderRadius: 6, // Rounded corners
+      },
+  ],
+};
+
+const bar_options = {
+  responsive: true,
+  plugins: {
+      legend: {
+          position: 'right',
+          labels: {
+              boxWidth: 12,
+              boxHeight: 12,
+              usePointStyle: true,
+          }
+      },
+      tooltip: {
+          callbacks: {
+              label: function (tooltipItem) {
+                  return `₹${tooltipItem.raw.toLocaleString()}`;
+              }
+          },
+          backgroundColor: '#ffffff', // Change background color
+          titleColor: '#282828',      // Title text color
+          bodyColor: '#282828',       // Body text color
+          borderColor: '#ffffff',     // Border color
+          borderWidth: 2,             // Border width
+          cornerRadius: 8,           // Rounded corners
+      }
+  },
+  scales: {
+      y: {
+          ticks: {
+              callback: function (value) {
+                  return `${value} L`;
+              }
+          },
+          grid: {
+              drawBorder: false,
+          }
+      },
+      x: {
+          grid: {
+              display: false,
+          }
+      }
+  },
+  categoryPercentage: 0.4, // Reduces overall space
+  barPercentage: 0.6,      // Decreases bar width
+};
+
+//Department bar graph
+const dept_bar_data = {
+  labels: ['Staah', 'D&H', 'W&M', 'DM'],
+  datasets: [
+      {
+          label: '2024',
+          data: [10, 40, 30, 35],
+          backgroundColor: '#1888AF',
+          // barThickness: 6, // Thinner bars width
+          borderRadius: 6, // Rounded corners
+      },
+      {
+          label: '2025',
+          data: [35, 55, 25, 40],
+          backgroundColor: '#2DCFF5',
+          // barThickness: 6, // Thinner bars width
+          borderRadius: 6, // Rounded corners
+      },
+      {
+          label: '2026',
+          data: [15, 50, 18, 38],
+          backgroundColor: '#135E78',
+          // barThickness: 6, // Thinner bars width
+          borderRadius: 6, // Rounded corners
+      },
+  ],
+};
+// End of Department bar graph
+// End of Bar Chart
+
+// Table
+const dummy_data = [
+        { id: 1, client: 'Neeraj Shah', industry: 'Hotel', service: 'Social Media', mobile: '94829 29389',referred_by: 'Sachin Patil' },
+        { id: 2, client: 'John Doe',  industry: 'IT', service: 'Hosting', mobile: '64829 29389',referred_by: 'Preeti Savant'  },
+    ];
+
+    const [clients_data,setClients_data] = useState([])
+
+    useEffect(()=>{
+        setClients_data(dummy_data)
+    },[])
+  
+    //Sorting
+    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+
+    const handleSort = (column) => {
+    const sortedLeads = GetTableSortColumn(clients_data,column,sortConfig, setSortConfig)
+    setClients_data(sortedLeads);
+    };
+
+    //Team Tab
+    const [team_cat,setTeam_cat] = useState('week')
+
+    //Meeting
+    const [meet_id,setMeet_id] = useState()
+
+    // Funnel
+    const funnel_data = {
+      labels: ['Step 1', 'Step 2', 'Step 3', 'Step 4'],
+      datasets: [
+        {
+          label: 'Funnel Data',
+          data: [1000, 800, 500, 300], // Funnel values
+          backgroundColor: ['#4CAF50', '#2196F3', '#FFC107', '#F44336'],
+          borderRadius: {
+            topLeft: 50,
+            topRight: 50,
+            bottomLeft: 0,
+            bottomRight: 0,
+          }, // Mimics a funnel shape
+          barThickness: 80, // Control bar width
+        },
+      ],
+    };
+    
+    const funnel_options = {
+      indexAxis: 'y', // Horizontal bar chart
+      scales: {
+        x: {
+          display: false, // Hide x-axis for better funnel look
+        },
+        y: {
+          beginAtZero: true,
+          grid: {
+            display: false, // Hide gridlines for a cleaner look
+          },
+        },
+      },
+      plugins: {
+        tooltip: {
+          enabled: true,
+        },
+        legend: {
+          display: false,
+        },
+      },
+    };
+
   return (
-    <div>
-      hi
+    <>
+      {/* Top Bar */}
+      <div className={styles.dash_top_bar_main_div}>
+          <p>
+          Welcome Back, Vikash Kumar
+          </p>
+          
+          <div className={styles.dash_date_range_main_div}>
+          <DateRangePicker onApply={handleEvent} 
+                           initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+           <Form.Control type="text" className={styles.dash_date} 
+                         //value={dateRange}
+                         />
+          </DateRangePicker>
+          <FaCalendarAlt className={styles.dash_cal_icon}/>
+
+      </div>
+      </div>
+      {/* End of Top Bar */}
+     
+     {/* Line and Pie Graph */}
+     <Row className='m-0'>
+      <Col lg={6}>
+      <div className={styles.dash_line_graph_main_div}>
+        <p className={styles.dash_line_title}>
+        Year-over-Year Comparison
+        </p>
+      <Line data={data} options={options} />
+      
+      </div>
+      </Col>
+
+      <Col lg={6} className={styles.dash_top_doughnut_revenu_col}>
+      <Row>
+        <Col md={6} className={styles.dougnut_col}>
+        <div className={styles.doughnut_main_div}>
+        <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
+                    doughnutLabel
+                   ]}
+                    className={styles.dash_doughnut_chart} />
+        </div>
+        </Col>
+
+        <Col md={6}>
+        <div className={styles.dash_revenue_mian_div}>
+          {/* Div 1 */}
+        <div className={styles.dash_revenue_main_div}>
+           <div>
+            <p className={styles.dash_revenue_title}>
+            Total Revenue
+            </p>
+
+            <p className={styles.dash_revenue_amt}>
+            ₹34,201
+            </p>
+           </div>
+
+           <div className={styles.dash_revenue_percen_div}
+                style={{
+                        backgroundColor: '#189E0914',
+                        color: "#189E09"
+                }}>
+            <img src={growth_inc} alt='growth' className={styles.dash_revenue_growth_img}/> +9.33%
+           </div>
+        </div>
+         
+         {/* Div 2 */}
+         <div className={styles.dash_revenue_main_div}>
+           <div>
+            <p className={styles.dash_revenue_title}>
+            Total Sales
+            </p>
+
+            <p className={styles.dash_revenue_amt}>
+            34,201
+            </p>
+           </div>
+
+           <div className={styles.dash_revenue_percen_div}
+                style={{
+                        backgroundColor: '#189E0914',
+                        color: "#189E09"
+                }}>
+            <img src={growth_inc} alt='growth' className={styles.dash_revenue_growth_img}/> +9.33%
+           </div>
+        </div>
+
+        {/* Div 3 */}
+        <div className={styles.dash_revenue_main_div}>
+           <div>
+            <p className={styles.dash_revenue_title}>
+            Going On
+            </p>
+
+            <p className={styles.dash_revenue_amt}>
+            340
+            </p>
+           </div>
+
+           <div className={styles.dash_revenue_percen_div}
+                style={{
+                        backgroundColor: '#F5E9EA',
+                        color: "#9E0909"
+                }}>
+            <img src={growth_desc} alt='growth' className={styles.dash_revenue_growth_img}/> +9.33%
+           </div>
+        </div>
+
+        {/* Div 4 */}
+        <div className={styles.dash_revenue_main_div}>
+           <div>
+            <p className={styles.dash_revenue_title}>
+            Total Leads
+            </p>
+
+            <p className={styles.dash_revenue_amt}>
+            2,480
+            </p>
+           </div>
+
+           <div className={styles.dash_revenue_percen_div}
+                style={{
+                        backgroundColor: '#189E0914',
+                        color: "#189E09"
+                }}>
+            <img src={growth_inc} alt='growth' className={styles.dash_revenue_growth_img}/> +9.33%
+           </div>
+        </div>
+
+        </div>
+       
+        </Col>
+      </Row>
+      </Col>
+     </Row>
+
+     {/* Bar Graph */}
+     <Row className='m-0'>
+      <Col lg={6}>
+      <div className={`${styles.dash_line_graph_main_div} mt-4 h-auto`}>
+      <Bar data={bar_data} options={bar_options} />
+      <p className={styles.dash_bar_title}>
+      Revenue Client Wise
+      </p>
+      </div>
+      </Col>
+
+      <Col lg={6}>
+      <div className={`${styles.dash_line_graph_main_div} mt-4 h-auto`}>
+      <Bar data={dept_bar_data} options={bar_options} />
+      <p className={styles.dash_bar_title}>
+      Department Wise
+      </p>
+      </div>
+      </Col>
+     </Row>
+    
+
+    {/* Table and Funnel */}
+    <div className={styles.tbl_graph_main_div}>
+     <Row className='m-0'>
+      <Col lg={8}>
+      <div className={styles.tbl_graph_div}>
+      <Tabs
+      defaultActiveKey="new_clients"
+      className={styles.dash_tab}
+    >
+      <Tab eventKey="new_clients" title="New Clients">
+      {
+            clients_data.length !== 0 &&
+      <Table className={styles.list_main_table} responsive>
+      <thead>
+                <tr>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Client <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Industry <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Service <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Mobile <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Referred By <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('referred_by')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('referred_by')}/>
+                                </div>
+                        </div>
+                    </th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                {clients_data.map((val,index) => (
+                    <tr key={index}>
+                       
+                        <td>
+                        {val.client !== 'undefined' && val.client !== null ? val.client : ''}
+                            
+                        </td>
+                        <td>
+                        {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}  
+                        </td>
+                        <td>
+                        {val.service !== 'undefined' && val.service !== null ? val.service : ''}
+                        </td>
+                        
+                        <td>
+                        {val.mobile !== 'undefined' && val.mobile !== null ? val.mobile : ''}
+                        </td>
+
+                        <td>
+                            <div className={styles.list_info_img_div}>
+                                <div className={styles.list_img_div}></div>
+                                <p>
+                                {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : ''}
+                            </p>
+                            </div>
+                            
+                        </td>
+                        
+                       
+                    </tr>
+                ))}
+            </tbody>
+    </Table>
+        }
+      </Tab>
+      <Tab eventKey="renewals" title="Renewals">
+        Tab content for Renewals
+      </Tab>
+      <Tab eventKey="terminations" title="Terminations">
+        Tab content for Terminations
+      </Tab>
+    </Tabs>
+      </div>
+
+      {/* Bar Graph */}
+      <div className={`${styles.tbl_graph_div} mt-3 p-3`}>
+      <div className={styles.team_graph_div}>
+        <p>
+        Team Performance 
+        </p>
+
+        <div className={styles.team_tab_main_div}>
+          <button className={team_cat === 'week' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
+                  onClick={()=>setTeam_cat('week')}>
+            Week
+          </button>
+
+          <button className={team_cat === 'month' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
+                  onClick={()=>setTeam_cat('month')}>
+            Month
+          </button>
+
+          <button className={team_cat === 'year' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
+                  onClick={()=>setTeam_cat('year')}>
+            Year
+          </button>
+        </div>
+      </div>
+
+      <div className='mt-3'>
+        {
+          team_cat === 'week' &&
+          <WeekTeamPerformance/>
+        }
+
+        {
+          team_cat === 'month' &&
+          <MonthlyPerformance/> 
+        }
+
+        {
+          team_cat === 'year' &&
+          <YearPerformance/>
+        }
+        
+      </div>
+      
+      </div>
+      </Col>
+
+      <Col lg={4}>
+      <div className={`${styles.tbl_graph_div} p-3`}>
+       <p className={styles.tbl_graph_tiltle}>
+       Lead Funnel
+       </p>
+
+       <Bar data={funnel_data} options={funnel_options} />
+      </div>
+
+      {/* Meetings */}
+      <div className={`${styles.meeting_tab_div} mt-3`}>
+        <div className='p-3'>
+      <Form.Control type='date'
+                    name='sarting_date'
+                    className={styles.add_form_input}/>
+      </div>
+
+      <div>
+      <Tabs
+      defaultActiveKey="meetings"
+      className={styles.dash_tab}
+    >
+      <Tab eventKey="meetings" title="Meetings">
+        {/* Div 1 */}
+      <div className={styles.dash_meet_main_div}>
+         <div className='d-flex justify-content-between align-items-center'>
+           <div className={styles.dash_meetname_div} 
+                style={{backgroundColor: '#189E0914',
+                        color: "#189E09"
+                }}>
+            Marketing Bussiness
+           </div>
+
+           <div className={styles.dash_meet_arrow_div}
+                onClick={()=>setMeet_id(1)}>
+            <FaAngleDown/>
+           </div>
+         </div>
+
+         <div className='mt-3'
+              style={{display: meet_id === 1 ? "block" : 'none'}}>
+          <p className={styles.dash_meet_title}>
+          Meeting with Leslie Perez
+          </p>
+
+          <p className={styles.dash_meet_time}>
+          09:00 - 09:45 AM (UTC)
+          </p>
+         </div>
+      </div>
+
+       {/* Div 2 */}
+       <div className={styles.dash_meet_main_div}>
+         <div className='d-flex justify-content-between align-items-center'>
+           <div className={styles.dash_meetname_div} 
+                style={{backgroundColor: '#9E090914',
+                        color: "#9E0909"
+                }}>
+            Brainstorming Session
+           </div>
+
+           <div className={styles.dash_meet_arrow_div}
+                 onClick={()=>setMeet_id(2)}>
+            <FaAngleDown/>
+           </div>
+         </div>
+
+         <div className='mt-3'
+              style={{display: meet_id === 2 ? "block" : 'none'}}>
+          <p className={styles.dash_meet_title}>
+          Meeting with Leslie Perez
+          </p>
+
+          <p className={styles.dash_meet_time}>
+          09:00 - 09:45 AM (UTC)
+          </p>
+         </div>
+      </div>
+      </Tab>
+      <Tab eventKey="top_10_clients" title="Top 10 Clients">
+        Tab content for Renewals
+      </Tab>
+    </Tabs>
+      </div>
+        
+        </div>
+
+
+      </Col>
+     </Row>
     </div>
+        {console.log('dates:',dateRange)}
+    </>
   )
 }
 

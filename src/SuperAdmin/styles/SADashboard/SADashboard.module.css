@@ -1,0 +1,546 @@
+/* Top Bar */
+.dash_top_bar_main_div
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dash_top_bar_main_div p
+{
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 26px;
+    letter-spacing: 0%;
+    margin-bottom: 0px;
+    color: #898989;
+}
+
+.dash_date_range_main_div
+{
+    position: relative;
+}
+.dash_date
+{
+    width: 521px!important;
+    height: 40px!important;
+    padding-right: 16px!important;
+    padding-left: 16px!important;
+    border-radius: 999px!important;
+    border-width: 1px!important; 
+}
+
+.dash_cal_icon
+{
+    font-size: 10px;
+    color: #131313;
+    position: absolute;
+    right: 17px;
+    top: 14px;
+}
+/* End of Top Bar */
+
+/* Line Graph */
+.dash_line_graph_main_div
+{
+    border-radius: 24px;
+    border-width: 1px;
+    background-color: #FFFFFFAB;
+    border: 1px solid #EEEEEE;
+    backdrop-filter: blur(200px);
+    padding: 15px;
+    height: 100%;
+}
+
+
+.dash_line_title
+{
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 26px;
+    letter-spacing: 0px;
+    color: #898989;
+}
+
+/* End of Line Graph */
+
+/* Doughnut Chart */
+
+.doughnut_main_div
+{
+    border-radius: 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+.dash_doughnut_chart
+{
+    width: 100%!important;
+    /* height: 100%!important; */
+}
+/* End of Doughnut chart */
+
+/* Revenue Main Div */
+
+.dash_revenue_main_div
+{
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #EEEEEE;
+    backdrop-filter: blur(100px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.dash_revenue_main_div:last-child
+{
+    margin-bottom: 0px;
+}
+
+.dash_revenue_title
+{
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    color: #131313;
+    margin-bottom: 10px;
+}
+
+.dash_revenue_amt
+{
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    color: #131313;
+    margin-bottom: 0px;
+}
+
+.dash_revenue_percen_div
+{
+    height: 34px;
+    border-radius: 80px;
+    padding-right: 10px;
+    padding-left: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ 
+.dash_revenue_growth_img
+{
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+}
+/* End of Revenue Main Div */
+
+/* Bar Graph */
+.dash_bar_title
+{
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    margin-top: 20px;
+    color: #898989;
+    margin-bottom: 0px;
+}
+/* End of Bar Graph */
+
+/* Table */
+.tbl_graph_main_div
+{
+    margin-top: 20px;
+}
+
+.tbl_graph_div
+{
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    border: 1px solid #EFF3F5;
+}
+
+/* Tab */
+.dash_tab
+{
+    padding: 0px 30px !important;
+}
+
+.dash_tab :global(.nav-link.active) 
+{
+    color: #21272D!important;
+    border-right: 0px!important;
+    border-left: 0px!important;
+    border-top: 0px!important;
+    border-bottom: 1.5px solid #2456C1!important;
+}
+
+.dash_tab :global(.nav-link)
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #8A92A6;
+    border: 0px!important;
+}
+
+.dash_tab :global(.nav-link:hover)
+{
+    color: #21272D!important;
+}
+
+.tbl_graph_div :global(.tab-content)
+{
+    height: 400px;
+}
+
+/* Custom Scrollbar */
+/* width */
+.tbl_graph_div :global(.tab-content)::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  /* Track */
+   
+  /* Handle */
+  .tbl_graph_div :global(.tab-content)::-webkit-scrollbar-thumb {
+    background: #EDF1F5; 
+    border-radius: var(--border-radius);
+  }
+
+/* End of Custom Scroll bar */
+
+/* Table */
+.list_main_div
+{
+    background-color: #FFFFFF;
+    border: 1px solid #EFF3F5;
+    padding: 10px 10px 0px 10px;
+    margin-top: 20px;
+}
+
+.list_main_table
+{
+    border-color: #EFF3F5;
+}
+
+.list_main_table tr th
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C99;
+}
+
+.list_main_table tbody tr:last-child
+{
+    border-color: transparent;
+}
+
+.list_info_img_div
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.list_img_div
+{
+    width: 20px;
+    height: 20px;
+    background: #D9D9D9;
+    border-radius: 50px;
+}
+
+.list_info_img_div p
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C;
+    margin-bottom: 0px;
+}
+
+.list_status_div
+{
+    width: fit-content;
+    height: 28px;
+    padding-top: 6px;
+    padding-right: 12px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+    border-radius: 4px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C;
+}
+
+.list_main_table td
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C; 
+    vertical-align: middle;
+}
+
+.list_drp
+{
+    width: 100px;
+    height: 38px;
+    border-radius: 6px;
+    background-color: #E9ECEF;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.42px;
+    color: #6C757D;
+}
+
+.list_angle
+{
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* Funnel Graph */
+.tbl_graph_tiltle
+{
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 26px;
+    letter-spacing: 0px;
+    color: #898989;
+}
+
+/* Team */
+.team_graph_div
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.team_graph_div p
+{
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #808080;
+    margin-bottom: 0px;
+}
+
+.team_tab_main_div
+{
+    display: flex;
+    justify-content: space-between;
+    width: 343.9709167480469px;
+    height: 45px;
+    border-radius: 6px;
+    background-color: #29cafa2b;
+}
+
+.team_tab_btn
+{
+    background-color: transparent;
+    border: none;
+    width: 114px;
+    font-family: Lato;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    text-align: center;
+    color: #64626C;    
+    transition: 1s;
+}
+
+.active
+{
+    background-color: #FFFFFF;
+    box-shadow: 0px 23px 18px 0px #00000017;
+}
+
+/* Meetings */
+.meeting_tab_div
+{
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    border: 1px solid #EFF3F5;
+}
+.meeting_tab_div :global(.tab-content)
+{
+    height: 100%;
+    padding: 15px;
+}
+
+.add_form_input
+{
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border-width: 1px;
+    padding-top: 8px;
+    padding-right: 12px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+}
+
+.dash_meet_main_div
+{
+    border-radius: 24px;
+    padding: 16px;
+    background-color: #A2A2A20D;
+    margin-bottom: 20px;
+}
+
+.dash_meet_main_div:last-child
+{
+    margin-bottom: 0px;
+}
+
+.dash_meetname_div
+{
+    height: 26px;
+    border-radius: 99px;
+    gap: 4px;
+    padding-top: 4px;
+    padding-right: 12px;
+    padding-bottom: 4px;
+    padding-left: 12px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0px;
+}
+
+.dash_meet_arrow_div
+{
+    width: 24px;
+    height: 24px;
+    border-radius: 50px;
+    background-color: #FFFFFF;
+    font-size: 12px;
+    color: #131313;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.dash_meet_title
+{
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    color: #131313;
+    margin-bottom: 10px;
+}
+
+.dash_meet_time
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0%;
+    color: #13131380;
+    margin-bottom: 0px;
+}
+/* Mobile View */
+@media only screen and (max-width: 500px)
+{
+    /* Top Bar */
+    .dash_top_bar_main_div
+    {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .dash_date
+    {
+        width: 100%!important;
+    }
+    /* End of Top Bar */
+   
+    /* Doughnut Graph */
+    .dougnut_col
+    {
+        margin-bottom: 20px;
+    }
+
+    .dash_top_doughnut_revenu_col
+    {
+        margin-top: 20px!important;
+    }
+    /* End of Doughnut Graph */
+
+    /* Tab */
+    .dash_tab
+    {
+        padding: 0px 10px !important;
+    }
+
+    .dash_tab :global(.nav-link)
+    {
+       padding: 10px 5px;
+    }
+
+    /* Team Bar */
+    .team_graph_div
+    {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .team_tab_main_div
+    {
+        width: 100%;
+    }
+    /* Team Bar */
+ 
+}
+/* End of Mobile View */
+
+/* Tablet View */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    /* Top Bar */
+    .dash_date
+    {
+        width: 100%!important;
+    }
+    /* End of Top Bar */
+
+    /* Doughnut */
+    .dash_top_doughnut_revenu_col
+    {
+        margin-top: 20px!important;
+    }
+
+}
+/* End of Tablet View */

@@ -1,0 +1,345 @@
+import React from 'react'
+
+//Css
+import styles from '../styles/User/AddUser.module.css'
+import Modal from 'react-bootstrap/Modal';
+
+
+//Icons
+import { IoClose } from "react-icons/io5";
+import { Form } from 'react-bootstrap';
+import { useState } from 'react';
+
+function EditModal(props) {
+    //FormData
+         const [formData,setFormData] = useState({
+            fname: '',
+            lname: '',
+            email: '',
+            mobile: '',
+            role: '',
+            dept: '',
+            dob: '',
+            joining_date: '',
+            addr: ''
+         })
+     
+         const [errors,setErrors] = useState({})
+     
+     
+         // OnChange
+         const handleChange = (e) =>
+         {
+            const {name,value} = e.target
+            const newData = {...formData}
+            if(name === 'mobile')
+                {
+                    const val = e.target.value.replace(/[^0-9]/g,'')
+                    newData[name] = val;
+                    setFormData(newData)
+                }
+                else
+                {
+                    newData[name] = value;
+                    setFormData(newData) 
+                }
+     
+             //Clearing errors
+             if(!!errors[name])
+             {
+                 setErrors({
+                     ...errors,
+                     [name]: null
+                 })
+             }
+         }
+         // End of OnChange
+     
+         //On Submit
+         const handleSubmit = (e) =>
+         {
+            e.preventDefault()
+            const formerrors = validate()
+            if(Object.keys(formerrors).length > 0)
+            {
+             setErrors(formerrors)
+            }
+            else
+            {
+             setFormData({
+                fname: '',
+                lname: '',
+                email: '',
+                mobile: '',
+                role: '',
+                dept: '',
+                dob: '',
+                joining_date: '',
+                addr: ''
+             })
+     
+             props.onHide()
+            }
+         }
+     
+         //Validate
+         const validate = () =>
+         {
+             const {
+                fname,
+                lname,
+                email,
+                mobile,
+                role,
+                dept,
+                dob,
+                joining_date,
+                addr
+             } = {...formData}
+     
+             const newErrors = {}
+
+             const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+             const email_check = email.match(emailFormat);
+     
+             if(fname === '') {newErrors.fname = 'Please enter the first name'}
+    
+             if(lname === '') {newErrors.lname = 'Please enter the last name'}
+    
+             if(email === '') {newErrors.email = 'Please enter the email'}
+    
+             if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
+    
+             if(mobile === '') {newErrors.mobile = 'Please enter the mobile number'}
+
+             if(mobile !== '' && mobile.length < 10) {newErrors.mobile = 'Please enter the valid mobile number'}
+             
+             if(role === '') {newErrors.role = 'Please select the role'}
+
+             if(dept === '') {newErrors.dept = 'Please select department'}
+
+             if(dob === '') {newErrors.dob = 'Please enter the dob'}
+
+             if(joining_date === '') {newErrors.joining_date = 'Please enter the joining date'}
+
+             if(addr === '') {newErrors.addr = 'Please enter the address'}
+
+             return newErrors
+     
+         }
+     
+         //Close
+         const close_fun = () => 
+         {
+             setFormData({
+                fname: '',
+                lname: '',
+                email: '',
+                mobile: '',
+                role: '',
+                dept: '',
+                dob: '',
+                joining_date: '',
+                addr: ''
+             })
+     
+             setErrors({
+                fname: '',
+                lname: '',
+                email: '',
+                mobile: '',
+                role: '',
+                dept: '',
+                dob: '',
+                joining_date: '',
+                addr: ''
+             })
+             props.onHide()
+         }
+  return (
+    <>
+       <Modal
+      {...props}
+      size="md"
+      aria-labelledby="contained-modal-title-vcenter"
+      centered
+      className={styles.timeline_modal}>
+      <Modal.Header className='d-flex justify-content-between align-items-center'>
+       <p className={styles.timeline_modal_title}>
+            Edit User
+            </p>
+
+            <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
+          
+      </Modal.Header>
+      <Modal.Body>
+       {/* fname */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            First Name <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='fname'
+                          placeholder='Enter first name'
+                          className={styles.add_form_input}
+                          value={formData.fname}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.fname}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.fname}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+        {/* lname */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Last Name <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='lname'
+                          placeholder='Enter last name'
+                          className={styles.add_form_input}
+                          value={formData.lname}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.lname}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.lname}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+        {/* email */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Email <span>*</span>
+            </Form.Label>
+            <Form.Control type='email'
+                          name='email'
+                          placeholder='Enter Email'
+                          className={styles.add_form_input}
+                          value={formData.email}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.email}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.email}
+            </Form.Control.Feedback>
+          </Form.Group>
+         
+         {/* Mobile No */}
+         <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Mobile No <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='mobile'
+                          maxLength={10}
+                          placeholder='Enter Mobile No'
+                          className={styles.add_form_input}
+                          value={formData.mobile}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.mobile}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.mobile}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* Role */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Role <span>*</span>
+            </Form.Label>
+            <Form.Select name='role'
+                         className={styles.add_form_input}
+                         value={formData.role}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.role}>
+                        <option value='' disabled>Select</option>
+                        <option value='Role1'>Role1</option>
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.role}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* Department */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Department <span>*</span>
+            </Form.Label>
+            <Form.Select name='dept'
+                         className={styles.add_form_input}
+                         value={formData.dept}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.dept}>
+                        <option value='' disabled>Select</option>
+                        <option value='Department1'>Department1</option>
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.dept}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+           {/* DOB */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            DOB <span>*</span>
+            </Form.Label>
+            <Form.Control type='date'
+                          name='dob'
+                          className={styles.add_form_input}
+                          value={formData.dob}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.dob}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.dob}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+            {/* Joining Date */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Joining Date <span>*</span>
+            </Form.Label>
+            <Form.Control type='date'
+                          name='joining_date'
+                          className={styles.add_form_input}
+                          value={formData.joining_date}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.joining_date}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.joining_date}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+       {/* Address */}
+      <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Address <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='addr'
+                          placeholder='Enter address'
+                          className={styles.add_form_input}
+                          value={formData.addr}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.addr}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.addr}
+            </Form.Control.Feedback>
+          </Form.Group>
+        <div className='d-flex justify-content-center gap-3'>
+        <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+           Update
+        </button>
+
+        <button className={styles.close_btn} onClick={()=>close_fun()}>
+           Close
+        </button>
+        </div>
+      </Modal.Body>
+      
+    </Modal>
+    </>
+  )
+}
+
+export default EditModal

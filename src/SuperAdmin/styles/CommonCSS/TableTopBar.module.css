@@ -227,6 +227,16 @@
     color: #A6A9AC;
 }
 /* End of View Leads Chart */
+
+/* Users Switch */
+.user_switch :global(.form-check-input:focus)
+{
+    box-shadow: none!important;
+}
+
+
+/* End of User Switch */
+
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {

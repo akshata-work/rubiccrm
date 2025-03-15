@@ -25,6 +25,7 @@ import ViewClients from './SuperAdmin/CRM/ViewClients';
 import AddClient from './SuperAdmin/CRM/AddClient';
 import ClientDetails from './SuperAdmin/CRM/ClientDetails';
 import EditClient from './SuperAdmin/CRM/EditClient';
+import Users from './SuperAdmin/Users/Users';
 
 function App() {
   //Redux
@@ -85,6 +86,8 @@ function App() {
           <Route path='add-client' element={<AddClient/>}/>
           <Route path='cilent-details' element={<ClientDetails/>}/>
           <Route path='edit-client' element={<EditClient/>}/>
+          {/* Users */}
+          <Route path='users' element={<Users/>}/>
           </Route>
         }
 
