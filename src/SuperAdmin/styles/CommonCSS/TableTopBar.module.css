@@ -107,7 +107,24 @@
 .list_main_table
 {
     border-color: #EFF3F5;
+    overflow-x: clip;
 }
+
+
+/* width */
+.list_main_div :global(.table-responsive)::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  /* Track */
+   
+  /* Handle */
+ .list_main_div :global(.table-responsive)::-webkit-scrollbar-thumb {
+    background: #EDF1F5; 
+    border-radius: var(--border-radius);
+  }
+
+/* End of Custom Scroll bar */
 
 .list_main_table tr th
 {
@@ -179,11 +196,19 @@
     width: 100px;
     height: 38px;
     border-radius: 6px;
-    background-color: #E9ECEF;
+    background-color: #E9ECEF!important;
+    border-color: #E9ECEF!important;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
     letter-spacing: 0.42px;
+    color: #6C757D!important;
+}
+
+.list_drp:hover
+{
+    background-color: #E9ECEF;
+    border-color: #E9ECEF;
     color: #6C757D;
 }
 
@@ -197,6 +222,12 @@
 {
     cursor: pointer;
 }
+
+.mail_icon
+{
+    color: #A2B1C3;
+    font-size: 16px;
+}
 /* End of List Div */
 
 /* View Leads Chart*/
@@ -208,7 +239,7 @@
     background-color: #FFFFFF;
     border-radius: 6px;
     padding: 20px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .view_lead_chart
@@ -237,6 +268,7 @@
 
 /* End of User Switch */
 
+
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
@@ -262,6 +294,12 @@
         align-items: center;
     }
     /* End of View Leads Charts */
+
+    /* Table List */
+    .list_main_table
+    {
+        overflow-x: auto;
+    }
 }
 /* End of Mobile Screen */
 
@@ -283,5 +321,11 @@
        justify-content: center;
     }
     /* End of View Leads Charts */
+
+    /* Table List */
+    .list_main_table
+    {
+        overflow-x: auto;
+    }
 }
 /* End of Tablet Screen */

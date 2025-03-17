@@ -33,7 +33,7 @@ function MonthlyPerformance() {
             data: [60, 70, 50, 120],
             backgroundColor: ['#2DCFF5', '#2DCFF5', '#2DCFF5', '#1888AF'],
             borderRadius: 20,
-            barThickness: 20,
+            //barThickness: 20,
         }
     ]
 };
@@ -54,7 +54,7 @@ const team_options = {
             backgroundColor: '#ffffff', // Change background color
         titleColor: '#282828',      // Title text color
         bodyColor: '#282828',       // Body text color
-        borderColor: '#ffffff',     // Border color
+        borderColor: '#eeeeee',     // Border color
         borderWidth: 2,             // Border width
         cornerRadius: 8,           // Rounded corners
         }
@@ -65,15 +65,26 @@ const team_options = {
                 display: false
             },
             ticks: {
-                display: false
+                color: '#808080B0',  // Custom color for x-axis values
+                font: {
+                    size: 12,       // Custom font size for x-axis values
+                }
             }
         },
         y: {
             grid: {
                 display: false
+            },
+            ticks: {
+                color: '#808080B0',  // Custom color for x-axis values
+                font: {
+                    size: 12,       // Custom font size for x-axis values
+                }
             }
         }
-    }
+    },
+    barPercentage: 0.5,         // Reduces the bar width
+    categoryPercentage: 0.8     // Reduces the gap between bars
 };
   return (
     <>

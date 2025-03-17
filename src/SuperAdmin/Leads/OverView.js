@@ -7,6 +7,14 @@ import { PiSlidersHorizontal } from "react-icons/pi";
 import { GoDotFill } from "react-icons/go";
 import { format } from 'date-fns';
 
+//Date Range
+import DateRangePicker from 'react-bootstrap-daterangepicker';
+import 'bootstrap/dist/css/bootstrap.css';
+import 'bootstrap-daterangepicker/daterangepicker.css';
+
+//Icons
+import { FaCalendarAlt } from 'react-icons/fa';
+
 function OverView() {
 
     // Table
@@ -230,6 +238,21 @@ function OverView() {
           setOverviewData(apiData) //On Load
         }
     },[arr])
+
+    //Date Range
+      const [dateRange, setDateRange] = useState({ start: '', end: '' });
+    
+      // Function to handle date selection
+      const handleEvent = (event, picker) => {
+        // setDateRange({
+        //   start: picker.startDate.format('MM/DD/YYYY'),
+        //   end: picker.endDate.format('MM/DD/YYYY')
+        // });
+    
+        setDateRange(
+          `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
+        );
+      };
   return (
     <div className={styles.overview_content_main_div}>
       {/* Top bar */}
@@ -240,10 +263,21 @@ function OverView() {
         Filter By :
         </p>
 
-        <Form.Control
+        {/* <Form.Control
           type='date'
           name='date'
-          className={styles.overview_search_date}/>
+          className={styles.overview_search_date}/> */}
+
+<div className={styles.overview_date_range_main_div}>
+          <DateRangePicker onApply={handleEvent} 
+                           initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+           <Form.Control type="text" className={styles.overview_date} 
+                         //value={dateRange}
+                         />
+          </DateRangePicker>
+          <FaCalendarAlt className={styles.overview_cal_icon}/>
+
+      </div>
         </div>
         {/* End of Date Filter */}
 
@@ -452,7 +486,7 @@ function OverView() {
       </>
       {/* End of Information */}
 
-      {/* {console.log('overviewData:',overviewData)} */}
+      {console.log('dateRange:',dateRange)}
     </div>
   )
 }

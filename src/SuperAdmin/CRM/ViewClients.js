@@ -7,7 +7,7 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { FormSelect, Table } from 'react-bootstrap';
+import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
@@ -201,10 +201,17 @@ function ViewClients() {
                         {val.remark !== 'undefined' && val.remark !== null ? val.remark : ''}
                         </td>
                         <td>
-                            <FormSelect className={styles.list_drp}>
-                                <option value='action'>Action</option>
-                                <option value='add'>Add</option>
-                            </FormSelect>
+                             <Dropdown>
+      <Dropdown.Toggle className={styles.list_drp}>
+      Action
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu>
+        <Dropdown.Item>Action</Dropdown.Item>
+        <Dropdown.Item>Another action</Dropdown.Item>
+        <Dropdown.Item>Something else</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
                         </td>
                     </tr>
                 ))}

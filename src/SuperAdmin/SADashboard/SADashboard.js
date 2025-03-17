@@ -30,7 +30,7 @@ import {
     CategoryScale
 } from 'chart.js';
 import { Col, Form, InputGroup, Row, Table } from 'react-bootstrap';
-import { FaAngleDown, FaAngleUp, FaCalendarAlt } from 'react-icons/fa';
+import { FaAngleDown, FaAngleLeft, FaAngleRight, FaAngleUp, FaCalendarAlt } from 'react-icons/fa';
 
 //Doughnut
 import { ArcElement, plugins } from 'chart.js';
@@ -43,6 +43,14 @@ import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import WeekTeamPerformance from './Component/WeekTeamPerformance';
 import MonthlyPerformance from './Component/MonthlyPerformance';
 import YearPerformance from './Component/YearPerformance';
+
+//Funnel Chart
+import D3Funnel from 'd3-funnel';
+
+//Date
+import {format} from 'date-fns'
+
+
 
 ChartJS.register(
     LineElement,
@@ -104,13 +112,20 @@ const options = {
   responsive: true,
   plugins: {
       tooltip: {
+        callbacks: {
+          label: function (tooltipItem) {
+            const datasetLabel = tooltipItem.dataset.label; // Year (2024, 2025, etc.)
+            const value = tooltipItem.raw.toLocaleString();
+            return `${datasetLabel}: ₹${value}`;
+          }
+      },
           enabled: true,
           mode: 'index',  // Display data for both lines when hovering
           intersect: false,
           backgroundColor: '#ffffff', // Change background color
           titleColor: '#282828',      // Title text color
           bodyColor: '#282828',       // Body text color
-          borderColor: '#ffffff',     // Border color
+          borderColor: '#EEEEEE',     // Border color
           borderWidth: 2,             // Border width
           cornerRadius: 8,           // Rounded corners
       },
@@ -122,7 +137,31 @@ const options = {
       line: {
           borderWidth: 2
       }
-  }
+  },
+  scales: {
+    x: {
+        grid: {
+            display: false
+        },
+        ticks: {
+            color: '#131313',  // Custom color for x-axis values
+            font: {
+                size: 10,       // Custom font size for x-axis values
+            }
+        }
+    },
+    y: {
+        grid: {
+            display: true
+        },
+        ticks: {
+            color: '#131313',  // Custom color for x-axis values
+            font: {
+                size: 10,       // Custom font size for x-axis values
+            }
+        }
+    }
+},
 };
 
 //End of Line Chart
@@ -135,10 +174,16 @@ const doughnut_options = {
       display: false, // Hides the legend (removes labels)
     },
    tooltip: {
+    callbacks: {
+      label: function (tooltipItem) {
+        const value = tooltipItem.raw.toLocaleString();
+        return `₹${value}`;
+      }
+  },
     backgroundColor: '#ffffff', // Change background color
     titleColor: '#282828',      // Title text color
     bodyColor: '#282828',       // Body text color
-    borderColor: '#ffffff',     // Border color
+    borderColor: '#EEEEEE',     // Border color
     borderWidth: 2,             // Border width
     cornerRadius: 8,           // Rounded corners
     displayColors: false        // Hide color boxes in tooltip
@@ -158,7 +203,7 @@ const doughnutLabel = {
 
      //Text
      ctx.save();
-     ctx.font = '600 12px "Work Sans", sans-serif';
+     ctx.font = '600 15px "Work Sans", sans-serif';
      ctx.fillStyle = '#898989';
      ctx.textAlign = 'center';
      ctx.textBaseAlign = 'middle'
@@ -229,7 +274,7 @@ const bar_options = {
           backgroundColor: '#ffffff', // Change background color
           titleColor: '#282828',      // Title text color
           bodyColor: '#282828',       // Body text color
-          borderColor: '#ffffff',     // Border color
+          borderColor: '#EEEEEE',     // Border color
           borderWidth: 2,             // Border width
           cornerRadius: 8,           // Rounded corners
       }
@@ -239,18 +284,30 @@ const bar_options = {
           ticks: {
               callback: function (value) {
                   return `${value} L`;
+              },
+            color: '#131313',  // Custom color for x-axis values
+            font: {
+                  size: 10,       // Custom font size for x-axis values
               }
           },
           grid: {
               drawBorder: false,
           }
+          
       },
       x: {
           grid: {
               display: false,
-          }
+          },
+          ticks: {
+          color: '#161A4187',
+          font: {
+                size: 10,       // Custom font size for x-axis values
+            }
+        },
       }
   },
+  
   categoryPercentage: 0.4, // Reduces overall space
   barPercentage: 0.6,      // Decreases bar width
 };
@@ -310,48 +367,51 @@ const dummy_data = [
 
     //Meeting
     const [meet_id,setMeet_id] = useState()
+   
+    //Funnel chart
+  useEffect(() => {
+    const chart = new D3Funnel('#funnel');
+    chart.draw([
+      ['Total Lead', 80],
+      ['Total Pitched', 20],
+      ['Converted', 10],
+    ], {
+      chart: {
+        curve: { 
+          enabled: true, 
+          height: 40  // Increases curvature (radius)
+        }, 
+        height: 250,  // Reduces the overall funnel height
+       }, // Straight funnel (no bottleneck)
+      block: {
+        dynamicHeight: true,
+        fill: {
+          type: 'solid', // Options: 'solid', 'gradient'
+          scale: ['#2DCFF5','#1888AF','#135E78'] // Custom Colors
+        },
+      },
+      funnel: { neckHeight: 0, neckWidth: 1 }, // Removes the bottleneck
+      label: {
+        enabled: false  // Hides the text inside the funnel
+      }
+    });
+  }, []);
 
-    // Funnel
-    const funnel_data = {
-      labels: ['Step 1', 'Step 2', 'Step 3', 'Step 4'],
-      datasets: [
-        {
-          label: 'Funnel Data',
-          data: [1000, 800, 500, 300], // Funnel values
-          backgroundColor: ['#4CAF50', '#2196F3', '#FFC107', '#F44336'],
-          borderRadius: {
-            topLeft: 50,
-            topRight: 50,
-            bottomLeft: 0,
-            bottomRight: 0,
-          }, // Mimics a funnel shape
-          barThickness: 80, // Control bar width
-        },
-      ],
-    };
-    
-    const funnel_options = {
-      indexAxis: 'y', // Horizontal bar chart
-      scales: {
-        x: {
-          display: false, // Hide x-axis for better funnel look
-        },
-        y: {
-          beginAtZero: true,
-          grid: {
-            display: false, // Hide gridlines for a cleaner look
-          },
-        },
-      },
-      plugins: {
-        tooltip: {
-          enabled: true,
-        },
-        legend: {
-          display: false,
-        },
-      },
-    };
+  //Meetings Date
+  const [currentDate_meeting, setCurrentDate_meeting] = useState(new Date());
+  const prevBtn_fun = () =>
+  {
+    const nextMonth = new Date(currentDate_meeting);
+    nextMonth.setMonth(nextMonth.getMonth() - 1);
+    setCurrentDate_meeting(nextMonth);
+  }
+
+  const nextBtn_fun = () =>
+  {
+    const nextMonth = new Date(currentDate_meeting);
+    nextMonth.setMonth(nextMonth.getMonth() + 1);
+    setCurrentDate_meeting(nextMonth);
+  }
 
   return (
     <>
@@ -387,7 +447,7 @@ const dummy_data = [
       </Col>
 
       <Col lg={6} className={styles.dash_top_doughnut_revenu_col}>
-      <Row>
+      <Row className='h-100'>
         <Col md={6} className={styles.dougnut_col}>
         <div className={styles.doughnut_main_div}>
         <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
@@ -608,16 +668,20 @@ const dummy_data = [
         }
       </Tab>
       <Tab eventKey="renewals" title="Renewals">
-        Tab content for Renewals
+        <div className={styles.tbl_no_data_found}>
+          No Data found
+        </div>
       </Tab>
       <Tab eventKey="terminations" title="Terminations">
-        Tab content for Terminations
+      <div className={styles.tbl_no_data_found}>
+          No Data found
+        </div>
       </Tab>
     </Tabs>
       </div>
 
       {/* Bar Graph */}
-      <div className={`${styles.tbl_graph_div} mt-3 p-3`}>
+      <div className={`${styles.tbl_graph_div} mt-3 p-4`}>
       <div className={styles.team_graph_div}>
         <p>
         Team Performance 
@@ -662,27 +726,85 @@ const dummy_data = [
       </div>
       </Col>
 
-      <Col lg={4}>
+      <Col lg={4} className={styles.funnel_col}>
+      {/* Funnel */}
       <div className={`${styles.tbl_graph_div} p-3`}>
        <p className={styles.tbl_graph_tiltle}>
        Lead Funnel
        </p>
+      
+        <div id="funnel"/>
 
-       {/* <Bar data={funnel_data} options={funnel_options} /> */}
+        <div className={styles.funnel_progress_bar_main_div}>
+        {/* Total Lead */}
+        <div className={styles.funnel_val_div}>
+          <div className={styles.funnel_color_div} 
+               style={{backgroundColor: "#2DCFF5"}}></div>
+          <div>
+          <p>
+          Total Lead
+          </p>
+          <p>
+          84%
+          </p>
+          </div>
+
+        </div>
+
+         {/* Total Pitched */}
+         <div className={styles.funnel_val_div}>
+          <div className={styles.funnel_color_div} 
+               style={{backgroundColor: "#1888AF"}}></div>
+          <div>
+          <p>
+          Total Pitched
+          </p>
+          <p>
+          20%
+          </p>
+          </div>
+
+        </div>
+
+         {/* Converted */}
+         <div className={styles.funnel_val_div}>
+          <div className={styles.funnel_color_div} 
+               style={{backgroundColor: "#135E78"}}></div>
+          <div>
+          <p>
+          Converted
+          </p>
+          <p>
+          10%
+          </p>
+          </div>
+
+        </div>
+
+        </div>
+    
       </div>
 
       {/* Meetings */}
       <div className={`${styles.meeting_tab_div} mt-3`}>
-        <div className='p-3'>
-      <Form.Control type='date'
-                    name='sarting_date'
-                    className={styles.add_form_input}/>
+        <div className={styles.meeting_cal_main_div}>
+         <button onClick={()=>prevBtn_fun()}>
+          <FaAngleLeft/>
+         </button>
+
+         <p>
+         {format(new Date(currentDate_meeting), 'MMMM yyyy')}
+         </p>
+
+         <button onClick={()=>nextBtn_fun()}>
+          <FaAngleRight/>
+         </button>
       </div>
 
       <div>
       <Tabs
       defaultActiveKey="meetings"
-      className={styles.dash_tab}
+      className={`${styles.dash_tab} ${styles.meeting_tab}`}
     >
       <Tab eventKey="meetings" title="Meetings">
         {/* Div 1 */}
@@ -742,7 +864,9 @@ const dummy_data = [
       </div>
       </Tab>
       <Tab eventKey="top_10_clients" title="Top 10 Clients">
-        Tab content for Renewals
+      <div className={styles.tbl_no_data_found}>
+          No Data found
+        </div>
       </Tab>
     </Tabs>
       </div>
@@ -753,7 +877,7 @@ const dummy_data = [
       </Col>
      </Row>
     </div>
-        {console.log('dates:',dateRange)}
+        {/* {console.log('currentDate_meeting:',currentDate_meeting)} */}
     </>
   )
 }

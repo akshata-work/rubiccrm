@@ -103,7 +103,6 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    text-align: right;
     color: #808080;
 }
 
@@ -313,5 +312,21 @@
         gap: 20px;
     }
     /* End of Top Bar */
+
+    /* Content */
+    .content_info_col
+    {
+        padding-right: 0px;
+    }
 }
 /* End of Mobile Screen */
+
+/* Tablet */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    /* Content */
+    .content_info_col
+    {
+        padding-right: 0px;
+    }
+}

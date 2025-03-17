@@ -7,7 +7,7 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { FormSelect, Table } from 'react-bootstrap';
+import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
@@ -126,7 +126,7 @@ function FollowUp() {
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                          Status <div className='d-flex gap-0 flex-column'>
+                          Stage <div className='d-flex gap-0 flex-column'>
                               <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
                               <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
                               </div>
@@ -207,10 +207,17 @@ function FollowUp() {
                       {lead.remark !== 'undefined' && lead.remark !== null ? lead.remark : ''}
                       </td>
                       <td>
-                          <FormSelect className={styles.list_drp}>
-                              <option value='status'>Status</option>
-                              <option value='add'>Add</option>
-                          </FormSelect>
+                      <Dropdown>
+      <Dropdown.Toggle className={styles.list_drp}>
+      Status
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu>
+        <Dropdown.Item>Status</Dropdown.Item>
+        <Dropdown.Item>Another Status</Dropdown.Item>
+        <Dropdown.Item>Something else</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
                       </td>
                   </tr>
               ))}

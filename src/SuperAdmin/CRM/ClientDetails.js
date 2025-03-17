@@ -191,7 +191,7 @@ function ClientDetails() {
 
     {/* Content */}
     <Row className='m-0'>
-      <Col lg={8}>
+      <Col lg={8} className={`${styles.content_info_col} ps-0`}>
         {/* Contact Details */}
        <div className={styles.detail_content_main_div}>
           <Row>
@@ -278,15 +278,15 @@ function ClientDetails() {
           Lead Information
           </p>
           <Row>
-              <Col md={4}>
+              <Col md={6}>
           <Row>
-              <Col md={6} xs={6}>
+              <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Company
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            Veara Creatives LLP
            </p>
@@ -294,13 +294,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Industry
            </p>
            </Col>
             
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            Service Provide
            </p>
@@ -308,13 +308,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Website
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            https://xyz.com
            </p>
@@ -322,13 +322,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Email
            </p>
            </Col>
 
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            client@gmail.com
            </p>
@@ -336,13 +336,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Phone No.
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            0291 3248923
            </p>
@@ -350,13 +350,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Mobile No.
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            94829 29389
            </p>
@@ -364,13 +364,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            No. of Employees
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            -
            </p>
@@ -379,15 +379,15 @@ function ClientDetails() {
 
               </Col>
 
-          <Col md={8}>
+          <Col md={6}>
           <Row>
-              <Col md={6} xs={6}>
+              <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Annual Revenue
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            ₹12,95,000
            </p>
@@ -395,13 +395,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            GST No.
            </p>
            </Col>
             
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            -
            </p>
@@ -409,13 +409,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Lead Source
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            Cold Call
            </p>
@@ -423,13 +423,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Referred By
            </p>
            </Col>
 
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={styles.detail_content_info}>
            Preeti Savant
            </p>
@@ -437,13 +437,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={4} xs={6}>
            <p className={styles.detail_content_title}>
            Created By
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={8} xs={6}>
            <p className={`${styles.detail_content_info} mb-1`}>
            Vikash Kumar
            </p>
@@ -464,16 +464,15 @@ function ClientDetails() {
       <p className={styles.detail_content_main_title}>
       Address Information
           </p>
+              <div>
           <Row>
-              <Col md={4}>
-          <Row>
-              <Col md={6} xs={6}>
+              <Col md={2} xs={2}>
            <p className={styles.detail_content_title}>
            Street
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={10} xs={10}>
            <p className={styles.detail_content_info}>
            Veara Creatives LLP
            </p>
@@ -481,13 +480,13 @@ function ClientDetails() {
           </Row>
              
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={2} xs={2}>
            <p className={styles.detail_content_title}>
            City
            </p>
            </Col>
            
-           <Col md={6} xs={6}>
+           <Col md={10} xs={10}>
            <p className={styles.detail_content_info}>
            Goa
            </p>
@@ -495,13 +494,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={2} xs={2}>
            <p className={styles.detail_content_title}>
            State
            </p>
            </Col>
 
-           <Col md={6} xs={6}>
+           <Col md={10} xs={10}>
            <p className={styles.detail_content_info}>
            Goa
            </p>
@@ -509,13 +508,13 @@ function ClientDetails() {
           </Row>
 
           <Row>
-          <Col md={6} xs={6}>
+          <Col md={2} xs={2}>
            <p className={styles.detail_content_title}>
            Zip Code
            </p>
            </Col>
             
-           <Col md={6} xs={6}>
+           <Col md={10} xs={10}>
            <p className={styles.detail_content_info}>
            3421900
            </p>
@@ -523,10 +522,8 @@ function ClientDetails() {
           </Row>
 
           
-              </Col>
+              </div>
 
-          <Col md={8}></Col>
-          </Row>
         
       </div>
 
@@ -617,7 +614,7 @@ function ClientDetails() {
        {/* End of Coordination Point */}
       </Col>
 
-      <Col lg={4}>
+      <Col lg={4} className='pe-0'>
       {/* Meeting */}
       <div className={styles.detail_timeline_meeting_main_div}>
       <p className={styles.detail_content_main_title}>

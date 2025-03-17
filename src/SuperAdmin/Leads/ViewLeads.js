@@ -7,13 +7,16 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { FormSelect, Table } from 'react-bootstrap';
+import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
+
+//Icons
+import { CiMail } from "react-icons/ci";
 
 //Chart
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js';
@@ -22,8 +25,8 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
     const dummy_leads = [
-        { id: 1, name: 'Neeraj Shah', status: 'Closed', industry: 'Hotel', owner: 'Sachin Patil', remark: 'Sachin Patil' },
-        { id: 2, name: 'John Doe', status: 'Open', industry: 'IT', owner: 'Jane Smith', remark: 'Jane Smith' },
+        { id: 1, name: 'Neeraj Shah', company_name: "Veara", status: 'Organic Website', industry: 'Hotel', owner: 'Sachin Patil'},
+        { id: 2, name: 'John Doe', company_name: "Rubiq", status: 'Refferal', industry: 'IT', owner: 'Jane Smith'},
     ];
 
     const [leads,setLeads] = useState([])
@@ -306,7 +309,15 @@ function ViewLeads() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Status <div className='d-flex gap-0 flex-column'>
+                            Company Name <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Lead Source <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
                                 </div>
@@ -328,14 +339,7 @@ function ViewLeads() {
                                 </div>
                         </div>
                     </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Remark <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('remark')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('remark')}/>
-                                </div>
-                        </div>
-                    </th>
+                    
                     <th></th>
                 </tr>
             </thead>
@@ -354,6 +358,16 @@ function ViewLeads() {
                                 <div className={styles.list_img_div}></div>
                                 <p>
                             {lead.name !== 'undefined' && lead.name !== null ? lead.name : ''}
+                            </p>
+                            </div>
+                            
+                        </td>
+
+                        <td>
+                            <div className={styles.list_info_img_div}>
+                                <CiMail className={styles.mail_icon}/>
+                                <p>
+                            {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
                             </p>
                             </div>
                             
@@ -383,14 +397,19 @@ function ViewLeads() {
                             </div>
                             
                         </td>
+                       
                         <td>
-                        {lead.remark !== 'undefined' && lead.remark !== null ? lead.remark : ''}
-                        </td>
-                        <td>
-                            <FormSelect className={styles.list_drp}>
-                                <option value='action'>Action</option>
-                                <option value='add'>Add</option>
-                            </FormSelect>
+                        <Dropdown>
+      <Dropdown.Toggle className={styles.list_drp}>
+      Action
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu>
+        <Dropdown.Item>Action</Dropdown.Item>
+        <Dropdown.Item>Another action</Dropdown.Item>
+        <Dropdown.Item>Something else</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
                         </td>
                     </tr>
                 ))}

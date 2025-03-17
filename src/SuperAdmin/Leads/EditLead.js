@@ -220,7 +220,7 @@ function EditLead() {
       {/* Top Bar */}
       <div className={styles.add_top_bar_main_div}>
       <p>
-      Create Lead
+      Edit Lead
       </p>
 
       <div className='d-flex gap-2'>

@@ -432,7 +432,7 @@ function EditClient() {
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
         <p>
-        Add Client
+        Edit Client
         </p>
 
         <div className='d-flex gap-2'>
