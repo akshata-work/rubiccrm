@@ -105,7 +105,7 @@ function LeadDetails() {
           {/* Contact Details */}
          <div className={styles.detail_content_main_div}>
             <Row>
-                <Col md={4}>
+                <Col md={5}>
             <Row>
                 <Col md={6} xs={6}>
              <p className={styles.detail_content_title}>
@@ -156,9 +156,10 @@ function LeadDetails() {
              </Col>
 
              <Col md={6} xs={6}>
-             <p className={styles.detail_content_info}>
-             Pitched
-             </p>
+             <Form.Select name='pitched' className={styles.lead_detials_drp}>
+             <option value='' disabled>Select</option>
+              <option value='Pitched'>Pitched</option>
+             </Form.Select>
              </Col>
             </Row>
 
@@ -170,14 +171,15 @@ function LeadDetails() {
              </Col>
              
              <Col md={6} xs={6}>
-             <p className={styles.detail_content_info}>
-             Hot
-             </p>
+             <Form.Select name='pitched' className={styles.lead_detials_drp}>
+             <option value='' disabled>Select</option>
+              <option value='hot'>Hot</option>
+             </Form.Select>
              </Col>
             </Row>
                 </Col>
 
-            <Col md={8}>
+            <Col md={7}>
             <p className={styles.details_last_update}>
             Last Update : 21 day(s) ago
             </p>

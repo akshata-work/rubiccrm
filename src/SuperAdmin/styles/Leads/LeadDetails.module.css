@@ -301,6 +301,24 @@
     margin-top: 20px;
 }
 
+
+.lead_detials_drp
+{
+    background-color: transparent;
+    border-width: 0px;
+    width: 100%;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #808080;
+    padding: 0px 1px;
+}
+
+.lead_detials_drp:focus
+{
+    box-shadow: none!important;
+}
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {

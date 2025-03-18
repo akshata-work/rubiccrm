@@ -60,8 +60,20 @@ export const SAMainMenuList = [
         id: 4,
         name: 'Quotations',
         path: '/quotations',
-        submenu: false,
+        submenu: true,
         icon_val: TbGraph,
+        sub_menu_arr: [
+            {
+                id: 1,
+                menu_name: 'View Quotations',
+                menu_path: '/view-quotations',
+            },
+            {
+                id: 2,
+                menu_name: 'Renewals & Billing',
+                menu_path: '/renewal-and-billings',
+            },
+        ]
     },
     {
         id: 5,

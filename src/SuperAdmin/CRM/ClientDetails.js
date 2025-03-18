@@ -181,8 +181,7 @@ function ClientDetails() {
          </button>
 
          {/* Dots */}
-         <button className={styles.top_bar_edit_btn}
-                 onClick={()=>edit_fun()}>
+         <button className={styles.top_bar_edit_btn}>
           <HiOutlineDotsHorizontal/>
          </button>
       </div>
@@ -195,7 +194,7 @@ function ClientDetails() {
         {/* Contact Details */}
        <div className={styles.detail_content_main_div}>
           <Row>
-              <Col md={4}>
+              <Col md={5}>
           <Row>
               <Col md={6} xs={6}>
            <p className={styles.detail_content_title}>
@@ -246,9 +245,10 @@ function ClientDetails() {
            </Col>
 
            <Col md={6} xs={6}>
-           <p className={styles.detail_content_info}>
-           Pitched
-           </p>
+           <Form.Select name='pitched' className={styles.detials_drp}>
+             <option value='' disabled>Select</option>
+              <option value='Pitched'>Pitched</option>
+             </Form.Select>
            </Col>
           </Row>
 
@@ -260,14 +260,15 @@ function ClientDetails() {
            </Col>
            
            <Col md={6} xs={6}>
-           <p className={styles.detail_content_info}>
-           Hot
-           </p>
+           <Form.Select name='pitched' className={styles.detials_drp}>
+             <option value='' disabled>Select</option>
+              <option value='Hot'>Hot</option>
+             </Form.Select>
            </Col>
           </Row>
               </Col>
 
-          <Col md={8}></Col>
+          <Col md={7}></Col>
           </Row>
         
       </div>

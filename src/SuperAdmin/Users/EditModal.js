@@ -1,7 +1,7 @@
 import React from 'react'
 
 //Css
-import styles from '../styles/User/AddUser.module.css'
+import styles from '../styles/CommonCSS/AddModal.module.css'
 import Modal from 'react-bootstrap/Modal';
 
 

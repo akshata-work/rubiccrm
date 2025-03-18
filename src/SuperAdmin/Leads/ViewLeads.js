@@ -404,7 +404,7 @@ function ViewLeads() {
       Action
       </Dropdown.Toggle>
 
-      <Dropdown.Menu>
+      <Dropdown.Menu className={styles.list_drp_menu}>
         <Dropdown.Item>Action</Dropdown.Item>
         <Dropdown.Item>Another action</Dropdown.Item>
         <Dropdown.Item>Something else</Dropdown.Item>

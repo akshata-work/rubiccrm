@@ -26,6 +26,10 @@ import AddClient from './SuperAdmin/CRM/AddClient';
 import ClientDetails from './SuperAdmin/CRM/ClientDetails';
 import EditClient from './SuperAdmin/CRM/EditClient';
 import Users from './SuperAdmin/Users/Users';
+import ListServer from './SuperAdmin/Server/ListServer';
+import ServerDetails from './SuperAdmin/Server/ServerDetails';
+import ListQuotation from './SuperAdmin/Quotation/ListQuotation';
+import RenewalBilling from './SuperAdmin/Quotation/RenewalBilling';
 
 function App() {
   //Redux
@@ -88,6 +92,12 @@ function App() {
           <Route path='edit-client' element={<EditClient/>}/>
           {/* Users */}
           <Route path='users' element={<Users/>}/>
+          {/* Servers */}
+          <Route path='servers' element={<ListServer/>}/>
+          <Route path='server-details' element={<ServerDetails/>}/>
+          {/* Quotation */}
+          <Route path='view-quotations' element={<ListQuotation/>}/>
+          {/* <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/> */}
           </Route>
         }
 

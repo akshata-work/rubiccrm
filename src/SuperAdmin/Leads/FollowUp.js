@@ -212,7 +212,7 @@ function FollowUp() {
       Status
       </Dropdown.Toggle>
 
-      <Dropdown.Menu>
+      <Dropdown.Menu className={styles.list_drp_menu}>
         <Dropdown.Item>Status</Dropdown.Item>
         <Dropdown.Item>Another Status</Dropdown.Item>
         <Dropdown.Item>Something else</Dropdown.Item>
