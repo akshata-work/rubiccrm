@@ -110,7 +110,7 @@ function ListQuotation() {
 
             {/* Create */}
             <div>
-                <button className='tbl_add_btn' onClick={()=>navigate('/add-lead')}>
+                <button className='tbl_add_btn' onClick={()=>navigate('/create-quotation')}>
                  <FaPlus/> Create
                 </button>
             </div>
@@ -262,7 +262,7 @@ function ListQuotation() {
       <Dropdown.Menu className={styles.list_drp_menu}>
         <Dropdown.Item>Edit Service</Dropdown.Item>
         <Dropdown.Item>Update Quotation Download</Dropdown.Item>
-        <Dropdown.Item>Something else</Dropdown.Item>
+        <Dropdown.Item>Download</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>

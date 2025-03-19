@@ -156,6 +156,9 @@
     color: #6C757D;
     margin-top: -7px;
     padding: 0px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     transition: 1s;
 }
 

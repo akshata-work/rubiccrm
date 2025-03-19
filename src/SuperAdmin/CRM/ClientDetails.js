@@ -96,6 +96,7 @@ function ClientDetails() {
         pay_circle: "Monthly",
         starting_date: "10 Mar, 2025",
         timelines: "20 days",
+        assigned: "Preeti , Vikash ,Preeti, Vikash",
         cost: "60000.50"
     },
     {
@@ -104,6 +105,7 @@ function ClientDetails() {
         pay_circle: "Monthly",
         starting_date: "10 Mar, 2025",
         timelines: "20 days",
+        assigned: "Preeti , Vikash ,Preeti, Vikash",
         cost: "100"
     }
    ]
@@ -149,6 +151,15 @@ function ClientDetails() {
 
     // Remark
     const [remark_data,setRemark_data] = useState([])
+
+    //Get only first two name
+    const get_two_names = (val) =>
+    {
+      const uniqueNames = [...new Set(val.split(',').map(name => name.trim()))];
+      const result = uniqueNames.slice(0, 2).join(' , ') + ' ...';
+      return result
+    }
+    
    return (
     <>
     {/* Top Bar */}
@@ -584,6 +595,7 @@ function ClientDetails() {
           <th>Pay Circle </th>
           <th>Starting Date</th>
           <th>Timelines</th>
+          <th>Assigned</th>
           <th>Cost</th>
         </tr>
       </thead>
@@ -596,6 +608,7 @@ function ClientDetails() {
                 <td>{val.pay_circle}</td>
                 <td>{val.starting_date}</td>
                 <td>{val.timelines}</td>
+                <td>{get_two_names(val.assigned)}</td>
                 <td>₹{val.cost}</td>
               </tr>
             })

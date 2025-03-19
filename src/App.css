@@ -79,6 +79,13 @@ body
     border-color: #1992bc4a!important;
     box-shadow: 0 0 0 .25rem #1992bc4a!important;
 }
+
+.form-check-input[type=radio] 
+{
+  cursor: pointer!important;
+  border-color: #5A5A5A;
+  border-width: 2px!important;
+}
 /* End of Check Box */
 
 /* Filter table button */

@@ -30,6 +30,8 @@ import ListServer from './SuperAdmin/Server/ListServer';
 import ServerDetails from './SuperAdmin/Server/ServerDetails';
 import ListQuotation from './SuperAdmin/Quotation/ListQuotation';
 import RenewalBilling from './SuperAdmin/Quotation/RenewalBilling';
+import CreateQuotation from './SuperAdmin/Quotation/CreateQuotation';
+import ListTasks from './SuperAdmin/Tasks/ListTasks';
 
 function App() {
   //Redux
@@ -97,7 +99,10 @@ function App() {
           <Route path='server-details' element={<ServerDetails/>}/>
           {/* Quotation */}
           <Route path='view-quotations' element={<ListQuotation/>}/>
-          {/* <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/> */}
+          <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>
+          <Route path= 'create-quotation' element={<CreateQuotation/>}/>
+          {/* Tasks */}
+          <Route path='tasks' element={<ListTasks/>}/>
           </Route>
         }
 

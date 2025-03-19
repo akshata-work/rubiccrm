@@ -110,7 +110,7 @@ function RenewalBilling() {
 
           {/* Create */}
           <div>
-              <button className='tbl_add_btn' onClick={()=>navigate('/add-lead')}>
+              <button className='tbl_add_btn'>
                <FaPlus/> Create
               </button>
           </div>

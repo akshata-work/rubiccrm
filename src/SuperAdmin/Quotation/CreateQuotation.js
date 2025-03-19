@@ -1,0 +1,582 @@
+import React, { useState } from 'react'
+
+//Css
+import styles from '../styles/Quotation/CreateQuotation.module.css'
+import { Col, Form, Row, Table } from 'react-bootstrap'
+
+import { IoMdCloseCircleOutline } from "react-icons/io";
+import { useNavigate } from 'react-router-dom';
+import CloseModal from '../../CommonModal/CloseModal';
+
+//Image
+import logo_img from '../../assets/logo.png'
+
+function CreateQuotation() {
+    //FormData
+    const [formData,setFormData] = useState({
+        client_name: '',
+        date: '',
+        addr: '',
+        validity_date: '',
+        item:[
+            {
+                item: '',
+                quantity: '',
+                unit: '',
+                rate: '',
+                amount:''
+            }
+        ],
+        estimate: '',
+        note: '',
+        term_condition: '',
+    })
+
+    //Errors
+    const [errors,setErrors] = useState({
+        client_name: '',
+        date: '',
+        addr: '',
+        validity_date: '',
+        item:[
+            {
+                item: '',
+                quantity: '',
+                unit: '',
+                rate: '',
+                amount:''
+            }
+        ],
+        estimate: '',
+        note: '',
+        term_condition: '',
+    })
+
+    //OnChange
+    const handleChange = (e) =>
+    {
+        const {name,value} = e.target
+        setFormData({
+            ...formData,
+            [name]: value
+        })
+
+        //Checking errors
+        if(!!errors[name])
+        {
+            setErrors({
+                ...errors,
+                [name]: null
+            })
+        }
+    }
+    
+    //Multiple form
+    //Add Form
+    const add_form_fun = () =>
+    {
+        setFormData({
+            ...formData,
+            item: [
+                ...formData.item,
+                {
+                    item: '',
+                    quantity: '',
+                    unit: '',
+                    rate: '',
+                    amount:''
+                }
+            ]
+        })
+
+        //Setting empty error
+        setErrors({
+            ...errors,
+            item: [
+                ...errors.item,
+                {
+                    item: '',
+                    quantity: '',
+                    unit: '',
+                    rate: '',
+                    amount:''
+                }
+            ]
+        })
+    }
+
+    //Delete form
+    const delete_form = (id) =>
+    {
+        if(formData.item.length !== 1)
+        {
+       setFormData({
+        ...formData,
+        item: formData.item.filter((val,index)=> id !== index)
+       })
+    }
+    }
+
+    //OnChange
+    const handleChange_multiForms = (e,id) =>
+    {
+        const {name,value} = e.target
+        if((name === 'rate') || (name === 'amount'))
+        {
+            if(value === '')
+                {
+                    //newData[name] = '';
+                    setFormData({
+                        ...formData,
+                        item: formData.item.map((form_val,index)=>
+                            id === index ? {...form_val,[name]: ''} : form_val
+                        )
+                    })
+                  return
+                }
+                else
+                {
+                  const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+                  if ((numericValue.match(/\./g) || []).length > 1) {
+                    e.target.value = ''
+                    return; // Prevent the change if there's more than one dot
+                  }
+                  else
+                  {
+                    setFormData({
+                        ...formData,
+                        item: formData.item.map((form_val,index)=>
+                            id === index ? {...form_val,[name]: numericValue} : form_val
+                        )
+                    })
+                  }
+    
+                }
+        }
+        else if(name === 'quantity')
+         {
+             const val = e.target.value.replace(/[^0-9]/g,'')
+             //newData[name] = val;
+             setFormData({
+                ...formData,
+                item: formData.item.map((form_val,index)=>
+                    id === index ? {...form_val,[name]: val} : form_val
+                )
+            })
+         }
+         else
+         {
+            setFormData({
+                ...formData,
+                item: formData.item.map((form_val,index)=>
+                    id === index ? {...form_val,[name]: value} : form_val
+                )
+            })
+         }
+
+
+             //Clearing the errors
+             if (errors.item && errors.item[id]?.[name]) {
+                setErrors({
+                    ...errors,
+                    item: errors.item.map((form_val, index) =>
+                        id === index ? { ...form_val, [name]: '' } : form_val
+                    )
+                });
+            }
+    }
+
+    //Get Total  Amount
+    const get_total_amt = () =>
+    {
+      const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
+      return total
+    }
+
+    //Save Form
+    const navigate = useNavigate()
+    const save_fun = () =>
+    {
+      if(validateForm())
+      {
+        navigate('/view-quotations')
+      }
+    }
+    
+    //Validation
+    const validateForm = () =>
+    {
+        const newErrors = {
+            client_name: formData.client_name ? '' : 'Enter the client name',
+            date: formData.date ? '' : 'Select the date',
+            addr: formData.addr ? '' : 'Enter the address',
+            validity_date: formData.validity_date ? '' : 'Select the validity date',
+            item:formData.item.map((val)=>({
+                item: val.item ? '' : 'Enter the item',
+                quantity: val.quantity ? '' : 'Enter the quantity',
+                unit: val.unit ? '' : 'Enter the unit',
+                rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : '',
+                amount: val.amount === '' || val.amount === '.' ? 'Enter the amount' : '',
+
+            })),
+            estimate: formData.estimate ? '' : 'Select above options',
+            note: formData.note ? '' : 'Enter the note',
+            term_condition: formData.term_condition ? '' : 'Enter the terms & condition',
+        }
+
+        setErrors(newErrors);
+
+        // Check if there are no errors
+        return Object.values(newErrors).every( //every returns tru if the conditon are met condition is value === ''
+            (value) =>
+                value === '' || // For single fields it checks that there is no error meaning the value is ''
+                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
+                    Object.values(item).every((val) => val === '')
+                )) // For arrays like coordination_info and service_info
+        );
+    }
+    //Close Form 
+    const [close_modal,setClose_modal] = useState(false)
+    const close_fun = () =>
+    {
+       //To check if the formData is not equal to empty
+       const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
+        (value) =>
+            value !== '' || // For single fields it checks that there is no error meaning the value is ''
+            (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
+                Object.values(item).every((val) => val !== '')
+            )) // For arrays like coordination_info and service_info
+    );
+
+    if(isFormDataFilled)
+    {
+       setClose_modal(true)
+    }
+    else
+    {
+        navigate('/view-quotations')
+    }
+    }
+  return (
+    <>
+      <div className={styles.create_main_div}>
+         {/* Top Bar */}
+         <div className={styles.add_top_bar_main_div}>
+        <p className={styles.create_title}>
+        Create Estimate/Quotation
+        </p>
+
+        <div className='d-flex gap-2'>
+            {/* Cancel */}
+            <button className={styles.add_cancel_save_new_btn}
+                    onClick={()=>close_fun()}>
+                Cancel
+            </button>
+
+            {/* Save */}
+            <button className={styles.add_save_btn} 
+                    onClick={()=>save_fun()}>
+                Save
+            </button>
+        </div>
+        </div>
+        {/* End of Top Bar */}
+
+        {/* Form */}
+        {/* Client Info */}
+        <>
+        {/* Client Name & Date */}
+        <Row>
+        <Col md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Client Name <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='client_name'
+                          placeholder='Enter Client Name'
+                          className={styles.add_form_input}
+                          value={formData.client_name}
+                          onChange={(e)=> handleChange(e)}
+                           isInvalid={!!errors.client_name}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.client_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+        
+        <Col md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Date <span>*</span>
+            </Form.Label>
+            <Form.Control type='date'
+                          name='date'
+                          className={styles.add_form_input}
+                          value={formData.date}
+                          onChange={(e)=> handleChange(e)}
+                           isInvalid={!!errors.date}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.date}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+        </Row>
+
+         {/* Address & Validty Date */}
+         <Row>
+         <Col md={6}>
+        <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Address <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='addr'
+                          placeholder='Enter Address'
+                          className={styles.add_form_input}
+                          value={formData.addr}
+                          onChange={(e)=> handleChange(e)}
+                           isInvalid={!!errors.addr}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.addr}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+         
+        <Col md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Validity Date <span>*</span>
+            </Form.Label>
+            <Form.Control type='date'
+                          name='validity_date'
+                          className={styles.add_form_input}
+                          value={formData.validity_date}
+                          onChange={(e)=> handleChange(e)}
+                           isInvalid={!!errors.validity_date}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.validity_date}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+        </Row>
+
+        {/* Multiple Form */}
+         <Table responsive className={styles.create_tbl}>
+         <thead>
+        <tr>
+          <th>S.N</th>
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Unit</th>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+            formData.item.map((val,index)=>{
+                return  <tr key={index}>
+                <td>
+                  {index + 1}
+                </td>
+                <td>
+                <Form.Group>
+                  <Form.Control type='text'
+                                name='item'
+                                placeholder='Add Item'
+                                className={styles.add_form_input}
+                                value={val.item}
+                                onChange={(e)=> handleChange_multiForms(e,index)}
+                                 isInvalid={!!errors.item[index].item}/>
+                  <Form.Control.Feedback type='invalid' className='text-start'>
+                      {errors.item[index].item}
+                  </Form.Control.Feedback>
+                </Form.Group>
+                </td>
+
+                <td>
+                <Form.Group>
+                  <Form.Control type='text'
+                                name='quantity'
+                                placeholder='0'
+                                className={styles.add_form_input}
+                                value={val.quantity}
+                                onChange={(e)=> handleChange_multiForms(e,index)}
+                                 isInvalid={!!errors.item[index].quantity}/>
+                  <Form.Control.Feedback type='invalid' className='text-start'>
+                      {errors.item[index].quantity}
+                  </Form.Control.Feedback>
+                </Form.Group>
+                </td>
+
+                <td>
+                <Form.Group>
+                  <Form.Control type='text'
+                                name='unit'
+                                placeholder='Enter unit'
+                                className={styles.add_form_input}
+                                value={val.unit}
+                                onChange={(e)=> handleChange_multiForms(e,index)}
+                                 isInvalid={!!errors.item[index].unit}/>
+                  <Form.Control.Feedback type='invalid' className='text-start'>
+                      {errors.item[index].unit}
+                  </Form.Control.Feedback>
+                </Form.Group>
+                </td>
+
+                <td>
+                <Form.Group>
+                  <Form.Control type='text'
+                                name='rate'
+                                placeholder='0.00'
+                                className={styles.add_form_input}
+                                value={val.rate}
+                                onChange={(e)=> handleChange_multiForms(e,index)}
+                                 isInvalid={!!errors.item[index].rate}/>
+                  <Form.Control.Feedback type='invalid' className='text-start'>
+                      {errors.item[index].rate}
+                  </Form.Control.Feedback>
+                </Form.Group>
+                </td>
+
+                <td>
+                    <div className='d-flex gap-2 align-items-center'>
+                <Form.Group>
+                  <Form.Control type='text'
+                                name='amount'
+                                placeholder='0.00'
+                                className={styles.add_form_input}
+                                value={val.amount}
+                                onChange={(e)=> handleChange_multiForms(e,index)}
+                                 isInvalid={!!errors.item[index].amount}/>
+                  <Form.Control.Feedback type='invalid' className='text-start'>
+                      {errors.item[index].amount}
+                  </Form.Control.Feedback>
+                </Form.Group>
+
+                {/* Close Icon */}
+                <IoMdCloseCircleOutline className={styles.delete_multiform} 
+                                        onClick={()=>delete_form(index)}/>
+                </div>
+                </td>
+
+              </tr>
+            })
+        }
+       
+       
+      </tbody>
+         </Table>
+
+         {/* Add Button */}
+         <button className={styles.create_add_btn} onClick={()=>add_form_fun()}>
+         + Add Item
+         </button>
+
+         {/* End of MultiForm */}
+
+         {/* Rdaio Button */}
+         <>
+         <p className={styles.create_radio_text}>
+         Does your Estimate include GST?
+         </p>
+
+         <div className={styles.create_radio_div}>
+         <Form.Check 
+            type='radio'
+            name='estimate'
+            value='yes'
+            label='Yes'
+            checked={formData.estimate === 'yes'}
+            onChange={(e)=>handleChange(e)}
+            />
+
+          <Form.Check 
+            type='radio'
+            name='estimate'
+            value='no'
+            label='No'
+            checked={formData.estimate === 'no'}
+            onChange={(e)=>handleChange(e)}
+          />
+         </div>
+         
+         {
+            errors.estimate !== '' &&
+            <p className='error_form_msg'>
+              {errors.estimate}
+            </p>
+         }
+         </>
+
+         {/* Total */}
+         <div className={styles.create_total_main_div}>
+            <div className={styles.create_total_amt_div}>
+                <p className={styles.create_total_amt_title}>
+                Total : ₹
+                </p>
+
+                <p className={styles.create_total_amt_title}>
+                 {get_total_amt()}
+                </p>
+            </div>
+         </div>
+
+         {/* Note */}
+         <div className='mt-3'>
+         <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Note <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='note'
+                          placeholder='Enter Note'
+                          className={styles.add_form_input}
+                          value={formData.note}
+                          onChange={(e)=> handleChange(e)}
+                           isInvalid={!!errors.note}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.note}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Term & Condition <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='term_condition'
+                          placeholder='Enter Term & Condition'
+                          className={styles.add_form_input}
+                          value={formData.term_condition}
+                          onChange={(e)=> handleChange(e)}
+                           isInvalid={!!errors.term_condition}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.term_condition}
+            </Form.Control.Feedback>
+          </Form.Group>
+         </div>
+         
+        </>
+
+        <div className={styles.create_power_logo_main_div}>
+          <p>
+          Powered by 
+          </p>
+          <img src={logo_img} alt='rubiq' className={styles.create_powered_logo_img}/>
+        </div>
+      </div>
+     
+     {/* Modal */}
+     <CloseModal 
+     show={close_modal}
+     onHide={()=>setClose_modal(false)}
+     path='/view-quotations'
+     />
+      {console.log('formData:',formData)}
+    </>
+  )
+}
+
+export default CreateQuotation

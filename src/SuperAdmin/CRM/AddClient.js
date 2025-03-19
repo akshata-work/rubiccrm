@@ -318,17 +318,24 @@ function AddClient() {
    {
     if(form_name === 'coordination')
     {
-      setFormData((prevData)=>({
-        ...prevData,
-        coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
-      }))
+      if(formData.coordination_info.length !== 1)
+      {
+        setFormData((prevData)=>({
+          ...prevData,
+          coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
+        }))
+
+      }
     }
     else if(form_name === 'serviceInfo')
     {
+      if(formData.service_info.length !== 1)
+        {
         setFormData((prevData)=>({
             ...prevData,
             service_info: prevData.service_info.filter((val,index)=>index!==id)
           }))
+        }
     }
    }
     // End of Add Forms
@@ -357,7 +364,7 @@ function AddClient() {
             phone_no: formData.phone_no === '' ? 'Phone is required' : 
                       formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
             number_employee: formData.number_employee ? '' : 'Number of employees is required',
-            annual_revenue: formData.annual_revenue ? '' : 'Annual revenue is required',
+            annual_revenue: formData.annual_revenue === '' || formData.annual_revenue === '.' ? 'Annual revenue is required' : '',
             gst_no: formData.gst_no ? '' : 'GST number is required',
             source: formData.source ?  '' : 'Sorce is required',
             coordination_info: formData.coordination_info.map((info) => ({
@@ -400,7 +407,7 @@ function AddClient() {
     //Total Cost
     const get_total_cost = () =>
     {
-        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
+        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
         return total
     }
 
