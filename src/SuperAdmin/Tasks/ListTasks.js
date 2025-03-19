@@ -11,6 +11,7 @@ import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/G
 import { FaCalendarAlt } from "react-icons/fa";
 import { GrAttachment } from "react-icons/gr";
 import AttachmentModal from './AttachmentModal';
+import DetailModal from './DetailModal';
 
 function ListTasks() {
     const dummy_task = [
@@ -38,6 +39,9 @@ function ListTasks() {
 
     //Attachment Task
     const [attachment_task,setAttachment_task] = useState(false)
+
+    //Details
+    const [detail_task,setDetail_task] = useState(false)
   return (
     <>
     {/* Top Bar */}
@@ -109,7 +113,7 @@ function ListTasks() {
                                 onChange={() => handleRowCheckbox_fun(index)}
                             />
                         </td>
-                        <td>
+                        <td style={{cursor: 'pointer'}} onClick={()=>setDetail_task(true)}>
                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}   
                         </td>
 
@@ -245,6 +249,11 @@ function ListTasks() {
     <AttachmentModal
      show={attachment_task}
      onHide={()=>setAttachment_task(false)}
+     />
+
+     <DetailModal
+     show={detail_task}
+     onHide={()=>setDetail_task(false)}
      />
     </>
   )
