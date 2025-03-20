@@ -14,6 +14,8 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
+import Onboarding from './Onboarding';
+import Allocate from './Allocate';
 
 function ViewClients() {
     const dummy_clients = [
@@ -55,6 +57,12 @@ function ViewClients() {
           {
              navigate('/cilent-details')
           }
+
+    // OnBoarding
+    const [onboarding,setOnboarding] = useState(false)
+
+    //Allocate
+    const [allocate,setAllocate] = useState(false)
   return (
     <>
        {/* Top Bar */}
@@ -203,13 +211,13 @@ function ViewClients() {
                         <td>
                              <Dropdown>
       <Dropdown.Toggle className={styles.list_drp}>
-      Action
+      Status
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Action</Dropdown.Item>
-        <Dropdown.Item>Another action</Dropdown.Item>
-        <Dropdown.Item>Something else</Dropdown.Item>
+        <Dropdown.Item onClick={()=>setOnboarding(true)}>Onboarding</Dropdown.Item>
+        <Dropdown.Item onClick={()=>setAllocate(true)}>Allocate</Dropdown.Item>
+        <Dropdown.Item>Status</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -220,7 +228,17 @@ function ViewClients() {
         }
       </div>
       {/* End of List */}
+     
+     {/* Modal */}
+     <Onboarding
+     show={onboarding}
+     onHide={()=> setOnboarding(false)}
+     />
 
+     <Allocate
+     show={allocate}
+     onHide={()=> setAllocate(false)}
+     />
     </>
   )
 }

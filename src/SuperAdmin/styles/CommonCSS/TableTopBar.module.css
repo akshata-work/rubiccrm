@@ -218,12 +218,33 @@
 {
     border-width: 0px;
     box-shadow: 0px 4px 4px 0px #00000040;
+    margin-top: 5px;
 }
 
 .list_drp_menu :global(.dropdown-item:active) 
 {
-    color: black;
+    color: #1992BC;
     text-decoration: none;
+    background-color: transparent;
+}
+
+.list_drp_menu :global(.dropdown-item) 
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 0px;
+    letter-spacing: 0px;
+    color: #1992BC;
+    margin-bottom: 30px;
+}
+
+.list_drp_menu :global(.dropdown-item):last-child
+{
+    margin-bottom: 0px;
+}
+
+.list_drp_menu :global(.dropdown-item):hover
+{
     background-color: transparent;
 }
 
@@ -340,72 +361,6 @@
     top: 14px;
 }
 
-.server_progress_div
-{
-    width: 100%;
-    border-radius: 8px;
-    padding-top: 12px;
-    padding-right: 16px;
-    padding-bottom: 12px;
-    padding-left: 16px;
-    background-color: #FFFFFF;
-    box-shadow: 0px 0px 0px 1px #E0E5EB;
-}
-
-.server_circular_progress_main_div
-{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-/* .progress_server_col
-{
-    padding-left: 90px;
-} */
-
-/* Circular Progress */
-.progress_container {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    position: relative;
-    }
-
-  .progress_container::after {
-    content: "";
-    position: absolute;
-    width: 16px;  /* Inner circle to create the hollow effect */
-    height: 16px;
-    background-color: #FFFFFF; /* Background inside the circle */
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-/* End of Circular Progress */
-
-.server_progress_title
-{
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 18px;
-    letter-spacing: -2%;
-    color: #0B0D1E; 
-    margin-bottom: 0px;   
-}
-
-.server_progress_val
-{
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 18px;
-    letter-spacing: -2px;
-    color: #7B849E;
-    margin-bottom: 0px;
-}
-
 .server_utilisation_col_left
 {
     padding-left: 0px;
@@ -421,13 +376,67 @@
     margin-bottom: 20px;
 }
 /* Progress Bar */
-.server_progress_bar
-{
-    height: 8px!important;
-    --bs-progress-bg: #E8F4F8!important;
-    --bs-progress-bar-bg: #2195BE!important;
-}
+
 /* End of Server */
+
+/* PMS */
+.pms_info_main_div
+{
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    box-shadow: 0px 1px 4px 0px #0000001A;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.pms_info_title
+{
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #2195BE;
+    margin-bottom: 0px;
+}
+
+.pms_info_data
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #888888;
+    margin-bottom: 0px;
+}
+
+.pms_info_row
+{
+    margin-bottom: 45px;
+}
+
+.pms_info_row:last-child
+{
+    margin-bottom: 0px;
+}
+
+.pms_info_ul
+{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pms_info_ul li
+{
+    margin-bottom: 15px;
+    word-wrap: break-word;
+}
+
+.pms_info_ul li:last-child
+{
+    margin-bottom: 0px;
+}
+/* End of PMS */
 
 
 /* Mobile Screen */
@@ -461,6 +470,16 @@
     {
         overflow-x: auto;
     }
+    
+    .list_main_table tr th 
+    {
+        padding: 10px 45px;
+    }
+
+    .list_main_table tbody tr td
+    {
+        text-align: center;
+    }
 
     /* Server Chart */
     .server_chart
@@ -490,6 +509,18 @@
         padding: 0px 12px;
     }
     /* End of Server Chart */
+
+    /* PMS */
+    .pms_inf_main_col_right
+    {
+        margin-top: 45px;
+    }
+
+    .pms_info_title
+    {
+        margin-bottom: 10px;
+    }
+    /* End of PMS */
 }
 /* End of Mobile Screen */
 
@@ -518,11 +549,12 @@
         overflow-x: auto;
     }
 
-     /* Server Chart */
-     /* .progress_server_col
+     /* PMS */
+     .pms_inf_main_col_right
      {
-         padding-left: 12px;
-     } */
-     /* End of Server Chart */
+         margin-top: 45px;
+     }
+ 
+     /* End of PMS */
 }
 /* End of Tablet Screen */

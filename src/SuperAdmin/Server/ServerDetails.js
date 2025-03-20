@@ -21,6 +21,7 @@ import {
   Legend
 } from 'chart.js';
 import EditModal from './Components/ListsServer/EditModal';
+import ProgressBarComp from '../CommonComponent/ProgressBarComp';
 
 ChartJS.register(
   CategoryScale,
@@ -275,66 +276,18 @@ function ServerDetails() {
 
         <div>
         {/* Ram Usage */}
-        <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${90}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                RAM Usage
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    90%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={90} className={styles.server_progress_bar}/>
+        <div className={styles.server_progress_main_div}>
+          <ProgressBarComp name='RAM Usage' percentage='90'/>
         </div>
 
         {/* Disk Usage */}
-        <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${90}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                Disk Usage
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    90%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={90} className={styles.server_progress_bar}/>
+        <div className={styles.server_circular_progress_main_div}>
+        <ProgressBarComp name='Disk Usage' percentage='90'/>
         </div>
 
         {/* CPU Usage */}
-        <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${90}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                CPU Usage
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    90%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={90} className={styles.server_progress_bar}/>
+        <div className={styles.server_circular_progress_main_div}>
+        <ProgressBarComp name='CPU Usage' percentage='90'/>
         </div>
 
         </div>

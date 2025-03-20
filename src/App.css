@@ -47,7 +47,7 @@ body
 
 .app_main_content_div
 {
-  margin-inline-start: 17.4rem;
+  margin-inline-start: 17.5rem;
 }
 
 .app_content_div
@@ -87,6 +87,14 @@ body
   border-width: 2px!important;
 }
 /* End of Check Box */
+
+/* Progress Bar */
+.progress_bar
+{
+    height: 8px!important;
+    --bs-progress-bg: #E8F4F8!important;
+    --bs-progress-bar-bg: #2195BE!important;
+}
 
 /* Filter table button */
 .tbl_filter_btn_main_div
@@ -231,3 +239,23 @@ body
   }
 }
 /* End of Mini Screen */
+
+ /* Screen 1092px to 1199px */
+ @media only screen and (min-width: 1092px) and (max-width: 1199px)
+ {
+  .app_content_main_div
+  {
+    margin-inline-start: 20.5rem;
+  }
+ }
+ /* End of screen 1092px to 1199px */
+
+  /* Screen 2470px to 3000px */
+  @media only screen and (min-width: 2470px) and (max-width: 3000px)
+  {
+   .app_content_main_div
+   {
+     margin-inline-start: 20.5rem;
+   }
+  }
+  /* End of screen 2470px to 3000px */

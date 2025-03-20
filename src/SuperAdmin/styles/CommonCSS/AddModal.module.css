@@ -81,3 +81,48 @@
     color: red;
 }
 /* End of Form */
+
+/* Upload documet */
+.upload_doc_div 
+{
+    height: 40px;
+    gap: 10px;
+    border-radius: 8px;
+    padding-top: 8px;
+    padding-right: 12px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+    border-width: 1px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    text-align: right;
+    color: #2D2E2E;
+}
+
+/* Multiselect */
+.add_form_multiselect :global(.css-13cymwt-control)
+{
+    width: 100%;
+    /* height: 40px; */
+    border-radius: 8px;
+    border-width: 1px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+}
+
+.add_form_multiselect :global(.css-13cymwt-control:hover)
+{
+    border: 1px solid #DCE0E4!important;
+}

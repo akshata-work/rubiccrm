@@ -18,6 +18,8 @@ import 'bootstrap-daterangepicker/daterangepicker.css';
 //Chart
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import ProgressBarComp from '../../../CommonComponent/ProgressBarComp';
+import { format } from 'date-fns';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function Section1() {
@@ -114,19 +116,19 @@ function Section1() {
    };
 
 //Date Range
-  const [dateRange, setDateRange] = useState({ start: '', end: '' });
+const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
 
-  // Function to handle date selection
-  const handleEvent = (event, picker) => {
-    // setDateRange({
-    //   start: picker.startDate.format('MM/DD/YYYY'),
-    //   end: picker.endDate.format('MM/DD/YYYY')
-    // });
+// Function to handle date selection
+const handleEvent = (event, picker) => {
+  setDateRange({
+    start: picker.startDate,
+    end: picker.endDate
+  });
 
-    setDateRange(
-      `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
-    );
-  };
+  // setDateRange(
+  //   `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
+  // );
+};
 
 
   return (
@@ -151,16 +153,17 @@ function Section1() {
         Utilisation
         </p>
 
-        <div className={styles.server_date_range_main_div}>
-          <DateRangePicker onApply={handleEvent} 
+
+      <DateRangePicker onApply={handleEvent} 
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+          <div className={styles.server_date_range_main_div}>
            <Form.Control type="text" className={styles.server_date} 
-                         //value={dateRange}
+                          value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
                          />
-          </DateRangePicker>
           <FaCalendarAlt className={styles.server_cal_icon}/>
 
       </div>
+          </DateRangePicker>
         </div>
          
          {/* Progress bar */}
@@ -168,114 +171,27 @@ function Section1() {
          <Row>
              {/* Row 1 */}
             <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
-            <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${90}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                AWS
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    90%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={90} className={styles.server_progress_bar}/>
-            </div>
+           <ProgressBarComp name='AWS' percentage='90'/>
             </Col>
 
             <Col md={6} className={`${styles.server_utilisation_col_right} ${styles.server_utilisation_col}`}>
-            <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${60}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                Godaddy
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    60%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={60} className={styles.server_progress_bar}/>
-            </div>
+            <ProgressBarComp name='GoDaddy' percentage='60'/>
             </Col>
 
          {/* Row 2 */}
             <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
-            <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${70}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                Indialinks
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    70%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={70} className={styles.server_progress_bar}/>
-            </div>
+            <ProgressBarComp name='Indialinks' percentage='70'/>
+            
             </Col>
 
             <Col md={6} className={`${styles.server_utilisation_col_right} ${styles.server_utilisation_col}`}>
-            <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${60}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                Hostinger
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    60%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={60} className={styles.server_progress_bar}/>
-            </div>
+            <ProgressBarComp name='Hostinger' percentage='60'/>
+           
             </Col>
 
             <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
-            <div className={styles.server_progress_div}>
-            <div className={styles.server_circular_progress_main_div}>
-                <div className='d-flex gap-2 align-items-center'>
-                <div className={styles.progress_container} 
-                 style={{ background: `conic-gradient(#7B849E ${20}%, #7B849E33 0%)` }}
-                ></div>
-                <p className={styles.server_progress_title}>
-                Other
-                </p>
-                </div>
-
-                <p className={styles.server_progress_val}>
-                    20%
-                </p>
-            </div>
-
-            {/* Progress bar */}
-            <ProgressBar now={20} className={styles.server_progress_bar}/>
-            </div>
+            <ProgressBarComp name='Other' percentage='20'/>
+            
             </Col>
          </Row>
         </Col>

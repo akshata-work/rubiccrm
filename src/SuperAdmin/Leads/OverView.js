@@ -240,19 +240,19 @@ function OverView() {
     },[arr])
 
     //Date Range
-      const [dateRange, setDateRange] = useState({ start: '', end: '' });
-    
-      // Function to handle date selection
-      const handleEvent = (event, picker) => {
-        // setDateRange({
-        //   start: picker.startDate.format('MM/DD/YYYY'),
-        //   end: picker.endDate.format('MM/DD/YYYY')
-        // });
-    
-        setDateRange(
-          `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
-        );
-      };
+       const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
+      
+        // Function to handle date selection
+        const handleEvent = (event, picker) => {
+          setDateRange({
+            start: picker.startDate,
+            end: picker.endDate
+          });
+      
+          // setDateRange(
+          //   `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
+          // );
+        };
   return (
     <div className={styles.overview_content_main_div}>
       {/* Top bar */}
@@ -268,16 +268,17 @@ function OverView() {
           name='date'
           className={styles.overview_search_date}/> */}
 
-<div className={styles.overview_date_range_main_div}>
-          <DateRangePicker onApply={handleEvent} 
+
+      <DateRangePicker onApply={handleEvent} 
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+          <div className={styles.overview_date_range_main_div}>
            <Form.Control type="text" className={styles.overview_date} 
-                         //value={dateRange}
+                          value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
                          />
-          </DateRangePicker>
           <FaCalendarAlt className={styles.overview_cal_icon}/>
 
       </div>
+          </DateRangePicker>
         </div>
         {/* End of Date Filter */}
 

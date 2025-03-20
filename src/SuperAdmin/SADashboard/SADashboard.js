@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 //CSS
 import styles from '../styles/SADashboard/SADashboard.module.css'
@@ -69,18 +69,18 @@ ChartJS.register(
 function SADashboard() {
 
   //Date Range
-  const [dateRange, setDateRange] = useState({ start: '', end: '' });
+  const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
 
   // Function to handle date selection
   const handleEvent = (event, picker) => {
-    // setDateRange({
-    //   start: picker.startDate.format('MM/DD/YYYY'),
-    //   end: picker.endDate.format('MM/DD/YYYY')
-    // });
+    setDateRange({
+      start: picker.startDate,
+      end: picker.endDate
+    });
 
-    setDateRange(
-      `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
-    );
+    // setDateRange(
+    //   `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
+    // );
   };
 
   //Line chart
@@ -365,8 +365,7 @@ const dummy_data = [
     //Team Tab
     const [team_cat,setTeam_cat] = useState('week')
 
-    //Meeting
-    const [meet_id,setMeet_id] = useState()
+    
    
     //Funnel chart
   useEffect(() => {
@@ -381,7 +380,8 @@ const dummy_data = [
           enabled: true, 
           height: 40  // Increases curvature (radius)
         }, 
-        height: 250,  // Reduces the overall funnel height
+        width:200,
+        height: 200,  // Reduces the overall funnel height
        }, // Straight funnel (no bottleneck)
       block: {
         dynamicHeight: true,
@@ -413,6 +413,12 @@ const dummy_data = [
     setCurrentDate_meeting(nextMonth);
   }
 
+  //Meeting
+  const meet_ref = useRef([])
+  const meet_open_fun = (id) =>
+  {
+    meet_ref.current[id].classList.toggle(styles.meet_active)
+  }
   return (
     <>
       {/* Top Bar */}
@@ -421,16 +427,18 @@ const dummy_data = [
           Welcome Back, Vikash Kumar
           </p>
           
-          <div className={styles.dash_date_range_main_div}>
+          
           <DateRangePicker onApply={handleEvent} 
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+          <div className={styles.dash_date_range_main_div}>
            <Form.Control type="text" className={styles.dash_date} 
-                         //value={dateRange}
+                          value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
                          />
-          </DateRangePicker>
           <FaCalendarAlt className={styles.dash_cal_icon}/>
 
       </div>
+          </DateRangePicker>
+
       </div>
       {/* End of Top Bar */}
      
@@ -733,7 +741,7 @@ const dummy_data = [
        Lead Funnel
        </p>
       
-        <div id="funnel"/>
+        <div id="funnel" className='d-flex justify-content-center'/>
 
         <div className={styles.funnel_progress_bar_main_div}>
         {/* Total Lead */}
@@ -818,13 +826,13 @@ const dummy_data = [
            </div>
 
            <div className={styles.dash_meet_arrow_div}
-                onClick={()=>setMeet_id(1)}>
+                onClick={()=>meet_open_fun(1)}>
             <FaAngleDown/>
            </div>
          </div>
 
-         <div className='mt-3'
-              style={{display: meet_id === 1 ? "block" : 'none'}}>
+         <div className={`${styles.meet_content_div} mt-3`} 
+              ref={(el)=>meet_ref.current[1] = el}>
           <p className={styles.dash_meet_title}>
           Meeting with Leslie Perez
           </p>
@@ -846,13 +854,13 @@ const dummy_data = [
            </div>
 
            <div className={styles.dash_meet_arrow_div}
-                 onClick={()=>setMeet_id(2)}>
+                  onClick={()=>meet_open_fun(2)}>
             <FaAngleDown/>
            </div>
          </div>
 
-         <div className='mt-3'
-              style={{display: meet_id === 2 ? "block" : 'none'}}>
+         <div className={`${styles.meet_content_div} mt-3`} 
+              ref={(el)=>meet_ref.current[2] = el}>
           <p className={styles.dash_meet_title}>
           Meeting with Leslie Perez
           </p>

@@ -99,7 +99,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
         <div className={styles.sidebar_content_main_div}>
           {/* Search,Menu */}
           <div>
-        <InputGroup className={styles.sidebar_search}>
+        {/* <InputGroup className={styles.sidebar_search}>
         <InputGroup.Text>
         <IoIosSearch/>
         </InputGroup.Text>
@@ -107,7 +107,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
           placeholder="Search"
           aria-label="Search"
         />
-      </InputGroup>
+      </InputGroup> */}
 
       {/* Main Menu */}
       <>
@@ -123,7 +123,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
             <div className={styles.sidebar_drp_main_div}
                   ref={(el) => drp_title_ref.current[index] = el}
                   onClick={(e)=>toggle_drp_fun(index,val.sub_menu_arr[0].menu_path)}>
-             <p className='ps-2 m-0 d-flex gap-2 align-items-center'>
+             <p className='m-0 d-flex gap-2 align-items-center'>
              <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
              </p>
    
@@ -138,7 +138,9 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                            className={({ isActive }) => {
                             return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` : styles.sidebar_drp_link;
                           }}>
+                   <div className={styles.siberbar_drp_link_sub_div}>        
                   <GoDotFill className={styles.sidebar_icon}/> <span>{sub_val.menu_name}</span>
+                  </div> 
                  </NavLink>
                     </li>
                   })

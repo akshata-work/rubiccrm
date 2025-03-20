@@ -12,6 +12,7 @@ import { FaCalendarAlt } from "react-icons/fa";
 import { GrAttachment } from "react-icons/gr";
 import AttachmentModal from './AttachmentModal';
 import DetailModal from './DetailModal';
+import CreateTask from './CreateTask';
 
 function ListTasks() {
     const dummy_task = [
@@ -42,6 +43,9 @@ function ListTasks() {
 
     //Details
     const [detail_task,setDetail_task] = useState(false)
+
+    //Add Task
+    const [addTask,setAddTask] = useState(false)
   return (
     <>
     {/* Top Bar */}
@@ -56,7 +60,7 @@ function ListTasks() {
             </p>
          </div>
 
-         <button className={styles.task_add_btn}>
+         <button className={styles.task_add_btn} onClick={()=>setAddTask(true)}>
             + Add New Task
          </button>
       </div>
@@ -255,6 +259,11 @@ function ListTasks() {
      show={detail_task}
      onHide={()=>setDetail_task(false)}
      />
+
+     <CreateTask
+      show={addTask}
+      onHide={()=>setAddTask(false)}
+      />
     </>
   )
 }

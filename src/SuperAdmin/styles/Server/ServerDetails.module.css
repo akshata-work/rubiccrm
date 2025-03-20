@@ -129,79 +129,16 @@
 }
 
 /* Progress Bar */
-.server_progress_div
+.server_progress_main_div
 {
-    width: 100%;
-    border-radius: 8px;
-    padding-top: 12px;
-    padding-right: 16px;
-    padding-bottom: 12px;
-    padding-left: 16px;
-    background-color: #FFFFFF;
-    box-shadow: 0px 0px 0px 1px #E0E5EB;
     margin-bottom: 10px;
 }
 
-.server_progress_div:last-child
+.server_progress_main_div:last-child
 {
     margin-bottom: 0px;
 }
 
-.server_circular_progress_main_div
-{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.progress_container 
-{
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    position: relative;
-}
-
-.progress_container::after 
-{
-    content: "";
-    position: absolute;
-    width: 16px;  /* Inner circle to create the hollow effect */
-    height: 16px;
-    background-color: #FFFFFF; /* Background inside the circle */
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .server_progress_title
-  {
-      font-weight: 500;
-      font-size: 12px;
-      line-height: 18px;
-      letter-spacing: -2%;
-      color: #0B0D1E; 
-      margin-bottom: 0px;   
-  }
-
-  .server_progress_val
-{
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 18px;
-    letter-spacing: -2px;
-    color: #7B849E;
-    margin-bottom: 0px;
-}
-
-.server_progress_bar
-{
-    height: 8px!important;
-    --bs-progress-bg: #E8F4F8!important;
-    --bs-progress-bar-bg: #2195BE!important;
-}
 /* End of Progress Bar */
 
 /* Graph */

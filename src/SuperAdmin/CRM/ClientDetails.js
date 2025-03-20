@@ -12,6 +12,7 @@ import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import user_img_dummy from '../../assets/dummy_user_img.jpeg'
 import { Col, Form, FormSelect, Row, Table } from 'react-bootstrap';
 import AddMeeting from './TimeLineMeeting/AddMeeting';
+import Onboarding from './Onboarding';
 
 function ClientDetails() {
     const navigate = useNavigate()
@@ -159,7 +160,9 @@ function ClientDetails() {
       const result = uniqueNames.slice(0, 2).join(' , ') + ' ...';
       return result
     }
-    
+   
+    // Onoarding
+    const [onboarding,setOnboarding] = useState(false)
    return (
     <>
     {/* Top Bar */}
@@ -185,6 +188,10 @@ function ClientDetails() {
 
       {/* Edit Action button */}
       <div className='d-flex gap-2'>
+        {/* OnBoarding */}
+        <button className='tbl_add_btn' onClick={()=>setOnboarding(true)}>
+          OnBoarding
+        </button>
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
@@ -882,6 +889,11 @@ function ClientDetails() {
       <AddMeeting
       show={addMeeting_modal}
       onHide={() => setAddMeeting_modal(false)}
+      />
+
+      <Onboarding
+      show={onboarding}
+      onHide={()=>setOnboarding(false)}
       />
       {/* End of Modal */}
   </>

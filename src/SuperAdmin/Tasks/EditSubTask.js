@@ -1,0 +1,350 @@
+import React from 'react'
+
+//Css
+import styles from '../styles/CommonCSS/AddModal.module.css'
+import Modal from 'react-bootstrap/Modal';
+
+
+//Icons
+import { IoClose } from "react-icons/io5";
+import { Col, Form, Row } from 'react-bootstrap';
+import { useState } from 'react';
+
+function EditSubTask(props) {
+    //FormData
+             const [formData,setFormData] = useState({
+                subject: '',
+                due_date: '',
+                timeline: '',
+                priority: '',
+                status: '',
+                assigned_to: '',
+                category: '',
+                attachment_url: '',
+                desc: ''
+             })
+         
+             const [errors,setErrors] = useState({})
+         
+         
+             // OnChange
+             const handleChange = (e) =>
+             {
+                const {name,value} = e.target
+                const newData = {...formData}
+               
+                        newData[name] = value;
+                        setFormData(newData) 
+         
+                 //Clearing errors
+                 if(!!errors[name])
+                 {
+                     setErrors({
+                         ...errors,
+                         [name]: null
+                     })
+                 }
+             }
+             // End of OnChange
+         
+             //On Submit
+             const handleSubmit = (e) =>
+             {
+                e.preventDefault()
+                const formerrors = validate()
+                if(Object.keys(formerrors).length > 0)
+                {
+                 setErrors(formerrors)
+                }
+                else
+                {
+                 setFormData({
+                    subject: '',
+                    due_date: '',
+                    timeline: '',
+                    priority: '',
+                    status: '',
+                    assigned_to: '',
+                    category: '',
+                    attachment_url: '',
+                    desc: ''
+                 })
+         
+                 props.onHide()
+                }
+             }
+         
+             //Validate
+             const validate = () =>
+             {
+                 const {
+                    subject,
+                    due_date,
+                    timeline,
+                    priority,
+                    status,
+                    assigned_to,
+                    category,
+                    attachment_url,
+                    desc
+                 } = {...formData}
+                
+                 const urlPattern = /https?:\/\/[^\s]+/gi;
+
+                 const newErrors = {}
+         
+                 if(subject === '') {newErrors.subject = 'Please enter the subject'}
+        
+                 if(due_date === '') {newErrors.due_date = 'Please select the due date'}
+        
+                 if(timeline === '') {newErrors.timeline = 'Please enter the timeline'}
+        
+                 if(priority === '') {newErrors.priority = 'Please select the priority'}
+
+                 if(status === '') {newErrors.status = 'Please select the status'}
+    
+                 if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
+    
+                 if(category === '') {newErrors.category = 'Please select the category'}
+    
+                 if(attachment_url === '') {newErrors.attachment_url = 'Please enter the attachment url'}
+
+                 if(attachment_url !== '' && !urlPattern.test(attachment_url)) 
+                {newErrors.attachment_url = 'Please enter the valid attachment url'}
+    
+                 if(desc === '') {newErrors.desc = 'Please enter the description'}
+    
+                 return newErrors
+         
+             }
+         
+             //Close
+             const close_fun = () => 
+             {
+                 setFormData({
+                    subject: '',
+                    due_date: '',
+                    timeline: '',
+                    priority: '',
+                    status: '',
+                    assigned_to: '',
+                    category: '',
+                    attachment_url: '',
+                    desc: ''
+                 })
+         
+                 setErrors({
+                    subject: '',
+                    due_date: '',
+                    timeline: '',
+                    priority: '',
+                    status: '',
+                    assigned_to: '',
+                    category: '',
+                    attachment_url: '',
+                    desc: ''
+                 })
+                 props.onHide()
+             }
+  return (
+    <>
+    <Modal
+   {...props}
+   size="md"
+   aria-labelledby="contained-modal-title-vcenter"
+   centered
+   className={styles.timeline_modal}>
+   <Modal.Header className='d-flex justify-content-between align-items-center'>
+    <p className={styles.timeline_modal_title}>
+         Edit Sub Task
+         </p>
+
+         <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
+       
+   </Modal.Header>
+   <Modal.Body>
+    {/* Subject */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Sub Task Subject <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='subject'
+                       placeholder='Enter Subject'
+                       className={styles.add_form_input}
+                       value={formData.subject}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.subject}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.subject}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+     {/* Due Date & Timeline */}
+     <Row>
+        <Col md={6}>
+        <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Due Date <span>*</span>
+         </Form.Label>
+         <Form.Control type='date'
+                       name='due_date'
+                       className={styles.add_form_input}
+                       value={formData.due_date}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.due_date}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.due_date}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
+
+        <Col md={6}>
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Timeline <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='timeline'
+                       placeholder='Enter Timeline'
+                       className={styles.add_form_input}
+                       value={formData.timeline}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.timeline}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.timeline}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
+     </Row>
+    
+     {/* Priority & Status */}
+     <Row>
+        <Col md={6}>
+        <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Priority <span>*</span>
+         </Form.Label>
+         <Form.Select name='priority'
+                      className={styles.add_form_input}
+                      value={formData.priority}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.priority}>
+                     <option value='' disabled>Select</option>
+                     <option value='High'>High</option>
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.priority}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
+
+        <Col md={6}>
+        <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Status <span>*</span>
+         </Form.Label>
+         <Form.Select name='status'
+                      className={styles.add_form_input}
+                      value={formData.status}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.status}>
+                     <option value='' disabled>Select</option>
+                     <option value='New'>New</option>
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.priority}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
+     </Row>
+
+      
+      {/* Assigned To */}
+      <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Assigned to <span>*</span>
+         </Form.Label>
+         <Form.Select name='assigned_to'
+                      className={styles.add_form_input}
+                      value={formData.assigned_to}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.assigned_to}>
+                     <option value='' disabled>Select</option>
+                     <option value='Vikash Kumar'>Vikash Kumar</option>
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.assigned_to}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+       {/* Category */}
+       <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Category <span>*</span>
+         </Form.Label>
+         <Form.Select name='category'
+                      className={styles.add_form_input}
+                      value={formData.category}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.category}>
+                     <option value='' disabled>Select</option>
+                     <option value='Development'>Development</option>
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.category}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+        {/* Attachment URL  */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Attachment URL  <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='attachment_url'
+                       placeholder='Enter Attachment URL'
+                       className={styles.add_form_input}
+                       value={formData.attachment_url}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.attachment_url}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.attachment_url}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+         {/* Description */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Description <span>*</span>
+         </Form.Label>
+         <Form.Control as='textarea'
+                       rows={3}
+                       name='desc'
+                       placeholder='Enter Description'
+                       className={`${styles.add_form_input} h-100`}
+                       value={formData.desc}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.desc}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.desc}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+     <div className='d-flex justify-content-end gap-3'>
+     <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+        Save
+     </button>
+
+     <button className={styles.close_btn} onClick={()=>close_fun()}>
+        Close
+     </button>
+     </div>
+   </Modal.Body>
+   
+ </Modal>
+ </>
+  )
+}
+
+export default EditSubTask

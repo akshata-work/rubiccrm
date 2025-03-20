@@ -524,6 +524,15 @@
     margin-bottom: 0px;
 }
 
+.meet_content_div
+{
+    display: none;
+}
+
+.meet_active
+{
+    display: block;
+}
 /* Funnel Progress Bar */
 #funnel
 {

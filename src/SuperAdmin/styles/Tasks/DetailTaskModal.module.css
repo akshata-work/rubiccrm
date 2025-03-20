@@ -55,6 +55,7 @@
     border-radius: 10px;
     padding: 15px;
     box-shadow: 0px 4px 5px 1px #00000047;
+    z-index: 1;
     display: none;
 }
 
@@ -77,6 +78,7 @@
 .task_dot_option_ul li
 {
     margin-bottom: 10px;
+    cursor: pointer;
 }
 
 .task_dot_option_ul li:last-child
@@ -235,13 +237,14 @@
 
 .task_detail_tab_content_main_div
 {
-    padding: 20px;
+    padding: 0px 20px 20px 20px;
 }
 
 .task_detail_tab_icon
 {
     color: #7B849E;
     font-size: 8px;
+    cursor: pointer;
 }
 
 .task_detail_tab_content_title
@@ -293,6 +296,12 @@
    margin-top: 15px;
    height: 150px;
    overflow-y: auto;
+   display: none;
+}
+
+.active_subtask
+{
+   display: block;
 }
 
 /* Custom Scrollbar */
@@ -389,11 +398,40 @@
     align-items: center;
 }
 
-/* .task_tab_subtask_check_div:hover .task_detail_tab_subtask_hover_div
-{
-    display: flex;
-} */
 /* End of Tab Content */
+
+/* Progress bar */
+.task_detail_progress_main_div
+{
+    padding: 30px 20px 20px 20px;
+    border-bottom: 1px solid #E0E5EB
+}
+
+.task_detail_progress_title
+{
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: -3%;
+    color: #0B0D1E;
+}
+
+.tast_detail_created_main_div
+{
+    padding: 20px;
+}
+
+.tast_detail_created_main_div p
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 23px;
+    letter-spacing: -2%;
+    vertical-align: middle;
+    color: #D4D4D4B8;
+    margin-bottom: 0px;
+
+}
 
 /* Mobile screen */
 @media only screen and (max-width: 500px)
