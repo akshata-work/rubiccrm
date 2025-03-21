@@ -212,7 +212,7 @@ function DetailModal(props) {
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    Dea Ananda
+                    January 8, 2024
                     </p>
                     </Col>
                  </Row>
@@ -226,7 +226,7 @@ function DetailModal(props) {
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    Dea Ananda
+                    January 13, 2024
                     </p>
                     </Col>
                  </Row>

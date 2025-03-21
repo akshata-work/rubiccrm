@@ -14,11 +14,12 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
+import AddPMS from './AddPMS';
 
 function ListPMS() {
      const dummy_pms = [
-            { id: 1, name: 'Neeraj Shah', proj_cost: "23991", client: 'Hotel', team: 'Vikram K', duration: '12 Feb to 29 March'},
-            { id: 2, name: 'John Doe', proj_cost: "25991", client: 'Industry', team: 'Preeti S', duration: '30 Feb to 40 March'},
+            { id: 'RUQ9', name: 'CRM', status: "Approved", percentage: '20',task: '4/12', owner: 'Vikram K', duration: '12 Feb to 29 March'},
+            { id: 'RUQ10', name: 'Neelams', status: "On Hold", percentage: '30', task: '6/12',owner: 'Preeti S', duration: '30 Feb to 40 March'},
         ];
     
         const [pms,setPms] = useState([])
@@ -52,8 +53,11 @@ function ListPMS() {
         // Detail page
         const lead_detail_fun = (id) =>
         {
-          // navigate('/lead-details')
+           navigate('/project-task-list')
         }
+
+        //Add project
+        const [add_modal,setAdd_modal] = useState(false)
   return (
     <>
        {/* Top Bar */}
@@ -99,18 +103,10 @@ function ListPMS() {
                 </button>
             </div>
 
-            {/* Action */}
-            <div>
-                <FormSelect name='action'
-                            className='tbl_common_action'>
-                            <option value='action'>Action</option>
-                            <option value='add'>Add</option>
-                </FormSelect>
-            </div>
 
             {/* Add New Project */}
             <div>
-                <button className='tbl_add_btn' onClick={()=>navigate('/add-project')}>
+                <button className='tbl_add_btn' onClick={()=>setAdd_modal(true)}>
                  <FaPlus/> Add Project
                 </button>
             </div>
@@ -137,6 +133,15 @@ function ListPMS() {
                     </th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
+                            ID <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('id')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('id')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
                             Project Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
@@ -144,40 +149,51 @@ function ListPMS() {
                                 </div>
                         </div>
                     </th>
+                    
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Project Cost <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('proj_cost')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('proj_cost')}/>
+                            Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                </div>
+                        </div>
+                    </th>
+
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Percentage <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('percentage')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('percentage')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Client <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('client')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client')}/>
+                    Task <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
                                 </div>
                         </div>
                     </th>
+
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Team <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('team')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('team')}/>
+                    Owner <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
                                 </div>
                         </div>
                     </th>
+
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Duration <div className='d-flex gap-0 flex-column'>
+                    Duration <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('duration')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('duration')}/>
                                 </div>
                         </div>
                     </th>
                     
-                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -190,6 +206,11 @@ function ListPMS() {
                                 onChange={() => handleRowCheckbox_fun(index)}
                             />
                         </td>
+
+                        <td>
+                        {val.id !== 'undefined' && val.id !== null ? val.id : ''}
+                        </td>
+
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
                                 <div className={styles.list_img_div}></div>
@@ -201,33 +222,35 @@ function ListPMS() {
                         </td>
 
                         <td>
-                        {val.proj_cost !== 'undefined' && val.proj_cost !== null ? `₹${val.proj_cost}` : ''}
+                        {
+                        val.status !== 'undefined' && val.status !== null ? 
+                        <div
+                        className={styles.list_status_div}
+                        style={{ backgroundColor: '#AEE5AE54' }}
+                        >
+                        {val.status}
+                        </div> 
+                        : ''}
                         </td>
+
                         <td>
-                        {val.client !== 'undefined' && val.client !== null ? val.client : ''}
+                        {val.percentage !== 'undefined' && val.percentage !== null ? `${val.percentage}%` : ''}
                             
                         </td>
+
                         <td>
-                        {val.team !== 'undefined' && val.team !== null ? val.team : ''}
+                        {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                        </td>
+
+                        <td>
+                        {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
                         </td>
 
                         <td>
                         {val.duration !== 'undefined' && val.duration !== null ? val.duration : ''}
                         </td>
                        
-                        <td>
-                        <Dropdown>
-      <Dropdown.Toggle className={styles.list_drp}>
-      Status
-      </Dropdown.Toggle>
-
-      <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Status</Dropdown.Item>
-        <Dropdown.Item>Another Status</Dropdown.Item>
-        <Dropdown.Item>Something else</Dropdown.Item>
-      </Dropdown.Menu>
-    </Dropdown>
-                        </td>
+                       
                     </tr>
                 ))}
             </tbody>
@@ -236,95 +259,11 @@ function ListPMS() {
       </div>
       {/* End of List */}
 
-      {/* Information */}
-      <div className={styles.pms_info_main_div}>
-       <Row className='m-0'>
-         <Col lg={6}>
-         <Row className={styles.pms_info_row}>
-            <Col md={3} className='p-0'>
-            <p className={styles.pms_info_title}>
-            Client
-            </p>
-            </Col>
-
-            <Col md={9} className='p-0'>
-            <p className={styles.pms_info_data}>
-            Veara Creatives LLP, Panjim Goa
-            </p>
-            </Col>
-         </Row>
-
-         <Row className={styles.pms_info_row}>
-            <Col md={3} className='p-0'>
-            <p className={styles.pms_info_title}>
-            Duration
-            </p>
-            </Col>
-
-            <Col md={9} className='p-0'>
-            <p className={styles.pms_info_data}>
-            12 February 2023 to 29 February 2025
-            </p>
-            </Col>
-         </Row>
-
-         <Row className={styles.pms_info_row}>
-            <Col md={3} className='p-0'>
-            <p className={styles.pms_info_title}>
-            Remark
-            </p>
-            </Col>
-
-            <Col md={9} className='p-0'>
-            <p className={styles.pms_info_data}>
-            Here the note for remark, We can add note for project.
-            </p>
-            </Col>
-         </Row>
-         </Col>
-
-         <Col lg={6} className={styles.pms_inf_main_col_right}>
-         <Row className={styles.pms_info_row}>
-            <Col lg={4} md={3} className='p-0'>
-            <p className={styles.pms_info_title}>
-            Attachment
-            </p>
-            </Col>
-
-            <Col lg={8} md={9} className='p-0'>
-           <ul className={styles.pms_info_ul}>
-            <li className={styles.pms_info_data}>
-            https://www.svgrepo.com/vectors/attachment/
-            </li>
-
-            <li className={styles.pms_info_data}>
-            https://www.svgrepo.com/vectors/attachment/
-            </li>
-
-            <li className={styles.pms_info_data}>
-            https://www.svgrepo.com/vectors/attachment/
-            </li>
-           </ul>
-            </Col>
-         </Row>
-
-         <Row className={styles.pms_info_row}>
-            <Col lg={4} md={3} className='p-0'>
-            <p className={styles.pms_info_title}>
-            Description
-            </p>
-            </Col>
-
-            <Col lg={8} md={9} className='p-0'>
-           <p className={styles.pms_info_data}>
-           Here the note for remark, We can add note for project. Here the note for remark, We can add note for project. We can add note for project.
-           </p>
-            </Col>
-         </Row>
-         </Col>
-       </Row>
-      </div>
-      {/* End of Information */}
+      {/* Modal */}
+      <AddPMS
+      show={add_modal}
+      onHide={()=>setAdd_modal(false)}
+      />
     </>
   )
 }

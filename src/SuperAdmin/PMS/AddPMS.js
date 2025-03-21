@@ -1,1152 +1,411 @@
-import React, { useState } from 'react'
+
+
+import React, { useEffect, useRef } from 'react'
 
 //Css
-import styles from '../styles/PMS/AddPMS.module.css'
-import { Col, Form, Row } from 'react-bootstrap'
-import { AddPMSDesignation } from '../../CommonData/AddPMSDesignation'
-import { useNavigate } from 'react-router-dom'
-import CloseModal from '../../CommonModal/CloseModal'
-import Select from 'react-select'
+import styles from '../styles/CommonCSS/AddModal.module.css'
+import Modal from 'react-bootstrap/Modal';
 
-function AddPMS() {
-    const desg_data = AddPMSDesignation
 
-    //FormData
-    const [formData,setFormData] = useState({
-        company_name: '',
-        industry_type: '',
-        website_url: '',
-        mobile_no: '',
-        email: '',
-        phone_no: '',
-        number_employee: '',
-        annual_revenue: '',
-        gst_no: '',
-        source: '',
-        referred_by: '',
-        coordination_info:[
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ],
-        service_info:[
-            {
-                service: '',
-                pay_cycle: '',
-                sarting_date: '',
-                timelines: '',
-                cost: '',
-            }
-        ],
-        street: '',
-        zip: '',
-        city: '',
-        state: '',
-        //assigned_to: '',
-        status: '',
-        meeting_of_minutes: '',
-        remarks: '',
-            
-        })
+//Icons
+import { IoClose } from "react-icons/io5";
+import { Col, Form, Row } from 'react-bootstrap';
+import { useState } from 'react';
 
-    const [errors,setErrors] = useState({
-        company_name: '',
-        industry_type: '',
-        website_url: '',
-        mobile_no: '',
-        email: '',
-        phone_no: '',
-        number_employee: '',
-        annual_revenue: '',
-        gst_no: '',
-        source: '',
-        referred_by: '',
-        coordination_info:[
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ],
-        service_info:[
-            {
-                service: '',
-                pay_cycle: '',
-                sarting_date: '',
-                timelines: '',
-                cost: '',
-            }
-        ],
-        street: '',
-        zip: '',
-        city: '',
-        state: '',
-        assigned_to: '',
-        status: '',
-        meeting_of_minutes: '',
-        remarks: '',
-    })
+//Editor
+import JoditEditor from 'jodit-react';
+import { useNavigate } from 'react-router-dom';
 
-    //OnChange
-    const handleChange = (e) =>
-    {
-        const {name,value} = e.target
-        const newData = {...formData}
-        if((name === 'phone_no') || (name === 'mobile_no') || 
-           (name === 'number_employee') || (name === 'zip'))
-         {
-             const val = e.target.value.replace(/[^0-9]/g,'')
-             //newData[name] = val;
-             setFormData({
-                ...formData,
-                [name]: val
-             })
-         }
-         else if(name === 'annual_revenue')
-         {
-             if(value === '')
-                 {
-                     //newData[name] = '';
-                     setFormData({
-                        ...formData,
-                        [name]: ''
-                     })
-                   return
-                 }
-                 else
-                 {
-                   const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                   if ((numericValue.match(/\./g) || []).length > 1) {
-                     e.target.value = ''
-                     return; // Prevent the change if there's more than one dot
-                   }
-                   else
-                   {
-                     //newData[name] = numericValue;
-                     setFormData({
-                        ...formData,
-                        [name]: numericValue
-                     })
-                   }
-     
-                 }
-         }
-         else
-         {
-             //newData[name] = value;
-             setFormData({
-                ...formData,
-                [name]: value
-             })
-         }
- 
-         //Clearing errors
-         if(!!errors[name])
-         {
-             setErrors({
-                 ...errors,
-                 [name]: null
-             })
-         }
-    }
+function AddPMS(props) {
+  //FormData
+           const [formData,setFormData] = useState({
+              project_title: '',
+              owner: '',
+              starting_date: '',
+              due_date: '',
+              tag: '',
+              prority: '',
+           })
 
-    //Add_forms
-    const handleChange_multiForms = (e,form_name,id) =>
-    {
-       const {name,value} = e.target
+            //Editor
+           const [content, setContent] = useState(); // State to store editor content
+       
+           const [errors,setErrors] = useState({
+            project_title: '',
+            owner: '',
+            starting_date: '',
+            due_date: '',
+            content_info: '',//Editor
+            tag: '',
+            prority: '',
+           })
+       
+       
+           // OnChange
+           const handleChange = (e) =>
+           {
+              const {name,value} = e.target
+              const newData = {...formData}
+              
+              newData[name] = value;
+              setFormData(newData) 
+       
+               //Clearing errors
+               if(!!errors[name])
+               {
+                   setErrors({
+                       ...errors,
+                       [name]: ''
+                   })
+               }
+           }
+           // End of OnChange
+       
+           //On Submit
+           const navigate = useNavigate()
+           const handleSubmit = (e) =>
+           {
+              e.preventDefault()
+              const formerrors = validate()
+              //Contents
+              const contents = modal_editor.current?.value;
 
-       if(form_name === 'coordination')
-       {
-        if(name === 'phone')
-         {
-          const val = e.target.value.replace(/[^0-9]/g,'')
-          setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: val} : form_val
-            )
-          }))
-          }
-         else
-         {
-           setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: value} : form_val
-            )
-            }))
-         }
+              if(Object.keys(formerrors).length > 0)
+              {
+               setErrors(formerrors)
+              }
+              else
+              {
+                setErrors({
+                  ...errors,
+                  content_info: ''
+                })
 
-         //Clearing the errors
-         if (errors.coordination_info && errors.coordination_info[id]?.[name]) {
-            setErrors((prevData) => ({
-                ...prevData,
-                coordination_info: prevData.coordination_info.map((form_val, index) =>
-                    id === index ? { ...form_val, [name]: '' } : form_val
-                )
-            }));
-        }
-       }
-       else if(form_name === 'serviceInfo')
-       {
-        if(name === 'cost')
-            {
-                if(value === '')
-                    {
-                        setFormData((prevData)=>({
-                            ...prevData,
-                            service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: ''} : form_val
-                            )
-                            }))
-                      return
-                    }
-                    else
-                    {
-                      const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                      if ((numericValue.match(/\./g) || []).length > 1) {
-                        e.target.value = ''
-                        return; // Prevent the change if there's more than one dot
-                      }
-                      else
-                      {
-                        setFormData((prevData)=>({
-                            ...prevData,
-                            service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: numericValue} : form_val
-                            )
-                            }))
-                      }
-        
-                    }
-            }
-            else
-            {
-              setFormData((prevData)=>({
-               ...prevData,
-               service_info: prevData.service_info.map((form_val,index)=>
-                   id === index ? {...form_val,[name]: value} : form_val
-               )
-               }))
-            }
+                //setContent(contents) when doing api intgrtion
 
-             //Clearing the errors
-         if (errors.service_info && errors.service_info[id]?.[name]) {
-            setErrors((prevData) => ({
-                ...prevData,
-                service_info: prevData.service_info.map((form_val, index) =>
-                    id === index ? { ...form_val, [name]: '' } : form_val
-                )
-            }));
-        }
-       }
-    }
-    
-    //Add Forms
-   const add_form_fun = (form_name) =>
-   {
-    if(form_name === 'coordination')
-    {
-       setFormData((prevData)=>({
-        ...prevData,
-        coordination_info: [
-            ...prevData.coordination_info,
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ]
-       }))
+               setFormData({
+                project_title: '',
+                owner: '',
+                starting_date: '',
+                due_date: '',
+                tag: '',
+                prority: '',
+               })
 
-       //Because error need to be set for the index also
-       setErrors((prevErrors) => ({
-        ...prevErrors,
-        coordination_info: [
-            ...prevErrors.coordination_info,
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ]
-    }));
-    }
-    else if(form_name === 'serviceInfo')
-    {
-        setFormData((prevData)=>({
-            ...prevData,
-            service_info: [
-                ...prevData.service_info,
+               //Editor
+               setContent('<p><br></p>')
+       
+               props.onHide()
+               
+               //Navigate toProjectTaskList Page
+               navigate('/project-task-list')
+
+              }
+           }
+       
+           //Validate
+           const validate = () =>
+           {
+               const {
+                project_title,
+                owner,
+                starting_date,
+                due_date,
+                tag,
+                prority,
+               } = {...formData}
+       
+               const newErrors = {}
+
+               const contents = modal_editor.current?.value;
+  
+               if(project_title === '') {newErrors.project_title = 'Please enter the project title'}
+      
+               if(owner === '') {newErrors.owner = 'Please enter the owner'}
+      
+               if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+      
+               if(due_date === '') {newErrors.due_date = 'Please select the due date'}
+  
+               if(tag === '') {newErrors.tag = 'Please enter the tag'}
+  
+               if(prority === '') {newErrors.prority = 'Please enter the prority'}
+               
+               //Editor
+               if(contents === '<p><br></p>') 
                 {
-                    service: '',
-                    pay_cycle: '',
-                    sarting_date: '',
-                    cost: '',
+                  newErrors.content_info = 'Please enter the content'
                 }
-            ]
-           }))
 
-        //Because error need to be set for the index also
-       setErrors((prevErrors) => ({
-        ...prevErrors,
-        service_info: [
-            ...prevErrors.service_info,
-            {
-                service: '',
-                pay_cycle: '',
-                sarting_date: '',
-                cost: '',
+               return newErrors
+       
+           }
+       
+           //Close
+           const close_fun = () => 
+           {
+               setFormData({
+                project_title: '',
+                owner: '',
+                starting_date: '',
+                due_date: '',
+                tag: '',
+                prority: '',
+               })
+               
+              //Editor
+              setContent('<p><br></p>')
+
+               setErrors({
+                project_title: '',
+                owner: '',
+                starting_date: '',
+                due_date: '',
+                content_info: '',//Editor
+                tag: '',
+                prority: '',
+               })
+               props.onHide()
+           }
+
+   //Text Editor 
+   const modal_editor = useRef(null);
+
+const modal_config = {
+    readonly: false,
+    uploader: {
+      insertImageAsBase64URI: true
+    },
+    buttons: [
+      'source', '|',
+      'bold', 'italic', 'underline', '|',
+      'ul', 'ol', '|',
+      'outdent', 'indent', '|',
+      'font', 'fontsize', 'brush', 'paragraph', '|',
+      'image', 'link', '|',
+      'align', 'undo', 'redo', '|',
+    ],
+    toolbarAdaptive: false, // Disable adaptive behavior
+    removeButtons: ['table', 'file', 'video', 'preview','print','fullsize', 'eraser','speechRecognize'], // Removes additional unwanted buttons
+    events: {
+      afterInit: (editorInstance) => {
+        modal_editor.current = editorInstance;
+
+        // Custom button logic
+        editorInstance.registerButton({
+          exec: (editor) => {
+            const selectedImage = editor.selection.current();
+            if (selectedImage && selectedImage.nodeName === 'IMG') {
+              const fileInput = document.createElement('input');
+              fileInput.type = 'file';
+              fileInput.accept = 'image/*';
+              fileInput.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                  const reader = new FileReader();
+                  reader.onload = (e) => {
+                    selectedImage.src = e.target.result;
+                  };
+                  reader.readAsDataURL(file);
+                }
+              };
+              fileInput.click();
+            } else {
+              alert('Please select an image to replace.');
             }
-        ]
-    }));
-    }
-   }
-
-   //Cancel Form
-   const cancel_form_fun = (form_name,id) =>
-   {
-    if(form_name === 'coordination')
-    {
-      if(formData.coordination_info.length !== 1)
-      {
-        setFormData((prevData)=>({
-          ...prevData,
-          coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
-        }))
-
+          }
+        });
       }
     }
-    else if(form_name === 'serviceInfo')
-    {
-      if(formData.service_info.length !== 1)
-        {
-        setFormData((prevData)=>({
-            ...prevData,
-            service_info: prevData.service_info.filter((val,index)=>index!==id)
-          }))
-        }
-    }
-   }
-    // End of Add Forms
-  
+  };
 
-    //Submitt
-    const navigate = useNavigate()
-    const save_fun = () =>
-    {
-        if (validateForm()) //If returning true than submits
-        {
-                navigate('/pms')
-        } 
-    }
+   //End of Text Editor
 
-    const validateForm = () => {
-        const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-        const newErrors = {
-            company_name: formData.company_name ? '' : 'Company name is required',
-            industry_type: formData.industry_type ? '' : 'Industry type is required',
-            website_url: formData.website_url ? '' : 'Website URL is required',
-            mobile_no: formData.mobile_no === '' ? 'Mobile No is required' : 
-                       formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
-            email: formData.email === '' ? 'Email is required' : 
-                   formData.email !== '' && formData.email.match(emailFormat) === null ? 'Valid Email is required' : '',
-            phone_no: formData.phone_no === '' ? 'Phone is required' : 
-                      formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
-            number_employee: formData.number_employee ? '' : 'Number of employees is required',
-            annual_revenue: formData.annual_revenue === '' || formData.annual_revenue === '.' ? 'Annual revenue is required' : '',
-            gst_no: formData.gst_no ? '' : 'GST number is required',
-            source: formData.source ?  '' : 'Sorce is required',
-            coordination_info: formData.coordination_info.map((info) => ({
-                full_name: info.full_name ? '' : 'Full name is required',
-                email: info.email === '' ? 'Email is required' : 
-                       info.email !== '' && info.email.match(emailFormat) === null ? 'Valid Email is required' : '',
-                phone: info.phone === '' ? 'Phone is required' : info.phone !== '' && info.phone.length < 10 ? 'Valid Phone is required' : '',
-                dob: info.dob ? '' : 'Date of birth is required',
-                designation: info.designation ? '' : 'Designation is required',
-            })),
-            service_info: formData.service_info.map((service) => ({
-                service: service.service ? '' : 'Service is required',
-                pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
-                sarting_date: service.sarting_date ? '' : 'Starting date is required',
-                cost: service.cost === '' || service.cost === '.' ? 'Cost is required' : '',
-            })),
-            street: formData.street ? '' : 'Street is required',
-            zip: formData.zip === '' ? 'Zip Code is required' : 
-                 formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
-            city: formData.city ? '' : 'City is required',
-            state: formData.state ? '' : 'State is required',
-            assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
-            status: formData.status ? '' : 'Status is required',
-            meeting_of_minutes: formData.meeting_of_minutes ? '' : 'Meeting of Minutes is required',
-            remarks: formData.remarks ? '' : 'Remarks are required',
-        };
-    
-        setErrors(newErrors);
-    
-        // Check if there are no errors
-        return Object.values(newErrors).every( //every returns tru if the conditon are met condition is value === ''
-            (value) =>
-                value === '' || // For single fields it checks that there is no error meaning the value is ''
-                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-                    Object.values(item).every((val) => val === '')
-                )) // For arrays like coordination_info and service_info
-        );
-    };
-
-    //Total Cost
-    const get_total_cost = () =>
-    {
-        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
-        return total
-    }
-
-    //Close Modal
-    const [close_modal,setClose_modal] = useState(false)
-     const close_fun = () =>
-     {
-        //To check if the formData is not equal to empty
-        const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
-            (value) =>
-                value !== '' || // For single fields it checks that there is no error meaning the value is ''
-                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-                    Object.values(item).every((val) => val !== '')
-                )) // For arrays like coordination_info and service_info
-        );
-
-        if(isFormDataFilled || selectedOptions.length !== 0)
-        {
-           setClose_modal(true)
-        }
-        else
-        {
-            navigate('/pms')
-        }
-     }
-
-    const [selectedOptions, setSelectedOptions] = useState([]);
-    const service_data = [
-        { value: 'vikash kumar', label: 'Vikash Kumar' },
-        { value: 'preeti savant', label: 'Preeti savant' },
-        { value: 'amit', label: 'Amit' },
-    ];
+   //Set the Editor focus when the error message is removed
+  //  useEffect(() => {
+  //   // Focus the editor on mount
+  //   if (content === '<p><br></p>') {
+  //       modal_editor.current.focus();
+  //   }
+  //   else if(content !== '<p><br></p>')
+  //   {
+  //     setErrors({
+  //       ...errors,
+  //       content_info: ''
+  //     })
+  //   }
+  // }, [content,props.add_modal]);
+  //End of set the Editor focus when the error message is removed
   return (
     <>
-      <div className={styles.add_lead_main_div}>
-         {/* Top Bar */}
-         <div className={styles.add_top_bar_main_div}>
-        <p>
-        Add Project
-        </p>
+    <Modal
+   {...props}
+   size="lg"
+   aria-labelledby="contained-modal-title-vcenter"
+   centered
+   className={styles.timeline_modal}>
+   <Modal.Header className='d-flex justify-content-between align-items-center'>
+    <p className={styles.timeline_modal_title}>
+         New Project
+         </p>
 
-        <div className='d-flex gap-2'>
-            {/* Cancel */}
-            <button className={styles.add_cancel_save_new_btn}
-                    onClick={()=>close_fun()}>
-                Cancel
-            </button>
-
-            {/* Save */}
-            <button className={styles.add_save_btn} 
-                    onClick={()=>save_fun()}>
-                Save
-            </button>
-        </div>
-        </div>
-        {/* End of Top Bar */}
-
-        {/* Divider */}
-        <div className={styles.add_divider}></div>
-
-         {/* Form */}
-         <div className={styles.add_form_main_div}>
-        {/* Client info */}
-        <>
-        <p className={styles.add_form_subtitle}>
-        Client Information
-        </p>
-        <Row className='mb-3'>
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Company Name <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='company_name'
-                          placeholder='Enter Company Name'
-                          className={styles.add_form_input}
-                          value={formData.company_name}
-                          onChange={(e)=> handleChange(e)}
-                           isInvalid={!!errors.company_name}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.company_name}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Industry Type <span>*</span>
-            </Form.Label>
-            <Form.Select name='industry_type'
-                         className={styles.add_form_input}
-                         value={formData.industry_type}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.industry_type}>
-                        <option value='' disabled>Select</option>
-                        <option value='Hotel'>Hotel</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.industry_type}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-         
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Website URL <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='website_url'
-                          placeholder='Enter Website URL'
-                          className={styles.add_form_input}
-                          value={formData.website_url}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.website_url}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.website_url}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-         
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Email <span>*</span>
-            </Form.Label>
-            <Form.Control type='email'
-                          name='email'
-                          placeholder='Enter Email'
-                          className={styles.add_form_input}
-                          value={formData.email}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.email}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.email}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Mobile No <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='mobile_no'
-                          maxLength={10}
-                          placeholder='Enter Mobile No'
-                          className={styles.add_form_input}
-                          value={formData.mobile_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.mobile_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.mobile_no}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Phone No <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='phone_no'
-                          maxLength={10}
-                          placeholder='Enter Phone No'
-                          className={styles.add_form_input}
-                          value={formData.phone_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.phone_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.phone_no}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-         
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Number of Employees <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='number_employee'
-                          placeholder='Enter Number of Employees'
-                          className={styles.add_form_input}
-                          value={formData.number_employee}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.number_employee}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.number_employee}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Annual Revenue <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='annual_revenue'
-                          placeholder='Enter Annual Revenue'
-                          className={styles.add_form_input}
-                          value={formData.annual_revenue}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.annual_revenue}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.annual_revenue}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            GST No. <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='gst_no'
-                          placeholder='Enter GST No.'
-                          className={styles.add_form_input}
-                          value={formData.gst_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.gst_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.gst_no}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-          
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Source <span>*</span>
-            </Form.Label>
-            <Form.Select name='source'
-                         className={styles.add_form_input}
-                         value={formData.source}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.source}>
-                        <option value='' disabled>Select</option>
-                        <option value='Source1'>Source</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.source}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Referred By
-            </Form.Label>
-            <Form.Control type='text'
-                          name='referred_by'
-                          placeholder='Enter Referred By'
-                          className={styles.add_form_input}
-                          value={formData.referred_by}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.referred_by}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.referred_by}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-        </Row>
-        </>
-        {/* End Client info */}
-
-         {/* Divider */}
-         <div className={`${styles.add_divider} mb-4`}></div>
-
-         {/* Coordination Point */}
-         <>
-        <p className={styles.add_form_subtitle}>
-        Coordination Point
-        </p>
-        {
-            formData.coordination_info.map((val,index)=>{
-                return <Row key={index}>
-                    <Col md={11}>
-                <Row className='mb-3'>
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Full Name <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='text'
-                                  name='full_name'
-                                  placeholder='Enter Full Name'
-                                  className={styles.add_form_input}
-                                  value={val.full_name}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].full_name}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].full_name}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Email <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='email'
-                                  name='email'
-                                  placeholder='Enter Email'
-                                  className={styles.add_form_input}
-                                  value={val.email}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].email}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].email}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Phone <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='text'
-                                  name='phone'
-                                  maxLength={10}
-                                  placeholder='Enter Phone'
-                                  className={styles.add_form_input}
-                                  value={val.phone}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].phone}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].phone}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    DOB <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='date'
-                                  name='dob'
-                                  className={styles.add_form_input}
-                                  value={val.dob}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].dob}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].dob}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={4} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                   Designation <span>*</span>
-                    </Form.Label>
-                    <Form.Select name='designation'
-                                 className={styles.add_form_input}
-                                 value={val.designation}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].designation}>
-                                <option value='' disabled>Select</option>
-                                {
-                                    desg_data.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
-                                    })
-                                }
-                    </Form.Select>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].designation}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-                </Row>
-                    </Col>
-        
-                    <Col md={1} className='d-flex align-items-center'>
-                    <button className={styles.cross_btn} onClick={()=>cancel_form_fun('coordination',index)}>
-                        X
-                    </button>
-                    </Col>
-                </Row>
-            })
-        }
+         <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
        
-       <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mb-4`}
-                onClick={()=>add_form_fun('coordination')}>
-            + Add
-        </button>
-        </div>
-        </>
-        {/* End Coordination Point */}
-
-        {/* Divider */}
-        <div className={`${styles.add_divider} mb-4`}></div>
-
-         {/* Service Information */}
-         <>
-        <p className={styles.add_form_subtitle}>
-        Service Information
-        </p>
-        {
-            formData.service_info.map((val_ser,ser_index)=>{
-                return <Row key={ser_index}>
-                <Col md={11}>
-            <Row className='mb-3'>
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Service <span>*</span>
-                </Form.Label>
-                <Form.Control type='text'
-                              name='service'
-                              placeholder='Enter Service'
-                              className={styles.add_form_input}
-                              value={val_ser.service}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].service}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].service}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Pay Cycle <span>*</span>
-                </Form.Label>
-                <Form.Select name='pay_cycle'
-                             className={styles.add_form_input}
-                             value={val_ser.pay_cycle}
-                             onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                            isInvalid={!!errors.service_info[ser_index].pay_cycle}
-                              >
-                            <option value='' disabled>Select</option>
-                            <option value='cycle1'>Cycle1</option>
-                </Form.Select>
-                <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].pay_cycle}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Starting Date <span>*</span>
-                </Form.Label>
-                <Form.Control type='date'
-                              name='sarting_date'
-                              className={styles.add_form_input}
-                              value={val_ser.sarting_date}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].sarting_date}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].sarting_date}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Timelines
-                </Form.Label>
-                <Form.Control type='text'
-                              name='timelines'
-                              placeholder='Enter Timelines'
-                              className={styles.add_form_input}
-                              value={val_ser.timelines}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].timelines}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].timelines}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={4} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Cost <span>*</span>
-                </Form.Label>
-                <Form.Control type='text'
-                              name='cost'
-                              placeholder='Enter Cost'
-                              className={styles.add_form_input}
-                              value={val_ser.cost}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].cost}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].cost}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-            </Row>
-                </Col>
-    
-                <Col md={1} className='d-flex align-items-center'>
-                <button className={styles.cross_btn} onClick={()=>cancel_form_fun('serviceInfo',ser_index)}>
-                    X
-                </button>
-                </Col>
-            </Row>
-            })
-        }
-        
-        <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mt-1 mb-5`}
-                onClick={()=>add_form_fun('serviceInfo')}>
-            + Add
-        </button>
-        </div>
-
-        <p className={styles.add_service_total}>
-        Total Business Worth : ₹{get_total_cost()}
-        </p>
-        </>
-        {/* End Service Information */}
-
-        {/* Divider */}
-        <div className={`${styles.add_divider} mb-4`}></div>
-
-        {/* Address Information  */}
-        <>
-        <p className={styles.add_form_subtitle}>
-        Address Information
-        </p>
-        <Row>
-          <Col lg={12} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Street <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='street'
-                          placeholder='Enter Street'
-                          className={styles.add_form_input}
-                          value={formData.street}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.street}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.street}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-          </Row>
-
-          <Row className='mb-3'>
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            City <span>*</span>
-            </Form.Label>
-            <Form.Select name='city'
-                         className={styles.add_form_input}
-                         value={formData.city}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}>
-                        <option value='' disabled>Select</option>
-                        <option value='Panjim'>Panjim</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.city}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            State <span>*</span>
-            </Form.Label>
-            <Form.Select name='state'
-                         className={styles.add_form_input}
-                         value={formData.state}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.state}>
-                        <option value='' disabled>Select</option>
-                        <option value='Goa'>Goa</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.state}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Zip Code <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='zip'
-                          maxLength={6}
-                          placeholder='Enter Zip Code'
-                          className={styles.add_form_input}
-                          value={formData.zip}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.zip}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.zip}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-        </Row>
-        </>
-        {/* End Address Information  */}
-
-          {/* Divider */}
-          <div className={`${styles.add_divider} mb-4`}></div>
-
-        {/* Additional Information */}
-        <>
-        <p className={styles.add_form_subtitle}>
-        Additional Information 
-        </p>
+   </Modal.Header>
+   <Modal.Body>
+    {/* Project Title */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Project Title <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='project_title'
+                       placeholder='Enter project title'
+                       className={styles.add_form_input}
+                       value={formData.project_title}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.project_title}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.project_title}
+         </Form.Control.Feedback>
+       </Form.Group>
        
-          <Row className='mb-3'>
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Assigned To <span>*</span>
-            </Form.Label>
-            <Select
-                isMulti
-                options={service_data}
-                value={selectedOptions}
-                onChange={setSelectedOptions}
-                placeholder="Select options..."
-                className={styles.add_form_multiselect}/>
+       <Row>
+        <Col md={4}>
+         {/* Owner */}
+       <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Owner <span>*</span>
+         </Form.Label>
+         <Form.Select name='owner'
+                      className={styles.add_form_input}
+                      value={formData.owner}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.owner}>
+                     <option value='' disabled>Select</option>
+                     <option value='Vikash Kumar'>Vikash Kumar</option>
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.owner}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
 
-          {
-            errors.assigned_to !== '' && selectedOptions.length === 0 &&
-            <p className='error_form_msg'>
-                 {errors.assigned_to}
-            </p>
-          }
-          </Form.Group>
-          </Col>
+        <Col md={4}>
+        {/* Starting Date */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Starting Date <span>*</span>
+         </Form.Label>
+         <Form.Control type='date'
+                       name='starting_date'
+                       className={styles.add_form_input}
+                       value={formData.starting_date}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.starting_date}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.starting_date}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
 
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Status <span>*</span>
-            </Form.Label>
-            <Form.Select name='status'
-                         className={styles.add_form_input}
-                         value={formData.status}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.status}>
-                        <option value='' disabled>Select</option>
-                        <option value='approved'>Approved</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.status}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
+        <Col md={4}>
+         {/* Due date */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Due Date <span>*</span>
+         </Form.Label>
+         <Form.Control type='date'
+                       name='due_date'
+                       className={styles.add_form_input}
+                       value={formData.due_date}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.due_date}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.due_date}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
+       </Row>
+      
+      {/* Editor */}
+       <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Description <span>*</span>
+         </Form.Label>
+       <JoditEditor
+      ref={modal_editor}
+      value={content}
+      config={modal_config}/>
 
-        </Row>
-        
-        <Row>
-          <Col lg={12}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Meeting of Minutes <span>*</span>
-            </Form.Label>
-            <Form.Control as='textarea'
-                          rows={3}
-                          name='meeting_of_minutes'
-                          placeholder='Enter Meeting of Minutes'
-                          className={`${styles.add_form_input} h-auto`}
-                          value={formData.meeting_of_minutes}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.meeting_of_minutes}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.meeting_of_minutes}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
+      {
+        errors.content_info !== '' &&
+        <p className='error_form_msg'>
+        {errors.content_info}
+       </p>
+      }
+     </Form.Group>
 
-          </Row>
+     <Row>
+        <Col md={6}>
+          {/* Tag */}
+   <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Tag <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='tag'
+                       placeholder='Enter tag'
+                       className={styles.add_form_input}
+                       value={formData.tag}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.tag}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.tag}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
 
-        <Row>
-          <Col lg={12}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Remarks <span>*</span>
-            </Form.Label>
-            <Form.Control as='textarea'
-                          rows={5}
-                          name='remarks'
-                          placeholder='Enter Remarks'
-                          className={`${styles.add_form_input} h-auto`}
-                          value={formData.remarks}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.remarks}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.remarks}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
+        <Col md={6}>
+         {/* Prority */}
+   <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Prority <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='prority'
+                       placeholder='Enter prority'
+                       className={styles.add_form_input}
+                       value={formData.prority}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.prority}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.prority}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
 
-          </Row>
-        </>
-        {/* End of Additinal Information */}
+       </Row>
+   
 
-        </div>
-        {/* End of Form */}
-      </div>
+     <div className='d-flex justify-content-end gap-3'>
+     <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+        Save
+     </button>
 
-      {/* {console.log('errors:',errors)} */}
-      {console.log('formData:',formData)}
+     <button className={styles.close_btn} onClick={()=>close_fun()}>
+        Close
+     </button>
+     </div>
+   </Modal.Body>
+   
+ </Modal>
 
-      {/* Modal */}
-      <CloseModal
-       show={close_modal}
-       onHide={()=>setClose_modal(false)}
-       path="/pms"
-       />
-      {/* End of Modal */}
-    </>
+ {/* {console.log('formData:',formData)}
+ {console.log('content:', content)} */}
+ </>
   )
 }
 
 export default AddPMS
+

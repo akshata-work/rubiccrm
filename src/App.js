@@ -33,7 +33,8 @@ import RenewalBilling from './SuperAdmin/Quotation/RenewalBilling';
 import CreateQuotation from './SuperAdmin/Quotation/CreateQuotation';
 import ListTasks from './SuperAdmin/Tasks/ListTasks';
 import ListPMS from './SuperAdmin/PMS/ListPMS';
-import AddPMS from './SuperAdmin/PMS/AddPMS';
+import ProjectTaskList from './SuperAdmin/PMS/ProjectTaskList';
+import TaskDetail from './SuperAdmin/PMS/TaskDetail';
 
 function App() {
   //Redux
@@ -107,7 +108,8 @@ function App() {
           <Route path='tasks' element={<ListTasks/>}/>
           {/* PMS */}
           <Route path='pms' element={<ListPMS/>}/>
-          {/* <Route path='add-project' element={<AddPMS/>}/> */}
+          <Route path='project-task-list' element={<ProjectTaskList/>}/>
+          <Route path='task-details' element={<TaskDetail/>}/>
           </Route>
         }
 

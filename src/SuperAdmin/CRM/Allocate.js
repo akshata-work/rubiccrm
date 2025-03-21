@@ -73,6 +73,12 @@ function Allocate(props) {
                     timelines: '',
                  })
                  setSelectedOptions([])
+
+                  //Clearing assignedto
+          setErrors({
+            ...errors,
+            assigned_to: ''
+          })
          
                  props.onHide()
                 }
