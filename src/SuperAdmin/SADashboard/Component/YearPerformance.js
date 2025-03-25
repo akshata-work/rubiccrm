@@ -31,7 +31,8 @@ function YearPerformance() {
         {
             label: 'Performance',
             data: [60, 70, 50, 120],
-            backgroundColor: ['#2DCFF5', '#2DCFF5', '#2DCFF5', '#1888AF'],
+            backgroundColor: ['#2DCFF5', '#2DCFF5', '#2DCFF5', '#2DCFF5'],
+            hoverBackgroundColor: ['#1888AF', '#1888AF', '#1888AF', '#1888AF'], // Dark blue on hover
             borderRadius: 20,
             //barThickness: 20,
         }
