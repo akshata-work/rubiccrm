@@ -50,7 +50,7 @@
 
 .sidebar_content_main_div
 {
-    padding: 20px;
+    padding: 30px 10px 10px 10px;
 }
 
 .sidebar_search
@@ -90,12 +90,12 @@
 
 .sidebar_menu_title
 {
-    font-weight: 500;
+    /* font-weight: 500; */
     font-size: 12px;
     line-height: 24px;
     letter-spacing: 1px;
     color: #A6A9AC;
-    padding: 0px 10px;
+    padding: 0px 12px;
 }
 
 .sidebar_menu_ul
@@ -118,7 +118,7 @@
     border: 1px solid transparent;
     height: 40px;
     padding: 0px 12px;
-    font-weight: 500;
+    font-weight: 300;
     font-size: 16px;
     line-height: 24px;
     letter-spacing: 1px;
@@ -130,9 +130,8 @@
 
 .sidebar_active_link
 {
-    background: #1992BC;
-    border: 1px solid #1992BC;
-    color: #FFFFFF;
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
 }
 
 .sidebar_icon
@@ -143,9 +142,8 @@
 
 .sidebar_link:hover
 {
-    background: #1992BC;
-    border: 1px solid #1992BC;
-    color: #FFFFFF;
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
 }
 
 
@@ -165,7 +163,7 @@
     cursor: pointer;
     border: 1px solid transparent;
     height: 40px;
-    font-weight: 500;
+    font-weight: 300;
     font-size: 16px;
     line-height: 24px;
     letter-spacing: 1px;
@@ -179,9 +177,8 @@
 
 .sidebar_drp_main_div:hover
 {
-    background: #1992BC;
-    border: 1px solid #1992BC;
-    color: #FFFFFF!important;
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
 }
 
 
@@ -204,7 +201,7 @@
     border: 1px solid transparent;
     height: 40px;
     padding: 0px 10px;
-    font-weight: 500;
+    font-weight: 300;
     font-size: 16px;
     line-height: 24px;
     letter-spacing: 1px;
@@ -225,28 +222,31 @@
 
 .sidebar_active_drp_link
 {
-    background: #1992BC;
-    border: 1px solid #1992BC;
-    color: #FFFFFF;
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
 }
 
 .sidebar_drp_link:hover
 {
-    background: #1992BC;
-    border: 1px solid #1992BC;
-    color: #FFFFFF!important;
+    background: #EDF1F5;
+    border: 1px solid #DCE0E4;
 }
 
 .sidebar_display_drp
 {
     display: block;
 }
+
+.sidebar_drp_dot_icon
+{
+    font-size: 11px;
+}
 /* End of DropDown */
 
 /* Marketing Teams */
 .sidebar_marketing_main_div
 {
-    padding: 20px;
+    padding: 20px 12px;
     border-top: 1px solid #EDF1F5
 }
 

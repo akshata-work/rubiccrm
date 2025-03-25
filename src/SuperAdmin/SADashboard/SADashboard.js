@@ -112,7 +112,11 @@ const options = {
   responsive: true,
   plugins: {
       tooltip: {
+        title: {
+          display: false, // Hide title
+        },
         callbacks: {
+          title: () => '', // Return empty string to prevent showing x-axis label
           label: function (tooltipItem) {
             const datasetLabel = tooltipItem.dataset.label; // Year (2024, 2025, etc.)
             const value = tooltipItem.raw.toLocaleString();
@@ -128,6 +132,76 @@ const options = {
           borderColor: '#EEEEEE',     // Border color
           borderWidth: 2,             // Border width
           cornerRadius: 8,           // Rounded corners
+          padding: {
+            top: 8,
+            bottom: 8,
+            left: 20,   // more left/right padding
+            right: 20
+          },
+
+      //width
+      // enabled: true, // Disable default tooltip
+      // external: function(context) {
+      //   console.log('Tooltip function triggered');
+
+      //   let tooltipEl = document.getElementById('chartjs-tooltip');
+
+      //   if (!tooltipEl) {
+      //     tooltipEl = document.createElement('div');
+      //     tooltipEl.id = 'chartjs-tooltip';
+      //     tooltipEl.style.position = 'absolute';
+      //     tooltipEl.style.background = '#ffffff';
+      //     tooltipEl.style.border = '2px solid #EEEEEE';
+      //     tooltipEl.style.borderRadius = '8px';
+      //     tooltipEl.style.padding = '8px 20px';
+      //     tooltipEl.style.boxShadow = '0px 4px 6px rgba(0,0,0,0.1)';
+      //     tooltipEl.style.display = 'none'; // Initially hidden
+      //     tooltipEl.style.pointerEvents = 'none';
+      //     tooltipEl.style.zIndex = '1000'; // Ensure it's above other elements
+      //     document.body.appendChild(tooltipEl);
+      //     //console.log('Tooltip element created');
+      //   }
+
+      //   const tooltip = context.tooltip;
+
+      //   console.log('Tooltip data:', tooltip);
+
+      //   if (!tooltip || tooltip.opacity === 0) {
+      //     //console.log('Tooltip hidden');
+      //     tooltipEl.style.opacity = 0;
+      //     tooltipEl.style.display = 'none';
+      //     return;
+      //   }
+
+      //   // Clear tooltip content
+      //   tooltipEl.innerHTML = '';
+
+      //   tooltip.dataPoints.forEach(dp => {
+      //     const row = document.createElement('div');
+      //     row.style.display = 'flex';
+      //     row.style.justifyContent = 'space-between';
+      //     row.style.width = '150px';
+
+      //     const label = document.createElement('span');
+      //     label.innerText = `${dp.dataset.label}:`;
+
+      //     const value = document.createElement('strong');
+      //     value.innerText = `₹${dp.raw.toLocaleString()}`;
+
+      //     row.appendChild(label);
+      //     row.appendChild(value);
+      //     tooltipEl.appendChild(row);
+      //   });
+
+      //   // Positioning the tooltip
+      //   const position = context.chart.canvas.getBoundingClientRect();
+      //   tooltipEl.style.opacity = 1;
+      //   tooltipEl.style.display = 'block';
+      //   tooltipEl.style.left = `${position.left + window.scrollX + tooltip.caretX + 10}px`;
+      //   tooltipEl.style.top = `${position.top + window.scrollY + tooltip.caretY + 10}px`;
+
+      //   //console.log('Tooltip shown at:', tooltipEl.style.left, tooltipEl.style.top);
+      // }
       },
       legend: {
         display: false, // Hides the legend (removes labels)
@@ -146,7 +220,7 @@ const options = {
         ticks: {
             color: '#131313',  // Custom color for x-axis values
             font: {
-                size: 10,       // Custom font size for x-axis values
+                size: 11,       // Custom font size for x-axis values
             }
         }
     },
@@ -155,9 +229,12 @@ const options = {
             display: true
         },
         ticks: {
+          callback: function (value) {
+            return `${value} L`;
+        },
             color: '#131313',  // Custom color for x-axis values
             font: {
-                size: 10,       // Custom font size for x-axis values
+                size: 11,       // Custom font size for x-axis values
             }
         }
     }
@@ -287,7 +364,7 @@ const bar_options = {
               },
             color: '#131313',  // Custom color for x-axis values
             font: {
-                  size: 10,       // Custom font size for x-axis values
+                  size: 11,       // Custom font size for x-axis values
               }
           },
           grid: {
@@ -302,7 +379,7 @@ const bar_options = {
           ticks: {
           color: '#161A4187',
           font: {
-                size: 10,       // Custom font size for x-axis values
+                size: 11,       // Custom font size for x-axis values
             }
         },
       }
@@ -432,7 +509,7 @@ const dummy_data = [
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
           <div className={styles.dash_date_range_main_div}>
            <Form.Control type="text" className={styles.dash_date} 
-                          value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
+                          value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
                          />
           <FaCalendarAlt className={styles.dash_cal_icon}/>
 
@@ -444,7 +521,7 @@ const dummy_data = [
      
      {/* Line and Pie Graph */}
      <Row className='m-0'>
-      <Col lg={6}>
+      <Col lg={6} className={styles.dash_line_graph_left_col}>
       <div className={styles.dash_line_graph_main_div}>
         <p className={styles.dash_line_title}>
         Year-over-Year Comparison
@@ -560,8 +637,8 @@ const dummy_data = [
 
      {/* Bar Graph */}
      <Row className='m-0'>
-      <Col lg={6}>
-      <div className={`${styles.dash_line_graph_main_div} mt-4 h-auto`}>
+      <Col lg={6} className={styles.dash_line_graph_left_col}>
+      <div className={`${styles.dash_line_graph_main_div} ${styles.dash_bar_graph_main_div}`}>
       <Bar data={bar_data} options={bar_options} />
       <p className={styles.dash_bar_title}>
       Revenue Client Wise
@@ -570,7 +647,7 @@ const dummy_data = [
       </Col>
 
       <Col lg={6}>
-      <div className={`${styles.dash_line_graph_main_div} mt-4 h-auto`}>
+      <div className={`${styles.dash_line_graph_main_div} ${styles.dash_bar_graph_main_div}`}>
       <Bar data={dept_bar_data} options={bar_options} />
       <p className={styles.dash_bar_title}>
       Department Wise
@@ -583,7 +660,7 @@ const dummy_data = [
     {/* Table and Funnel */}
     <div className={styles.tbl_graph_main_div}>
      <Row className='m-0'>
-      <Col lg={8}>
+      <Col lg={7} className={styles.dash_line_graph_left_col}>
       <div className={styles.tbl_graph_div}>
       <Tabs
       defaultActiveKey="new_clients"
@@ -651,7 +728,14 @@ const dummy_data = [
                         {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}  
                         </td>
                         <td>
-                        {val.service !== 'undefined' && val.service !== null ? val.service : ''}
+                          
+                        {val.service !== 'undefined' && val.service !== null ? 
+                        <div className={styles.dash_tbl_service_div}
+                             style={{backgroundColor: '#EDF1F5'}}>
+                        {val.service}
+                        </div>
+                        : ''}
+                        
                         </td>
                         
                         <td>
@@ -689,7 +773,7 @@ const dummy_data = [
       </div>
 
       {/* Bar Graph */}
-      <div className={`${styles.tbl_graph_div} mt-3 p-4`}>
+      <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div} mt-4`}>
       <div className={styles.team_graph_div}>
         <p>
         Team Performance 
@@ -734,9 +818,9 @@ const dummy_data = [
       </div>
       </Col>
 
-      <Col lg={4} className={styles.funnel_col}>
+      <Col lg={5} className={styles.funnel_col}>
       {/* Funnel */}
-      <div className={`${styles.tbl_graph_div} p-3`}>
+      <div className={`${styles.tbl_graph_div} ${styles.funnel_graph_div} p-3`}>
        <p className={styles.tbl_graph_tiltle}>
        Lead Funnel
        </p>
@@ -794,7 +878,7 @@ const dummy_data = [
       </div>
 
       {/* Meetings */}
-      <div className={`${styles.meeting_tab_div} mt-3`}>
+      <div className={`${styles.meeting_tab_div} mt-4`}>
         <div className={styles.meeting_cal_main_div}>
          <button onClick={()=>prevBtn_fun()}>
           <FaAngleLeft/>

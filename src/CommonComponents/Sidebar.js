@@ -12,7 +12,7 @@ import { IoIosSearch } from "react-icons/io";
 
 
 import { NavLink, useNavigate } from 'react-router-dom';
-import { FaAngleDown } from 'react-icons/fa';
+import { FaAngleDown } from 'react-icons/fa6';
 import { GoDotFill } from "react-icons/go";
 
 import { IoSettingsOutline } from "react-icons/io5";
@@ -89,6 +89,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
   return (
     <>
       <div className={styles.sidebar_main_div} ref={sidebar_ref}>
+        <div>
         <div className={styles.sidebar_logo_div}>
            <img src={logo} alt='logo' className={styles.sidebar_logo}/>
 
@@ -139,7 +140,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                             return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` : styles.sidebar_drp_link;
                           }}>
                    <div className={styles.siberbar_drp_link_sub_div}>        
-                  <GoDotFill className={styles.sidebar_icon}/> <span>{sub_val.menu_name}</span>
+                  <GoDotFill className={styles.sidebar_drp_dot_icon}/> <span>{sub_val.menu_name}</span>
                   </div> 
                  </NavLink>
                     </li>
@@ -168,7 +169,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
 
       {/* Setting Menu */}
       <>
-      <p className={styles.sidebar_menu_title}>
+      <p className={`${styles.sidebar_menu_title} mt-4 mb-2`}>
       Setting
       </p>
 
@@ -222,6 +223,7 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
       </>
       </div>
 
+        </div>
         </div>
 
 

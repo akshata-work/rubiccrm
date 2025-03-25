@@ -4,13 +4,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 20px 30px 20px;
+    /* padding: 20px 20px 30px 20px; */
+    padding: 20px 10px 30px 10px;
 }
 
 .dash_top_bar_main_div p
 {
     font-weight: 600;
-    font-size: 18px;
+    /* font-size: 18px; */
+    font-size: 15px;
     line-height: 26px;
     letter-spacing: 0%;
     margin-bottom: 0px;
@@ -29,12 +31,17 @@
     padding-left: 16px!important;
     border-radius: 999px!important;
     border-width: 1px!important; 
+    font-weight: 600!important;
+    font-size: 11px!important;
+    line-height: 18px!important;
+    letter-spacing: 0%!important;
+    color: #898989!important;
 }
 
 .dash_cal_icon
 {
-    font-size: 10px;
-    color: #131313;
+    font-size: 12px;
+    color: #898989;
     position: absolute;
     right: 17px;
     top: 14px;
@@ -61,6 +68,7 @@
     line-height: 26px;
     letter-spacing: 0px;
     color: #898989;
+    margin-bottom: 35px;
 }
 
 /* End of Line Graph */
@@ -96,7 +104,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    /* margin-bottom: 30px; */
+    margin-bottom: 5px;
 }
 
 .dash_revenue_main_div:last-child
@@ -111,7 +120,8 @@
     line-height: 18px;
     letter-spacing: 0px;
     color: #131313;
-    margin-bottom: 3px;
+    /* margin-bottom: 3px; */
+    margin-bottom: 8px;
 }
 
 .dash_revenue_amt
@@ -126,6 +136,7 @@
 
 .dash_revenue_percen_div
 {
+    /* width: 69px; */
     height: 50px;
     border-radius: 80px;
     padding-right: 10px;
@@ -133,6 +144,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    font-size: 11px;
 }
  
 .dash_revenue_growth_img
@@ -141,19 +153,36 @@
     height: 10px;
     margin-right: 10px;
 }
+
+.dash_line_graph_left_col
+{
+    padding-right: 0px!important;
+}
+
+.dougnut_col
+{
+    padding-right: 0px!important;
+}
 /* End of Revenue Main Div */
 
 /* Bar Graph */
 .dash_bar_title
 {
     font-weight: 400;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 100%;
-    letter-spacing: 0%;
+    letter-spacing: 0.5px;
     text-align: center;
     margin-top: 20px;
     color: #898989;
     margin-bottom: 0px;
+}
+
+.dash_bar_graph_main_div
+{
+    padding: 45px 35px 30px 35px;
+    margin-top: 12px;
+    height: auto
 }
 /* End of Bar Graph */
 
@@ -167,7 +196,7 @@
 {
     background-color: #FFFFFF;
     border-radius: 10px;
-    border: 1px solid #EFF3F5;
+    /* border: 1px solid #EFF3F5; */
 }
 
 /* Tab */
@@ -252,11 +281,11 @@
 .list_main_table tr th
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C99;
-    padding: 20px;
+    padding: 10px;
 }
 
 .list_main_table tbody tr:last-child
@@ -282,38 +311,23 @@
 .list_info_img_div p
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C;
     margin-bottom: 0px;
 }
 
-.list_status_div
-{
-    width: fit-content;
-    height: 28px;
-    padding-top: 6px;
-    padding-right: 12px;
-    padding-bottom: 6px;
-    padding-left: 12px;
-    border-radius: 4px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 112.00000000000001%;
-    letter-spacing: 0px;
-    color: #2A2A3C;
-}
 
 .list_main_table td
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C!important; 
     vertical-align: middle;
-    padding: 20px!important;
+    padding: 10px!important;
 }
 
 .list_drp
@@ -323,7 +337,7 @@
     border-radius: 6px;
     background-color: #E9ECEF;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 11px;
     line-height: 20px;
     letter-spacing: 0.42px;
     color: #6C757D;
@@ -335,7 +349,27 @@
     cursor: pointer;
 }
 
+.dash_tbl_service_div
+{
+    width: fit-content;
+    /* height: 25px; */
+    padding-top: 6px;
+    padding-right: 12px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+    border-radius: 4px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C;
+}
 /* Funnel Graph */
+.funnel_graph_div
+{
+    border: 1px solid #EFF3F5;
+}
+
 .tbl_graph_tiltle
 {
     font-weight: 600;
@@ -396,6 +430,10 @@
     border-radius: 6px;
 }
 
+.tbl_hori_bar_graph_div
+{
+    padding: 35px 30px;
+}
 /* Meetings */
 .meeting_cal_main_div
 {
@@ -454,7 +492,14 @@
 .meeting_tab :global(.nav-link) 
 {
     padding-bottom: 20px!important;
+    width: 100%!important;
 }
+
+.meeting_tab :global(.nav-item) 
+{
+    width: 50%!important;
+}
+
 .meeting_tab_div :global(.tab-content)
 {
     height: 100%;
@@ -465,7 +510,7 @@
 .dash_meet_main_div
 {
     border-radius: 24px;
-    padding: 16px;
+    padding: 16px 20px;
     background-color: #A2A2A20D;
     margin-bottom: 20px;
 }
@@ -506,12 +551,12 @@
 
 .dash_meet_title
 {
-    font-weight: 600;
+    /* font-weight: 600; */
     font-size: 14px;
     line-height: 22px;
     letter-spacing: 0px;
     color: #131313;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .dash_meet_time
@@ -585,17 +630,22 @@
     }
     /* End of Top Bar */
    
-    /* Doughnut Graph */
+    /* Doughnut Graph and line graph */
+    .dash_line_graph_left_col
+    {
+        padding-right: 12px!important;
+    }
+    
     .dougnut_col
     {
+        padding-right: 12px!important;
         margin-bottom: 20px;
     }
-
     .dash_top_doughnut_revenu_col
     {
         margin-top: 20px!important;
     }
-    /* End of Doughnut Graph */
+    /* End of Doughnut Graph and line graph */
 
     /* Tab */
     .dash_tab
@@ -639,6 +689,13 @@
         width: 100%!important;
     }
     /* End of Top Bar */
+   
+    /* Line graph */
+    .dash_line_graph_left_col
+    {
+        padding-right: 12px!important;
+    }
+    /* End of Line Graph */
 
     /* Doughnut */
     .dash_top_doughnut_revenu_col
