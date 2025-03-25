@@ -16,7 +16,8 @@
     line-height: 26px;
     letter-spacing: 0%;
     margin-bottom: 0px;
-    color: #898989;
+    /* color: #898989; */
+    color: #000000;
 }
 
 .dash_date_range_main_div
@@ -35,13 +36,15 @@
     font-size: 11px!important;
     line-height: 18px!important;
     letter-spacing: 0%!important;
-    color: #898989!important;
+    /* color: #898989!important; */
+    color: #000000!important;
 }
 
 .dash_cal_icon
 {
     font-size: 12px;
-    color: #898989;
+    /* color: #898989; */
+    color: #000000;
     position: absolute;
     right: 17px;
     top: 14px;
@@ -67,7 +70,8 @@
     font-size: 14px;
     line-height: 26px;
     letter-spacing: 0px;
-    color: #898989;
+    /* color: #898989; */
+    color: #000000;
     margin-bottom: 35px;
 }
 
@@ -119,7 +123,8 @@
     font-size: 10px;
     line-height: 18px;
     letter-spacing: 0px;
-    color: #131313;
+    /* color: #131313; */
+    color: #000000;
     /* margin-bottom: 3px; */
     margin-bottom: 8px;
 }
@@ -137,7 +142,7 @@
 .dash_revenue_percen_div
 {
     /* width: 69px; */
-    height: 50px;
+    height: 34px;
     border-radius: 80px;
     padding-right: 10px;
     padding-left: 10px;
@@ -174,7 +179,8 @@
     letter-spacing: 0.5px;
     text-align: center;
     margin-top: 20px;
-    color: #898989;
+    /* color: #898989; */
+    color: #000000;
     margin-bottom: 0px;
 }
 
@@ -376,7 +382,8 @@
     font-size: 14px;
     line-height: 26px;
     letter-spacing: 0px;
-    color: #898989;
+    /* color: #898989; */
+    color: #000000;
 }
 
 /* Team */
@@ -393,7 +400,8 @@
     font-size: 18px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
+    /* color: #808080; */
+    color: #000000;
     margin-bottom: 0px;
 }
 
@@ -418,7 +426,8 @@
     line-height: 100%;
     letter-spacing: 0px;
     text-align: center;
-    color: #64626C;    
+    /* color: #64626C;     */
+    color: #000000;
     transition: 1s;
 }
 
@@ -586,7 +595,7 @@
 .funnel_progress_bar_main_div
 {
     display: flex;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     gap: 20px;
     margin-top: 20px;
 }

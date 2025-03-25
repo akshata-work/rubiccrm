@@ -281,7 +281,7 @@ const doughnutLabel = {
      //Text
      ctx.save();
      ctx.font = '600 15px "Work Sans", sans-serif';
-     ctx.fillStyle = '#898989';
+     ctx.fillStyle = '#000000';
      ctx.textAlign = 'center';
      ctx.textBaseAlign = 'middle'
      ctx.fillText('₹4,09,911',centerX,centerY)
@@ -362,7 +362,7 @@ const bar_options = {
               callback: function (value) {
                   return `${value} L`;
               },
-            color: '#131313',  // Custom color for x-axis values
+            color: '#000000',  // Custom color for x-axis values
             font: {
                   size: 11,       // Custom font size for x-axis values
               }
@@ -377,7 +377,7 @@ const bar_options = {
               display: false,
           },
           ticks: {
-          color: '#161A4187',
+          color: '#000000',
           font: {
                 size: 11,       // Custom font size for x-axis values
             }

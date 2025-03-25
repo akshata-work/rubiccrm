@@ -118,7 +118,7 @@ const team_options = {
                 display: false
             },
             ticks: {
-                color: '#808080B0',  // Custom color for x-axis values
+                color: '#000000',  // Custom color for x-axis values
                 font: {
                     size: 12,       // Custom font size for x-axis values
                 }
@@ -129,7 +129,7 @@ const team_options = {
                 display: false
             },
             ticks: {
-                color: '#808080B0',  // Custom color for x-axis values
+                color: '#000000',  // Custom color for x-axis values
                 font: {
                     size: 12,       // Custom font size for x-axis values
                 }
