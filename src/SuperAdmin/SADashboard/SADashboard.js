@@ -521,7 +521,7 @@ const dummy_data = [
      
      {/* Line and Pie Graph */}
      <Row className='m-0'>
-      <Col lg={6} className={styles.dash_line_graph_left_col}>
+      <Col lg={5} className={styles.dash_line_graph_left_col}>
       <div className={styles.dash_line_graph_main_div}>
         <p className={styles.dash_line_title}>
         Year-over-Year Comparison
@@ -531,7 +531,7 @@ const dummy_data = [
       </div>
       </Col>
 
-      <Col lg={6} className={styles.dash_top_doughnut_revenu_col}>
+      <Col lg={7} className={styles.dash_top_doughnut_revenu_col}>
       <Row className='h-100'>
         <Col md={6} className={styles.dougnut_col}>
         <div className={styles.doughnut_main_div}>
@@ -543,7 +543,7 @@ const dummy_data = [
         </Col>
 
         <Col md={6}>
-        <div className={styles.dash_revenue_mian_div}>
+        <div className={styles.dash_revenue_content_mian_div}>
           {/* Div 1 */}
         <div className={styles.dash_revenue_main_div}>
            <div>
@@ -820,56 +820,59 @@ const dummy_data = [
 
       <Col lg={5} className={styles.funnel_col}>
       {/* Funnel */}
-      <div className={`${styles.tbl_graph_div} ${styles.funnel_graph_div} p-3`}>
+      <div className={`${styles.tbl_graph_div} ${styles.funnel_graph_div}`}>
        <p className={styles.tbl_graph_tiltle}>
        Lead Funnel
        </p>
       
-        <div id="funnel" className='d-flex justify-content-center'/>
+        <div id="funnel"/>
 
         <div className={styles.funnel_progress_bar_main_div}>
         {/* Total Lead */}
         <div className={styles.funnel_val_div}>
+        <div className='d-flex align-items-center gap-2'>
           <div className={styles.funnel_color_div} 
                style={{backgroundColor: "#2DCFF5"}}></div>
-          <div>
           <p>
-          Total Lead
-          </p>
-          <p>
-          84%
+          Lead
           </p>
           </div>
+          <p>
+          :84%
+          </p>
 
         </div>
 
          {/* Total Pitched */}
          <div className={styles.funnel_val_div}>
+          <div className='d-flex align-items-center gap-2'>
           <div className={styles.funnel_color_div} 
                style={{backgroundColor: "#1888AF"}}></div>
-          <div>
+          
           <p>
-          Total Pitched
-          </p>
-          <p>
-          20%
+          Pitched
           </p>
           </div>
+          <p>
+          :20%
+          </p>
+          
 
         </div>
 
          {/* Converted */}
          <div className={styles.funnel_val_div}>
+         <div className='d-flex align-items-center gap-2'>
           <div className={styles.funnel_color_div} 
                style={{backgroundColor: "#135E78"}}></div>
-          <div>
+         
           <p>
           Converted
           </p>
-          <p>
-          10%
-          </p>
           </div>
+          <p>
+          :10%
+          </p>
 
         </div>
 

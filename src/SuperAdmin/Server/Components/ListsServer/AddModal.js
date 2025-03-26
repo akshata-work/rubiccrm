@@ -188,6 +188,7 @@ function AddModal(props) {
             <Form.Select name='server_type'
                          className={styles.add_form_input}
                          value={formData.server_type}
+                         style={{ color: formData.server_type === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.server_type}>
                         <option value='' disabled>Select</option>
@@ -205,6 +206,7 @@ function AddModal(props) {
             <Form.Select name='capacity'
                          className={styles.add_form_input}
                          value={formData.capacity}
+                         style={{ color: formData.capacity === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.capacity}>
                         <option value='' disabled>Select</option>
@@ -222,6 +224,7 @@ function AddModal(props) {
             <Form.Select name='type'
                          className={styles.add_form_input}
                          value={formData.type}
+                         style={{ color: formData.type === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.type}>
                         <option value='' disabled>Select</option>
@@ -265,13 +268,13 @@ function AddModal(props) {
                 {errors.note}
             </Form.Control.Feedback>
           </Form.Group>
-        <div className='d-flex justify-content-center gap-3'>
+        <div className='d-flex justify-content-start gap-3'>
         <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
            Save
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}>
-           Close
+           Cancel
         </button>
         </div>
       </Modal.Body>

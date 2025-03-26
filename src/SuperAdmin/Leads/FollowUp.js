@@ -81,7 +81,7 @@ function FollowUp() {
        </div>
 
        {/* Filter,Add,Action */}
-       <div className='d-flex gap-3'>
+       <div className='d-flex gap-2'>
           {/* Filter */}
           <div>
               <button className='tbl_filter_btn'>
@@ -207,7 +207,7 @@ function FollowUp() {
                       {lead.remark !== 'undefined' && lead.remark !== null ? lead.remark : ''}
                       </td>
                       <td>
-                      <Dropdown>
+                      <Dropdown align="end">
       <Dropdown.Toggle className={styles.list_drp}>
       Status
       </Dropdown.Toggle>

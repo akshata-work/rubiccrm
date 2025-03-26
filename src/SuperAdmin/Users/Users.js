@@ -60,7 +60,7 @@ function Users() {
        <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
          <div className={styles.topbar_search_list}>
-         <InputGroup className={styles.top_search_bar}>
+         <InputGroup className={`${styles.top_search_bar} ${styles.user_top_search_bar}`}>
         <InputGroup.Text>
         <IoSearch/>
         </InputGroup.Text>
@@ -77,14 +77,14 @@ function Users() {
             <div className={styles.topbar_filt_add_div}>
             {/* Filter */}
             <div>
-                <button className='tbl_filter_btn'>
+                <button className={`${styles.crm_export_btn} tbl_filter_btn`}>
                   Export
                 </button>
             </div>
 
             {/* Add New Lead */}
             <div>
-                <button className='tbl_add_btn' onClick={()=>setAdd_modal(true)}>
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
                 Add New
                 </button>
             </div>

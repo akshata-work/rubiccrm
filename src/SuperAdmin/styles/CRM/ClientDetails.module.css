@@ -28,7 +28,7 @@
 .top_bar_lead_name
 {
     font-weight: 400;
-    font-size: 18px;
+    font-size: 15px;
     line-height: 100%;
     /* letter-spacing: -2.5px; */
     color: #A5A5A5;
@@ -46,7 +46,7 @@
 .top_bar_lead_date
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 100%;
     /* letter-spacing: -2.5px; */
     color: #A2A2A2;
@@ -92,7 +92,7 @@
 {
     border-radius: 8px;
     background-color: #FFFFFF;
-    padding: 20px;
+    padding: 30px 20px;
     margin-top: 15px;
 }
 
@@ -182,7 +182,7 @@
 {
     border-radius: 8px;
     background-color: #FFFFFF;
-    padding: 20px;
+    padding: 30px 20px;
     margin-top: 15px;
 }
 
@@ -460,10 +460,10 @@
     /* End of Top Bar */
 
     /* Content */
-    .content_info_col
+    /* .content_info_col
     {
         padding-right: 0px;
-    }
+    } */
 }
 /* End of Mobile Screen */
 
@@ -471,8 +471,8 @@
 @media only screen and (min-width: 740px) and (max-width: 990px)
 {
     /* Content */
-    .content_info_col
+    /* .content_info_col
     {
         padding-right: 0px;
-    }
+    } */
 }

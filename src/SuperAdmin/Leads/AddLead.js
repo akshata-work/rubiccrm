@@ -211,7 +211,7 @@ function AddLead() {
         <p className={styles.add_form_subtitle}>
         Lead Information
         </p>
-        <Row className='mb-3'>
+        <Row className='mb-5'>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -311,6 +311,7 @@ function AddLead() {
             <Form.Select name='industry'
                          className={styles.add_form_input}
                          value={formData.industry}
+                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry}>
                         <option value='' disabled>Select</option>
@@ -352,6 +353,7 @@ function AddLead() {
             <Form.Select name='source'
                          className={styles.add_form_input}
                          value={formData.source}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
@@ -393,7 +395,7 @@ function AddLead() {
 
           </Row>
           
-          <Row className='mb-3'>
+          <Row className='mb-4'>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -402,6 +404,7 @@ function AddLead() {
             <Form.Select name='city'
                          className={styles.add_form_input}
                          value={formData.city}
+                         style={{ color: formData.city === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.city}>
                         <option value='' disabled>Select</option>
@@ -421,6 +424,7 @@ function AddLead() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
@@ -461,7 +465,7 @@ function AddLead() {
         <p className={styles.add_form_subtitle}>
         Lead Status
         </p>
-          <Row className='mb-3'>
+          <Row className='mb-4'>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -494,6 +498,7 @@ function AddLead() {
             <Form.Select name='lead_status'
                          className={styles.add_form_input}
                          value={formData.lead_status}
+                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.lead_status}>
                         <option value='' disabled>Select</option>
@@ -518,6 +523,7 @@ function AddLead() {
             <Form.Select name='lead_tag'
                          className={styles.add_form_input}
                          value={formData.lead_tag}
+                         style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#1992BC" }}
                          onChange={(e)=> handleChange(e)}
                          isInvalid={!!errors.lead_tag}>
                         <option value='' disabled>Select</option>

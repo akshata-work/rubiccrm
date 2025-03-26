@@ -70,8 +70,8 @@ function Section1() {
                 borderWidth: 2,             // Border width
                 cornerRadius: 8,            // Rounded corners
                 displayColors: true,          // Enables color boxes in tooltip
-                titleFont: { weight: '600', size: 10 },
-                bodyFont: { weight: '700', size: 12 }, 
+                titleFont: { weight: '600', size: 12 },
+                bodyFont: { weight: '700', size: 14 }, 
                 padding: 10,                // Padding for better spacing
             }
         },

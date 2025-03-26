@@ -250,6 +250,7 @@ function EditModal(props) {
             <Form.Select name='role'
                          className={styles.add_form_input}
                          value={formData.role}
+                         style={{ color: formData.role === "" ? "#CBCBCB" : "#000000" }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.role}>
                         <option value='' disabled>Select</option>
@@ -268,6 +269,7 @@ function EditModal(props) {
             <Form.Select name='dept'
                          className={styles.add_form_input}
                          value={formData.dept}
+                         style={{ color: formData.dept === "" ? "#CBCBCB" : "#000000" }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.dept}>
                         <option value='' disabled>Select</option>
@@ -287,6 +289,7 @@ function EditModal(props) {
                           name='dob'
                           className={styles.add_form_input}
                           value={formData.dob}
+                          style={{ color: formData.dob === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.dob}/>
             <Form.Control.Feedback type='invalid'>
@@ -303,6 +306,7 @@ function EditModal(props) {
                           name='joining_date'
                           className={styles.add_form_input}
                           value={formData.joining_date}
+                          style={{ color: formData.joining_date === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.joining_date}/>
             <Form.Control.Feedback type='invalid'>
@@ -315,10 +319,11 @@ function EditModal(props) {
             <Form.Label className={styles.add_form_label}>
             Address <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
+            <Form.Control as='textarea'
+                          rows={3}
                           name='addr'
                           placeholder='Enter address'
-                          className={styles.add_form_input}
+                          className={`${styles.add_form_input} h-auto`}
                           value={formData.addr}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.addr}/>
@@ -332,7 +337,7 @@ function EditModal(props) {
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}>
-           Close
+           Cancel
         </button>
         </div>
       </Modal.Body>

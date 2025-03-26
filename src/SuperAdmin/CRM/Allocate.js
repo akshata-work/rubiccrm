@@ -138,7 +138,7 @@ function Allocate(props) {
    size="lg"
    aria-labelledby="contained-modal-title-vcenter"
    centered
-   className={styles.timeline_modal}>
+   className={`${styles.timeline_modal} ${styles.crm_allocat_modal}`}>
    <Modal.Header className='d-flex justify-content-between align-items-center'>
     <p className={styles.timeline_modal_title}>
          Allocate Project
@@ -150,7 +150,7 @@ function Allocate(props) {
    <Modal.Body>
     {/* Client Name  */}
     <Row>
-        <Col md={6}>
+        <Col lg={6}>
         <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Client Name  <span>*</span>
@@ -170,8 +170,8 @@ function Allocate(props) {
 
     </Row>
     
-    <Row>
-        <Col lg={2} md={6}>
+    <div className={styles.crm_allocate_form_main_div}>
+        <div>
         {/* Service */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -180,7 +180,7 @@ function Allocate(props) {
          <Form.Control type='text'
                        name='service'
                        placeholder='Enter service'
-                       className={styles.add_form_input}
+                       className={`${styles.add_form_input} ${styles.crm_add_form_input}`}
                        value={formData.service}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.service}/>
@@ -188,9 +188,9 @@ function Allocate(props) {
              {errors.service}
          </Form.Control.Feedback>
        </Form.Group>
-        </Col> 
+        </div> 
 
-        <Col lg={2} md={6}>
+        <div>
      {/* Starting Date */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -198,17 +198,18 @@ function Allocate(props) {
          </Form.Label>
          <Form.Control type='date'
                        name='starting_date'
-                       className={styles.add_form_input}
+                       className={`${styles.add_form_input} ${styles.crm_add_form_input}`}
                        value={formData.starting_date}
+                       style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000" }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.starting_date}/>
          <Form.Control.Feedback type='invalid'>
              {errors.starting_date}
          </Form.Control.Feedback>
        </Form.Group>
-        </Col>
+        </div>
 
-        <Col lg={2} md={6}>
+        <div>
      {/* Starting Date */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -217,7 +218,7 @@ function Allocate(props) {
          <Form.Control type='text'
                        name='timelines'
                        placeholder='Enter the timelines'
-                       className={styles.add_form_input}
+                       className={`${styles.add_form_input} ${styles.crm_add_form_input}`}
                        value={formData.timelines}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.timelines}/>
@@ -225,9 +226,9 @@ function Allocate(props) {
              {errors.timelines}
          </Form.Control.Feedback>
        </Form.Group>
-        </Col>
+        </div>
 
-        <Col lg={6} md={6}>
+        <div>
       {/* Assigned To */}
       <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -239,7 +240,7 @@ function Allocate(props) {
                 value={selectedOptions}
                 onChange={setSelectedOptions}
                 placeholder="Select options..."
-                className={styles.add_form_multiselect}/>
+                className={`${styles.add_form_multiselect} ${styles.crm_add_form_multiselect}`}/>
 
           {
             errors.assigned_to !== '' && selectedOptions.length === 0 &&
@@ -248,8 +249,8 @@ function Allocate(props) {
             </p>
           }
        </Form.Group>
-        </Col>
-    </Row>
+        </div>
+    </div>
      
 
 
@@ -259,7 +260,7 @@ function Allocate(props) {
      </button>
 
      <button className={styles.close_btn} onClick={()=>close_fun()}>
-        Close
+        Cancel
      </button>
      </div>
    </Modal.Body>

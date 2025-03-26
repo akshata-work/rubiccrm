@@ -90,7 +90,7 @@
 {
     border-radius: 8px;
     background-color: #FFFFFF;
-    padding: 10px;
+    padding: 20px;
     margin-top: 15px;
 }
 
@@ -138,7 +138,7 @@
 {
     border-radius: 8px;
     background-color: #FFFFFF;
-    padding: 20px;
+    padding: 30px 20px;
     margin-top: 15px;
 }
 
@@ -184,6 +184,7 @@
 {
     font-weight: 400;
     color: #848484;
+    margin-left: 10px;
 }
 
 .timeline_by

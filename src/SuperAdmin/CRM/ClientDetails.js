@@ -208,7 +208,7 @@ function ClientDetails() {
 
     {/* Content */}
     <Row className='m-0'>
-      <Col lg={8} className={`${styles.content_info_col} ps-0`}>
+      <Col lg={8} className={`${styles.content_info_col} ps-0 pe-0`}>
         {/* Contact Details */}
        <div className={styles.detail_content_main_div}>
           <Row>
@@ -852,6 +852,7 @@ function ClientDetails() {
         add_member &&
         <Form.Group className={styles.add_form_grp}>
             <Form.Select name='add_member'
+                        //  style={{ color: val.designation === "" ? "#CBCBCB" : "#1992BC" }}
                          className={styles.add_form_input}>
                         <option value='' disabled>Select</option>
                        <option value='Vikash'>Vikash</option>
@@ -871,7 +872,7 @@ function ClientDetails() {
             {
                 remark_data.length === 0 ?
                 <div className={styles.no_data_found_main_div}>
-                  No emark Found
+                  No remark Found
                 </div>
                 : ''
             }

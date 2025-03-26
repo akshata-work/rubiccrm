@@ -357,7 +357,7 @@
 .active_sidebar_main_div .sidebar_drp_main_div
 {
     justify-content: center;
-    padding-right: 0px;
+    /* padding-right: 0px; */
 }
 
 .active_sidebar_main_div .sidebar_marketing_main_div

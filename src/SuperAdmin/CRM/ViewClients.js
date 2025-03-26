@@ -19,8 +19,8 @@ import Allocate from './Allocate';
 
 function ViewClients() {
     const dummy_clients = [
-          { id: 1, name: 'Neeraj Shah', status: 'Social Media', industry: 'Hotel', owner: 'Sachin Patil', remark: 'Sachin Patil' },
-          { id: 2, name: 'John Doe', status: 'Hosting', industry: 'IT', owner: 'Jane Smith', remark: 'Jane Smith' },
+          { id: 1, name: 'Neeraj Shah',industry: 'Hotel', status: 'Social Media',  mobile_no: '94829 29389', reffered_by: 'Sachin Patil' },
+          { id: 2, name: 'John Doe',industry: 'IT', status: 'Hosting', mobile_no: '94829 29389', reffered_by: 'Jane Smith' },
       ];
   
       const [clients,setClients] = useState([])
@@ -83,17 +83,17 @@ function ViewClients() {
 
          {/* Filter,Add,Action */}
          <div className={styles.topbar_filt_add_action_div}>
-            <div className={styles.topbar_filt_add_div}>
+            <div className={`${styles.topbar_filt_add_div} ${styles.crm_topbar_filt_add_div}`}>
             {/* Export */}
             <div>
-                <button className='tbl_filter_btn'>
+                <button className={`${styles.crm_export_btn} tbl_filter_btn`}>
                         Export
                 </button>
             </div>
 
             {/* Add New Lead */}
             <div>
-                <button className='tbl_add_btn w-auto' onClick={() => navigate('/add-client')}>
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={() => navigate('/add-client')}>
                  Add New
                 </button>
             </div>
@@ -128,14 +128,6 @@ function ViewClients() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Service <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
                             Industry <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
@@ -144,17 +136,25 @@ function ViewClients() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Lead Owner <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                    Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Remark <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('remark')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('remark')}/>
+                            Mobile No. <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile_no')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile_no')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Referred By <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reffered_by')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reffered_by')}/>
                                 </div>
                         </div>
                     </th>
@@ -180,6 +180,11 @@ function ViewClients() {
                             </div>
                             
                         </td>
+                        
+                        <td>
+                        {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}
+                        </td>
+
                         <td>
                         {
                         val.status !== 'undefined' && val.status !== null ? 
@@ -192,24 +197,22 @@ function ViewClients() {
                     : ''}
                             
                         </td>
-                        <td>
-                        {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}
-                        </td>
+                       
 
                         <td>
-                            <div className={styles.list_info_img_div}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
-                                {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
-                            </p>
-                            </div>
+                        {val.mobile_no !== 'undefined' && val.mobile_no !== null ? val.mobile_no : ''}
                             
                         </td>
                         <td>
-                        {val.remark !== 'undefined' && val.remark !== null ? val.remark : ''}
+                        <div className={styles.list_info_img_div}>
+                                <div className={styles.list_img_div}></div>
+                                <p>
+                                {val.reffered_by !== 'undefined' && val.reffered_by !== null ? val.reffered_by : ''}
+                            </p>
+                            </div>
                         </td>
                         <td>
-                             <Dropdown>
+                             <Dropdown align="end">
       <Dropdown.Toggle className={styles.list_drp}>
       Status
       </Dropdown.Toggle>

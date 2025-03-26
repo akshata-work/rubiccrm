@@ -129,7 +129,7 @@
 }
 
 /* Progress Bar */
-.server_progress_main_div
+/* .server_progress_main_div
 {
     margin-bottom: 10px;
 }
@@ -137,7 +137,7 @@
 .server_progress_main_div:last-child
 {
     margin-bottom: 0px;
-}
+} */
 
 /* End of Progress Bar */
 

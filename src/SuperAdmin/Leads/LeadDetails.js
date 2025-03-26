@@ -189,7 +189,7 @@ function LeadDetails() {
         </div>
 
         {/* Lead Information */}
-        <div className={styles.detail_content_main_div}>
+        <div className={`${styles.detail_content_main_div} pt-4`}>
             <p className={styles.detail_content_main_title}>
             Lead Information
             </p>
@@ -421,7 +421,7 @@ function LeadDetails() {
         </div>
 
         {/* Address Information*/}
-        <div className={styles.detail_content_main_div}>
+        <div className={`${styles.detail_content_main_div} pt-4`}>
         <p className={styles.detail_content_main_title}>
         Address Information
             </p>
@@ -487,7 +487,7 @@ function LeadDetails() {
         </div>
 
          {/* Description Information*/}
-         <div className={styles.detail_content_main_div}>
+         <div className={`${styles.detail_content_main_div} pt-4`}>
         <p className={styles.detail_content_main_title}>
         Description Information
             </p>
@@ -614,7 +614,7 @@ function LeadDetails() {
                       {
                         val.info.length !== 0 &&
                         val.info.map((info_val,info_index) => {
-                            return <div className='d-flex gap-3 align-items-center mb-2' key={info_index}>
+                            return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
                               <div className={styles.timeline_info_img_div}></div>
             
                               <div>

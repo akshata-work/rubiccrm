@@ -6,6 +6,7 @@ import { Col, Form, Row } from 'react-bootstrap'
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
 import { useNavigate } from 'react-router-dom'
 import CloseModal from '../../CommonModal/CloseModal'
+import Select from 'react-select';
 
 function AddClient() {
 
@@ -46,12 +47,18 @@ function AddClient() {
         zip: '',
         city: '',
         state: '',
-        assigned_to: '',
         status: '',
         meeting_of_minutes: '',
         remarks: '',
             
         })
+
+        const [selectedOptions, setSelectedOptions] = useState([]);
+                const service_data = [
+                    { value: 'vikash kumar', label: 'Vikash Kumar' },
+                    { value: 'preeti savant', label: 'Preeti savant' },
+                    { value: 'amit', label: 'Amit' },
+                ];
 
     const [errors,setErrors] = useState({
         company_name: '',
@@ -386,7 +393,7 @@ function AddClient() {
                  formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
             city: formData.city ? '' : 'City is required',
             state: formData.state ? '' : 'State is required',
-            assigned_to: formData.assigned_to ? '' : 'Assigned to is required',
+            assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
             status: formData.status ? '' : 'Status is required',
             meeting_of_minutes: formData.meeting_of_minutes ? '' : 'Meeting of Minutes is required',
             remarks: formData.remarks ? '' : 'Remarks are required',
@@ -439,18 +446,20 @@ function AddClient() {
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
         <p>
-        Add Client
+        Add New Client
         </p>
 
         <div className='d-flex gap-2'>
             {/* Cancel */}
-            <button className={styles.add_cancel_save_new_btn}
+            <button className={`${styles.crm_export_btn} tbl_filter_btn`}
+                    //className={styles.add_cancel_save_new_btn}
                     onClick={()=>close_fun()}>
                 Cancel
             </button>
 
             {/* Save */}
-            <button className={styles.add_save_btn} 
+            <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
+                    //className={styles.add_save_btn} 
                     onClick={()=>save_fun()}>
                 Save
             </button>
@@ -458,8 +467,6 @@ function AddClient() {
         </div>
         {/* End of Top Bar */}
 
-        {/* Divider */}
-        <div className={styles.add_divider}></div>
 
          {/* Form */}
          <div className={styles.add_form_main_div}>
@@ -495,6 +502,7 @@ function AddClient() {
             <Form.Select name='industry_type'
                          className={styles.add_form_input}
                          value={formData.industry_type}
+                         style={{ color: formData.industry_type === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry_type}>
                         <option value='' disabled>Select</option>
@@ -646,6 +654,7 @@ function AddClient() {
             <Form.Select name='source'
                          className={styles.add_form_input}
                          value={formData.source}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
@@ -680,7 +689,7 @@ function AddClient() {
         {/* End Client info */}
 
          {/* Divider */}
-         <div className={`${styles.add_divider} mb-4`}></div>
+         <div className={styles.add_divider}></div>
 
          {/* Coordination Point */}
          <>
@@ -692,7 +701,7 @@ function AddClient() {
                 return <Row key={index}>
                     <Col md={11}>
                 <Row className='mb-3'>
-                  <Col lg={2} md={6}>
+                  <Col lg={2} md={6} className={styles.coordinate_service_col}>
                   <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
                     Full Name <span>*</span>
@@ -710,7 +719,7 @@ function AddClient() {
                   </Form.Group>
                   </Col>
         
-                  <Col lg={2} md={6}>
+                  <Col lg={2} md={6} className={styles.coordinate_service_col}>
                   <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
                     Email <span>*</span>
@@ -728,7 +737,7 @@ function AddClient() {
                   </Form.Group>
                   </Col>
         
-                  <Col lg={2} md={6}>
+                  <Col lg={2} md={6} className={styles.coordinate_service_col}>
                   <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
                     Phone <span>*</span>
@@ -747,7 +756,7 @@ function AddClient() {
                   </Form.Group>
                   </Col>
         
-                  <Col lg={2} md={6}>
+                  <Col lg={2} md={6} className={styles.coordinate_service_col}>
                   <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
                     DOB <span>*</span>
@@ -756,6 +765,7 @@ function AddClient() {
                                   name='dob'
                                   className={styles.add_form_input}
                                   value={val.dob}
+                                  style={{ color: val.dob === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].dob}/>
                     <Form.Control.Feedback type='invalid'>
@@ -764,7 +774,7 @@ function AddClient() {
                   </Form.Group>
                   </Col>
         
-                  <Col lg={4} md={6}>
+                  <Col lg={4} md={6} className={styles.coordinate_service_col}>
                   <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
                    Designation <span>*</span>
@@ -772,6 +782,7 @@ function AddClient() {
                     <Form.Select name='designation'
                                  className={styles.add_form_input}
                                  value={val.designation}
+                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#1992BC" }} // Apply red color if placeholder is selected
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].designation}>
                                 <option value='' disabled>Select</option>
@@ -808,7 +819,7 @@ function AddClient() {
         {/* End Coordination Point */}
 
         {/* Divider */}
-        <div className={`${styles.add_divider} mb-4`}></div>
+        <div className={styles.add_divider}></div>
 
          {/* Service Information */}
          <>
@@ -820,7 +831,7 @@ function AddClient() {
                 return <Row key={ser_index}>
                 <Col md={11}>
             <Row className='mb-3'>
-              <Col lg={2} md={6}>
+              <Col lg={2} md={6} className={styles.coordinate_service_col}>
               <Form.Group className={styles.add_form_grp}>
                 <Form.Label className={styles.add_form_label}>
                 Service <span>*</span>
@@ -838,7 +849,7 @@ function AddClient() {
               </Form.Group>
               </Col>
     
-              <Col lg={2} md={6}>
+              <Col lg={2} md={6} className={styles.coordinate_service_col}>
               <Form.Group className={styles.add_form_grp}>
                 <Form.Label className={styles.add_form_label}>
                 Pay Cycle <span>*</span>
@@ -846,6 +857,7 @@ function AddClient() {
                 <Form.Select name='pay_cycle'
                              className={styles.add_form_input}
                              value={val_ser.pay_cycle}
+                             style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#1992BC" }}
                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
                             isInvalid={!!errors.service_info[ser_index].pay_cycle}
                               >
@@ -858,7 +870,7 @@ function AddClient() {
               </Form.Group>
               </Col>
     
-              <Col lg={2} md={6}>
+              <Col lg={2} md={6} className={styles.coordinate_service_col}>
               <Form.Group className={styles.add_form_grp}>
                 <Form.Label className={styles.add_form_label}>
                 Starting Date <span>*</span>
@@ -867,6 +879,7 @@ function AddClient() {
                               name='sarting_date'
                               className={styles.add_form_input}
                               value={val_ser.sarting_date}
+                              style={{ color: val_ser.sarting_date === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                               onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
                              isInvalid={!!errors.service_info[ser_index].sarting_date}/>
                     <Form.Control.Feedback type='invalid'>
@@ -875,7 +888,7 @@ function AddClient() {
               </Form.Group>
               </Col>
 
-              <Col lg={2} md={6}>
+              <Col lg={2} md={6} className={styles.coordinate_service_col}>
               <Form.Group className={styles.add_form_grp}>
                 <Form.Label className={styles.add_form_label}>
                 Timelines
@@ -893,7 +906,7 @@ function AddClient() {
               </Form.Group>
               </Col>
     
-              <Col lg={4} md={6}>
+              <Col lg={4} md={6} className={styles.coordinate_service_col}>
               <Form.Group className={styles.add_form_grp}>
                 <Form.Label className={styles.add_form_label}>
                 Cost <span>*</span>
@@ -936,7 +949,7 @@ function AddClient() {
         {/* End Service Information */}
 
         {/* Divider */}
-        <div className={`${styles.add_divider} mb-4`}></div>
+        <div className={styles.add_divider}></div>
 
         {/* Address Information  */}
         <>
@@ -972,6 +985,7 @@ function AddClient() {
             <Form.Select name='city'
                          className={styles.add_form_input}
                          value={formData.city}
+                         style={{ color: formData.city === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.city}>
                         <option value='' disabled>Select</option>
@@ -991,6 +1005,7 @@ function AddClient() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
@@ -1026,7 +1041,7 @@ function AddClient() {
         {/* End Address Information  */}
 
           {/* Divider */}
-          <div className={`${styles.add_divider} mb-4`}></div>
+          <div className={styles.add_divider}></div>
 
         {/* Additional Information */}
         <>
@@ -1040,16 +1055,20 @@ function AddClient() {
             <Form.Label className={styles.add_form_label}>
             Assigned To <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
-                          name='assigned_to'
-                          placeholder='Enter Assigned To'
-                          className={styles.add_form_input}
-                          value={formData.assigned_to}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.assigned_to}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.assigned_to}
-            </Form.Control.Feedback>
+            <Select
+                isMulti
+                options={service_data}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Select"
+                className={styles.add_form_multiselect}/>
+
+          {
+            errors.assigned_to !== '' && selectedOptions.length === 0 &&
+            <p className='error_form_msg'>
+                 {errors.assigned_to}
+            </p>
+          }
           </Form.Group>
           </Col>
 
@@ -1061,6 +1080,7 @@ function AddClient() {
             <Form.Select name='status'
                          className={styles.add_form_input}
                          value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#1992BC" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>

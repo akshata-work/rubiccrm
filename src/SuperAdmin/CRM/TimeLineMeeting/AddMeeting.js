@@ -137,6 +137,7 @@ function AddMeeting(props) {
                           placeholder='Enter date'
                           className={styles.add_form_input}
                           value={formData.date}
+                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.date}/>
             <Form.Control.Feedback type='invalid'>

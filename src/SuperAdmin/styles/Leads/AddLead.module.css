@@ -24,7 +24,8 @@
 
 .add_cancel_save_new_btn
 {
-    height: 36px;
+    width: 84px!important;
+    height: 39px;
     border-radius: 10px;
     border-width: 1px;
     padding-top: 8px;
@@ -35,7 +36,7 @@
     border: 1px solid #DCE0E4;
     box-shadow: 0px 1px 2px 0px #0D0D120F;
     font-weight: 500;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 24px;
     letter-spacing: 1px;
     color: #2D2E2E;
@@ -54,7 +55,8 @@
 
 .add_save_btn
 {
-    height: 36px;
+    width: 92px!important;
+    height: 38px;
     border-radius: 10px;
     padding-top: 8px;
     padding-right: 16px;
@@ -63,7 +65,7 @@
     background-color: #227F9E;
     border: 1px solid #227F9E;
     font-weight: 500;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 24px;
     letter-spacing: 1px;
     display: flex;
@@ -100,6 +102,7 @@
     line-height: 100%;
     letter-spacing: 0px;
     color: #A6A9AC;
+    margin-bottom: 20px;
 }
 
 .add_form_grp

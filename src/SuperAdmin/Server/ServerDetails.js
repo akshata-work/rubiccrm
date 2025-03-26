@@ -274,7 +274,7 @@ function ServerDetails() {
 
         </div>
 
-        <div>
+        <div className='d-flex flex-column justify-content-between'>
         {/* Ram Usage */}
         <div className={styles.server_progress_main_div}>
           <ProgressBarComp name='RAM Usage' percentage='90'/>

@@ -38,6 +38,32 @@ body
   box-shadow: 0 0 0 .25rem #1992bc4a!important;
 }
 
+select option
+{
+    color: #000; /* Change the text color */
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(78%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(90%);
+}
+
+/* Multiselect */
+.css-1jqq78o-placeholder
+{
+  color: #CBCBCB!important;
+}
+
+.css-1p3m7a8-multiValue 
+{
+  background-color: #F1F1F1!important;
+  border-radius: 18px!important;
+  font-size: 12px!important;
+}
+
+.css-9jq23d
+{
+  color: #9B9B9B!important;
+}
 /* Common css */
 .dashboard
 {
@@ -123,8 +149,8 @@ body
 
 .tbl_filter_btn:hover
 {
-  background-color: #1992BC;
-  border: 1px solid #8399AF4D;
+  background-color: #2A2A3C;
+  border: 1px solid #2A2A3C;
   color: #FFFFFF;
   box-shadow: 0px 2px 4px 0px #00000008;
 }
@@ -195,6 +221,19 @@ body
 }
 /* End of Form Error Msg */
 
+/* Date rangepicker */
+.daterangepicker td.active
+{
+  background-color: #1992BC!important;
+}
+
+.daterangepicker .applyBtn
+{
+  background-color: #1992BC!important;
+  border-color: #1992BC!important;
+}
+/* End of date range picker */
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {
@@ -253,7 +292,7 @@ body
   /* Screen 2470px to 3000px */
   /* @media only screen and (min-width: 2470px) and (max-width: 3000px)
   {
-   .app_content_main_div
+   .app_main_content_div
    {
      margin-inline-start: 20.5rem;
    }

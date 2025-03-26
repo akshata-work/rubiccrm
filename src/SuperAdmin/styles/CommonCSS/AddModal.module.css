@@ -174,3 +174,70 @@
     display: flex;
 }
 /* End of PMS */
+
+/* CRM */
+
+.crm_allocate_form_main_div
+{
+    display: flex;
+    gap: 10px;
+}
+
+.crm_add_form_input
+{
+    width: 176px;
+}
+
+.crm_add_form_multiselect
+{
+    width: 208px;
+}
+/* End of CRM */
+
+/* Mobile screen */
+@media only screen and (max-width: 500px)
+{
+    /* CRM */
+    .crm_allocate_form_main_div
+    {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .crm_add_form_input
+    {
+        width: 100%;
+    }
+    
+    .crm_add_form_multiselect
+    {
+        width: 100%;
+    }
+    /* End of CRm */
+}
+/* End of Mobile screen */
+
+/* Tablet screen */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+     /* CRM */
+     .crm_allocate_form_main_div
+     {
+         display: flex;
+         flex-direction: column;
+         gap: 10px;
+     }
+     
+     .crm_add_form_input
+     {
+         width: 100%;
+     }
+     
+     .crm_add_form_multiselect
+     {
+         width: 100%;
+     }
+     /* End of CRm */
+}
+/* End of Tablet Screen */

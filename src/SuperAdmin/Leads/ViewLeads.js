@@ -90,16 +90,16 @@ function ViewLeads() {
     const options = {
         plugins: {
             legend: {
-                display: true,
-                position: 'bottom',
-                labels: {
-                    boxWidth: 10,
-                    boxHeight: 10,
-                    usePointStyle: true,
-                    pointStyle: 'circle',
-                    font: { size: 9.79 },
-                    color: '#404040',
-                }
+                display: false,
+                // position: 'bottom',
+                // labels: {
+                //     boxWidth: 10,
+                //     boxHeight: 10,
+                //     usePointStyle: true,
+                //     pointStyle: 'circle',
+                //     font: { size: 9.79 },
+                //     color: '#404040',
+                // }
             },
             tooltip: {
                 callbacks: {
@@ -254,8 +254,8 @@ function ViewLeads() {
          </div>
 
          {/* Filter,Add,Action */}
-         <div className={styles.topbar_filt_add_action_div}>
-            <div className={styles.topbar_filt_add_div}>
+         <div className={`${styles.topbar_filt_add_action_div} ${styles.lead_topbar_filt_add_action_div}`}>
+            <div className={`${styles.topbar_filt_add_div} ${styles.lead_topbar_filt_add_div}`}>
             {/* Filter */}
             <div>
                 <button className='tbl_filter_btn'>
@@ -399,13 +399,13 @@ function ViewLeads() {
                         </td>
                        
                         <td>
-                        <Dropdown>
+                        <Dropdown align="end">
       <Dropdown.Toggle className={styles.list_drp}>
-      Action
+      Actions
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Action</Dropdown.Item>
+        <Dropdown.Item>Actions</Dropdown.Item>
         <Dropdown.Item>Another action</Dropdown.Item>
         <Dropdown.Item>Something else</Dropdown.Item>
       </Dropdown.Menu>
