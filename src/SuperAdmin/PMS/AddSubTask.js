@@ -433,6 +433,7 @@ const handleOnclickOutsideParent = (event) =>
          <Form.Select name='owner'
                       className={styles.add_form_input}
                       value={formData.owner}
+                      style={{ color: formData.owner === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.owner}>
                      <option value='' disabled>Select</option>
@@ -479,6 +480,7 @@ const handleOnclickOutsideParent = (event) =>
          <Form.Select name='status'
                       className={styles.add_form_input}
                       value={formData.status}
+                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.status}>
                      <option value='' disabled>Select</option>
@@ -499,6 +501,7 @@ const handleOnclickOutsideParent = (event) =>
          <Form.Select name='priority'
                       className={styles.add_form_input}
                       value={formData.priority}
+                      style={{ color: formData.priority === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
@@ -540,6 +543,7 @@ const handleOnclickOutsideParent = (event) =>
                        name='starting_date'
                        className={styles.add_form_input}
                        value={formData.starting_date}
+                       style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.starting_date}/>
          <Form.Control.Feedback type='invalid'>
@@ -558,6 +562,7 @@ const handleOnclickOutsideParent = (event) =>
                        name='due_date'
                        className={styles.add_form_input}
                        value={formData.due_date}
+                       style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.due_date}/>
          <Form.Control.Feedback type='invalid'>

@@ -271,7 +271,7 @@ const modal_config = {
        </Form.Group>
        
        <Row>
-        <Col md={4}>
+        <Col md={4} className={styles.pms_add_input_col_right}>
          {/* Owner */}
        <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -280,6 +280,7 @@ const modal_config = {
          <Form.Select name='owner'
                       className={styles.add_form_input}
                       value={formData.owner}
+                      style={{ color: formData.owner === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.owner}>
                      <option value='' disabled>Select</option>
@@ -291,7 +292,7 @@ const modal_config = {
        </Form.Group>
         </Col>
 
-        <Col md={4}>
+        <Col md={4} className={styles.pms_add_input_col_right}>
         {/* Starting Date */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -301,6 +302,7 @@ const modal_config = {
                        name='starting_date'
                        className={styles.add_form_input}
                        value={formData.starting_date}
+                       style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.starting_date}/>
          <Form.Control.Feedback type='invalid'>
@@ -319,6 +321,7 @@ const modal_config = {
                        name='due_date'
                        className={styles.add_form_input}
                        value={formData.due_date}
+                       style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.due_date}/>
          <Form.Control.Feedback type='invalid'>
@@ -347,7 +350,7 @@ const modal_config = {
      </Form.Group>
 
      <Row>
-        <Col md={6}>
+        <Col md={6} className={styles.pms_add_input_col_right}>
           {/* Tag */}
    <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>

@@ -1,0 +1,14 @@
+.nodata_found_main_div
+{
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nodata_found_main_div
+{
+    font-size: 14px;
+    font-weight: 500;
+    color: #BDBDBD;
+}

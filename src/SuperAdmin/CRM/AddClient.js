@@ -440,6 +440,7 @@ function AddClient() {
             navigate('/view-clients')
         }
      }
+
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -782,7 +783,7 @@ function AddClient() {
                     <Form.Select name='designation'
                                  className={styles.add_form_input}
                                  value={val.designation}
-                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#1992BC" }} // Apply red color if placeholder is selected
+                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].designation}>
                                 <option value='' disabled>Select</option>
@@ -857,7 +858,7 @@ function AddClient() {
                 <Form.Select name='pay_cycle'
                              className={styles.add_form_input}
                              value={val_ser.pay_cycle}
-                             style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#1992BC" }}
+                             style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#000000" }}
                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
                             isInvalid={!!errors.service_info[ser_index].pay_cycle}
                               >
@@ -985,7 +986,7 @@ function AddClient() {
             <Form.Select name='city'
                          className={styles.add_form_input}
                          value={formData.city}
-                         style={{ color: formData.city === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.city === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.city}>
                         <option value='' disabled>Select</option>
@@ -1005,7 +1006,7 @@ function AddClient() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
-                         style={{ color: formData.state === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
@@ -1080,7 +1081,7 @@ function AddClient() {
             <Form.Select name='status'
                          className={styles.add_form_input}
                          value={formData.status}
-                         style={{ color: formData.status === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>

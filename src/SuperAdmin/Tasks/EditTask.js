@@ -191,6 +191,7 @@ function EditTask(props) {
                        name='due_date'
                        className={styles.add_form_input}
                        value={formData.due_date}
+                       style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000" }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.due_date}/>
          <Form.Control.Feedback type='invalid'>
@@ -228,6 +229,7 @@ function EditTask(props) {
          <Form.Select name='priority'
                       className={styles.add_form_input}
                       value={formData.priority}
+                      style={{ color: formData.priority === "" ? "#CBCBCB" : "#000000" }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
@@ -247,13 +249,14 @@ function EditTask(props) {
          <Form.Select name='status'
                       className={styles.add_form_input}
                       value={formData.status}
+                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.status}>
                      <option value='' disabled>Select</option>
                      <option value='New'>New</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
-             {errors.priority}
+             {errors.status}
          </Form.Control.Feedback>
        </Form.Group>
         </Col>
@@ -268,6 +271,7 @@ function EditTask(props) {
          <Form.Select name='assigned_to'
                       className={styles.add_form_input}
                       value={formData.assigned_to}
+                      style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000" }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.assigned_to}>
                      <option value='' disabled>Select</option>
@@ -286,6 +290,7 @@ function EditTask(props) {
          <Form.Select name='category'
                       className={styles.add_form_input}
                       value={formData.category}
+                      style={{ color: formData.category === "" ? "#CBCBCB" : "#000000" }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.category}>
                      <option value='' disabled>Select</option>

@@ -3,24 +3,41 @@ import React, { useState } from 'react'
 //Css
 import styles from '../styles/Leads/AddLead.module.css'
 import { Col, Form, Row } from 'react-bootstrap'
-import { AddLeadIndustry } from '../../CommonData/AddLeadIndustry'
 import Select from 'react-select';
 import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { useNavigate } from 'react-router-dom';
 import CloseModal from '../../CommonModal/CloseModal';
+import useGetIndustries from '../../CustomHooks/useGetIndustries';
+import useGetSources from '../../CustomHooks/useGetSources';
+import useGetServices from '../../CustomHooks/useGetServices';
+import { AddLeadTag } from '../../CommonData/AddLeadTag';
+import { useSelector } from 'react-redux';
 
 function AddLead() {
-    //Industry
-    const industry_option = AddLeadIndustry
+   
 
     //Multiselect Dropdown
     const [selectedOptions, setSelectedOptions] = useState([]);
-    const service_data = [
-        { value: 'option1', label: 'Option 1' },
-        { value: 'option2', label: 'Option 2' },
-        { value: 'option3', label: 'Option 3' },
-        { value: 'option4', label: 'Option 4' },
-    ];
+    // const service_data = [
+    //     { value: '1', label: 'Digital Marketing' },
+    //     { value: '2', label: 'Digital Marketing' },
+    //     { value: '3', label: 'Digital Marketing' },
+    //     { value: '4', label: 'Digital Marketing' },
+    //     { value: '5', label: 'Digital Marketing' },
+    //     { value: '6', label: 'Digital Marketing' },
+    //     { value: '7', label: 'Digital Marketing' },
+    //     { value: '8', label: 'Digital Marketing' },
+    //     { value: '9', label: 'Digital Marketing' },
+    //     { value: '10', label: 'Digital Marketing' },
+    //     { value: '11', label: 'Digital Marketing' },
+    // ];
+    const service_api_data = useGetServices()
+    const service_data = service_api_data.length !== 0 ? service_api_data.map((val)=>({
+      ...val,
+      value: val.id,
+      label: val.service_name
+    }))
+    : []
 
     //Lead Status
     const lead_status = AddLeadStatus
@@ -44,15 +61,43 @@ function AddLead() {
         note: ''
     })
 
-    const [errors,setErrors] = useState({})
+    const [errors,setErrors] = useState({
+      company_name: '',
+      full_name: '',
+      email: '',
+      mobile_no: '',
+      website_url: '',
+      industry: '',
+      reffered_by: '',
+      source: '',
+      street: '',
+      zip: '',
+      city: '',
+      state: '',
+      service:'',
+      lead_status: '',
+      lead_tag: '',
+      note: ''
+    })
 
 
     // OnChange
     const handleChange = (e) =>
     {
+      setApi_err('')
+      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
        const {name,value} = e.target
        const newData = {...formData}
-       if((name === 'mobile_no') || (name === 'zip'))
+       if(name !== 'website_url')
+       {
+        if(urlPattern.test(value))
+        {
+          newData[name] = '';
+        setFormData(newData)
+        }
+        else
+        {
+       if((name === 'mobile_no') || (name === 'zip') || (name === 'reffered_by'))
         {
             const val = e.target.value.replace(/[^0-9]/g,'')
             newData[name] = val;
@@ -63,6 +108,13 @@ function AddLead() {
             newData[name] = value;
             setFormData(newData) 
         }
+      }
+      }
+      else
+      {
+        newData[name] = value;
+        setFormData(newData) 
+      }
 
         //Clearing errors
         if(!!errors[name])
@@ -76,8 +128,12 @@ function AddLead() {
     // End of OnChange
 
     //On Submit
+    //Acess reg_id
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+    const auth_token = useSelector((state)=>state.crm_authData.user_token)
     const navigate = useNavigate()
-    const handleSubmit = (e) =>
+    const [api_err,setApi_err] = useState('')
+    const handleSubmit = async (e) =>
     {
        e.preventDefault()
        const formerrors = validate()
@@ -87,7 +143,55 @@ function AddLead() {
        }
        else
        {
-        navigate('/view-leads')
+        const res_body = {
+          reg_id: parseInt(reg_id),
+          company_name: formData.company_name,
+          full_name: formData.full_name,
+          mobile_number: formData.mobile_no,
+          email: formData.email,
+          website_url: formData.website_url,
+          industry_id: parseInt(formData.industry),
+          referred_by: formData.reffered_by !== '' ? formData.reffered_by : null, //Doubt
+          source_id: parseInt(formData.source),
+          street: formData.street,
+          city: formData.city,
+          state: formData.state,
+          zipcode: formData.zip,
+          services: selectedOptions.map(val=>
+            val.value
+          ).toString(),
+          lead_status_id: parseInt(formData.lead_status),
+          lead_tag: formData.lead_tag,
+          notes: formData.note,
+          status: 1 
+        }
+       // console.log('res_body:',res_body)
+       try
+       {
+         
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/add`,{
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token': auth_token
+          },
+          body: JSON.stringify(res_body)
+        })
+        const res_data = await response.json()
+        //console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+         navigate('/view-leads')
+        }
+        else
+        {
+          setApi_err('Something went wrong!!')
+        }
+       }
+       catch(error)
+       {
+        console.error('Application Error:',error)
+       }
        }
     }
 
@@ -177,6 +281,18 @@ function AddLead() {
             navigate('/view-leads')
         }
     }
+
+
+      //Get Industries
+      const get_industries = useGetIndustries()
+      //console.log('get_industries:',get_industries)
+
+      //Get Source
+      const get_source = useGetSources()
+      //console.log('get_source:',get_source)
+
+      //Get Lead Tag
+      const get_lead_tag = AddLeadTag
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -311,13 +427,13 @@ function AddLead() {
             <Form.Select name='industry'
                          className={styles.add_form_input}
                          value={formData.industry}
-                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry}>
                         <option value='' disabled>Select</option>
               {
-                 industry_option.map((val,index)=>{
-                    return <option value={val.value}>{val.name}</option>
+                 get_industries.map((val,index)=>{
+                    return <option value={val.id} key={index}>{val.industry_name}</option>
                  })
               }
             </Form.Select>
@@ -332,16 +448,15 @@ function AddLead() {
             <Form.Label className={styles.add_form_label}>
             Reffered By
             </Form.Label>
-            <Form.Control type='text'
-                          name='reffered_by'
-                          placeholder='Enter Reffered By'
-                          className={styles.add_form_input}
-                          value={formData.reffered_by}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.reffered_by}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.reffered_by}
-            </Form.Control.Feedback>
+            <Form.Select name='reffered_by'
+                         className={styles.add_form_input}
+                         value={formData.reffered_by}
+                         style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000" }}
+                          onChange={(e)=> handleChange(e)}>
+                        <option value='' disabled>Select</option>
+                        <option value='1'>Preeti</option>
+                        
+            </Form.Select>
           </Form.Group>
           </Col>
 
@@ -353,11 +468,18 @@ function AddLead() {
             <Form.Select name='source'
                          className={styles.add_form_input}
                          value={formData.source}
-                         style={{ color: formData.source === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
-                        <option value='Source1'>Source1</option>
+                        {
+                          get_source.length !== 0 &&
+                          get_source.map((val,index)=>{
+                            return  <option value={val.id} key={index}>{val.source_name}</option>
+                          })
+                         
+                        }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.source}
@@ -404,11 +526,11 @@ function AddLead() {
             <Form.Select name='city'
                          className={styles.add_form_input}
                          value={formData.city}
-                         style={{ color: formData.city === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.city === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.city}>
                         <option value='' disabled>Select</option>
-                        <option value='Panjim'>Panjim</option>
+                        <option value='1'>Panjim</option>
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.city}
@@ -424,11 +546,11 @@ function AddLead() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
-                         style={{ color: formData.state === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
-                        <option value='Goa'>Goa</option>
+                        <option value='1'>Goa</option>
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
@@ -477,7 +599,12 @@ function AddLead() {
                 value={selectedOptions}
                 onChange={setSelectedOptions}
                 placeholder="Select options..."
-                className={styles.add_form_multiselect}/>
+                className={errors.service !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }
+                />
 
           {
             errors.service !== '' && selectedOptions.length === 0 &&
@@ -498,13 +625,13 @@ function AddLead() {
             <Form.Select name='lead_status'
                          className={styles.add_form_input}
                          value={formData.lead_status}
-                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.lead_status}>
                         <option value='' disabled>Select</option>
               {
                  lead_status.map((val,index)=>{
-                    return <option value={val.value}>{val.name}</option>
+                    return <option value={val.value} key={index}>{val.name}</option>
                  })
               }
             </Form.Select>
@@ -523,11 +650,17 @@ function AddLead() {
             <Form.Select name='lead_tag'
                          className={styles.add_form_input}
                          value={formData.lead_tag}
-                         style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#1992BC" }}
+                         style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#000000" }}
                          onChange={(e)=> handleChange(e)}
                          isInvalid={!!errors.lead_tag}>
                         <option value='' disabled>Select</option>
-                        <option value='Hot'>Hot</option>
+                        {
+                          get_lead_tag.length !== 0 &&
+                          get_lead_tag.map((val,index)=>{
+                            return  <option value={val.value} key={index}>{val.name}</option>
+                          })
+                        }
+                       
             </Form.Select>
            <Form.Control.Feedback type='invalid'>
                {errors.lead_tag}
@@ -565,6 +698,13 @@ function AddLead() {
           </Col>
 
           </Row>
+
+          {
+            api_err !== '' &&
+            <p className='error_form_msg'>
+              {api_err}
+            </p>
+          }
           
         </>
         {/* End of Description Information */}

@@ -106,7 +106,7 @@ function ListPMS() {
 
             {/* Add New Project */}
             <div>
-                <button className='tbl_add_btn' onClick={()=>setAdd_modal(true)}>
+                <button className={`${styles.pms_add_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
                  <FaPlus/> Add Project
                 </button>
             </div>

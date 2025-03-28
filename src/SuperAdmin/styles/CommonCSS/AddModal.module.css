@@ -194,6 +194,13 @@
 }
 /* End of CRM */
 
+/* PMS */
+.pms_add_input_col_right
+{
+    padding-right: 0px;
+}
+/* End of PMS */
+
 /* Mobile screen */
 @media only screen and (max-width: 500px)
 {
@@ -215,6 +222,13 @@
         width: 100%;
     }
     /* End of CRm */
+
+     /* PMS */
+     .pms_add_input_col_right
+    {
+     padding-right: 12px;
+    }
+    /* End of PMS */
 }
 /* End of Mobile screen */
 
@@ -239,5 +253,6 @@
          width: 100%;
      }
      /* End of CRm */
+
 }
 /* End of Tablet Screen */

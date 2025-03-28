@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 //Css
 import styles from '../styles/Login/Login.module.css'
@@ -12,7 +12,7 @@ import login_logo from '../assets/login_logo.png'
 //React Redux
 import { useDispatch } from 'react-redux'
 
-import { name_val,token_val,role_val } from '../authSlice'
+import { fname_val,lname_val,reg_id_val,role_val,token_val,resetState } from '../authSlice'
 import { useNavigate } from 'react-router-dom'
 
 function Login() {
@@ -26,6 +26,7 @@ function Login() {
   //OnChange
   const handleChange = (e) =>
   {
+    setApi_err('')
     const newData = {...formData};
     const {name,value} = e.target;
 
@@ -55,7 +56,19 @@ function Login() {
   //On Submitt
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const onSubmit_fun = (e) =>
+  const [api_err,setApi_err] = useState('')
+ 
+  //OnLoad to clear the old data
+  useEffect(()=>{
+    dispatch(resetState())//clears old state
+    dispatch(fname_val(''))
+    dispatch(lname_val(''))
+    dispatch(reg_id_val(''))
+    dispatch(role_val(''))
+    dispatch(token_val(''))
+  },[])
+
+  const onSubmit_fun = async (e) =>
   {
     const formErrors = validate();
 
@@ -65,11 +78,47 @@ function Login() {
     }
     else
     {
-      //Updating the state in the redux
-      dispatch(name_val('Preeti'));
-      dispatch(token_val('Testing'))
-      dispatch(role_val('superadmin'))
-      navigate('/dashboard')
+      //API
+      try
+      {
+        const res_body = {
+          email: formData.email,
+          password:formData.password
+        }
+        //console.log('res_body:',res_body)
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/login`,{
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-secret-key': process.env.REACT_APP_SECRET_KEY
+          },
+          body: JSON.stringify(res_body)
+        })
+        const res_data = await response.json()
+        //console.log('res_data:',res_data)
+        if(res_data.status === 1)
+        {
+          //Updating the state in the redux
+           dispatch(fname_val(res_data.first_name))
+           dispatch(lname_val(res_data.last_name))
+           dispatch(reg_id_val(res_data.reg_id))
+           dispatch(role_val(res_data.user_role))
+           dispatch(token_val(res_data.token))
+           navigate('/dashboard')
+        }
+        else if(res_data.status === '0')
+        {
+          setApi_err(res_data.error)
+        }
+        else
+        {
+          setApi_err(res_data.error)
+        }
+      }
+      catch(error)
+      {
+         console.error('Application error:',error)
+      }
     }
   }
 
@@ -95,6 +144,16 @@ function Login() {
     return newErrors
   }
   
+  //To trigger the button on press of enter
+  const submit_btn = useRef(null)
+
+  const onkey_down = (e) =>
+  {
+    if(e.key === 'Enter')
+    {
+      submit_btn.current.click() //Trigger button click
+    }
+  }
   return (
     <>
     <section className={styles.login_section}>
@@ -110,6 +169,7 @@ function Login() {
                        className={styles.login_form_input}
                        value={formData.email}
                        onChange={(e)=>handleChange(e)}
+                       onKeyDown={(e)=>onkey_down(e)}
                        isInvalid={!!errors.email}/>
           <FormControl.Feedback type='invalid'>
             {errors.email}
@@ -125,13 +185,19 @@ function Login() {
                        placeholder='Enter Password'
                        className={styles.login_form_input}
                        value={formData.password}
+                       onKeyDown={(e)=>onkey_down(e)}
                        onChange={(e)=>handleChange(e)}
                        isInvalid={!!errors.password}/>
           <FormControl.Feedback type='invalid'>
             {errors.password}
           </FormControl.Feedback>
         </FormGroup>
-
+        {
+        api_err !== '' &&
+        <p className='error_form_msg'>
+          {api_err}
+        </p>
+       }
         {/* Social media */}
         <>
          <p className={styles.login_social_name}>
@@ -144,9 +210,10 @@ function Login() {
           <img src={linkedin_icon} alt='crm' className={styles.login_social_icon}/>
          </div>
         </>
-
+       
+       
         {/* Button */}
-        <button className={styles.login_btn} onClick={(e)=>onSubmit_fun(e)}>
+        <button className={styles.login_btn} onClick={(e)=>onSubmit_fun(e)} ref={submit_btn}>
           Login
         </button>
        </div>
@@ -156,6 +223,7 @@ function Login() {
        {/* Logo */}
        <img src={login_logo} alt='logo' className={styles.login_logo}/>
       </section>
+      
     </>
   )
 }

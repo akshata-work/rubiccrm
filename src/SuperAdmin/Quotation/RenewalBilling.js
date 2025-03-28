@@ -108,12 +108,6 @@ function RenewalBilling() {
               </FormSelect>
           </div>
 
-          {/* Create */}
-          <div>
-              <button className='tbl_add_btn'>
-               <FaPlus/> Create
-              </button>
-          </div>
           </div>
 
        </div>

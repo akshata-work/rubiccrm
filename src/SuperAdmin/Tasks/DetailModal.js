@@ -125,7 +125,7 @@ function DetailModal(props) {
            Task Details
         </p>
         
-        <div className='d-flex gap-2 align-items-center'>
+        <div className='d-flex gap-3 align-items-center'>
         {/* View */}
         <div className={styles.task_detail_view_div}>
            <MdOutlineRemoveRedEye /> 6
@@ -157,7 +157,7 @@ function DetailModal(props) {
       </Modal.Header>
       <Modal.Body className='p-0'>
         <Row className='m-0'>
-            <Col lg={8} className={styles.task_detail_info_col}>
+            <Col lg={7} className={styles.task_detail_info_col}>
                <div className={styles.task_detail_info_main_div}>
                  <p className={styles.task_detail_title}>
                  Design System
@@ -526,7 +526,7 @@ function DetailModal(props) {
     </Tabs>
             </Col>
 
-            <Col lg={4} className='p-0'>
+            <Col lg={5} className='p-0'>
             {/* Progress Bar */}
              <div className={styles.task_detail_progress_main_div}>
                <p className={styles.task_detail_progress_title}>

@@ -5,6 +5,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 0px;
+    margin-bottom: 15px;
 }
 
 .task_name
@@ -101,13 +102,13 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
-    color: #292D32;
+    color: #999999;
     font-size: 16px;
 }
 
 .task_tbl_date_attahment_main_div svg
 {
-    color: #292D32;
+    color: #999999;
     font-size: 10px;
 }
 
@@ -160,7 +161,7 @@
     letter-spacing: 0px; 
     background-color: #1e94bd36;
     color: #1E94BD;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
 .task_latest_act_title

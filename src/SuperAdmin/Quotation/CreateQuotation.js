@@ -314,6 +314,7 @@ function CreateQuotation() {
                           name='date'
                           className={styles.add_form_input}
                           value={formData.date}
+                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                            isInvalid={!!errors.date}/>
             <Form.Control.Feedback type='invalid'>
@@ -352,6 +353,7 @@ function CreateQuotation() {
                           name='validity_date'
                           className={styles.add_form_input}
                           value={formData.validity_date}
+                          style={{ color: formData.validity_date === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                            isInvalid={!!errors.validity_date}/>
             <Form.Control.Feedback type='invalid'>
@@ -517,7 +519,8 @@ function CreateQuotation() {
                 Total : ₹
                 </p>
 
-                <p className={styles.create_total_amt_title}>
+                <p className={styles.create_total_amt_title}
+                   style={{ color: get_total_amt() === '0.00' ? "#CBCBCB" : "#000000" }}>
                  {get_total_amt()}
                 </p>
             </div>

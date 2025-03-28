@@ -21,19 +21,52 @@ import { CiMail } from "react-icons/ci";
 //Chart
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { useSelector } from 'react-redux';
+import NoDataFound from '../CommonComponent/NoDataFound';
+import useGetIndustries from '../../CustomHooks/useGetIndustries';
+import useGetSources from '../../CustomHooks/useGetSources';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
-    const dummy_leads = [
-        { id: 1, name: 'Neeraj Shah', company_name: "Veara", status: 'Organic Website', industry: 'Hotel', owner: 'Sachin Patil'},
-        { id: 2, name: 'John Doe', company_name: "Rubiq", status: 'Refferal', industry: 'IT', owner: 'Jane Smith'},
-    ];
 
     const [leads,setLeads] = useState([])
 
+   const source_arr = useGetSources()
+
+   const industry_arr = useGetIndustries()
+   
+    //Token
+    const auth_token = useSelector((state)=>state.crm_authData.user_token)
     useEffect(()=>{
-        setLeads(dummy_leads)
-    },[])
+        const get_leads = async () =>
+        {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token' : auth_token
+                }
+            })
+
+            const res_data = await response.json()
+            //console.log('res_data:',res_data)
+            if(res_data.status === '1')
+            {
+                //To get the data of source_id,industry_id as name
+                const data = res_data.data.map((val)=>({
+                    ...val,
+                    industry_id: getIndustry_fun(val.industry_id),
+                    source_id: getSource_fun(val.source_id),
+                }))
+                setLeads(data)
+            }
+            else
+            {
+                setLeads([])
+            }
+        }
+        get_leads()
+    },[source_arr,industry_arr])
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
@@ -177,7 +210,26 @@ function ViewLeads() {
     ...options,
     customText: { main: '2,300', sub: 'Leads' }
    };
-    
+
+   //Get Source
+   const getSource_fun = (id_val) =>
+   {
+      if(source_arr.length !== 0)
+      {
+        const result = source_arr.filter((val)=> val.id === id_val)
+        return result[0].source_name
+      }
+   }
+
+   //Get Industry
+   const getIndustry_fun = (id_val) =>
+   {
+      if(industry_arr.length !== 0)
+      {
+        const result = industry_arr.filter((val)=> val.id === id_val)
+        return result[0].industry_name
+      }
+   }
   return (
     <>
 
@@ -287,7 +339,7 @@ function ViewLeads() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            leads.length !== 0 &&
+            leads.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -302,8 +354,8 @@ function ViewLeads() {
                         <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('full_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('full_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -318,24 +370,28 @@ function ViewLeads() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Lead Source <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source_id')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source_id')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Industry <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_id')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_id')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Lead Owner <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                                <FaAngleUp className={styles.list_angle} 
+                                //onClick={() => handleSort('owner')}
+                                />
+                                <FaAngleDown className={styles.list_angle} 
+                                //onClick={() => handleSort('owner')}
+                                />
                                 </div>
                         </div>
                     </th>
@@ -357,7 +413,7 @@ function ViewLeads() {
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(lead.id)}>
                                 <div className={styles.list_img_div}></div>
                                 <p>
-                            {lead.name !== 'undefined' && lead.name !== null ? lead.name : ''}
+                            {lead.full_name !== 'undefined' && lead.full_name !== null ? lead.full_name : ''}
                             </p>
                             </div>
                             
@@ -374,27 +430,27 @@ function ViewLeads() {
                         </td>
                         <td>
                         {
-                        lead.status !== 'undefined' && lead.status !== null ? 
+                        lead.source_id !== 'undefined' && lead.source_id !== null ? 
                         <div
                         className={styles.list_status_div}
                         style={{ backgroundColor: '#AEE5AE54' }}
                     >
-                        {lead.status}
+                        {lead.source_id}
                     </div> 
                     : ''}
                             
                         </td>
                         <td>
-                        {lead.industry !== 'undefined' && lead.industry !== null ? lead.industry : ''}
+                        {lead.industry_id !== 'undefined' && lead.industry_id !== null ? lead.industry_id : ''}
                         </td>
 
                         <td>
-                            <div className={styles.list_info_img_div}>
+                            {/* <div className={styles.list_info_img_div}>
                                 <div className={styles.list_img_div}></div>
                                 <p>
                                 {lead.owner !== 'undefined' && lead.owner !== null ? lead.owner : ''}
                             </p>
-                            </div>
+                            </div> */}
                             
                         </td>
                        
@@ -415,9 +471,13 @@ function ViewLeads() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}
+
+      {/* {console.log('leads:',leads)} */}
     </>
   )
 }

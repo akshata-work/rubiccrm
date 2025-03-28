@@ -2,7 +2,7 @@
 {
     background-color: #FFFFFF;
     border-radius: 10px;
-    padding: 20px;
+    padding: 20px 35px;
 }
 
 .pms_add_parent_task_main_div
@@ -144,6 +144,7 @@
 .dash_tab
 {
     padding: 0px 20px 0px 20px !important;
+    width: 50%;
 }
 
 .dash_tab :global(.nav-link.active) 
@@ -363,6 +364,10 @@
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
+    .pms_task_detial_main_div
+    {
+      padding: 20px;
+    }
     /* Task title */
     .pms_task_detail_name
     {
@@ -374,6 +379,7 @@
     .dash_tab
     {
         padding: 10px 10px 0px 10px!important;
+        width: 100%;
     }
     
     .dash_tab :global(.nav-link)
@@ -383,3 +389,15 @@
     /* End of Tabs */
 }
 /* End of Mobile Screen */
+
+/* Tablet Screen */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    /* Tabs */
+    .dash_tab
+    {
+        width: 100%;
+    }
+    /* End of Tabs */
+}
+/* End of Tablet Screen */

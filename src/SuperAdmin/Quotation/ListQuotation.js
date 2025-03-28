@@ -110,7 +110,7 @@ function ListQuotation() {
 
             {/* Create */}
             <div>
-                <button className='tbl_add_btn' onClick={()=>navigate('/create-quotation')}>
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/create-quotation')}>
                  <FaPlus/> Create
                 </button>
             </div>

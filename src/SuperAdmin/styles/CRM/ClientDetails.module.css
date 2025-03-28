@@ -103,7 +103,7 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
+    color: #626262;
 }
 
 .detail_content_info
@@ -112,7 +112,12 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
+    color: #979797;
+}
+
+.detail_content_info_date
+{
+    font-size: 12px;
 }
 
 .details_last_update
@@ -447,6 +452,11 @@
 {
     box-shadow: none!important;
 }
+
+.details_addr_col_right
+{
+    padding-left: 40px;
+}
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
@@ -459,11 +469,10 @@
     }
     /* End of Top Bar */
 
-    /* Content */
-    /* .content_info_col
+    .details_addr_col_right
     {
-        padding-right: 0px;
-    } */
+        padding-left: 37%;
+    }
 }
 /* End of Mobile Screen */
 

@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useSelector } from 'react-redux';
 
 function ProtectedRoute({children}) {
-    const user_token = useSelector((state) => state.authData.token)
+    const user_token = useSelector((state) => state.crm_authData.token)
 
    if(user_token === '')
    {

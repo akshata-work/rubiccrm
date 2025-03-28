@@ -1,6 +1,6 @@
 import { LuLayoutDashboard } from "react-icons/lu";
 import { FiUsers } from "react-icons/fi";
-import { CiShop } from "react-icons/ci";
+import { AiOutlineShop } from "react-icons/ai";
 import { TbGraph } from "react-icons/tb";
 import { FiPieChart } from "react-icons/fi";
 import { CgNotes } from "react-icons/cg";
@@ -37,7 +37,7 @@ export const SAMainMenuList = [
         name: 'Leads',
         path: '',
         submenu: true,
-        icon_val: CiShop,
+        icon_val: AiOutlineShop,
         sub_menu_arr: [
         {
             id: 1,

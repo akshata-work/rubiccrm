@@ -156,9 +156,56 @@
     letter-spacing: 0px;
 }
 
+.add_form_multiselect_err :global(.css-13cymwt-control)
+{
+    width: 100%;
+    /* height: 40px; */
+    border-radius: 8px;
+    border-width: 1px;
+    background-color: #FFFFFF;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    border: 1px solid #dc3545;
+}
+
+.add_form_multiselect_err :global(.css-13cymwt-control:hover)
+{
+    border: 1px solid #dc3545;
+}
+
 .add_form_multiselect :global(.css-13cymwt-control:hover)
 {
-    border: 1px solid #DCE0E4!important;
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect :global(.css-t3ipsp-control) 
+{
+    flex-wrap: wrap;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #DCE0E4;
+    box-shadow: none;
+}
+
+.add_form_multiselect :global(.css-t3ipsp-control:hover)
+{
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect_err :global(.css-t3ipsp-control)
+{
+    flex-wrap: wrap;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: none;
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect_err :global(.css-t3ipsp-control:hover)
+{
+    border: 1px solid #DCE0E4;
 }
 
 /* End of Form */

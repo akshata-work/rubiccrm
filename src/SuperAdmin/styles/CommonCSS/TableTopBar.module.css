@@ -400,6 +400,17 @@
 /* End of Server */
 
 /* PMS */
+
+.pms_add_btn
+{
+    width: 149px;
+}
+
+.pms_proj_task_add_btn
+{
+    width: 131px;
+}
+
 .pms_add_btn_main_div
 {
     position: relative;

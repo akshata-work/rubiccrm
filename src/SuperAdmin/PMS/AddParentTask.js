@@ -109,6 +109,7 @@ function AddParentTask(props) {
          <Form.Select name='issue_type'
                       className={styles.add_form_input}
                       value={formData.issue_type}
+                      style={{ color: formData.issue_type === "" ? "#CBCBCB" : "#000000" }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.issue_type}>
                      <option value='' disabled>Select</option>

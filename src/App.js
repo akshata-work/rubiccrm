@@ -38,8 +38,8 @@ import TaskDetail from './SuperAdmin/PMS/TaskDetail';
 
 function App() {
   //Redux
-  const user_role = useSelector((state)=> state.authData.role)
-  const user_token = useSelector((state)=> state.authData.token)
+  const user_role = useSelector((state)=> state.crm_authData.role)
+  const user_token = useSelector((state)=> state.crm_authData.token)
 
   //Sidebar Compress
   const main_content_div_ref = useRef(null);
@@ -57,7 +57,7 @@ function App() {
 
         {/* Conditional Routing */}
         {
-          user_role === 'superadmin' && user_token !== '' &&
+          user_role === 'admin' && user_token !== '' &&
           <Route path='/*'
                  element={
                   <ProtectedRoute>

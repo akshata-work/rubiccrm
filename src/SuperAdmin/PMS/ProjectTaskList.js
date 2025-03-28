@@ -139,7 +139,7 @@ function ProjectTaskList() {
 
             {/* Add New Project */}
             <div className={styles.pms_add_btn_main_div}>
-                <button className='tbl_add_btn' 
+                <button className={`${styles.pms_proj_task_add_btn} tbl_add_btn`}
                         onClick={()=>open_add_option_fun()}
                         ref={add_btn_ref}>
                  <FaPlus/> Add Task
