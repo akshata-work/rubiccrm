@@ -1,19 +1,61 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../styles/Leads/LeadDetails.module.css'
 
 //Icons
 import { FaArrowLeftLong } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 //Image
 import user_img_dummy from '../../assets/dummy_user_img.jpeg'
 import { Col, Form, FormSelect, Row } from 'react-bootstrap';
 import AddMeeting from './TimeLineMeeting/AddMeeting';
+import { useSelector } from 'react-redux';
+import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
+import { AddLeadTag } from '../../CommonData/AddLeadTag';
+import useGetSources from '../../CustomHooks/useGetSources';
+import useGetIndustries from '../../CustomHooks/useGetIndustries';
+
+import {format} from 'date-fns'
+import { GetLeadsAPIData } from './GetLeadsAPIData';
 
 function LeadDetails() {
    const navigate = useNavigate()
+
+   const location = useLocation()
+   const [lead_data,setLead_data] = useState({})
+   useEffect(()=>{
+    if(location.state !== null)
+    {
+      const {lead_id} = location.state;
+      if(lead_id !== '')
+      {
+        get_lead_fun(lead_id)
+      }
+    }
+    else
+    {
+      navigate('/view-leads')
+    }
+   },[location])
+  
+   //Token
+   const auth_token = useSelector((state) => state.crm_authData.user_token)
+   const get_lead_fun = async (id) =>
+   {
+     const res_data = await GetLeadsAPIData(id,auth_token)
+     //console.log('res_data:',res_data)
+     if(res_data.status === '1')
+     {
+        setLead_data(res_data.data)
+     }
+     else
+     {
+      setLead_data({})
+      navigate('/view-leads')
+     }
+   }
 
    //Timeline arr
    const timeline_dummy_data = [
@@ -53,11 +95,63 @@ function LeadDetails() {
    //Edit Page
    const edit_fun = () =>
    {
-    navigate('/edit-lead')
+    navigate('/edit-lead',{
+      state:{
+        edit_id: lead_data.id
+      }
+    })
    }
 
    //Add Note
       const [add_note,setAdd_note] = useState(false)
+
+  //Lead Status
+  const lead_status = AddLeadStatus
+
+  //Lead Tag
+  const lead_tag = AddLeadTag
+
+  //Lead Source
+  const lead_src_arr = useGetSources()
+  const get_lead_source = (id_val) =>
+  {
+    if(lead_src_arr.length !== 0)
+    {
+      const result = lead_src_arr.filter((val)=>val.id === id_val)
+      return result[0].source_name
+    }
+  }
+
+  //Lead Industry
+  const lead_industry = useGetIndustries()
+  const get_lead_industry = (id_val) =>
+  {
+    if(lead_industry.length !== 0)
+      {
+        const result = lead_industry.filter((val)=>val.id === id_val)
+        return result[0].industry_name
+      }
+  }
+  
+  //Get Lead Status
+  const get_lead_status = (id_val) =>
+  {
+    if(lead_status.length !== 0)
+      {
+        const result = lead_status.filter((val)=>val.id === id_val)
+        return result[0].name
+      }
+  }
+
+  //Get Lead Tag
+  const get_lead_tag = (id_val) =>
+  {
+    if(lead_tag.length !== 0)
+      {
+        const result = lead_tag.filter((val)=>val.value === id_val)
+        return result[0].name
+      }
+  }
   return (
     <>
       {/* Top Bar */}
@@ -71,7 +165,9 @@ function LeadDetails() {
 
             <div>
                 <p className={styles.top_bar_lead_name}>
-                <span>Mr Ravi Savant</span> - Agency Name
+                <span> 
+                  {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
+                  </span> - {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : ''}
                 </p>
 
                 <p className={styles.top_bar_lead_date}>
@@ -98,8 +194,10 @@ function LeadDetails() {
         </div>
       </div>
       {/* End of Top Bar */}
-
+      
       {/* Content */}
+      {
+        Object.keys(lead_data).length > 0 && 
       <Row className='m-0'>
         <Col lg={8} className={`${styles.content_info_col} ps-0`}>
           {/* Contact Details */}
@@ -107,83 +205,103 @@ function LeadDetails() {
             <Row>
                 <Col md={5}>
             <Row>
-                <Col md={6} xs={6}>
+                <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Lead Owner
              </p>
              </Col>
              
-             <Col md={6} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Vikash Kumar
+             
              </p>
              </Col>
             </Row>
 
+                </Col>
+
+            <Col md={7}>
+            <p className={styles.details_last_update}>
+            Last Update : 
+            </p>
+            </Col>
+            </Row>
+           
             <Row>
-            <Col md={6} xs={6}>
+            <Col md={2} xs={6}>
              <p className={styles.detail_content_title}>
              Email
              </p>
              </Col>
               
-             <Col md={6} xs={6}>
+             <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
-             client@gmail.com
+             {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={6} xs={6}>
+            <Col md={2} xs={6}>
              <p className={styles.detail_content_title}>
              Phone No.
              </p>
              </Col>
              
-             <Col md={6} xs={6}>
+             <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
-             0291 3248923
+             {lead_data.mobile_number !== 'undefined' && lead_data.mobile_number !== null ? lead_data.mobile_number : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={6} xs={6}>
+            <Col md={2} xs={6}>
              <p className={styles.detail_content_title}>
              Lead Status
              </p>
              </Col>
 
-             <Col md={6} xs={6}>
-             <Form.Select name='pitched' className={styles.lead_detials_drp}>
+             <Col md={10} xs={6}>
+             <Form.Select name='lead_status' 
+                          className={styles.lead_detials_drp}
+                          value={
+                            lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? lead_data.lead_status_id : ''
+                          }>
              <option value='' disabled>Select</option>
-              <option value='Pitched'>Pitched</option>
+             {
+              lead_status.length !== 0 &&
+              lead_status.map((val,index)=>{
+                return <option value={val.value} key={index}>{val.name}</option>
+              })
+              
+             }
              </Form.Select>
              </Col>
             </Row>
 
             <Row>
-            <Col md={6} xs={6}>
+            <Col md={2} xs={6}>
              <p className={styles.detail_content_title}>
              Tag
              </p>
              </Col>
              
-             <Col md={6} xs={6}>
-             <Form.Select name='pitched' className={styles.lead_detials_drp}>
+             <Col md={10} xs={6}>
+             <Form.Select name='lead_tag' 
+                          className={styles.lead_detials_drp}
+                          value={
+                            lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? lead_data.lead_tag : ''
+                          }>
              <option value='' disabled>Select</option>
-              <option value='hot'>Hot</option>
+             {
+              lead_tag.length !== 0 &&
+              lead_tag.map((val,index)=>{
+                return <option value={val.value} key={index}>{val.name}</option>
+              })
+             }
              </Form.Select>
              </Col>
-            </Row>
-                </Col>
-
-            <Col md={7}>
-            <p className={styles.details_last_update}>
-            Last Update : 21 day(s) ago
-            </p>
-            </Col>
             </Row>
           
         </div>
@@ -197,113 +315,113 @@ function LeadDetails() {
               {/* First Col */}
                 <Col md={6}>
             <Row>
-                <Col md={4} xs={6}>
+                <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Lead Owner
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Vikash Kumar
+             
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Company
              </p>
              </Col>
               
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Veara Creatives LLP
+             {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Phone No.
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             0291 3248923
+             
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Mobile No.
              </p>
              </Col>
 
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             94829 29389
+             {lead_data.mobile_number !== 'undefined' && lead_data.mobile_number !== null ? lead_data.mobile_number : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Lead Source
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Cold Call
+             {lead_data.source_id !== 'undefined' && lead_data.source_id !== null ? get_lead_source(lead_data.source_id) : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Industry
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Service Provide
+             {lead_data.industry_id !== 'undefined' && lead_data.industry_id !== null ? get_lead_industry(lead_data.industry_id) : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Annual Revenue
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             ₹12,95,000
+            
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Website
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             https://xyz.com
+             {lead_data.website_url !== 'undefined' && lead_data.website_url !== null ? lead_data.website_url : ''}
              </p>
              </Col>
             </Row>
@@ -312,105 +430,113 @@ function LeadDetails() {
            {/* Second Col */}
             <Col md={6}>
             <Row>
-                <Col md={4} xs={6}>
+                <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Lead Name
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Vikash Kumar
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Email
              </p>
              </Col>
               
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             client@gmail.com
+             {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Lead Status
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Pitched
+             {lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? get_lead_status(lead_data.lead_status_id) : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Tag
              </p>
              </Col>
 
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             Hot
+             {lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? get_lead_tag(lead_data.lead_tag) : ''}
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              No. of Employees
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             6
+             
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Created By
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             Vikash Kumar
+             
              </p>
-             <p className={styles.detail_content_info}>
-             Web, 20  Feb 2025 12:23 AM
+             <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
+             {
+             lead_data.created !== 'undefined' && lead_data.created !== null ? 
+             format(new Date(lead_data.created),'EEE, dd LLL yyyy hh:mm 	aa') 
+             : ''
+             }
              </p>
              </Col>
             </Row>
 
             <Row>
-            <Col md={4} xs={6}>
+            <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Modified By
              </p>
              </Col>
              
-             <Col md={8} xs={6}>
+             <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             Vikash Kumar
+             
              </p>
-             <p className={styles.detail_content_info}>
-             Web, 20  Feb 2025 12:23 AM
+             <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
+             {
+             lead_data.modified !== 'undefined' && lead_data.modified !== null ? 
+             format(new Date(lead_data.modified),'EEE, dd LLL yyyy hh:mm 	aa') 
+             : ''
+             }
              </p>
              </Col>
             </Row>
@@ -433,9 +559,9 @@ function LeadDetails() {
              </p>
              </Col>
              
-             <Col md={10} xs={10}>
+             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             Veara Creatives LLP
+             {lead_data.street !== 'undefined' && lead_data.street !== null ? lead_data.street : ''}
              </p>
              </Col>
             </Row>
@@ -447,9 +573,9 @@ function LeadDetails() {
              </p>
              </Col>
               
-             <Col md={10} xs={10}>
+             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             3421900
+             {lead_data.zipcode !== 'undefined' && lead_data.zipcode !== null ? lead_data.zipcode : ''}
              </p>
              </Col>
             </Row>
@@ -461,9 +587,9 @@ function LeadDetails() {
              </p>
              </Col>
              
-             <Col md={10} xs={10}>
+             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             Goa
+             {lead_data.city !== 'undefined' && lead_data.city !== null ? 'Panjim' : ''}
              </p>
              </Col>
             </Row>
@@ -475,9 +601,9 @@ function LeadDetails() {
              </p>
              </Col>
 
-             <Col md={10} xs={10}>
+             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             Goa
+             {lead_data.city !== 'undefined' && lead_data.city !== null ? 'Goa' : ''}
              </p>
              </Col>
             </Row>
@@ -499,9 +625,9 @@ function LeadDetails() {
              </p>
              </Col>
              
-             <Col md={10} xs={10}>
+             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             -
+             {lead_data.notes !== 'undefined' && lead_data.notes !== null ? lead_data.notes : ''}
              </p>
              </Col>
             </Row>
@@ -660,6 +786,7 @@ function LeadDetails() {
 
         </Col>
       </Row>
+      }
       {/* End of Content */}
 
         {/* Modal */}
@@ -668,6 +795,8 @@ function LeadDetails() {
         onHide={() => setAddMeeting_modal(false)}
         />
         {/* End of Modal */}
+
+        {console.log('lead_data:',lead_data)}
     </>
   )
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -93,7 +93,11 @@ function ViewLeads() {
     // Detail page
     const lead_detail_fun = (id) =>
     {
-       navigate('/lead-details')
+       navigate('/lead-details',{
+        state:{
+        lead_id: id
+       }
+    })
     }
 
     // Doughnut Chart
@@ -230,6 +234,77 @@ function ViewLeads() {
         return result[0].industry_name
       }
    }
+
+   //Filter
+    //Filter Option
+    const filter_option_ref = useRef(null)
+    const filter_btn_div_ref = useRef(null)
+    const [filter_drp,setFilter_drp] = useState(false);
+ 
+    const show_filter_option = () =>
+    { 
+     filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
+     setFilter_drp(!filter_drp)
+    }
+    
+    //Closing the filter drp when clicked outside the div
+    const handleClickOutside = (event) => 
+     {
+         if(filter_option_ref.current && !filter_option_ref.current.contains(event.target) &&
+         filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
+            {
+             filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+            }
+     }
+   
+     useEffect(()=>{
+       if(filter_drp)
+       {
+         document.addEventListener('mousedown',handleClickOutside)
+       }
+       else
+       {
+         document.removeEventListener('mousedown',handleClickOutside)
+       }
+     },[filter_drp])
+    //End of Closing the filter drp when clicked outside the div
+    const [filters, setFilters] = useState({});
+   const handle_change = async (e) =>
+   {
+     const {name,value,checked} = e.target
+     let updatedFilters = { ...filters };
+
+     if (checked) {
+         updatedFilters[name] = value; // Add filter when checked
+     } else {
+         delete updatedFilters[name]; // Remove filter when unchecked delete directly deletes the data
+     }
+ 
+     setFilters(updatedFilters);
+ 
+     // Construct the query string dynamically
+     //URLSearchParams can convert the array object data to string i.e data&data1
+     const queryString = new URLSearchParams(updatedFilters).toString();
+     //API should be called if there is there data in queryString
+     if(queryString)
+     {
+        const url = `${process.env.REACT_APP_BASE_URL}leads/filter/?${queryString}`;
+        //console.log(url); // This will update dynamically based on checkboxes
+       
+        const response = await fetch(url,{
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': auth_token
+            }
+        })
+        const res_data = await response.json()
+        console.log('res_data:',res_data)
+
+     }
+ 
+    
+   }
   return (
     <>
 
@@ -309,10 +384,33 @@ function ViewLeads() {
          <div className={`${styles.topbar_filt_add_action_div} ${styles.lead_topbar_filt_add_action_div}`}>
             <div className={`${styles.topbar_filt_add_div} ${styles.lead_topbar_filt_add_div}`}>
             {/* Filter */}
-            <div>
-                <button className='tbl_filter_btn'>
+            <div className='tbl_filter_btn_main_div'>
+                <button className='tbl_filter_btn'
+                        onClick={()=> show_filter_option()}
+                        ref={filter_btn_div_ref}>
                          <PiSlidersHorizontal/> Filter
                 </button>
+            {/* Filter_drp_content */}
+        <div className={styles.tbl_filter_content} ref={filter_option_ref}>
+          {/* Source */}
+          <Form.Check 
+            type='checkbox'
+            label='Source'
+            name='source_id'
+            className={styles.tbl_filter_check}
+            value='3'
+            onChange={(e)=>handle_change(e)}/>
+
+          {/* Industry */}
+          <Form.Check 
+            type='checkbox'
+            label='Industry'
+            name='industry_id'
+            className={styles.tbl_filter_check}
+            value='2'
+            onChange={(e)=>handle_change(e)}/>
+
+        </div>
             </div>
 
             {/* Add New Lead */}

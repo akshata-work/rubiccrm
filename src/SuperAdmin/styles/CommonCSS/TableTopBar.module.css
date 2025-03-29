@@ -268,11 +268,49 @@
 }
 /* End of List Div */
 
-/* View Leads Chart*/
+/* View Leads & Chart*/
 .lead_topbar_filt_add_div
 {
     gap: 11px;
 }
+/* Filter */
+.tbl_filter_content
+{
+    position: absolute;
+    top: 50px;
+    right: 0;
+    z-index: 6;
+    width: 220px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 8px;
+    display: none
+}
+
+.tbl_filter_content_display
+{
+    display: block;
+}
+
+.tbl_filter_check
+{
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 13px;
+    letter-spacing: 0px;
+    color: #1992BC;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tbl_filter_check:last-child
+{
+    margin-bottom: 0px;
+}
+/* End of Filter */
 
 .lead_topbar_filt_add_action_div
 {
@@ -305,7 +343,7 @@
     color: #A6A9AC;
     margin-top: 20px;
 }
-/* End of View Leads Chart */
+/* End of View Leads & Chart */
 
 /* Users Switch */
 .user_switch :global(.form-check-input:focus)
