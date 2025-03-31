@@ -310,6 +310,22 @@
 {
     margin-bottom: 0px;
 }
+
+.lead_filter_title
+{
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 13px;
+    letter-spacing: 0px;
+    color: #1992BC;
+    margin-bottom: 5px;
+}
+
+.lead_filter_ul
+{
+    list-style: none;
+    padding-left: 10px;
+}
 /* End of Filter */
 
 .lead_topbar_filt_add_action_div

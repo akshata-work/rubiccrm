@@ -38,7 +38,11 @@ function ViewLeads() {
     //Token
     const auth_token = useSelector((state)=>state.crm_authData.user_token)
     useEffect(()=>{
-        const get_leads = async () =>
+       
+        get_leads()
+    },[source_arr,industry_arr])
+
+    const get_leads = async () =>
         {
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list`,{
                 method: 'GET',
@@ -65,8 +69,6 @@ function ViewLeads() {
                 setLeads([])
             }
         }
-        get_leads()
-    },[source_arr,industry_arr])
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
@@ -275,16 +277,33 @@ function ViewLeads() {
      let updatedFilters = { ...filters };
 
      if (checked) {
-         updatedFilters[name] = value; // Add filter when checked
-     } else {
-         delete updatedFilters[name]; // Remove filter when unchecked delete directly deletes the data
-     }
- 
-     setFilters(updatedFilters);
- 
-     // Construct the query string dynamically
-     //URLSearchParams can convert the array object data to string i.e data&data1
-     const queryString = new URLSearchParams(updatedFilters).toString();
+        // If key exists, append value; otherwise, create an array
+        if (updatedFilters[name]) {
+            updatedFilters[name] = [...new Set([...updatedFilters[name], value])]; // Ensure unique values
+        } else {
+            updatedFilters[name] = [value]; // Store first value as array
+        }
+    } else {
+        // Remove unchecked value
+        if (Array.isArray(updatedFilters[name])) {
+            updatedFilters[name] = updatedFilters[name].filter((v) => v !== value);
+            if (updatedFilters[name].length === 0) delete updatedFilters[name]; // Remove key if empty
+        } else {
+            delete updatedFilters[name];
+        }
+    }
+
+    //console.log("updatedFilters:", updatedFilters);
+    setFilters(updatedFilters);
+
+    // Convert object to query string, ensuring multiple values for the same key
+    const queryString = Object.keys(updatedFilters)
+        .map((key) =>
+            updatedFilters[key]
+                .map((val) => `${encodeURIComponent(key)}=${encodeURIComponent(val)}`)
+                .join("&")
+        )
+        .join("&");
      //API should be called if there is there data in queryString
      if(queryString)
      {
@@ -299,12 +318,37 @@ function ViewLeads() {
             }
         })
         const res_data = await response.json()
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+            if(res_data.data.length !== 0)
+            {
+                const data = res_data.data.map((val)=>({
+                    ...val,
+                    industry_id: getIndustry_fun(val.industry_id),
+                    source_id: getSource_fun(val.source_id),
+                }))
+                setLeads(data)
+            }
+            else
+            {
+                setLeads([])
+            }
+        }
+        else
+        {
+            setLeads([])
+        }
 
+     }
+     else //No filter
+     {
+        get_leads()
      }
  
     
    }
+
   return (
     <>
 
@@ -393,23 +437,51 @@ function ViewLeads() {
             {/* Filter_drp_content */}
         <div className={styles.tbl_filter_content} ref={filter_option_ref}>
           {/* Source */}
-          <Form.Check 
-            type='checkbox'
-            label='Source'
-            name='source_id'
-            className={styles.tbl_filter_check}
-            value='3'
-            onChange={(e)=>handle_change(e)}/>
+          <p className={styles.lead_filter_title}>
+            Source
+          </p>
+          <ul className={styles.lead_filter_ul}>
+            {
+                source_arr.length !== 0 &&
+                source_arr.map((val,index)=>{
+                    return  <li key={index}>
+                    <Form.Check 
+                 type='checkbox'
+                 label={val.source_name}
+                 name='source_id'
+                 className={styles.tbl_filter_check}
+                 value={val.id}
+                 onChange={(e)=>handle_change(e)}/>
+                    </li>
+                })
+               
+            }
+              
+          </ul>
+          
 
           {/* Industry */}
-          <Form.Check 
-            type='checkbox'
-            label='Industry'
-            name='industry_id'
-            className={styles.tbl_filter_check}
-            value='2'
-            onChange={(e)=>handle_change(e)}/>
-
+          <p className={styles.lead_filter_title}>
+          Industry
+          </p>
+          <ul className={styles.lead_filter_ul}>
+            {
+                industry_arr.length !== 0 &&
+                industry_arr.map((val,index)=>{
+                    return  <li key={index}>
+                    <Form.Check 
+                 type='checkbox'
+                 label={val.industry_name}
+                 name='industry_id'
+                 className={styles.tbl_filter_check}
+                 value={val.id}
+                 onChange={(e)=>handle_change(e)}/>
+                    </li>
+                })
+               
+            }
+              
+          </ul>
         </div>
             </div>
 
