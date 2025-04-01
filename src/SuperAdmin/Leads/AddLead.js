@@ -327,7 +327,7 @@ function AddLead() {
         <p className={styles.add_form_subtitle}>
         Lead Information
         </p>
-        <Row className='mb-5'>
+        <Row className='mb-4'>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>

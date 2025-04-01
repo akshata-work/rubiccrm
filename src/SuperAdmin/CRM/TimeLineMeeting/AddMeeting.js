@@ -214,7 +214,7 @@ function AddMeeting(props) {
             </Form.Control.Feedback>
           </Form.Group>
         <div className='d-flex justify-content-center'>
-        <button className='tbl_add_btn' onClick={(e)=>handleSubmit(e)}>
+        <button className={`${styles.meeting_save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save
         </button>
         </div>

@@ -13,6 +13,7 @@ import user_img_dummy from '../../assets/dummy_user_img.jpeg'
 import { Col, Form, FormSelect, Row, Table } from 'react-bootstrap';
 import AddMeeting from './TimeLineMeeting/AddMeeting';
 import Onboarding from './Onboarding';
+import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 
 function ClientDetails() {
     const navigate = useNavigate()
@@ -163,6 +164,7 @@ function ClientDetails() {
    
     // Onoarding
     const [onboarding,setOnboarding] = useState(false)
+
    return (
     <>
     {/* Top Bar */}
@@ -172,7 +174,9 @@ function ClientDetails() {
         <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
         <div className='d-flex gap-2 align-items-center'>
-          <img src={user_img_dummy} alt='user_img' className={styles.dummy_img}/>
+          <div className={styles.dummy_name_div}>
+          {GetFirstLetters('Ravi Savant')}
+          </div>
 
           <div>
               <p className={styles.top_bar_lead_name}>
@@ -189,7 +193,7 @@ function ClientDetails() {
       {/* Edit Action button */}
       <div className='d-flex gap-2'>
         {/* OnBoarding */}
-        <button className='tbl_add_btn' onClick={()=>setOnboarding(true)}>
+        <button className={`${styles.onboarding_btn} tbl_add_btn`} onClick={()=>setOnboarding(true)}>
           OnBoarding
         </button>
           {/* Edit */}
@@ -740,9 +744,7 @@ function ClientDetails() {
                           return <div className='d-flex gap-3 align-items-center mb-2' key={info_index}>
                             <div className={styles.timeline_info_img_div}>
                                 {
-                                    info_val.name.split(' ')          // Split the string into an array of words
-                                    .map(word => word.charAt(0))  // Get the first letter of each word
-                                    .join('')          // Join the letters into a string
+                                  GetFirstLetters(info_val.name)
                                 
                                 }
                             </div>

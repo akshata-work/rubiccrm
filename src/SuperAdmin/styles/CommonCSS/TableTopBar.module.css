@@ -25,8 +25,7 @@
     background: #FFFFFF;
     border-radius: 8px 0px 0px 8px;
     border-right: 0px;
-    font-size: 20px;
-    color: #2A2A3C;
+    font-size: 16px;
 }
 
 .top_search_bar input
@@ -38,7 +37,9 @@
     font-size: 16px;
     line-height: 100%;
     letter-spacing: -0.6px; 
+    padding-left: 0px;
 }
+
 
 .top_pag_drp_label
 {
@@ -132,7 +133,7 @@
 .list_main_table tr th
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C99;
@@ -296,7 +297,7 @@
 .tbl_filter_check
 {
     font-weight: 600;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 13px;
     letter-spacing: 0px;
     color: #1992BC;
@@ -314,7 +315,7 @@
 .lead_filter_title
 {
     font-weight: 600;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 13px;
     letter-spacing: 0px;
     color: #1992BC;
@@ -508,15 +509,15 @@
 .crm_export_btn
 {
     width: 84px!important;
-    height: 39px!important;
-    font-size: 14px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
 }
 
 .crm_add_new_btn
 {
-    width: 92px!important;
-    height: 38px!important;
-    font-size: 14px!important;
+    width: 84px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
 }
 
 .crm_topbar_filt_add_div

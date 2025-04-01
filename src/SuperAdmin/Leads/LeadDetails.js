@@ -19,6 +19,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 
 import {format} from 'date-fns'
 import { GetLeadsAPIData } from './GetLeadsAPIData';
+import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -161,8 +162,13 @@ function LeadDetails() {
           <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
           <div className='d-flex gap-2 align-items-center'>
-            <img src={user_img_dummy} alt='user_img' className={styles.dummy_img}/>
-
+            
+             <div className={styles.dummy_name_div}>
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? 
+             GetFirstLetters(lead_data.full_name) 
+             : ''}
+              
+            </div>
             <div>
                 <p className={styles.top_bar_lead_name}>
                 <span> 

@@ -24,22 +24,21 @@
 
 .add_cancel_save_new_btn
 {
-    width: 84px!important;
-    height: 39px;
-    border-radius: 10px;
+    width: 86px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
+    color: #44474C!important;
     border-width: 1px;
     padding-top: 8px;
     padding-right: 16px;
     padding-bottom: 8px;
     padding-left: 16px;
     background-color: #FFFFFF;
-    border: 1px solid #DCE0E4;
-    box-shadow: 0px 1px 2px 0px #0D0D120F;
+    border: 1px solid #44474C;
     font-weight: 500;
     font-size: 14px;
     line-height: 24px;
     letter-spacing: 1px;
-    color: #2D2E2E;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -48,16 +47,16 @@
 
 .add_cancel_save_new_btn:hover
 {
-    background-color: #2D2E2E;
-    border-color: #2D2E2E;
-    color: #FFFFFF;
+    background-color: #44474C!important;
+    color: #FFFFFF!important;
+    box-shadow: 0px 1px 2px 0px #0D0D120F;
 }
 
 .add_save_btn
 {
-    width: 92px!important;
-    height: 38px;
-    border-radius: 10px;
+    width: 84px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
     padding-top: 8px;
     padding-right: 16px;
     padding-bottom: 8px;
@@ -77,6 +76,7 @@
 
 .add_save_btn:hover
 {
+    border-color: #FFFFFF;
     color: #227F9E;
     background-color: #FFFFFF;
 }
@@ -107,7 +107,7 @@
 
 .add_form_grp
 {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .add_form_label

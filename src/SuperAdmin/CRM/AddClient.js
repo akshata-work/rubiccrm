@@ -811,7 +811,7 @@ function AddClient() {
         }
        
        <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mb-4`}
+        <button className={`${styles.cross_btn} w-auto mb-4 mt-0`}
                 onClick={()=>add_form_fun('coordination')}>
             + Add
         </button>
@@ -1050,7 +1050,7 @@ function AddClient() {
         Additional Information 
         </p>
        
-          <Row className='mb-3'>
+          <Row>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -1062,7 +1062,11 @@ function AddClient() {
                 value={selectedOptions}
                 onChange={setSelectedOptions}
                 placeholder="Select"
-                className={styles.add_form_multiselect}/>
+                className={errors.assigned_to !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }/>
 
           {
             errors.assigned_to !== '' && selectedOptions.length === 0 &&

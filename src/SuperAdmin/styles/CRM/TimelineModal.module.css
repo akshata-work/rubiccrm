@@ -53,4 +53,11 @@
 {
     color: red;
 }
+
+.meeting_save_btn
+{
+    width: 84px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
+}
 /* End of Form */

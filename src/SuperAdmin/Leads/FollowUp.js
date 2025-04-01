@@ -45,6 +45,13 @@ function FollowUp() {
         const sortedLeads = GetTableSortColumn(leads,column,sortConfig, setSortConfig)
         setLeads(sortedLeads);
         };
+         //Search bar
+            const [search_val,setSearch_val] = useState('')
+        
+            const onHandle_fun = (e) =>
+            {
+                setSearch_val(e.target.value)
+            }
   return (
     <>
     {/* Top Bar */}
@@ -53,9 +60,13 @@ function FollowUp() {
        <div className={styles.topbar_search_list}>
        <InputGroup className={styles.top_search_bar}>
       <InputGroup.Text>
-      <IoSearch/>
+      <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
       </InputGroup.Text>
       <Form.Control
+       name='search_val'
+       value={search_val}
+       onChange={(e)=>onHandle_fun(e)}
+       style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
         placeholder="Search Leads"
         />
     </InputGroup>

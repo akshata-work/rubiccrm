@@ -137,8 +137,10 @@ function WeekTeamPerformance() {
                 }
             }
         },
-        barPercentage: 0.5,         // Reduces the bar width
-        categoryPercentage: 0.8     // Reduces the gap between bars
+        // barPercentage: 0.5,         // Reduces the bar width
+        // categoryPercentage: 0.8     // Reduces the gap between bars
+        barPercentage: 0.8,         // Slightly wider bars
+        categoryPercentage: 0.4     // Reduces the gap between bars
     };
   
   return (

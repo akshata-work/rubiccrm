@@ -6,6 +6,7 @@ import { Col, Form, Row } from 'react-bootstrap'
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
 import { useNavigate } from 'react-router-dom'
 import CloseModal from '../../CommonModal/CloseModal'
+import Select from 'react-select';
 
 function EditClient() {
 
@@ -46,12 +47,18 @@ function EditClient() {
         zip: '',
         city: '',
         state: '',
-        assigned_to: '',
         status: '',
         meeting_of_minutes: '',
         remarks: '',
             
         })
+
+         const [selectedOptions, setSelectedOptions] = useState([]);
+                        const service_data = [
+                            { value: 'vikash kumar', label: 'Vikash Kumar' },
+                            { value: 'preeti savant', label: 'Preeti savant' },
+                            { value: 'amit', label: 'Amit' },
+                        ];
 
     const [errors,setErrors] = useState({
         company_name: '',
@@ -437,13 +444,13 @@ function EditClient() {
 
         <div className='d-flex gap-2'>
             {/* Cancel */}
-            <button className={styles.add_cancel_save_new_btn}
+            <button className={`${styles.crm_export_btn} tbl_filter_btn`}
                     onClick={()=>close_fun()}>
                 Cancel
             </button>
 
             {/* Save */}
-            <button className={styles.add_save_btn} 
+            <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
                     onClick={()=>save_fun()}>
                 Save
             </button>
@@ -451,8 +458,6 @@ function EditClient() {
         </div>
         {/* End of Top Bar */}
 
-        {/* Divider */}
-        <div className={styles.add_divider}></div>
 
          {/* Form */}
          <div className={styles.add_form_main_div}>
@@ -673,7 +678,7 @@ function EditClient() {
         {/* End Client info */}
 
          {/* Divider */}
-         <div className={`${styles.add_divider} mb-4`}></div>
+         <div className={styles.add_divider}></div>
 
          {/* Coordination Point */}
          <>
@@ -792,7 +797,7 @@ function EditClient() {
         }
        
        <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mb-4`}
+        <button className={`${styles.cross_btn} w-auto mb-4 mt-0`}
                 onClick={()=>add_form_fun('coordination')}>
             + Add
         </button>
@@ -801,7 +806,7 @@ function EditClient() {
         {/* End Coordination Point */}
 
         {/* Divider */}
-        <div className={`${styles.add_divider} mb-4`}></div>
+        <div className={styles.add_divider}></div>
 
          {/* Service Information */}
          <>
@@ -929,7 +934,7 @@ function EditClient() {
         {/* End Service Information */}
 
         {/* Divider */}
-        <div className={`${styles.add_divider} mb-4`}></div>
+        <div className={styles.add_divider}></div>
 
         {/* Address Information  */}
         <>
@@ -1019,7 +1024,7 @@ function EditClient() {
         {/* End Address Information  */}
 
           {/* Divider */}
-          <div className={`${styles.add_divider} mb-4`}></div>
+          <div className={styles.add_divider}></div>
 
         {/* Additional Information */}
         <>
@@ -1027,22 +1032,30 @@ function EditClient() {
         Additional Information 
         </p>
        
-          <Row className='mb-3'>
+          <Row>
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Assigned To <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
-                          name='assigned_to'
-                          placeholder='Enter Assigned To'
-                          className={styles.add_form_input}
-                          value={formData.assigned_to}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.assigned_to}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.assigned_to}
-            </Form.Control.Feedback>
+            <Select
+                isMulti
+                options={service_data}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Select"
+                className={errors.assigned_to !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }/>
+
+          {
+            errors.assigned_to !== '' && selectedOptions.length === 0 &&
+            <p className='error_form_msg'>
+                 {errors.assigned_to}
+            </p>
+          }
           </Form.Group>
           </Col>
 

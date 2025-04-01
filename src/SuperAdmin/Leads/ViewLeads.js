@@ -349,6 +349,13 @@ function ViewLeads() {
     
    }
 
+    //Search bar
+       const [search_val,setSearch_val] = useState('')
+   
+       const onHandle_fun = (e) =>
+       {
+           setSearch_val(e.target.value)
+       }
   return (
     <>
 
@@ -397,9 +404,13 @@ function ViewLeads() {
          <div className={styles.topbar_search_list}>
          <InputGroup className={styles.top_search_bar}>
         <InputGroup.Text>
-        <IoSearch/>
+        <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
         </InputGroup.Text>
         <Form.Control
+        name='search_val'
+        value={search_val}
+        onChange={(e)=>onHandle_fun(e)}
+        style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
           placeholder="Search Leads"
           />
       </InputGroup>
@@ -487,8 +498,8 @@ function ViewLeads() {
 
             {/* Add New Lead */}
             <div>
-                <button className='tbl_add_btn' onClick={()=>navigate('/add-lead')}>
-                 <FaPlus/> Add New Lead
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-lead')}>
+                 <FaPlus/> Add
                 </button>
             </div>
             </div>

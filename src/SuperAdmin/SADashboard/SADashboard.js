@@ -49,6 +49,7 @@ import D3Funnel from 'd3-funnel';
 
 //Date
 import {format} from 'date-fns'
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 
 
@@ -93,8 +94,9 @@ const data = {
           borderColor: '#1992BC',
           backgroundColor: '#1992BC',
           tension: 0.4, // Curved Line
-          pointRadius: 0, //Remove the point on line
-          pointHoverRadius: 0,//Remove the point on line
+          pointRadius: 0, // Hide points initially
+          pointHoverRadius: 4,//Remove the point on line
+          pointHitRadius: 10, // Increase hit area for better hover effect
       },
       {
           label: '2024',
@@ -102,8 +104,9 @@ const data = {
           borderColor: '#000000',
           backgroundColor: '#000000)',
           tension: 0.4, // Curved Line
-          pointRadius: 0, //Remove the point on line
-          pointHoverRadius: 0,//Remove the point on line
+          pointRadius: 0, // Hide points initially
+          pointHoverRadius: 4,//Remove the point on line
+          pointHitRadius: 10, // Increase hit area for better hover effect
       }
   ]
 };
@@ -140,12 +143,10 @@ const options = {
           },
 
       //width
-      // enabled: true, // Disable default tooltip
-      // external: function(context) {
-      //   console.log('Tooltip function triggered');
-
+      // external: function (context) {
+      //   // Get or create the tooltip element
       //   let tooltipEl = document.getElementById('chartjs-tooltip');
-
+      
       //   if (!tooltipEl) {
       //     tooltipEl = document.createElement('div');
       //     tooltipEl.id = 'chartjs-tooltip';
@@ -157,52 +158,60 @@ const options = {
       //     tooltipEl.style.boxShadow = '0px 4px 6px rgba(0,0,0,0.1)';
       //     tooltipEl.style.display = 'none'; // Initially hidden
       //     tooltipEl.style.pointerEvents = 'none';
-      //     tooltipEl.style.zIndex = '1000'; // Ensure it's above other elements
+      //     tooltipEl.style.zIndex = '1000';
+      //     tooltipEl.style.width = '200px';  // ✅ Set the tooltip width
+      //     tooltipEl.style.whiteSpace = 'normal';  // ✅ Allow text wrapping
+      //     tooltipEl.style.textAlign = 'left'; // Align text properly
       //     document.body.appendChild(tooltipEl);
-      //     //console.log('Tooltip element created');
       //   }
-
+      
       //   const tooltip = context.tooltip;
-
-      //   console.log('Tooltip data:', tooltip);
-
+      
       //   if (!tooltip || tooltip.opacity === 0) {
-      //     //console.log('Tooltip hidden');
       //     tooltipEl.style.opacity = 0;
       //     tooltipEl.style.display = 'none';
       //     return;
       //   }
-
-      //   // Clear tooltip content
+      
+      //   // Set tooltip content
       //   tooltipEl.innerHTML = '';
-
-      //   tooltip.dataPoints.forEach(dp => {
+      
+      //   tooltip.dataPoints.forEach((dp) => {
       //     const row = document.createElement('div');
       //     row.style.display = 'flex';
       //     row.style.justifyContent = 'space-between';
-      //     row.style.width = '150px';
-
+      //     row.style.width = '100%';
+      
       //     const label = document.createElement('span');
+      //     label.style.fontWeight = 'bold';
       //     label.innerText = `${dp.dataset.label}:`;
-
+      
       //     const value = document.createElement('strong');
       //     value.innerText = `₹${dp.raw.toLocaleString()}`;
-
+      
       //     row.appendChild(label);
       //     row.appendChild(value);
       //     tooltipEl.appendChild(row);
       //   });
-
-      //   // Positioning the tooltip
+      
+      //   // Calculate tooltip position
       //   const position = context.chart.canvas.getBoundingClientRect();
       //   tooltipEl.style.opacity = 1;
       //   tooltipEl.style.display = 'block';
-      //   tooltipEl.style.left = `${position.left + window.scrollX + tooltip.caretX + 10}px`;
-      //   tooltipEl.style.top = `${position.top + window.scrollY + tooltip.caretY + 10}px`;
-
-      //   //console.log('Tooltip shown at:', tooltipEl.style.left, tooltipEl.style.top);
+      
+      //   // Ensure tooltip does not overflow screen
+      //   let left = position.left + window.scrollX + tooltip.caretX + 10;
+      //   let top = position.top + window.scrollY + tooltip.caretY + 10;
+      
+      //   // Adjust if tooltip goes beyond screen width
+      //   if (left + 200 > window.innerWidth) {
+      //     left = window.innerWidth - 220; // Adjusting to keep within bounds
+      //   }
+      
+      //   tooltipEl.style.left = `${left}px`;
+      //   tooltipEl.style.top = `${top}px`;
       // }
-      },
+    },
       legend: {
         display: false, // Hides the legend (removes labels)
       },
@@ -660,7 +669,7 @@ const dummy_data = [
     {/* Table and Funnel */}
     <div className={styles.tbl_graph_main_div}>
      <Row className='m-0'>
-      <Col lg={7} className={styles.dash_line_graph_left_col}>
+      <Col lg={8} className={styles.dash_line_graph_left_col}>
       <div className={styles.tbl_graph_div}>
       <Tabs
       defaultActiveKey="new_clients"
@@ -690,7 +699,7 @@ const dummy_data = [
                         </div>
                     </th>
                     <th>
-                    <div className='d-flex gap-2 align-items-center'>
+                    <div className='d-flex gap-2 align-items-center justify-content-center'>
                             Service <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service')}/>
@@ -727,7 +736,7 @@ const dummy_data = [
                         <td>
                         {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}  
                         </td>
-                        <td>
+                        <td className='d-flex justify-content-center'>
                           
                         {val.service !== 'undefined' && val.service !== null ? 
                         <div className={styles.dash_tbl_service_div}
@@ -743,12 +752,7 @@ const dummy_data = [
                         </td>
 
                         <td>
-                            <div className={styles.list_info_img_div}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
-                                {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : ''}
-                            </p>
-                            </div>
+                        {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : ''}
                             
                         </td>
                         
@@ -763,6 +767,7 @@ const dummy_data = [
         <div className={styles.tbl_no_data_found}>
           No Data found
         </div>
+        
       </Tab>
       <Tab eventKey="terminations" title="Terminations">
       <div className={styles.tbl_no_data_found}>
@@ -773,7 +778,7 @@ const dummy_data = [
       </div>
 
       {/* Bar Graph */}
-      <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div} mt-4`}>
+      <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div}`}>
       <div className={styles.team_graph_div}>
         <p>
         Team Performance 
@@ -818,7 +823,7 @@ const dummy_data = [
       </div>
       </Col>
 
-      <Col lg={5} className={styles.funnel_col}>
+      <Col lg={4} className={styles.funnel_col}>
       {/* Funnel */}
       <div className={`${styles.tbl_graph_div} ${styles.funnel_graph_div}`}>
        <p className={styles.tbl_graph_tiltle}>
@@ -834,11 +839,11 @@ const dummy_data = [
           <div className={styles.funnel_color_div} 
                style={{backgroundColor: "#2DCFF5"}}></div>
           <p>
-          Lead
+          Lead :
           </p>
           </div>
           <p>
-          :84%
+          84%
           </p>
 
         </div>
@@ -850,11 +855,11 @@ const dummy_data = [
                style={{backgroundColor: "#1888AF"}}></div>
           
           <p>
-          Pitched
+          Pitched :
           </p>
           </div>
           <p>
-          :20%
+          20%
           </p>
           
 
@@ -867,11 +872,11 @@ const dummy_data = [
                style={{backgroundColor: "#135E78"}}></div>
          
           <p>
-          Converted
+          Converted :
           </p>
           </div>
           <p>
-          :10%
+          10%
           </p>
 
         </div>
@@ -881,7 +886,7 @@ const dummy_data = [
       </div>
 
       {/* Meetings */}
-      <div className={`${styles.meeting_tab_div} mt-4`}>
+      <div className={styles.meeting_tab_div}>
         <div className={styles.meeting_cal_main_div}>
          <button onClick={()=>prevBtn_fun()}>
           <FaAngleLeft/>
@@ -959,9 +964,10 @@ const dummy_data = [
       </div>
       </Tab>
       <Tab eventKey="top_10_clients" title="Top 10 Clients">
-      <div className={styles.tbl_no_data_found}>
+      {/* <div className={styles.tbl_no_data_found}>
           No Data found
-        </div>
+        </div> */}
+        <NoDataFound/>
       </Tab>
     </Tabs>
       </div>
