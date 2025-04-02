@@ -131,7 +131,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .tbl_filter_btn
 {
   width: 102px;
-  height: 40px;
+  height: 37px;
   border-radius: 8px;
   border-width: 1px;
   background-color: #FFFFFF;
@@ -160,7 +160,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .tbl_add_btn
 {
   width: 171px;
-  height: 40px;
+  height: 37px;
   padding-top: 10px;
   padding-right: 16px;
   padding-bottom: 10px;
@@ -194,7 +194,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .tbl_common_action
 {
   width: 112px!important;
-  height: 40px!important;
+  height: 37px!important;
   padding-top: 10px!important;
   padding-right: 16px!important;
   padding-bottom: 10px!important;

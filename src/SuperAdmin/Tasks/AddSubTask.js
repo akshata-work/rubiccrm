@@ -336,8 +336,8 @@ function AddSubTask(props) {
          </Form.Control.Feedback>
        </Form.Group>
 
-     <div className='d-flex justify-content-end gap-3'>
-     <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+     <div className={styles.add_btn_main_div}>
+     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
         Save
      </button>
 

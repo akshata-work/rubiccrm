@@ -21,6 +21,7 @@ import { MdOutlineDelete } from "react-icons/md";
 import { RxDragHandleDots2 } from "react-icons/rx";
 import AddSubTask from './AddSubTask'
 import EditSubTask from './EditSubTask'
+import NoDataFound from '../CommonComponent/NoDataFound'
 
 function TaskDetail() {
     //Parent
@@ -326,7 +327,7 @@ const [hover_display,setHover_display] =useState({id: null,text: false})
                              backgroundColor: task_name_check ? 'transparent' : '#FFFFFF',
                              borderColor:  task_name_check ? 'transparent' : '#DCE0E4'}}/>
     {
-        errors.task_names !== '' &&
+        errors.task_names !== '' && !task_name_check &&
         <p className='error_form_msg'>
             {errors.task_names}
         </p>
@@ -406,11 +407,10 @@ const [hover_display,setHover_display] =useState({id: null,text: false})
                     </Col>
 
                     <Col md={9} xs={9}>
-                    <p className={styles.task_detail_info_status_prority}
-                       style={{color: '#4FD70F',
-                               backgroundColor: '#4FD70F1A'}}>
-                   <GoDotFill/> Low
-                    </p>
+                    <Form.Select name='pitched' className={styles.detials_drp}>
+             <option value='' disabled>Select</option>
+             <option value='low'>High</option>
+             </Form.Select>
                     </Col>
                  </Row>
     </div>
@@ -674,14 +674,10 @@ const [hover_display,setHover_display] =useState({id: null,text: false})
         </div>
       </Tab>
       <Tab eventKey="attachments" title="Attachments">
-        <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div>
+       <NoDataFound/>
       </Tab>
       <Tab eventKey="comments" title="Comments">
-      <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div>
+      <NoDataFound/>
       </Tab>
     </Tabs>
       

@@ -54,6 +54,14 @@ function RenewalBilling() {
     {
       
     }
+
+     //Search bar
+            const [search_val,setSearch_val] = useState('')
+        
+            const onHandle_fun = (e) =>
+            {
+                setSearch_val(e.target.value)
+            }
   return (
     <>
     {/* Top Bar */}
@@ -62,9 +70,13 @@ function RenewalBilling() {
        <div className={styles.topbar_search_list}>
        <InputGroup className={styles.top_search_bar}>
       <InputGroup.Text>
-      <IoSearch/>
+      <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
       </InputGroup.Text>
       <Form.Control
+      name='search_val'
+      value={search_val}
+      onChange={(e)=>onHandle_fun(e)}
+      style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
         placeholder="Search Quotations"
         />
     </InputGroup>
@@ -210,7 +222,7 @@ function RenewalBilling() {
                       </td>
 
                       <td>
-                          <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
+                          <div className={styles.list_info_img_div} onClick={() => detail_fun(val.id)}>
                               <div className={styles.list_img_div}></div>
                               <p>
                           {val.name !== 'undefined' && val.name !== null ? val.name : ''}

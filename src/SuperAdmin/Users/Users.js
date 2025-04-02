@@ -53,7 +53,13 @@ function Users() {
 
       //Edit Modal
       const [edit_modal,setEditModal] = useState(false)
-
+      //Search bar
+       const [search_val,setSearch_val] = useState('')
+            
+       const onHandle_fun = (e) =>
+      {
+        setSearch_val(e.target.value)
+      }
   return (
     <>
        {/* Top Bar */}
@@ -62,9 +68,13 @@ function Users() {
          <div className={styles.topbar_search_list}>
          <InputGroup className={`${styles.top_search_bar} ${styles.user_top_search_bar}`}>
         <InputGroup.Text>
-        <IoSearch/>
+        <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
         </InputGroup.Text>
         <Form.Control
+        name='search_val'
+        value={search_val}
+        onChange={(e)=>onHandle_fun(e)}
+        style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
           placeholder="Search User"
           />
       </InputGroup>
@@ -85,7 +95,7 @@ function Users() {
             {/* Add New Lead */}
             <div>
                 <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
-                Add New
+                Add
                 </button>
             </div>
             </div>
@@ -174,15 +184,7 @@ function Users() {
                             
                         </td>
                         <td>
-                        {
-                        val.status !== 'undefined' && val.status !== null ? 
-                        <div
-                        className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
-                    >
                         {val.role !== 'undefined' && val.role !== null ? val.role : ''}
-                    </div> 
-                    : ''}
                             
                         </td>
                         <td>

@@ -14,6 +14,7 @@ import { Col, Form, FormSelect, Row, Table } from 'react-bootstrap';
 import AddMeeting from './TimeLineMeeting/AddMeeting';
 import Onboarding from './Onboarding';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
+import { AddLeadTag } from '../../CommonData/AddLeadTag';
 
 function ClientDetails() {
     const navigate = useNavigate()
@@ -164,7 +165,9 @@ function ClientDetails() {
    
     // Onoarding
     const [onboarding,setOnboarding] = useState(false)
-
+   
+    //Lead Tag
+    const lead_tag = AddLeadTag
    return (
     <>
     {/* Top Bar */}
@@ -284,7 +287,12 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <Form.Select name='pitched' className={styles.detials_drp}>
              <option value='' disabled>Select</option>
-              <option value='Hot'>Hot</option>
+             {
+              lead_tag.length !== 0 &&
+              lead_tag.map((val,index)=>{
+                return <option value={val.value} key={index}>{val.value}</option>
+              })
+             }
              </Form.Select>
            </Col>
           </Row>

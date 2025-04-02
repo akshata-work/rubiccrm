@@ -113,104 +113,91 @@ const data = {
 
 const options = {
   responsive: true,
+  interaction: {
+    mode: 'index', // Ensures all datasets at the same index are shown
+    intersect: false, // Ensures tooltip appears even if hovering between points
+  },
   plugins: {
-      tooltip: {
-        title: {
-          display: false, // Hide title
-        },
-        callbacks: {
-          title: () => '', // Return empty string to prevent showing x-axis label
-          label: function (tooltipItem) {
-            const datasetLabel = tooltipItem.dataset.label; // Year (2024, 2025, etc.)
-            const value = tooltipItem.raw.toLocaleString();
-            return `${datasetLabel}: ₹${value}`;
-          }
-      },
-          enabled: true,
-          mode: 'index',  // Display data for both lines when hovering
-          intersect: false,
-          backgroundColor: '#ffffff', // Change background color
-          titleColor: '#282828',      // Title text color
-          bodyColor: '#282828',       // Body text color
-          borderColor: '#EEEEEE',     // Border color
-          borderWidth: 2,             // Border width
-          cornerRadius: 8,           // Rounded corners
-          padding: {
-            top: 8,
-            bottom: 8,
-            left: 20,   // more left/right padding
-            right: 20
-          },
+    tooltip: {
+      enabled: false, // Disable default tooltip
+      external: function (context) {
+        let tooltipEl = document.getElementById('chart-tooltip-line');
+    
+        if (!tooltipEl) {
+          tooltipEl = document.createElement('div');
+          tooltipEl.id = 'chart-tooltip-line';
+          tooltipEl.style.width = '202px';
+          tooltipEl.style.position = 'absolute';
+          tooltipEl.style.background = '#ffffff';
+          tooltipEl.style.border = '1px solid #EEEEEE';
+          tooltipEl.style.borderRadius = '24px';
+          tooltipEl.style.padding = '20px 15px';
+          tooltipEl.style.pointerEvents = 'none';
+          //tooltipEl.style.boxShadow = '0px 4px 6px rgba(0, 0, 0, 0.1)';
+          tooltipEl.style.transition = 'all 0.2s ease-out';
+          document.body.appendChild(tooltipEl);
+        }
+    
+        const tooltipModel = context.tooltip;
+        if (tooltipModel.opacity === 0) {
+          tooltipEl.style.opacity = 0;
+          return;
+        }
+    
+        // Check if all datasets appear
+        //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+    
+        let innerHtml = `<div style="display: flex; flex-direction: column; gap:5px;">`;
+    
+        tooltipModel.dataPoints.forEach((point) => {
+          const { dataset, raw } = point; //dataset gives borderColor,label and raw gives data
+          //Adding another div to the innerHTML
+          innerHtml += `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <div>
+              <span style="width: 12px; height: 12px; background: ${dataset.borderColor}; border-radius: 4px; display: inline-block;"></span>
+              <span style="font-size: 14px; color: #131313">${dataset.label}</span>
+            </div>
+              <span style="font-size: 14px; color: #131313; font-weight: 600">₹${raw.toLocaleString()}</span>
+            </div>
+          `;
+        });
+    
+        innerHtml += `</div>`;
+        tooltipEl.innerHTML = innerHtml;
 
-      //width
-      // external: function (context) {
-      //   // Get or create the tooltip element
-      //   let tooltipEl = document.getElementById('chartjs-tooltip');
-      
-      //   if (!tooltipEl) {
-      //     tooltipEl = document.createElement('div');
-      //     tooltipEl.id = 'chartjs-tooltip';
-      //     tooltipEl.style.position = 'absolute';
-      //     tooltipEl.style.background = '#ffffff';
-      //     tooltipEl.style.border = '2px solid #EEEEEE';
-      //     tooltipEl.style.borderRadius = '8px';
-      //     tooltipEl.style.padding = '8px 20px';
-      //     tooltipEl.style.boxShadow = '0px 4px 6px rgba(0,0,0,0.1)';
-      //     tooltipEl.style.display = 'none'; // Initially hidden
-      //     tooltipEl.style.pointerEvents = 'none';
-      //     tooltipEl.style.zIndex = '1000';
-      //     tooltipEl.style.width = '200px';  // ✅ Set the tooltip width
-      //     tooltipEl.style.whiteSpace = 'normal';  // ✅ Allow text wrapping
-      //     tooltipEl.style.textAlign = 'left'; // Align text properly
-      //     document.body.appendChild(tooltipEl);
-      //   }
-      
-      //   const tooltip = context.tooltip;
-      
-      //   if (!tooltip || tooltip.opacity === 0) {
-      //     tooltipEl.style.opacity = 0;
-      //     tooltipEl.style.display = 'none';
-      //     return;
-      //   }
-      
-      //   // Set tooltip content
-      //   tooltipEl.innerHTML = '';
-      
-      //   tooltip.dataPoints.forEach((dp) => {
-      //     const row = document.createElement('div');
-      //     row.style.display = 'flex';
-      //     row.style.justifyContent = 'space-between';
-      //     row.style.width = '100%';
-      
-      //     const label = document.createElement('span');
-      //     label.style.fontWeight = 'bold';
-      //     label.innerText = `${dp.dataset.label}:`;
-      
-      //     const value = document.createElement('strong');
-      //     value.innerText = `₹${dp.raw.toLocaleString()}`;
-      
-      //     row.appendChild(label);
-      //     row.appendChild(value);
-      //     tooltipEl.appendChild(row);
-      //   });
-      
-      //   // Calculate tooltip position
-      //   const position = context.chart.canvas.getBoundingClientRect();
-      //   tooltipEl.style.opacity = 1;
-      //   tooltipEl.style.display = 'block';
-      
-      //   // Ensure tooltip does not overflow screen
-      //   let left = position.left + window.scrollX + tooltip.caretX + 10;
-      //   let top = position.top + window.scrollY + tooltip.caretY + 10;
-      
-      //   // Adjust if tooltip goes beyond screen width
-      //   if (left + 200 > window.innerWidth) {
-      //     left = window.innerWidth - 220; // Adjusting to keep within bounds
-      //   }
-      
-      //   tooltipEl.style.left = `${left}px`;
-      //   tooltipEl.style.top = `${top}px`;
-      // }
+        // Get chart position the tooltip position
+const chartRect = context.chart.canvas.getBoundingClientRect();
+const tooltipWidth = tooltipEl.offsetWidth || 202; // Default width of tooltip mentioned above  tooltipEl.style.width = '202px';
+const tooltipHeight = tooltipEl.offsetHeight || 60; // Approximate height
+
+let left = chartRect.left + window.scrollX + tooltipModel.caretX + 20;
+let top = chartRect.top + window.scrollY + tooltipModel.caretY - 30;
+
+// Ensure tooltip does not overflow the right edge
+if (left + tooltipWidth > window.innerWidth) {
+  left = window.innerWidth - tooltipWidth - 10; // Adjust to fit
+}
+
+// Ensure tooltip does not overflow the left edge
+if (left < 10) {
+  left = 10;
+}
+
+// Ensure tooltip does not overflow the bottom edge
+if (top + tooltipHeight > window.innerHeight) {
+  top = window.innerHeight - tooltipHeight - 10;
+}
+
+// Ensure tooltip does not overflow the top edge
+if (top < 10) {
+  top = 10;
+}
+
+tooltipEl.style.left = `${left}px`;
+tooltipEl.style.top = `${top}px`;
+tooltipEl.style.opacity = 1;
+      }
     },
       legend: {
         display: false, // Hides the legend (removes labels)
@@ -255,25 +242,101 @@ const options = {
 
 //Doughnut Chart
 const doughnut_options = {
+  interaction: {
+    mode: 'index', // Ensures all datasets at the same index are shown
+    intersect: true, // Ensures tooltip appears even if hovering between points
+  },
   plugins: {
     legend: {
       display: false, // Hides the legend (removes labels)
     },
-   tooltip: {
-    callbacks: {
-      label: function (tooltipItem) {
-        const value = tooltipItem.raw.toLocaleString();
-        return `₹${value}`;
+    tooltip: {
+      enabled: false, // Disable default tooltip
+      external: function (context) {
+        let tooltipEl = document.getElementById('chart-tooltip-doughnut');
+    
+        if (!tooltipEl) {
+          tooltipEl = document.createElement('div');
+          tooltipEl.id = 'chart-tooltip-doughnut';
+          tooltipEl.style.width = '76px';
+          tooltipEl.style.position = 'absolute';
+          tooltipEl.style.background = '#ffffff';
+          tooltipEl.style.border = '1px solid #EEEEEE';
+          tooltipEl.style.borderRadius = '24px 24px 24px 0px';
+          tooltipEl.style.padding = '20px 15px';
+          tooltipEl.style.pointerEvents = 'none';
+          tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
+          tooltipEl.style.transition = 'all 0.2s ease-out';
+          document.body.appendChild(tooltipEl);
+        }
+    
+        const tooltipModel = context.tooltip;
+        if (tooltipModel.opacity === 0) {
+          tooltipEl.style.opacity = 0;
+          return;
+        }
+    
+        // Check if all datasets appear
+        //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+    
+        let innerHtml = `<div style="display: flex; flex-direction: column; gap:5px; position: relative">`;
+    
+        tooltipModel.dataPoints.forEach((point) => {
+          const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
+          //Adding another div to the innerHTML
+          innerHtml += `
+              <span style="font-size: 14px; color: #131313">${label}</span>
+              <span style="font-size: 14px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 600">₹${raw.toLocaleString()}</span>
+               <div style="
+                          position: absolute;
+                          bottom: -30px;
+                          left: -25%;
+                          transform: translateX(-50%);
+                         width: 0; 
+                         height: 0; 
+                         border-left: 0px solid transparent;
+                         border-right: 10px solid transparent;
+                         border-top: 10px solid #fff;"></div>
+              `;
+        });
+    
+        innerHtml += `</div>`;
+        tooltipEl.innerHTML = innerHtml;
+
+        // Get chart position the tooltip position
+        const chartRect = context.chart.canvas.getBoundingClientRect();
+        const tooltipWidth = tooltipEl.offsetWidth || 202; // Default width of tooltip mentioned above  tooltipEl.style.width = '202px';
+        const tooltipHeight = tooltipEl.offsetHeight || 60; // Approximate height
+        
+        let left = chartRect.left + window.scrollX + tooltipModel.caretX + 10;
+        let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
+        
+        
+        // Ensure tooltip does not overflow the right edge
+        if (left + tooltipWidth > window.innerWidth) {
+          left = window.innerWidth - tooltipWidth - 10; // Adjust to fit
+        }
+        
+        // Ensure tooltip does not overflow the left edge
+        if (left < 10) {
+          left = 10;
+        }
+        
+        // Ensure tooltip does not overflow the bottom edge
+        if (top + tooltipHeight > window.innerHeight) {
+          top = window.innerHeight - tooltipHeight - 10;
+        }
+        
+        // Ensure tooltip does not overflow the top edge
+        if (top < 10) {
+          top = 10;
+        }
+        
+        tooltipEl.style.left = `${left}px`;
+        tooltipEl.style.top = `${top}px`;
+        tooltipEl.style.opacity = 1;
       }
-  },
-    backgroundColor: '#ffffff', // Change background color
-    titleColor: '#282828',      // Title text color
-    bodyColor: '#282828',       // Body text color
-    borderColor: '#EEEEEE',     // Border color
-    borderWidth: 2,             // Border width
-    cornerRadius: 8,           // Rounded corners
-    displayColors: false        // Hide color boxes in tooltip
-}
+    },
   },
   // cutout : '100%'
 }
@@ -342,6 +405,10 @@ const bar_data = {
 
 const bar_options = {
   responsive: true,
+  interaction: {
+    mode: 'index', // Ensures all datasets at the same index are shown
+    intersect: false, // Ensures tooltip appears even if hovering between points
+  },
   plugins: {
       legend: {
           position: 'right',
@@ -352,18 +419,91 @@ const bar_options = {
           }
       },
       tooltip: {
-          callbacks: {
-              label: function (tooltipItem) {
-                  return `₹${tooltipItem.raw.toLocaleString()}`;
-              }
-          },
-          backgroundColor: '#ffffff', // Change background color
-          titleColor: '#282828',      // Title text color
-          bodyColor: '#282828',       // Body text color
-          borderColor: '#EEEEEE',     // Border color
-          borderWidth: 2,             // Border width
-          cornerRadius: 8,           // Rounded corners
-      }
+        enabled: false, // Disable default tooltip
+        external: function (context) {
+          let tooltipEl = document.getElementById('chart-tooltip-bar');
+      
+          if (!tooltipEl) {
+            tooltipEl = document.createElement('div');
+            tooltipEl.id = 'chart-tooltip-bar';
+            tooltipEl.style.width = '202px';
+            tooltipEl.style.position = 'absolute';
+            tooltipEl.style.background = '#ffffff';
+            tooltipEl.style.border = '1px solid #EEEEEE';
+            tooltipEl.style.borderRadius = '24px';
+            tooltipEl.style.padding = '20px 15px';
+            tooltipEl.style.pointerEvents = 'none';
+            //tooltipEl.style.boxShadow = '0px 4px 6px rgba(0, 0, 0, 0.1)';
+            tooltipEl.style.transition = 'all 0.2s ease-out';
+            document.body.appendChild(tooltipEl);
+          }
+      
+          const tooltipModel = context.tooltip;
+          if (tooltipModel.opacity === 0) {
+            tooltipEl.style.opacity = 0;
+            return;
+          }
+      
+          // Check if all datasets appear
+          //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+      
+          let innerHtml = `<div style="display: flex; flex-direction: column; gap:5px;">`;
+      
+          tooltipModel.dataPoints.forEach((point) => {
+            const { dataset, raw } = point; //dataset gives borderColor,label and raw gives data
+            // Debugging borderColor
+  // console.log("Dataset:", dataset);
+  
+  // Fallback to backgroundColor if borderColor is missing
+  const color = dataset.borderColor || dataset.backgroundColor || "#000"; 
+            //Adding another div to the innerHTML
+            innerHtml += `
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+              <div>
+                <span style="width: 12px; height: 12px; background: ${color}; border-radius: 4px; display: inline-block;"></span>
+                <span style="font-size: 14px; color: #131313">${dataset.label}</span>
+              </div>
+                <span style="font-size: 14px; color: #131313; font-weight: 600">₹${raw.toLocaleString()}</span>
+              </div>
+            `;
+          });
+      
+          innerHtml += `</div>`;
+          tooltipEl.innerHTML = innerHtml;
+  
+          // Get chart position the tooltip position
+          const chartRect = context.chart.canvas.getBoundingClientRect();
+          const tooltipWidth = tooltipEl.offsetWidth || 202; // Default width of tooltip
+          const tooltipHeight = tooltipEl.offsetHeight || 60; // Approximate height
+          
+          let left = chartRect.left + window.scrollX + tooltipModel.caretX + 20;
+          let top = chartRect.top + window.scrollY + tooltipModel.caretY - 30;
+          
+          // Ensure tooltip does not overflow the right edge
+          if (left + tooltipWidth > window.innerWidth) {
+            left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 20; // Shift left
+          }
+          
+          // Ensure tooltip does not overflow the left edge
+          if (left < 10) {
+            left = 10;
+          }
+          
+          // Ensure tooltip does not overflow the bottom edge
+          if (top + tooltipHeight > window.innerHeight) {
+            top = window.innerHeight - tooltipHeight - 10;
+          }
+          
+          // Ensure tooltip does not overflow the top edge
+          if (top < 10) {
+            top = 10;
+          }
+          
+          tooltipEl.style.left = `${left}px`;
+          tooltipEl.style.top = `${top}px`;
+          tooltipEl.style.opacity = 1;
+        }
+      },
   },
   scales: {
       y: {

@@ -95,7 +95,7 @@ function ServerDetails() {
        {/* Top Bar */}
     <div className={styles.top_bar_main_div}>
       {/* User Info */}
-      <div className='d-flex gap-3 align-items-center'>
+      <div className='d-flex gap-4 align-items-center'>
         <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
        <p className={styles.top_bar_server_name}>

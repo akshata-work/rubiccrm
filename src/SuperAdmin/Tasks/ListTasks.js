@@ -60,8 +60,8 @@ function ListTasks() {
             </p>
          </div>
 
-         <button className={styles.task_add_btn} onClick={()=>setAddTask(true)}>
-            + Add New Task
+         <button className={`${styles.task_add_btn} tbl_add_btn`} onClick={()=>setAddTask(true)}>
+            + Add
          </button>
       </div>
     {/* End of Top Bar */}

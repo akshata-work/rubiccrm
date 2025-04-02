@@ -7,7 +7,7 @@ import Modal from 'react-bootstrap/Modal';
 
 //Icons
 import { IoClose } from "react-icons/io5";
-import { Form } from 'react-bootstrap';
+import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
 
 function AddModal(props) {
@@ -173,7 +173,9 @@ function AddModal(props) {
           
       </Modal.Header>
       <Modal.Body>
-       {/* fname */}
+        <Row>
+          <Col lg={6}>
+          {/* fname */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             First Name <span>*</span>
@@ -189,8 +191,10 @@ function AddModal(props) {
                 {errors.fname}
             </Form.Control.Feedback>
           </Form.Group>
+          </Col>
 
-        {/* lname */}
+          <Col lg={6} className='ps-lg-0'>
+           {/* lname */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Last Name <span>*</span>
@@ -206,7 +210,9 @@ function AddModal(props) {
                 {errors.lname}
             </Form.Control.Feedback>
           </Form.Group>
-
+          </Col>
+        </Row>
+       
         {/* email */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -331,8 +337,8 @@ function AddModal(props) {
                 {errors.addr}
             </Form.Control.Feedback>
           </Form.Group>
-        <div className='d-flex justify-content-center gap-3'>
-        <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+        <div className={styles.add_btn_main_div}>
+        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save
         </button>
 

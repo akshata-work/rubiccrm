@@ -188,6 +188,7 @@ function EditModal(props) {
             <Form.Select name='server_type'
                          className={styles.add_form_input}
                          value={formData.server_type}
+                         style={{ color: formData.server_type === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.server_type}>
                         <option value='' disabled>Select</option>
@@ -205,6 +206,7 @@ function EditModal(props) {
             <Form.Select name='capacity'
                          className={styles.add_form_input}
                          value={formData.capacity}
+                         style={{ color: formData.capacity === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.capacity}>
                         <option value='' disabled>Select</option>
@@ -222,6 +224,7 @@ function EditModal(props) {
             <Form.Select name='type'
                          className={styles.add_form_input}
                          value={formData.type}
+                         style={{ color: formData.type === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.type}>
                         <option value='' disabled>Select</option>
@@ -265,8 +268,8 @@ function EditModal(props) {
                 {errors.note}
             </Form.Control.Feedback>
           </Form.Group>
-        <div className='d-flex justify-content-center gap-3'>
-        <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+        <div className={styles.add_btn_main_div}>
+        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save
         </button>
 

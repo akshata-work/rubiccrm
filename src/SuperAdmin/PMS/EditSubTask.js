@@ -457,7 +457,11 @@ const handleOnclickOutsideParent = (event) =>
                 value={selectedOptions}
                 onChange={setSelectedOptions}
                 placeholder="Select options..."
-                className={styles.add_form_multiselect}/>
+                className={errors.assigned_to !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }/>
 
           {
             errors.assigned_to !== '' && selectedOptions.length === 0 &&
@@ -610,13 +614,13 @@ const handleOnclickOutsideParent = (event) =>
 
    
 
-     <div className='d-flex justify-content-end gap-3'>
-     <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+     <div className={styles.add_btn_main_div}>
+     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
         Save
      </button>
 
      <button className={styles.close_btn} onClick={()=>close_fun()}>
-        Close
+        Cancel
      </button>
      </div>
    </Modal.Body>

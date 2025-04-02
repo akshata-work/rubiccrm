@@ -8,6 +8,9 @@ import { IoMdCloseCircleOutline } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
 import CloseModal from '../../CommonModal/CloseModal';
 
+//Icons
+import { MdCurrencyRupee } from "react-icons/md";
+
 //Image
 import logo_img from '../../assets/logo.png'
 
@@ -268,13 +271,13 @@ function CreateQuotation() {
 
         <div className='d-flex gap-2'>
             {/* Cancel */}
-            <button className={styles.add_cancel_save_new_btn}
+            <button className={`${styles.add_cancel_save_new_btn} tbl_filter_btn`}
                     onClick={()=>close_fun()}>
                 Cancel
             </button>
 
             {/* Save */}
-            <button className={styles.add_save_btn} 
+            <button className={`${styles.add_save_btn} tbl_add_btn`}
                     onClick={()=>save_fun()}>
                 Save
             </button>
@@ -428,33 +431,35 @@ function CreateQuotation() {
                 </td>
 
                 <td>
-                <Form.Group>
+                <Form.Group className={styles.create_item_rate_amt_grp}>
                   <Form.Control type='text'
                                 name='rate'
                                 placeholder='0.00'
-                                className={styles.add_form_input}
+                                className={`${styles.add_form_input} text-end`}
                                 value={val.rate}
                                 onChange={(e)=> handleChange_multiForms(e,index)}
                                  isInvalid={!!errors.item[index].rate}/>
                   <Form.Control.Feedback type='invalid' className='text-start'>
                       {errors.item[index].rate}
                   </Form.Control.Feedback>
+                  <MdCurrencyRupee className={styles.create_item_rupee}/>
                 </Form.Group>
                 </td>
 
                 <td>
-                    <div className='d-flex gap-2 align-items-center'>
-                <Form.Group>
+                    <div className='d-flex gap-3 align-items-center'>
+                <Form.Group  className={styles.create_item_rate_amt_grp}>
                   <Form.Control type='text'
                                 name='amount'
                                 placeholder='0.00'
-                                className={styles.add_form_input}
+                                className={`${styles.add_form_input} text-end`}
                                 value={val.amount}
                                 onChange={(e)=> handleChange_multiForms(e,index)}
                                  isInvalid={!!errors.item[index].amount}/>
                   <Form.Control.Feedback type='invalid' className='text-start'>
                       {errors.item[index].amount}
                   </Form.Control.Feedback>
+                  <MdCurrencyRupee className={styles.create_item_rupee}/>
                 </Form.Group>
 
                 {/* Close Icon */}

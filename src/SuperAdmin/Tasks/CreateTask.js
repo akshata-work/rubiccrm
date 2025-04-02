@@ -156,7 +156,7 @@ function CreateTask(props) {
    className={styles.timeline_modal}>
    <Modal.Header className='d-flex justify-content-between align-items-center'>
     <p className={styles.timeline_modal_title}>
-         Create Task
+         Add Task
          </p>
 
          <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
@@ -336,8 +336,8 @@ function CreateTask(props) {
          </Form.Control.Feedback>
        </Form.Group>
 
-     <div className='d-flex justify-content-end gap-3'>
-     <button className='tbl_add_btn w-auto' onClick={(e)=>handleSubmit(e)}>
+     <div className={styles.add_btn_main_div}>
+     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
         Save
      </button>
 

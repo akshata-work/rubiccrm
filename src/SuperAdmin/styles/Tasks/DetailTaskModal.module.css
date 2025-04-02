@@ -1,3 +1,8 @@
+.task_detail_modal :global(.modal-lg)
+{
+    --bs-modal-width: 80%;
+}
+
 .task_detail_header
 {
     display: flex;
@@ -9,7 +14,7 @@
 .task_modal_title
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #7B849E;    
@@ -49,8 +54,9 @@
 .task_dot_option_div
 {
     position: absolute;
-    top: 25px;
+    top: 35px;
     right: -14px;
+    width: 150px;
     background-color: #FFFFFF;
     border-radius: 10px;
     padding: 15px;
@@ -67,12 +73,13 @@
 .task_dot_option_ul
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
-    color: #0B0D1E;
+    color: #1992BC;
     margin-bottom: 0px;
-    padding-left: 15px;
+    padding-left: 0px;
+    list-style: none;
 }
 
 .task_dot_option_ul li
@@ -117,7 +124,7 @@
 .task_detail_info
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 21px;
     letter-spacing: -2%;
     color: #7B849E;
@@ -127,7 +134,7 @@
 .task_detail_info_detail
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #7B849E;
@@ -143,7 +150,7 @@
     justify-content: center;
     align-items: center;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 16px;
     letter-spacing: -2%;
 }
@@ -165,7 +172,7 @@
     justify-content: center;
     align-items: center;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 16px;
     letter-spacing: -2%;
     color: #0B0D1E;
@@ -175,7 +182,7 @@
 .task_detail_content
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #0B0D1E;
@@ -222,14 +229,6 @@
     height: 100%;
 }
 
-.tbl_no_data_found
-{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    color: #00000059;
-}
 
 /* End of Tabs */
 
@@ -243,14 +242,14 @@
 .task_detail_tab_icon
 {
     color: #7B849E;
-    font-size: 8px;
+    font-size: 10px;
     cursor: pointer;
 }
 
 .task_detail_tab_content_title
 {
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #0B0D1E;    
@@ -260,7 +259,7 @@
 .task_detail_tab_content_count
 {
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #7B849E;
@@ -269,14 +268,14 @@
 
 .task_detail_tab_content_add_btn
 {
-    width: 105px;
-    height: 32px;
-    border-radius: 8px;
+    width: 150px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
+    color: #44474C!important;
     background-color: #FFFFFF;
-    border: 1px solid #E0E5EB;
-    box-shadow: 0px 0px 0px 1px #E0E5EB;
+    border: 1px solid #44474C;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 16px;
     letter-spacing: -4%;
     vertical-align: middle;
@@ -286,9 +285,9 @@
 
 .task_detail_tab_content_add_btn:hover
 {
-    background-color: #0B0D1E;
-    border-color: #0B0D1E;
-    color: #FFFFFF;
+    background-color: #44474C!important;
+    color: #FFFFFF!important;
+    box-shadow: 0px 1px 2px 0px #0D0D120F;
 }
 
 .task_tab_subtask_div
@@ -344,7 +343,7 @@
 {
     cursor: pointer;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #0B0D1E;    
@@ -410,7 +409,7 @@
 .task_detail_progress_title
 {
     font-weight: 700;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 18px;
     letter-spacing: -3%;
     color: #0B0D1E;
@@ -424,7 +423,7 @@
 .tast_detail_created_main_div p
 {
     font-weight: 400;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 23px;
     letter-spacing: -2%;
     vertical-align: middle;
@@ -433,6 +432,24 @@
 
 }
 
+/* Dropdown */
+.detials_drp
+{
+    background-color: transparent;
+    border-width: 0px;
+    width: 24%;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #0B0D1E;
+    padding: 0px 1px;
+}
+
+.detials_drp:focus
+{
+    box-shadow: none!important;
+}
 /* Mobile screen */
 @media only screen and (max-width: 500px)
 {

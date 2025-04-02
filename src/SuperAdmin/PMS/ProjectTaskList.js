@@ -97,7 +97,14 @@ function ProjectTaskList() {
    //Add Task
    const [add_task,setAdd_task] = useState(false)
    const [sub_task,setSub_task] = useState(false)
-
+  
+   //Search bar
+       const [search_val,setSearch_val] = useState('')
+   
+       const onHandle_fun = (e) =>
+       {
+           setSearch_val(e.target.value)
+       }
   return (
     <>
       {/* Top Bar */}
@@ -106,9 +113,13 @@ function ProjectTaskList() {
          <div className={styles.topbar_search_list}>
          <InputGroup className={styles.top_search_bar}>
         <InputGroup.Text>
-        <IoSearch/>
+        <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
         </InputGroup.Text>
         <Form.Control
+          name='search_val'
+          value={search_val}
+          onChange={(e)=>onHandle_fun(e)}
+          style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
           placeholder="Search Project"
           />
       </InputGroup>
@@ -139,20 +150,20 @@ function ProjectTaskList() {
 
             {/* Add New Project */}
             <div className={styles.pms_add_btn_main_div}>
-                <button className={`${styles.pms_proj_task_add_btn} tbl_add_btn`}
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
                         onClick={()=>open_add_option_fun()}
                         ref={add_btn_ref}>
-                 <FaPlus/> Add Task
+                 <FaPlus/> Add
                 </button>
             
             {/* List Div */}
             <div className={styles.pms_add_btn_option_main_div} ref={add_btn_option_ref}>
-                <button className={styles.add_btn_option_btn}
+                <button className={styles.pms_add_btn_option_btn}
                         onClick={() => setAdd_task(true)}>
                    Add Task
                 </button>
 
-                <button className={styles.add_btn_option_btn}
+                <button className={styles.pms_add_btn_option_btn}
                          onClick={() => setSub_task(true)}>
                    Add Sub Task
                 </button>

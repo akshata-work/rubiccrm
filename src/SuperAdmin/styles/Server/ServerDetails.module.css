@@ -78,10 +78,10 @@
 .serv_info_title
 {
     font-weight: 500;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 100%;
     letter-spacing: 0px;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
     color: #227F9E;
 }
 
@@ -98,7 +98,7 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
+    color: #626262;
 }
 
 .serv_info
@@ -107,7 +107,7 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
+    color: #979797;
 }
 
 .detials_drp
@@ -119,8 +119,9 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
-    padding: 0px 1px
+    color: #979797;
+    padding: 0px 1px;
+    --bs-form-select-bg-img:url('../../../assets/selelect_drp_detail_arrow.svg')!important
 }
 
 .detials_drp:focus
@@ -152,7 +153,7 @@
 
 .serv_info_graph_main_div p
 {
-    font-size: 20px;
+    font-size: 18px;
     color: #0B0D1E;
     font-weight: 500;
 }

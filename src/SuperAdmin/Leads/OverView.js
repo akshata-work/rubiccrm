@@ -258,7 +258,7 @@ function OverView() {
       {/* Top bar */}
       <div className={styles.over_view_top_bar_main_div}>
         {/* Date Filter */}
-        <div className='d-flex gap-3 align-items-center'>
+        <div className={`${styles.over_filter_date_main_div} d-flex gap-3 align-items-center`}>
         <p className={styles.overview_filter_by_name}>
         Filter By :
         </p>

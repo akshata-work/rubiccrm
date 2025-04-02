@@ -24,6 +24,7 @@ import ProgressBarComp from '../CommonComponent/ProgressBarComp';
 import EditTask from './EditTask';
 import AddSubTask from './AddSubTask';
 import EditSubTask from './EditSubTask';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function DetailModal(props) {
 
@@ -239,11 +240,10 @@ function DetailModal(props) {
                     </Col>
 
                     <Col md={9} xs={9}>
-                    <p className={styles.task_detail_info_status_prority}
-                       style={{color: '#4FD70F',
-                               backgroundColor: '#4FD70F1A'}}>
-                   <GoDotFill/> Low
-                    </p>
+                    <Form.Select name='pitched' className={styles.detials_drp}>
+             <option value='' disabled>Select</option>
+             <option value='low'>High</option>
+             </Form.Select>
                     </Col>
                  </Row>
 
@@ -514,14 +514,10 @@ function DetailModal(props) {
         </div>
       </Tab>
       <Tab eventKey="attachments" title="Attachments">
-        <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div>
+        <NoDataFound/>
       </Tab>
       <Tab eventKey="comments" title="Comments">
-      <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div>
+      <NoDataFound/>
       </Tab>
     </Tabs>
             </Col>

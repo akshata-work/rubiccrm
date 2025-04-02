@@ -456,8 +456,9 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: #808080;
+    color: #979797;
     padding: 0px 1px;
+    --bs-form-select-bg-img:url('../../../assets/selelect_drp_detail_arrow.svg')!important
 }
 
 .detials_drp:focus

@@ -16,7 +16,7 @@
     background-color: transparent;
     border: none;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 24px;
     letter-spacing: 1%;
     text-align: center;
@@ -58,7 +58,7 @@
     line-height: 24px;
     letter-spacing: 1%;
     color: #000;
-    border: none;
+    border-color: transparent;
     width: 500px;
     height: 40px;
     border-radius: 8px;
@@ -86,7 +86,7 @@
 .task_detail_info_detail
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #7B849E;
@@ -102,7 +102,7 @@
     justify-content: center;
     align-items: center;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 16px;
     letter-spacing: -2%;
 }
@@ -124,7 +124,7 @@
     justify-content: center;
     align-items: center;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 16px;
     letter-spacing: -2%;
     color: #0B0D1E;
@@ -134,12 +134,31 @@
 .task_detail_content
 {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #0B0D1E;
 }
 
+
+/* Dropdown */
+.detials_drp
+{
+    background-color: transparent;
+    border-width: 0px;
+    width: 24%;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #0B0D1E;
+    padding: 0px 1px;
+}
+
+.detials_drp:focus
+{
+    box-shadow: none!important;
+}
 /* Tabs */
 .dash_tab
 {
@@ -182,14 +201,6 @@
     height: 100%;
 }
 
-.tbl_no_data_found
-{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    color: #00000059;
-}
 
 /* End of Tabs */
 
@@ -203,14 +214,14 @@
 .task_detail_tab_icon
 {
     color: #7B849E;
-    font-size: 8px;
+    font-size: 10px;
     cursor: pointer;
 }
 
 .task_detail_tab_content_title
 {
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #0B0D1E;    
@@ -220,7 +231,7 @@
 .task_detail_tab_content_count
 {
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #7B849E;
@@ -229,14 +240,14 @@
 
 .task_detail_tab_content_add_btn
 {
-    width: 105px;
-    height: 32px;
-    border-radius: 8px;
+    width: 150px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
+    color: #44474C!important;
     background-color: #FFFFFF;
-    border: 1px solid #E0E5EB;
-    box-shadow: 0px 0px 0px 1px #E0E5EB;
+    border: 1px solid #44474C;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 16px;
     letter-spacing: -4%;
     vertical-align: middle;
@@ -246,9 +257,9 @@
 
 .task_detail_tab_content_add_btn:hover
 {
-    background-color: #0B0D1E;
-    border-color: #0B0D1E;
-    color: #FFFFFF;
+    background-color: #44474C!important;
+    color: #FFFFFF!important;
+    box-shadow: 0px 1px 2px 0px #0D0D120F;
 }
 
 .task_tab_subtask_div
@@ -304,7 +315,7 @@
 {
     cursor: pointer;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     letter-spacing: -2%;
     color: #0B0D1E;    
