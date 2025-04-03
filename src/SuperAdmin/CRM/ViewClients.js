@@ -148,7 +148,7 @@ function ViewClients() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    Status <div className='d-flex gap-0 flex-column'>
+                    Service <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
                                 </div>
@@ -185,10 +185,7 @@ function ViewClients() {
                         </td>
                         <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
-                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
-                            </p>
+                        {val.name !== 'undefined' && val.name !== null ? val.name : ''}
                             </div>
                             
                         </td>
@@ -217,16 +214,13 @@ function ViewClients() {
                         </td>
                         <td>
                         <div className={styles.list_info_img_div}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
-                                {val.reffered_by !== 'undefined' && val.reffered_by !== null ? val.reffered_by : ''}
-                            </p>
+                        {val.reffered_by !== 'undefined' && val.reffered_by !== null ? val.reffered_by : ''}
                             </div>
                         </td>
                         <td>
                              <Dropdown align="end">
       <Dropdown.Toggle className={styles.list_drp}>
-      Status
+      Action
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>

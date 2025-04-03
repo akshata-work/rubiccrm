@@ -197,7 +197,7 @@ function ClientDetails() {
       <div className='d-flex gap-2'>
         {/* OnBoarding */}
         <button className={`${styles.onboarding_btn} tbl_add_btn`} onClick={()=>setOnboarding(true)}>
-          OnBoarding
+          Onboarding
         </button>
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}

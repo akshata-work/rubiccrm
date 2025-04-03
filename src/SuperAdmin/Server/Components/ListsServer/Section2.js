@@ -135,7 +135,7 @@ function Section2() {
                     </th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
-                            Lead Name <div className='d-flex gap-0 flex-column'>
+                            Server Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
@@ -199,7 +199,7 @@ function Section2() {
                         </td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
-                                <div className={styles.list_img_div}></div>
+                                
                                 <p>
                             {val.name !== 'undefined' && val.name !== null ? val.name : ''}
                             </p>
@@ -232,7 +232,7 @@ function Section2() {
 
                         <td>
                             <div className={styles.list_info_img_div}>
-                                <div className={styles.list_img_div}></div>
+                               
                                 <p>
                                 {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
                             </p>

@@ -1,0 +1,178 @@
+import React from 'react'
+
+//CSS
+import styles from '../../styles/SADashboard/SADashboard.module.css'
+
+import {
+    Chart as ChartJS,
+    LineElement,
+    PointElement,
+    LinearScale,
+    Title,
+    Tooltip,
+    Legend,
+    CategoryScale
+} from 'chart.js';
+
+//Doughnut
+import { ArcElement, plugins } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
+
+ChartJS.register(
+    LineElement,
+    PointElement,
+    LinearScale,
+    Title,
+    Tooltip,
+    Legend,
+    CategoryScale,
+    ArcElement, Tooltip, Legend,
+);
+
+function DoughnutGraph() {
+    //Doughnut Chart
+    const doughnut_options = {
+      interaction: {
+        mode: 'index', // Ensures all datasets at the same index are shown
+        intersect: true, // Ensures tooltip appears even if hovering between points
+      },
+      plugins: {
+        legend: {
+          display: false, // Hides the legend (removes labels)
+        },
+        tooltip: {
+          enabled: false, // Disable default tooltip
+          external: function (context) {
+            let tooltipEl = document.getElementById('chart-tooltip-doughnut');
+        
+            if (!tooltipEl) {
+              tooltipEl = document.createElement('div');
+              tooltipEl.id = 'chart-tooltip-doughnut';
+              tooltipEl.style.width = '90px';
+              tooltipEl.style.position = 'absolute';
+              tooltipEl.style.background = '#ffffff';
+              tooltipEl.style.border = '1px solid #EEEEEE';
+              tooltipEl.style.borderRadius = '24px 24px 24px 0px';
+              tooltipEl.style.padding = '10px 15px';
+              tooltipEl.style.pointerEvents = 'none';
+              tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
+              tooltipEl.style.transition = 'all 0.2s ease-out';
+              document.body.appendChild(tooltipEl);
+            }
+        
+            const tooltipModel = context.tooltip;
+            if (tooltipModel.opacity === 0) {
+              tooltipEl.style.opacity = 0;
+              return;
+            }
+        
+            // Check if all datasets appear
+            //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+        
+            let innerHtml = `<div style="display: flex; flex-direction: column; position: relative">`;
+        
+            tooltipModel.dataPoints.forEach((point) => {
+              const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
+              //Adding another div to the innerHTML
+              innerHtml += `
+                  <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase">
+                  ${label}
+                  </span>
+                  <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
+                  ₹${raw.toLocaleString()}
+                  </span>
+                   <div style="
+                              position: absolute;
+                              bottom: -20px;
+                              left: -20%;
+                              transform: translateX(-50%);
+                             width: 0; 
+                             height: 0; 
+                             border-left: 0px solid transparent;
+                             border-right: 10px solid transparent;
+                             border-top: 10px solid #fff;"></div>
+                  `;
+            });
+        
+            innerHtml += `</div>`;
+            tooltipEl.innerHTML = innerHtml;
+    
+            // Get chart position the tooltip position
+            const chartRect = context.chart.canvas.getBoundingClientRect();
+            const tooltipWidth = tooltipEl.offsetWidth || 180;
+            const tooltipHeight = tooltipEl.offsetHeight || 50;
+    
+            let left = chartRect.left + window.scrollX + tooltipModel.caretX + 15;
+            let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
+    
+            // Prevent overflowing right
+            if (left + tooltipWidth > window.innerWidth) {
+                left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
+            }
+    
+            // Prevent overflowing left
+            if (left < 10) {
+                left = 10;
+            }
+    
+            // Prevent overflowing top
+            if (top < 10) {
+                top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
+            }
+    
+            tooltipEl.style.left = `${left}px`;
+            tooltipEl.style.top = `${top}px`;
+            tooltipEl.style.opacity = 1;
+          }
+        },
+      },
+      // cutout : '100%'
+    }
+     
+    const doughnutLabel = {
+      id: 'doughnutLabel',
+      afterDatasetsDraw(chart, args, plugins){
+         const {ctx} = chart;
+         //Getting X and Y coordinate bcoz need to print the data in the center
+         //console.log(chart.getDatasetMeta(0).data[0])
+         const centerX = chart.getDatasetMeta(0).data[0].x;
+         const centerY = chart.getDatasetMeta(0).data[0].y;
+    
+         //Text
+         ctx.save();
+         ctx.font = '600 15px "Work Sans", sans-serif';
+         ctx.fillStyle = '#000000';
+         ctx.textAlign = 'center';
+         ctx.textBaseAlign = 'middle'
+         ctx.fillText('₹4,09,911',centerX,centerY)
+         //If we want to print data instead of text
+         //ctx.fillText(`$ ${data.datasets[0].data[0]}`,centerX,centerY)
+      }
+    }
+    
+    const doughnut_data = {
+      labels: ['Staah', 'D&H', 'W&M', 'DM'],
+      datasets: [
+        {
+          label: 'Department',
+          data: [15, 15, 15, 53],
+          backgroundColor: ['#713FFF', '#E3E72D', '#21D373', '#31CBED'],
+          hoverBackgroundColor: ['#713FFF', '#E3E72D', '#21D373', '#31CBED'],
+          hoverBorderWidth: 0 // Removes the border on hover
+        }
+      ]
+    };
+    //End of Doughnut chart
+  return (
+    <>
+       <div className={styles.doughnut_main_div}>
+              <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
+                          doughnutLabel
+                         ]}
+                          className={styles.dash_doughnut_chart} />
+              </div>
+    </>
+  )
+}
+
+export default DoughnutGraph

@@ -176,7 +176,6 @@ function Users() {
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={()=>setEditModal(true)}>
-                                <div className={styles.list_img_div}></div>
                                 <p>
                             {val.name !== 'undefined' && val.name !== null ? val.name : ''}
                             </p>

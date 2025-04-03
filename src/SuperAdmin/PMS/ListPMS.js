@@ -225,8 +225,7 @@ function ListPMS() {
 
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
+                            <p>
                             {val.name !== 'undefined' && val.name !== null ? val.name : ''}
                             </p>
                             </div>

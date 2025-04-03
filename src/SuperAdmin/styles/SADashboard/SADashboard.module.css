@@ -10,7 +10,7 @@
 
 .dash_top_bar_main_div p
 {
-    font-weight: 600;
+    font-weight: 400;
     /* font-size: 18px; */
     font-size: 16px;
     line-height: 26px;
@@ -31,20 +31,19 @@
     padding-right: 16px!important;
     padding-left: 16px!important;
     border-radius: 999px!important;
-    border-width: 1px!important; 
-    font-weight: 600!important;
-    font-size: 16px!important;
+    border-width: 1px!important;
+    font-size: 14px!important;
     line-height: 18px!important;
     letter-spacing: 0%!important;
     /* color: #898989!important; */
-    color: #000000!important;
+    color: #00000082!important;
 }
 
 .dash_cal_icon
 {
-    font-size: 16px;
+    font-size: 14px;
     /* color: #898989; */
-    color: #000000;
+    color: #00000082;
     position: absolute;
     right: 17px;
     top: 12px;
@@ -59,7 +58,7 @@
     background-color: #FFFFFFAB;
     border: 1px solid #EEEEEE;
     backdrop-filter: blur(200px);
-    padding: 30px 15px;
+    padding: 45px 35px 30px 35px;
     /* height: 310px; */
     height: 100%;
 }
@@ -68,7 +67,7 @@
 
 .dash_line_title
 {
-    font-weight: 600;
+    font-weight: 300;
     font-size: 14px;
     line-height: 26px;
     letter-spacing: 0px;
@@ -131,7 +130,7 @@
 
 .dash_revenue_title
 {
-    font-weight: 400;
+    font-weight: 300;
     font-size: 12px;
     line-height: 14px;
     letter-spacing: 0px;
@@ -143,7 +142,7 @@
 
 .dash_revenue_amt
 {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 18px;
     line-height: 32px;
     letter-spacing: 0%;
@@ -185,14 +184,14 @@
 /* Bar Graph */
 .dash_bar_title
 {
-    font-weight: 400;
+    font-weight: 300;
     font-size: 11px;
     line-height: 100%;
     letter-spacing: 0.5px;
     text-align: center;
     margin-top: 20px;
     /* color: #898989; */
-    color: #000000;
+    color: #0000009e;
     margin-bottom: 0px;
 }
 
@@ -220,7 +219,7 @@
 /* Tab */
 .dash_tab
 {
-    padding: 10px 30px 0px 30px !important;
+    padding: 10px 20px 0px 20px !important;
 }
 
 .dash_tab :global(.nav-link.active) 
@@ -240,7 +239,7 @@
     letter-spacing: 0px;
     color: #8A92A6;
     border: 0px!important;
-    padding-bottom: 12px;
+    padding-bottom: 20px !important;
 }
 
 .dash_tab :global(.nav-link:hover)
@@ -301,7 +300,7 @@
 .list_main_table tr th
 {
     font-weight: 400;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C99;
@@ -384,17 +383,10 @@
     letter-spacing: 0px;
     color: #2A2A3C;
 }
-/* Funnel Graph */
-.funnel_graph_div
-{
-    border: 1px solid #EFF3F5;
-    padding: 25px 30px;
-    position: relative;
-}
 
 .tbl_graph_tiltle
 {
-    font-weight: 600;
+    font-weight: 300;
     font-size: 14px;
     line-height: 26px;
     letter-spacing: 0px;
@@ -412,7 +404,7 @@
 
 .team_graph_div p
 {
-    font-weight: 700;
+    font-weight: 300;
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
@@ -605,6 +597,13 @@
     display: block;
 }
 /* Funnel Progress Bar */
+.funnel_graph_div
+{
+    border: 1px solid #EFF3F5;
+    padding: 25px 30px;
+    /* position: relative; */
+}
+
 #funnel
 {
     width: 100%;
@@ -616,9 +615,20 @@
     flex-direction: column;
     gap: 4px;
     margin-top: 20px;
-    position: absolute;
+    /* position: absolute;
     right: 40px;
-    bottom: 30px;
+    bottom: 30px; */
+}
+
+.funnel_info_graph_main_div
+{
+    display: flex;
+    justify-content: space-between;
+}
+.funnel_data_info_div
+{
+    display: flex;
+    align-items: flex-end;
 }
 
 .funnel_val_div
@@ -643,6 +653,7 @@
     height: 15px;
     border-radius: 50px;
 }
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {
@@ -658,8 +669,22 @@
     {
         width: 100%!important;
     }
+
+    .dash_date_range_main_div
+    {
+        width: 100%;
+    }
     /* End of Top Bar */
+
+    .dash_bar_graph_main_div
+    {
+        padding: 15px;
+    }
    
+    .dash_line_graph_main_div
+    {
+        height: auto;
+    }
     /* Doughnut Graph and line graph */
     .dash_line_graph_left_col
     {
@@ -669,14 +694,14 @@
     .dougnut_col
     {
         padding-right: 12px!important;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
     }
     .dash_top_doughnut_revenu_col
     {
-        margin-top: 20px!important;
+        margin-top: 10px!important;
     }
     /* End of Doughnut Graph and line graph */
-
+    
     /* Tab */
     .dash_tab
     {
@@ -686,6 +711,11 @@
     .dash_tab :global(.nav-link)
     {
        padding: 10px 5px;
+    }
+    
+    .tbl_graph_main_div
+    {
+        margin-top: 10px;
     }
 
     /* Team Bar */
@@ -704,12 +734,34 @@
     /* Funnel */
     .funnel_col
     {
-        margin-top: 20px!important;
+        margin-top: 10px!important;
     }
 
-    .funnel_progress_bar_main_div
+    /* .funnel_progress_bar_main_div
     {
         position: initial;
+    } */
+    
+    .funnel_progress_bar_main_div
+    {
+        width: 100%;
+    }
+
+    .funnel_info_graph_main_div
+    {
+        flex-direction: column;
+    }
+
+    .funnel_graph_main_div
+    {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Meeting */
+    .meeting_tab_div
+    {
+        margin-top: 10px;
     }
  
 }
@@ -718,12 +770,6 @@
 /* Tablet View */
 @media only screen and (min-width: 740px) and (max-width: 990px)
 {
-    /* Top Bar */
-    .dash_date
-    {
-        width: 100%!important;
-    }
-    /* End of Top Bar */
    
     /* Line graph */
     .dash_line_graph_left_col
@@ -749,5 +795,32 @@
         justify-content: center;
     }
 
+    .funnel_info_graph_main_div
+    {
+        justify-content: flex-start;
+    }
+
 }
 /* End of Tablet View */
+
+/* Mini screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+    /* Funnel */
+    .funnel_graph_main_div
+    {
+        display: flex;
+        justify-content: center;
+    }
+   
+    /* .funnel_progress_bar_main_div
+    {
+        position: initial;
+    } */
+
+    .funnel_info_graph_main_div
+    {
+        flex-direction: column;
+    }
+}
+/* End of Mini screen */

@@ -59,9 +59,9 @@ function ViewLeads() {
                 //To get the data of source_id,industry_id as name
                 const data = res_data.data.map((val)=>({
                     ...val,
-                    industry_id: getIndustry_fun(val.industry_id),
                     source_id: getSource_fun(val.source_id),
                 }))
+                //console.log(data)
                 setLeads(data)
             }
             else
@@ -127,6 +127,10 @@ function ViewLeads() {
 
    
     const options = {
+        interaction: {
+            mode: 'index', // Ensures all datasets at the same index are shown
+            intersect: true, // Ensures tooltip appears even if hovering between points
+          },
         plugins: {
             legend: {
                 display: false,
@@ -141,20 +145,90 @@ function ViewLeads() {
                 // }
             },
             tooltip: {
-                callbacks: {
-                    // label: function (tooltipItem) {
-                    //     const labels = ['First Option', 'Second Option', 'Third Option', 'Fourth Option'];
-                    //     return `${labels[tooltipItem.dataIndex]}: ${tooltipItem.raw}%`;
-                    // }
-                },
-                backgroundColor: '#ffffff', // Change background color
-                titleColor: '#282828',      // Title text color
-                bodyColor: '#282828',       // Body text color
-                borderColor: '#ffffff',     // Border color
-                borderWidth: 2,             // Border width
-                cornerRadius: 8,           // Rounded corners
-                displayColors: false        // Hide color boxes in tooltip
-            }
+                enabled: false, // Disable default tooltip
+                external: function (context) {
+                  let tooltipEl = document.getElementById('chart-tooltip-doughnut');
+              
+                  if (!tooltipEl) {
+                    tooltipEl = document.createElement('div');
+                    tooltipEl.id = 'chart-tooltip-doughnut';
+                    tooltipEl.style.width = '90px';
+                    tooltipEl.style.position = 'absolute';
+                    tooltipEl.style.background = '#ffffff';
+                    tooltipEl.style.border = '1px solid #EEEEEE';
+                    tooltipEl.style.borderRadius = '24px 24px 24px 0px';
+                    tooltipEl.style.padding = '10px 15px';
+                    tooltipEl.style.pointerEvents = 'none';
+                    tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
+                    tooltipEl.style.transition = 'all 0.2s ease-out';
+                    document.body.appendChild(tooltipEl);
+                  }
+              
+                  const tooltipModel = context.tooltip;
+                  if (tooltipModel.opacity === 0) {
+                    tooltipEl.style.opacity = 0;
+                    return;
+                  }
+              
+                  // Check if all datasets appear
+                  //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+              
+                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative">`;
+              
+                  tooltipModel.dataPoints.forEach((point) => {
+                    const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
+                    //Adding another div to the innerHTML
+                    innerHtml += `
+                        <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase">
+                        ${label}
+                        </span>
+                        <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
+                        ₹${raw.toLocaleString()}
+                        </span>
+                         <div style="
+                                    position: absolute;
+                                    bottom: -20px;
+                                    left: -20%;
+                                    transform: translateX(-50%);
+                                   width: 0; 
+                                   height: 0; 
+                                   border-left: 0px solid transparent;
+                                   border-right: 10px solid transparent;
+                                   border-top: 10px solid #fff;"></div>
+                        `;
+                  });
+              
+                  innerHtml += `</div>`;
+                  tooltipEl.innerHTML = innerHtml;
+          
+                  // Get chart position the tooltip position
+                  const chartRect = context.chart.canvas.getBoundingClientRect();
+                  const tooltipWidth = tooltipEl.offsetWidth || 180;
+                  const tooltipHeight = tooltipEl.offsetHeight || 50;
+          
+                  let left = chartRect.left + window.scrollX + tooltipModel.caretX + 15;
+                  let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
+          
+                  // Prevent overflowing right
+                  if (left + tooltipWidth > window.innerWidth) {
+                      left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
+                  }
+          
+                  // Prevent overflowing left
+                  if (left < 10) {
+                      left = 10;
+                  }
+          
+                  // Prevent overflowing top
+                  if (top < 10) {
+                      top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
+                  }
+          
+                  tooltipEl.style.left = `${left}px`;
+                  tooltipEl.style.top = `${top}px`;
+                  tooltipEl.style.opacity = 1;
+                }
+              },
         },
         cutout: '80%'
     };
@@ -227,15 +301,6 @@ function ViewLeads() {
       }
    }
 
-   //Get Industry
-   const getIndustry_fun = (id_val) =>
-   {
-      if(industry_arr.length !== 0)
-      {
-        const result = industry_arr.filter((val)=> val.id === id_val)
-        return result[0].industry_name
-      }
-   }
 
    //Filter
     //Filter Option
@@ -325,7 +390,6 @@ function ViewLeads() {
             {
                 const data = res_data.data.map((val)=>({
                     ...val,
-                    industry_id: getIndustry_fun(val.industry_id),
                     source_id: getSource_fun(val.source_id),
                 }))
                 setLeads(data)
@@ -355,6 +419,19 @@ function ViewLeads() {
        const onHandle_fun = (e) =>
        {
            setSearch_val(e.target.value)
+       }
+
+       //Get Status
+       const getStatus_fun = (id) =>
+       {
+        if(id===1)
+        {
+            return 'New'
+        }
+        else if(id===2)
+        {
+            return 'Proposal Sent'
+        }
        }
   return (
     <>
@@ -558,15 +635,15 @@ function ViewLeads() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Industry <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_id')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_id')}/>
+                            Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('lead_status_id')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_status_id')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Lead Owner <div className='d-flex gap-0 flex-column'>
+                            Handled By <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} 
                                 //onClick={() => handleSort('owner')}
                                 />
@@ -592,7 +669,7 @@ function ViewLeads() {
                         </td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(lead.id)}>
-                                <div className={styles.list_img_div}></div>
+                                
                                 <p>
                             {lead.full_name !== 'undefined' && lead.full_name !== null ? lead.full_name : ''}
                             </p>
@@ -602,7 +679,7 @@ function ViewLeads() {
 
                         <td>
                             <div className={styles.list_info_img_div}>
-                                <CiMail className={styles.mail_icon}/>
+                               
                                 <p>
                             {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
                             </p>
@@ -614,37 +691,39 @@ function ViewLeads() {
                         lead.source_id !== 'undefined' && lead.source_id !== null ? 
                         <div
                         className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
+                        style={{ backgroundColor: 'transparent' }}
                     >
                         {lead.source_id}
                     </div> 
                     : ''}
                             
                         </td>
-                        <td>
-                        {lead.industry_id !== 'undefined' && lead.industry_id !== null ? lead.industry_id : ''}
+                        <td style={{color: lead.lead_status_id === 1 ? '#2E8C9E' :
+                                            lead.lead_status_id === 2 ? '#EDBC0C' :
+                                            ''
+                        }}>
+                        {lead.lead_status_id !== 'undefined' && lead.lead_status_id !== null ? getStatus_fun(lead.lead_status_id) : ''}
                         </td>
 
                         <td>
-                            {/* <div className={styles.list_info_img_div}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
-                                {lead.owner !== 'undefined' && lead.owner !== null ? lead.owner : ''}
-                            </p>
-                            </div> */}
+                        Sachin Patil
                             
                         </td>
                        
                         <td>
                         <Dropdown align="end">
       <Dropdown.Toggle className={styles.list_drp}>
-      Actions
+      Update Status
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Actions</Dropdown.Item>
-        <Dropdown.Item>Another action</Dropdown.Item>
-        <Dropdown.Item>Something else</Dropdown.Item>
+        <Dropdown.Item>New</Dropdown.Item>
+        <Dropdown.Item>Qualified</Dropdown.Item>
+        <Dropdown.Item>Proposal</Dropdown.Item>
+        <Dropdown.Item>Follow-up</Dropdown.Item>
+        <Dropdown.Item>On hold</Dropdown.Item>
+        <Dropdown.Item>Converted</Dropdown.Item>
+        <Dropdown.Item>Lost</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>

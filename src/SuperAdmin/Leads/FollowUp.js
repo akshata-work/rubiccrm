@@ -182,10 +182,8 @@ function FollowUp() {
                       </td>
                       <td>
                           <div className={styles.list_info_img_div}>
-                              <div className={styles.list_img_div}></div>
-                              <p>
+                             
                           {lead.name !== 'undefined' && lead.name !== null ? lead.name : ''}
-                          </p>
                           </div>
                           
                       </td>
@@ -207,10 +205,7 @@ function FollowUp() {
 
                       <td>
                           <div className={styles.list_info_img_div}>
-                              <div className={styles.list_img_div}></div>
-                              <p>
-                              {lead.owner !== 'undefined' && lead.owner !== null ? lead.owner : ''}
-                          </p>
+                          {lead.owner !== 'undefined' && lead.owner !== null ? lead.owner : ''}
                           </div>
                           
                       </td>

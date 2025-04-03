@@ -223,10 +223,7 @@ function RenewalBilling() {
 
                       <td>
                           <div className={styles.list_info_img_div} onClick={() => detail_fun(val.id)}>
-                              <div className={styles.list_img_div}></div>
-                              <p>
                           {val.name !== 'undefined' && val.name !== null ? val.name : ''}
-                          </p>
                           </div>
                           
                       </td>
@@ -255,12 +252,7 @@ function RenewalBilling() {
                       
 
                       <td>
-                          <div className={styles.list_info_img_div}>
-                              <div className={styles.list_img_div}></div>
-                              <p>
-                              {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
-                          </p>
-                          </div>
+                      {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
                           
                       </td>
                      

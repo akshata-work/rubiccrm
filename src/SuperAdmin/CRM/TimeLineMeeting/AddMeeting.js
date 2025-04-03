@@ -14,7 +14,6 @@ function AddMeeting(props) {
         date: '',
         time: '',
         title: '',
-        client: '',
         remark: ''
      })
  
@@ -55,7 +54,6 @@ function AddMeeting(props) {
             date: '',
             time: '',
             title: '',
-            client: '',
             remark: ''
          })
  
@@ -70,7 +68,6 @@ function AddMeeting(props) {
             date,
             time,
             title,
-            client,
             remark
          } = {...formData}
  
@@ -82,7 +79,6 @@ function AddMeeting(props) {
 
          if(title === '') {newErrors.title = 'Please enter the title'}
 
-         if(client === '') {newErrors.client = 'Please enter the client'}
 
          if(remark === '') {newErrors.remark = 'Please enter the remark'}
  
@@ -97,7 +93,6 @@ function AddMeeting(props) {
             date: '',
             time: '',
             title: '',
-            client: '',
             remark: ''
          })
  
@@ -105,7 +100,6 @@ function AddMeeting(props) {
             date: null,
             time: null,
             title: null,
-            client: null,
             remark: null
          })
          props.onHide()
@@ -127,6 +121,23 @@ function AddMeeting(props) {
           
       </Modal.Header>
       <Modal.Body>
+         {/* Title */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Meeting of subject <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='title'
+                          placeholder='Enter Meeting of subject'
+                          className={styles.add_form_input}
+                          value={formData.title}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.title}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.title}
+            </Form.Control.Feedback>
+          </Form.Group>
+
        {/* Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -162,39 +173,7 @@ function AddMeeting(props) {
             </Form.Control.Feedback>
           </Form.Group>
 
-        {/* Title */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Title <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='title'
-                          placeholder='Enter Title'
-                          className={styles.add_form_input}
-                          value={formData.title}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.title}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.title}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-           {/* Client */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Client <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='client'
-                          placeholder='Enter Client Name'
-                          className={styles.add_form_input}
-                          value={formData.client}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.client}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.client}
-            </Form.Control.Feedback>
-          </Form.Group>
+       
 
        {/* Remark */}
       <Form.Group className={styles.add_form_grp}>
@@ -213,9 +192,13 @@ function AddMeeting(props) {
                 {errors.remark}
             </Form.Control.Feedback>
           </Form.Group>
-        <div className='d-flex justify-content-center'>
-        <button className={`${styles.meeting_save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Save
+          <div className={styles.add_btn_main_div}>
+        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
+           Submit
+        </button>
+
+        <button className={styles.close_btn} onClick={()=>close_fun()}>
+           Cancel
         </button>
         </div>
       </Modal.Body>
