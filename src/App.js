@@ -40,6 +40,7 @@ function App() {
   //Redux
   const user_role = useSelector((state)=> state.crm_authData.role)
   const user_token = useSelector((state)=> state.crm_authData.token)
+  console.log('user_token:',user_token)
 
   //Sidebar Compress
   const main_content_div_ref = useRef(null);

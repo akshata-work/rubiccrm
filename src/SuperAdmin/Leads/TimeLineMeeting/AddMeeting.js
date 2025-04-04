@@ -1,7 +1,7 @@
 import Modal from 'react-bootstrap/Modal';
 
 //Css
-import styles from '../../styles/Leads/TimelineModal.module.css'
+import styles from '../../styles/CommonCSS/AddModal.module.css'
 
 //Icons
 import { IoClose } from "react-icons/io5";
@@ -213,9 +213,13 @@ function AddMeeting(props) {
                 {errors.remark}
             </Form.Control.Feedback>
           </Form.Group>
-        <div className='d-flex justify-content-center'>
-        <button className='tbl_add_btn' onClick={(e)=>handleSubmit(e)}>
-           Save
+          <div className={styles.add_btn_main_div}>
+        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
+           Submit
+        </button>
+
+        <button className={styles.close_btn} onClick={()=>close_fun()}>
+           Cancel
         </button>
         </div>
       </Modal.Body>

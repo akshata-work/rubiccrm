@@ -25,6 +25,7 @@ import { useSelector } from 'react-redux';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import useGetSources from '../../CustomHooks/useGetSources';
+import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -36,7 +37,9 @@ function ViewLeads() {
    const industry_arr = useGetIndustries()
    
     //Token
-    const auth_token = useSelector((state)=>state.crm_authData.user_token)
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+    console.log('reg_id:',reg_id)
     useEffect(()=>{
        
         get_leads()
@@ -44,7 +47,7 @@ function ViewLeads() {
 
     const get_leads = async () =>
         {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list`,{
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=1`,{
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -53,16 +56,11 @@ function ViewLeads() {
             })
 
             const res_data = await response.json()
-            //console.log('res_data:',res_data)
+            console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
-                //To get the data of source_id,industry_id as name
-                const data = res_data.data.map((val)=>({
-                    ...val,
-                    source_id: getSource_fun(val.source_id),
-                }))
                 //console.log(data)
-                setLeads(data)
+                setLeads(res_data.leads)
             }
             else
             {
@@ -95,11 +93,11 @@ function ViewLeads() {
     // Detail page
     const lead_detail_fun = (id) =>
     {
-       navigate('/lead-details',{
-        state:{
-        lead_id: id
-       }
-    })
+    //    navigate('/lead-details',{
+    //     state:{
+    //     lead_id: id
+    //    }
+    // })
     }
 
     // Doughnut Chart
@@ -127,6 +125,7 @@ function ViewLeads() {
 
    
     const options = {
+        responsive: true,
         interaction: {
             mode: 'index', // Ensures all datasets at the same index are shown
             intersect: true, // Ensures tooltip appears even if hovering between points
@@ -134,15 +133,6 @@ function ViewLeads() {
         plugins: {
             legend: {
                 display: false,
-                // position: 'bottom',
-                // labels: {
-                //     boxWidth: 10,
-                //     boxHeight: 10,
-                //     usePointStyle: true,
-                //     pointStyle: 'circle',
-                //     font: { size: 9.79 },
-                //     color: '#404040',
-                // }
             },
             tooltip: {
                 enabled: false, // Disable default tooltip
@@ -161,6 +151,7 @@ function ViewLeads() {
                     tooltipEl.style.pointerEvents = 'none';
                     tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
                     tooltipEl.style.transition = 'all 0.2s ease-out';
+                    tooltipEl.style.zIndex = '10'
                     document.body.appendChild(tooltipEl);
                   }
               
@@ -245,17 +236,17 @@ function ViewLeads() {
         const subText = chart.config.options.customText?.sub || 'Default Sub';
 
             ctx.save();
-            ctx.font = '500 18px "Work Sans", sans-serif';
+            ctx.font = '500 18px "Inter", sans-serif';
             ctx.fillStyle = '#000000';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
     
             // Display "2,300" and "Industry" on two separate lines
             ctx.fillText(mainText, centerX, centerY - 10); // First line
-            ctx.font = '500 12px "Work Sans", sans-serif'; // Smaller font for second line
+            ctx.font = '500 12px "Inter", sans-serif'; // Smaller font for second line
             ctx.fillText(subText, centerX, centerY + 15);  // Second line
             // ctx.fillText("2,300", centerX, centerY - 10); // First line
-            // ctx.font = '500 12px "Work Sans", sans-serif';              // Smaller font for second line
+            // ctx.font = '500 12px "Inter", sans-serif';              // Smaller font for second line
             // ctx.fillText("Industry", centerX, centerY + 15); // Second line
         }
     };
@@ -291,15 +282,6 @@ function ViewLeads() {
     customText: { main: '2,300', sub: 'Leads' }
    };
 
-   //Get Source
-   const getSource_fun = (id_val) =>
-   {
-      if(source_arr.length !== 0)
-      {
-        const result = source_arr.filter((val)=> val.id === id_val)
-        return result[0].source_name
-      }
-   }
 
 
    //Filter
@@ -338,77 +320,73 @@ function ViewLeads() {
     const [filters, setFilters] = useState({});
    const handle_change = async (e) =>
    {
-     const {name,value,checked} = e.target
-     let updatedFilters = { ...filters };
+    //  const {name,value,checked} = e.target
+    //  let updatedFilters = { ...filters };
 
-     if (checked) {
-        // If key exists, append value; otherwise, create an array
-        if (updatedFilters[name]) {
-            updatedFilters[name] = [...new Set([...updatedFilters[name], value])]; // Ensure unique values
-        } else {
-            updatedFilters[name] = [value]; // Store first value as array
-        }
-    } else {
-        // Remove unchecked value
-        if (Array.isArray(updatedFilters[name])) {
-            updatedFilters[name] = updatedFilters[name].filter((v) => v !== value);
-            if (updatedFilters[name].length === 0) delete updatedFilters[name]; // Remove key if empty
-        } else {
-            delete updatedFilters[name];
-        }
-    }
+    //  if (checked) {
+    //     // If key exists, append value; otherwise, create an array
+    //     if (updatedFilters[name]) {
+    //         updatedFilters[name] = [...new Set([...updatedFilters[name], value])]; // Ensure unique values
+    //     } else {
+    //         updatedFilters[name] = [value]; // Store first value as array
+    //     }
+    // } else {
+    //     // Remove unchecked value
+    //     if (Array.isArray(updatedFilters[name])) {
+    //         updatedFilters[name] = updatedFilters[name].filter((v) => v !== value);
+    //         if (updatedFilters[name].length === 0) delete updatedFilters[name]; // Remove key if empty
+    //     } else {
+    //         delete updatedFilters[name];
+    //     }
+    // }
 
-    //console.log("updatedFilters:", updatedFilters);
-    setFilters(updatedFilters);
+    // //console.log("updatedFilters:", updatedFilters);
+    // setFilters(updatedFilters);
 
-    // Convert object to query string, ensuring multiple values for the same key
-    const queryString = Object.keys(updatedFilters)
-        .map((key) =>
-            updatedFilters[key]
-                .map((val) => `${encodeURIComponent(key)}=${encodeURIComponent(val)}`)
-                .join("&")
-        )
-        .join("&");
-     //API should be called if there is there data in queryString
-     if(queryString)
-     {
-        const url = `${process.env.REACT_APP_BASE_URL}leads/filter/?${queryString}`;
-        //console.log(url); // This will update dynamically based on checkboxes
+    // // Convert object to query string, ensuring multiple values for the same key
+    // const queryString = Object.keys(updatedFilters)
+    //     .map((key) =>
+    //         updatedFilters[key]
+    //             .map((val) => `${encodeURIComponent(key)}=${encodeURIComponent(val)}`)
+    //             .join("&")
+    //     )
+    //     .join("&");
+    //  //API should be called if there is there data in queryString
+    //  if(queryString)
+    //  {
+    //     const url = `${process.env.REACT_APP_BASE_URL}leads/filter/?${queryString}`;
+    //     //console.log(url); // This will update dynamically based on checkboxes
        
-        const response = await fetch(url,{
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-auth-token': auth_token
-            }
-        })
-        const res_data = await response.json()
-        //console.log('res_data:',res_data)
-        if(res_data.status === '1')
-        {
-            if(res_data.data.length !== 0)
-            {
-                const data = res_data.data.map((val)=>({
-                    ...val,
-                    source_id: getSource_fun(val.source_id),
-                }))
-                setLeads(data)
-            }
-            else
-            {
-                setLeads([])
-            }
-        }
-        else
-        {
-            setLeads([])
-        }
+    //     const response = await fetch(url,{
+    //         method: 'GET',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //             'x-auth-token': auth_token
+    //         }
+    //     })
+    //     const res_data = await response.json()
+    //     //console.log('res_data:',res_data)
+    //     if(res_data.status === '1')
+    //     {
+    //         if(res_data.data.length !== 0)
+    //         {
+    //             setLeads(res_data)
+    //         }
+    //         else
+    //         {
+    //             setLeads([])
+    //         }
+    //     }
+    //     else
+    //     {
+    //         setLeads([])
+    //     }
 
-     }
-     else //No filter
-     {
-        get_leads()
-     }
+    //  }
+    //  else //No filter
+    //  {
+    //     get_leads()
+    //  }
  
     
    }
@@ -421,18 +399,16 @@ function ViewLeads() {
            setSearch_val(e.target.value)
        }
 
-       //Get Status
-       const getStatus_fun = (id) =>
-       {
-        if(id===1)
-        {
-            return 'New'
-        }
-        else if(id===2)
-        {
-            return 'Proposal Sent'
-        }
-       }
+       
+
+    //Open Update modal
+    const [update_status_name,setUpdate_status_name] = useState('')
+    const [update_status_modal,setUpdate_status_modal] = useState(false)
+    const open_update_modal = (status_name) =>
+    {
+        setUpdate_status_name(status_name)
+       setUpdate_status_modal(true)
+    }
   return (
     <>
 
@@ -612,8 +588,8 @@ function ViewLeads() {
                         <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('full_name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('full_name')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('lead_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -628,16 +604,16 @@ function ViewLeads() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Lead Source <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source_id')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source_id')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Status <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('lead_status_id')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_status_id')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
                                 </div>
                         </div>
                     </th>
@@ -645,10 +621,10 @@ function ViewLeads() {
                     <div className='d-flex gap-2 align-items-center'>
                             Handled By <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} 
-                                //onClick={() => handleSort('owner')}
+                                onClick={() => handleSort('sales_representative')}
                                 />
                                 <FaAngleDown className={styles.list_angle} 
-                                //onClick={() => handleSort('owner')}
+                                onClick={() => handleSort('sales_representative')}
                                 />
                                 </div>
                         </div>
@@ -668,10 +644,10 @@ function ViewLeads() {
                             />
                         </td>
                         <td>
-                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(lead.id)}>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(lead.lead_id)}>
                                 
                                 <p>
-                            {lead.full_name !== 'undefined' && lead.full_name !== null ? lead.full_name : ''}
+                            {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
                             </p>
                             </div>
                             
@@ -688,25 +664,23 @@ function ViewLeads() {
                         </td>
                         <td>
                         {
-                        lead.source_id !== 'undefined' && lead.source_id !== null ? 
+                        lead.source !== 'undefined' && lead.source !== null ? 
                         <div
                         className={styles.list_status_div}
                         style={{ backgroundColor: 'transparent' }}
                     >
-                        {lead.source_id}
+                        {lead.source}
                     </div> 
                     : ''}
                             
                         </td>
-                        <td style={{color: lead.lead_status_id === 1 ? '#2E8C9E' :
-                                            lead.lead_status_id === 2 ? '#EDBC0C' :
-                                            ''
+                        <td style={{color: lead.color_code
                         }}>
-                        {lead.lead_status_id !== 'undefined' && lead.lead_status_id !== null ? getStatus_fun(lead.lead_status_id) : ''}
+                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : ''}
                         </td>
 
                         <td>
-                        Sachin Patil
+                        {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
                             
                         </td>
                        
@@ -717,13 +691,13 @@ function ViewLeads() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>New</Dropdown.Item>
-        <Dropdown.Item>Qualified</Dropdown.Item>
-        <Dropdown.Item>Proposal</Dropdown.Item>
-        <Dropdown.Item>Follow-up</Dropdown.Item>
-        <Dropdown.Item>On hold</Dropdown.Item>
-        <Dropdown.Item>Converted</Dropdown.Item>
-        <Dropdown.Item>Lost</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('new')}>New</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('qualified')}>Qualified</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('proposal')}>Proposal</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('follow-up')}>Follow-up</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('on-hold')}>On hold</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('converted')}>Converted</Dropdown.Item>
+        <Dropdown.Item onClick={()=>open_update_modal('lost')}>Lost</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -738,6 +712,13 @@ function ViewLeads() {
       {/* End of List */}
 
       {/* {console.log('leads:',leads)} */}
+
+      {/* Modal */}
+      <MainUpdateStatusModal
+       show={update_status_modal}
+       onHide={()=>setUpdate_status_modal(false)}
+       status_name={update_status_name}
+       />
     </>
   )
 }

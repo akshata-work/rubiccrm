@@ -983,15 +983,13 @@ function AddClient() {
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
             </Form.Label>
-            <Form.Select name='city'
-                         className={styles.add_form_input}
-                         value={formData.city}
-                         style={{ color: formData.city === "" ? "#CBCBCB" : "#000000" }}
+            <Form.Control type='text'
+                          name='city'
+                          placeholder='Enter City'
+                          className={styles.add_form_input}
+                          value={formData.city}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}>
-                        <option value='' disabled>Select</option>
-                        <option value='Panjim'>Panjim</option>
-            </Form.Select>
+                          isInvalid={!!errors.city}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.city}
             </Form.Control.Feedback>
@@ -1021,12 +1019,12 @@ function AddClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Zip Code <span>*</span>
+            Pincode <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='zip'
                           maxLength={6}
-                          placeholder='Enter Zip Code'
+                          placeholder='Enter Pincode'
                           className={styles.add_form_input}
                           value={formData.zip}
                           onChange={(e)=> handleChange(e)}

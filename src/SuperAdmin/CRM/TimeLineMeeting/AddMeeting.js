@@ -1,7 +1,7 @@
 import Modal from 'react-bootstrap/Modal';
 
 //Css
-import styles from '../../styles/CRM/TimelineModal.module.css'
+import styles from '../../styles/CommonCSS/AddModal.module.css'
 
 //Icons
 import { IoClose } from "react-icons/io5";

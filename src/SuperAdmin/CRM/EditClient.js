@@ -493,6 +493,7 @@ function EditClient() {
             <Form.Select name='industry_type'
                          className={styles.add_form_input}
                          value={formData.industry_type}
+                         style={{ color: formData.industry_type === "" ? "#CBCBCB" : "#000000" }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry_type}>
                         <option value='' disabled>Select</option>
@@ -754,6 +755,7 @@ function EditClient() {
                                   name='dob'
                                   className={styles.add_form_input}
                                   value={val.dob}
+                                  style={{ color: val.dob === "" ? "#CBCBCB" : "#000000" }} 
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].dob}/>
                     <Form.Control.Feedback type='invalid'>
@@ -770,6 +772,7 @@ function EditClient() {
                     <Form.Select name='designation'
                                  className={styles.add_form_input}
                                  value={val.designation}
+                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#000000" }} 
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].designation}>
                                 <option value='' disabled>Select</option>
@@ -844,6 +847,7 @@ function EditClient() {
                 <Form.Select name='pay_cycle'
                              className={styles.add_form_input}
                              value={val_ser.pay_cycle}
+                             style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#000000" }} 
                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
                             isInvalid={!!errors.service_info[ser_index].pay_cycle}
                               >
@@ -865,6 +869,7 @@ function EditClient() {
                               name='sarting_date'
                               className={styles.add_form_input}
                               value={val_ser.sarting_date}
+                              style={{ color: val_ser.sarting_date === "" ? "#CBCBCB" : "#000000" }} 
                               onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
                              isInvalid={!!errors.service_info[ser_index].sarting_date}/>
                     <Form.Control.Feedback type='invalid'>
@@ -967,14 +972,13 @@ function EditClient() {
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
             </Form.Label>
-            <Form.Select name='city'
-                         className={styles.add_form_input}
-                         value={formData.city}
+            <Form.Control type='text'
+                          name='city'
+                          placeholder='Enter City'
+                          className={styles.add_form_input}
+                          value={formData.city}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}>
-                        <option value='' disabled>Select</option>
-                        <option value='Panjim'>Panjim</option>
-            </Form.Select>
+                          isInvalid={!!errors.city}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.city}
             </Form.Control.Feedback>
@@ -989,6 +993,7 @@ function EditClient() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
@@ -1003,12 +1008,12 @@ function EditClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Zip Code <span>*</span>
+            Pincode <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='zip'
                           maxLength={6}
-                          placeholder='Enter Zip Code'
+                          placeholder='Enter Pincode'
                           className={styles.add_form_input}
                           value={formData.zip}
                           onChange={(e)=> handleChange(e)}
@@ -1067,6 +1072,7 @@ function EditClient() {
             <Form.Select name='status'
                          className={styles.add_form_input}
                          value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>

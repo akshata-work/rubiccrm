@@ -84,7 +84,7 @@ function EditLead() {
   },[location,service_api_data])
 
   //Token
-  const auth_token = useSelector((state) => state.crm_authData.user_token)
+  const auth_token = useSelector((state) => state.crm_authData.token)
   const get_lead_detail = async(id) =>
   {
     const res_data = await GetLeadsAPIData(id,auth_token)
@@ -523,15 +523,13 @@ function EditLead() {
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
             </Form.Label>
-            <Form.Select name='city'
-                         className={styles.add_form_input}
-                         value={formData.city}
-                         style={{ color: formData.city === "" ? "#CBCBCB" : "#000000" }}
+            <Form.Control type='text'
+                          name='city'
+                          placeholder='Enter City'
+                          className={styles.add_form_input}
+                          value={formData.city}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}>
-                        <option value='' disabled>Select</option>
-                        <option value='1'>Panjim</option>
-            </Form.Select>
+                          isInvalid={!!errors.city}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.city}
             </Form.Control.Feedback>
@@ -562,12 +560,12 @@ function EditLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Zip Code <span>*</span>
+            Pincode <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='zip'
                           maxLength={6}
-                          placeholder='Enter Zip Code'
+                          placeholder='Enter Pincode'
                           className={styles.add_form_input}
                           value={formData.zip}
                           onChange={(e)=> handleChange(e)}
@@ -591,7 +589,7 @@ function EditLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Service <span>*</span>
+            Services <span>*</span>
             </Form.Label>
             <Select
                 isMulti

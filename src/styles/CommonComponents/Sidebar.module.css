@@ -456,7 +456,7 @@
     .mob_sidebar_main_div
     {
         transform: none;
-       
+        z-index: 11;
     }
 
     .sidebar_logo_div
@@ -484,6 +484,7 @@
     .mob_sidebar_main_div
     {
         transform: none;
+        z-index: 11;
        
     }
 
@@ -512,7 +513,7 @@
     .mob_sidebar_main_div
     {
         transform: none;
-       
+        z-index: 11;
     }
 
     .sidebar_logo_div

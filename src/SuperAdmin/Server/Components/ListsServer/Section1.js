@@ -37,43 +37,102 @@ function Section1() {
 
    
     const options = {
+        responsive: true,
+        interaction: {
+          mode: 'nearest',  // Better for arc segments
+          intersect: true,
+        },
         plugins: {
             legend: {
                 display: false, // Hides the legend (removes labels)
               },
-            tooltip: {
-                callbacks: {
-                    title: function (tooltipItems) {
-                        const dataIndex = tooltipItems[0].dataIndex;
-                        const label = baseDataConfig.labels[dataIndex]; // Fetch label directly from the labels array
-                        const dataset = tooltipItems[0].dataset;
-                        const percentage = ((dataset.data[dataIndex] / dataset.data.reduce((a, b) => a + b)) * 100).toFixed(0);
-                        return `${label} (${percentage}%)`; // Example: AWS (45%)
-                    },
-                    label: function (tooltipItem) {
-                        const value = tooltipItem.raw.toLocaleString();
-                        return `₹ ${value}`; // Currency format
-                    }
-                },
-                labelColor: function (tooltipItem) {
-                    const dataIndex = tooltipItem.dataIndex;
-                    const color = baseDataConfig.datasets[0].backgroundColor[dataIndex];
-                    return {
-                        borderColor: color,
-                        backgroundColor: color
-                    };
-                },
-                backgroundColor: '#ffffff', // White background for better contrast
-                titleColor: '#282828',      // Title text color
-                bodyColor: '#282828',       // Body text color
-                borderColor: '#ffffff',     // Border color
-                borderWidth: 2,             // Border width
-                cornerRadius: 8,            // Rounded corners
-                displayColors: true,          // Enables color boxes in tooltip
-                titleFont: { weight: '600', size: 12 },
-                bodyFont: { weight: '700', size: 14 }, 
-                padding: 10,                // Padding for better spacing
-            }
+              
+              tooltip: {
+                enabled: false, // Disable default tooltip
+                external: function (context) {
+                  let tooltipEl = document.getElementById('chart-tooltip-doughnut');
+              
+                  if (!tooltipEl) {
+                    tooltipEl = document.createElement('div');
+                    tooltipEl.id = 'chart-tooltip-doughnut';
+                    tooltipEl.style.width = '90px';
+                    tooltipEl.style.position = 'absolute';
+                    tooltipEl.style.background = '#ffffff';
+                    tooltipEl.style.border = '1px solid #EEEEEE';
+                    tooltipEl.style.borderRadius = '24px 24px 24px 0px';
+                    tooltipEl.style.padding = '10px 15px';
+                    tooltipEl.style.pointerEvents = 'none';
+                    tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
+                    tooltipEl.style.transition = 'all 0.2s ease-out';
+                    document.body.appendChild(tooltipEl);
+                  }
+              
+                  const tooltipModel = context.tooltip;
+                  if (tooltipModel.opacity === 0) {
+                    tooltipEl.style.opacity = 0;
+                    return;
+                  }
+              
+                  // Check if all datasets appear
+                  //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+              
+                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative">`;
+              
+                  tooltipModel.dataPoints.forEach((point) => {
+                    const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
+                    //Adding another div to the innerHTML
+                    innerHtml += `
+                        <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase">
+                        ${label}
+                        </span>
+                        <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
+                        ₹${raw.toLocaleString()}
+                        </span>
+                         <div style="
+                                    position: absolute;
+                                    bottom: -20px;
+                                    left: -20%;
+                                    transform: translateX(-50%);
+                                   width: 0; 
+                                   height: 0; 
+                                   border-left: 0px solid transparent;
+                                   border-right: 10px solid transparent;
+                                   border-top: 10px solid #fff;"></div>
+                        `;
+                  });
+              
+                  innerHtml += `</div>`;
+                  tooltipEl.innerHTML = innerHtml;
+          
+                  // Get chart position the tooltip position
+                  const chartRect = context.chart.canvas.getBoundingClientRect();
+                  const tooltipWidth = tooltipEl.offsetWidth || 80;
+                  const tooltipHeight = tooltipEl.offsetHeight || 40;
+  
+                  let left = chartRect.left + window.scrollX + tooltipModel.x - tooltipWidth / 2;
+                  let top = chartRect.top + window.scrollY + tooltipModel.y - tooltipHeight - 20;
+  
+                  // Prevent tooltip from overflowing right
+                  if (left + tooltipWidth > window.innerWidth) {
+                      left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
+                  }
+  
+                  // Prevent tooltip from overflowing left
+                  if (left < 10) {
+                      left = 10;
+                  }
+  
+                  // Prevent tooltip from overflowing top
+                  if (top < 10) {
+                      top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
+                  }
+  
+                  tooltipEl.style.left = `${left}px`;
+                  tooltipEl.style.top = `${top}px`;
+                  tooltipEl.style.opacity = 1;
+
+                }
+              },
         },
     };
     
@@ -91,7 +150,7 @@ function Section1() {
             ctx.save();
 
             //Main Text
-            ctx.font = '500 10px "Work Sans", sans-serif';
+            ctx.font = '300 14px "Inter", sans-serif';
             ctx.fillStyle = '#A9A9A9';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -99,7 +158,7 @@ function Section1() {
             ctx.fillText(mainText, centerX, centerY - 8); // Reduced vertical gap
 
             // Subtext styling
-            ctx.font = '500 14px "Work Sans", sans-serif';
+            ctx.font = '500 16px "Inter", sans-serif';
             ctx.fillStyle = '#656565';
             ctx.fillText(`₹${subText}`, centerX, centerY + 8);  // Reduced vertical gap
         }
@@ -137,7 +196,7 @@ const handleEvent = (event, picker) => {
     <div className={styles.server_chart_main_div}>
         {/* Lead Industry */}
         <Row className='m-0'>
-        <Col md={4} className='p-0'>
+        <Col md={3} className='p-0'>
         <p className={styles.sever_chart_prog_title}>
         Server Information
         </p>
@@ -147,7 +206,7 @@ const handleEvent = (event, picker) => {
                     className={styles.server_chart} />
         </Col>
 
-        <Col md={8}  className={styles.progress_server_col}>
+        <Col md={9}  className={styles.progress_server_col}>
         <div className={styles.server_progress_main_div}>
         <p className={`${styles.sever_chart_prog_title} mb-0`}>
         Utilisation
@@ -156,11 +215,11 @@ const handleEvent = (event, picker) => {
 
       <DateRangePicker onApply={handleEvent} 
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
-          <div className={styles.server_date_range_main_div}>
-           <Form.Control type="text" className={styles.server_date} 
+          <div className='dash_date_range_main_div'>
+           <Form.Control type="text" className='dash_date'
                           value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
                          />
-          <FaCalendarAlt className={styles.server_cal_icon}/>
+          <FaCalendarAlt className='dash_cal_icon'/>
 
       </div>
           </DateRangePicker>

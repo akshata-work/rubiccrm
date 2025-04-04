@@ -149,35 +149,6 @@
     margin-bottom: 0px;
 }
 
-/* Multi select Data picker */
-.overview_date_range_main_div
-{
-    position: relative;
-}
-.overview_date
-{
-    width: 430px!important;
-    height: 40px!important;
-    padding-right: 16px!important;
-    padding-left: 16px!important;
-    border-radius: 999px!important;
-    border-width: 1px!important;
-    font-size: 14px!important;
-    line-height: 18px!important;
-    letter-spacing: 0%!important;
-    /* color: #898989!important; */
-    color: #00000082!important;
-}
-
-.overview_cal_icon
-{
-    font-size: 14px;
-    /* color: #898989; */
-    color: #00000082;
-    position: absolute;
-    right: 17px;
-    top: 12px;
-}
 
 /* Table */
 .overview_main_info_tbl_div
@@ -340,10 +311,6 @@
         padding: 10px;
     }
     
-    .overview_date
-    {
-        width: 100%!important;
-    }
 
     .over_filter_date_main_div
     {

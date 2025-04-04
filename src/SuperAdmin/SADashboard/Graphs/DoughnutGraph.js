@@ -32,6 +32,7 @@ ChartJS.register(
 function DoughnutGraph() {
     //Doughnut Chart
     const doughnut_options = {
+      responsive: true,
       interaction: {
         mode: 'index', // Ensures all datasets at the same index are shown
         intersect: true, // Ensures tooltip appears even if hovering between points
@@ -140,10 +141,10 @@ function DoughnutGraph() {
     
          //Text
          ctx.save();
-         ctx.font = '600 15px "Work Sans", sans-serif';
+         ctx.font = '600 15px "Inter", sans-serif';
          ctx.fillStyle = '#000000';
          ctx.textAlign = 'center';
-         ctx.textBaseAlign = 'middle'
+         ctx.textBaseline = 'middle'//To get the chart value at the center
          ctx.fillText('₹4,09,911',centerX,centerY)
          //If we want to print data instead of text
          //ctx.fillText(`$ ${data.datasets[0].data[0]}`,centerX,centerY)

@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
 function useGetSources() {
     const [source,setSource] = useState([])
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     useEffect(()=>{
         const get_source_fun = async () =>
         {
             try
             {
-              const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/sources`,{
+              const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/sources/${reg_id}`,{
                 method: 'GET',
                 headers: {
                     'x-secret-key': process.env.REACT_APP_SECRET_KEY

@@ -271,11 +271,11 @@ function OverView() {
 
       <DateRangePicker onApply={handleEvent} 
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
-          <div className={styles.overview_date_range_main_div}>
-           <Form.Control type="text" className={styles.overview_date} 
+          <div className='dash_date_range_main_div'>
+           <Form.Control type="text" className='dash_date'
                           value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
                          />
-          <FaCalendarAlt className={styles.overview_cal_icon}/>
+          <FaCalendarAlt className='dash_cal_icon'/>
 
       </div>
           </DateRangePicker>

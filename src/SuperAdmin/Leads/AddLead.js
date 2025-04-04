@@ -51,6 +51,7 @@ function AddLead() {
         website_url: '',
         industry: '',
         reffered_by: '',
+        refer_name: '',
         source: '',
         street: '',
         zip: '',
@@ -58,6 +59,7 @@ function AddLead() {
         state: '',
         lead_status: '',
         lead_tag: '',
+        estimated_revenue: '',
         note: ''
     })
 
@@ -77,11 +79,13 @@ function AddLead() {
       service:'',
       lead_status: '',
       lead_tag: '',
+      estimated_revenue: '',
       note: ''
     })
 
 
     // OnChange
+    const [refer_name_check,setRefer_name_check] = useState(false)
     const handleChange = (e) =>
     {
       setApi_err('')
@@ -97,11 +101,49 @@ function AddLead() {
         }
         else
         {
-       if((name === 'mobile_no') || (name === 'zip') || (name === 'reffered_by'))
+       if((name === 'mobile_no') || (name === 'zip'))
         {
             const val = e.target.value.replace(/[^0-9]/g,'')
             newData[name] = val;
             setFormData(newData)
+        }
+        else if(name === 'reffered_by')
+        {
+            if(value === '0')
+            {
+              setRefer_name_check(true)
+            }
+            else
+            {
+              setRefer_name_check(false)
+            }
+
+            newData[name] = value;
+            setFormData(newData)
+        }
+        else if(name === 'estimated_revenue')
+        {
+          if(value === '')
+            {
+                //newData[name] = '';
+                newData[name] = '';
+                setFormData(newData)
+              return
+            }
+            else
+            {
+              const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+              if ((numericValue.match(/\./g) || []).length > 1) {
+                e.target.value = ''
+                return; // Prevent the change if there's more than one dot
+              }
+              else
+              {
+                newData[name] = numericValue;
+                setFormData(newData)
+              }
+
+            }
         }
         else
         {
@@ -130,7 +172,9 @@ function AddLead() {
     //On Submit
     //Acess reg_id
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-    const auth_token = useSelector((state)=>state.crm_authData.user_token)
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    console.log('auth_token:',auth_token)
+    const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
     const navigate = useNavigate()
     const [api_err,setApi_err] = useState('')
     const handleSubmit = async (e) =>
@@ -140,6 +184,19 @@ function AddLead() {
        if(Object.keys(formerrors).length > 0)
        {
         setErrors(formerrors)
+       }
+       else if((formData.website_url !== '' && !urlPattern.test(formData.website_url)) || (formData.estimated_revenue === '.'))
+       {
+          setErrors({
+            ...errors,
+            ...(formData.website_url !== '' && !urlPattern.test(formData.website_url) && {
+              website_url: 'Enter valid url'
+            }),
+            ...(formData.estimated_revenue === '.' && {
+            estimated_revenue: 'Enter valid estimated revenue'
+            })
+            
+          })
        }
        else
        {
@@ -151,7 +208,7 @@ function AddLead() {
           email: formData.email,
           website_url: formData.website_url,
           industry_id: parseInt(formData.industry),
-          referred_by: formData.reffered_by !== '' ? formData.reffered_by : null, //Doubt
+          referred_by: formData.reffered_by,
           source_id: parseInt(formData.source),
           street: formData.street,
           city: formData.city,
@@ -163,9 +220,11 @@ function AddLead() {
           lead_status_id: parseInt(formData.lead_status),
           lead_tag: formData.lead_tag,
           notes: formData.note,
-          status: 1 
+          status: 1,
+          estimated_revenue: formData.estimated_revenue,
+          referrer_name: formData.refer_name
         }
-       // console.log('res_body:',res_body)
+      //console.log('res_body:',res_body)
        try
        {
          
@@ -185,7 +244,7 @@ function AddLead() {
         }
         else
         {
-          setApi_err('Something went wrong!!')
+          setApi_err(res_data.message)
         }
        }
        catch(error)
@@ -203,8 +262,8 @@ function AddLead() {
             full_name,
             email,
             mobile_no,
-            website_url,
             industry,
+            reffered_by,
             source,
             street,
             zip,
@@ -219,8 +278,6 @@ function AddLead() {
 
         const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
         const email_check = email.match(emailFormat);
-
-        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         
         if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
 
@@ -234,11 +291,9 @@ function AddLead() {
 
         if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
 
-        if(website_url === '') {newErrors.website_url = 'Please enter the website url'}
-
-        if(website_url !== '' && !urlPattern.test(website_url)) {newErrors.website_url = 'Please enter the valid website url'}
-
         if(industry === '') {newErrors.industry = 'Please select industry'}
+
+        if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
 
         if(source === '') {newErrors.source = 'Please select the source'}
 
@@ -404,7 +459,7 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Website URL <span>*</span>
+            Website URL
             </Form.Label>
             <Form.Control type='text'
                           name='website_url'
@@ -446,19 +501,41 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Reffered By
+            Referred By <span>*</span>
             </Form.Label>
             <Form.Select name='reffered_by'
                          className={styles.add_form_input}
                          value={formData.reffered_by}
                          style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000" }}
-                          onChange={(e)=> handleChange(e)}>
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.reffered_by}>
                         <option value='' disabled>Select</option>
                         <option value='1'>Preeti</option>
+                        <option value='0'>Other</option>
                         
             </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.reffered_by}
+            </Form.Control.Feedback>
           </Form.Group>
           </Col>
+
+          {
+            refer_name_check &&
+            <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Referrer Name
+            </Form.Label>
+            <Form.Control type='text'
+                          name='refer_name'
+                          placeholder='Enter Refer Name'
+                          className={styles.add_form_input}
+                          value={formData.refer_name}
+                          onChange={(e)=> handleChange(e)}/>
+          </Form.Group>
+          </Col>
+          }
 
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
@@ -523,15 +600,13 @@ function AddLead() {
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
             </Form.Label>
-            <Form.Select name='city'
-                         className={styles.add_form_input}
-                         value={formData.city}
-                         style={{ color: formData.city === "" ? "#CBCBCB" : "#000000" }}
+            <Form.Control type='text'
+                          name='city'
+                          placeholder='Enter City'
+                          className={styles.add_form_input}
+                          value={formData.city}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}>
-                        <option value='' disabled>Select</option>
-                        <option value='1'>Panjim</option>
-            </Form.Select>
+                          isInvalid={!!errors.city}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.city}
             </Form.Control.Feedback>
@@ -562,12 +637,12 @@ function AddLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Zip Code <span>*</span>
+            Pincode <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='zip'
                           maxLength={6}
-                          placeholder='Enter Zip Code'
+                          placeholder='Enter Pincode'
                           className={styles.add_form_input}
                           value={formData.zip}
                           onChange={(e)=> handleChange(e)}
@@ -588,10 +663,10 @@ function AddLead() {
         Lead Status
         </p>
           <Row className='mb-4'>
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Service <span>*</span>
+            Services <span>*</span>
             </Form.Label>
             <Select
                 isMulti
@@ -617,7 +692,7 @@ function AddLead() {
           </Col>
 
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Status <span>*</span>
@@ -642,7 +717,7 @@ function AddLead() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Tag <span>*</span>
@@ -665,6 +740,24 @@ function AddLead() {
            <Form.Control.Feedback type='invalid'>
                {errors.lead_tag}
            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Estimated Revenue
+            </Form.Label>
+            <Form.Control type='text'
+                          name='estimated_revenue'
+                          placeholder='Enter Estimated Revenue'
+                          className={styles.add_form_input}
+                          value={formData.estimated_revenue}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.estimated_revenue}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.estimated_revenue}
+            </Form.Control.Feedback>
           </Form.Group>
           </Col>
 
@@ -714,6 +807,7 @@ function AddLead() {
       
       {/* {console.log('selectedServives:',selectedOptions)}
       {console.log('formData:',formData)} */}
+      
 
       {/* Modal */}
       <CloseModal

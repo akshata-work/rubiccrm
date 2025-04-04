@@ -109,11 +109,11 @@ const dummy_data = [
           
           <DateRangePicker onApply={handleEvent} 
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
-          <div className={styles.dash_date_range_main_div}>
-           <Form.Control type="text" className={styles.dash_date} 
+          <div className='dash_date_range_main_div'>
+           <Form.Control type="text" className='dash_date'
                           value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
                          />
-          <FaCalendarAlt className={styles.dash_cal_icon}/>
+          <FaCalendarAlt className='dash_cal_icon'/>
 
       </div>
           </DateRangePicker>

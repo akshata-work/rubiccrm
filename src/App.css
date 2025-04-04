@@ -248,6 +248,68 @@ button
   font-weight: 300!important;
 }
 
+/* DateRange picker */
+
+.dash_date_range_main_div
+{
+    position: relative;
+}
+
+.dash_date
+{
+    width: 430px!important;
+    height: 40px!important;
+    padding-right: 16px!important;
+    padding-left: 16px!important;
+    border-radius: 999px!important;
+    border-width: 1px!important;
+    font-size: 14px!important;
+    line-height: 18px!important;
+    letter-spacing: 0%!important;
+    /* color: #898989!important; */
+    color: #00000082!important;
+}
+
+.dash_cal_icon
+{
+    font-size: 14px;
+    /* color: #898989; */
+    color: #00000082;
+    position: absolute;
+    right: 17px;
+    top: 12px;
+}
+/* End of Date Range Picker */
+
+/* Tab these are built in class of the tabs */
+.nav-link.active
+{
+    color: #227F9F!important;
+    font-size: 16px!important;
+    font-weight: 400!important;
+    border-right: 0px!important;
+    border-left: 0px!important;
+    border-top: 0px!important;
+    border-bottom: 1.5px solid #227F9F!important;
+}
+
+.nav-link
+{
+    font-weight: 500!important;
+    font-size: 14px!important;
+    line-height: 112.00000000000001%!important;
+    letter-spacing: 0px!important;
+    color: #8A92A6!important;
+    border: 0px!important;
+    padding-bottom: 20px !important;
+}
+
+.nav-link:hover
+{
+    color: #227F9F!important;
+}
+/* End of Tab */
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {
@@ -260,6 +322,20 @@ button
   {
     padding: 10px;
   }
+
+  /* DateRange Picker */
+  
+  .dash_date_range_main_div
+  {
+      width: 100%;
+  }
+
+  .dash_date
+  {
+      width: 100%!important;
+  }
+  /* End of Date Range Picker */
+
 }
 /* End of Mobile View */
 

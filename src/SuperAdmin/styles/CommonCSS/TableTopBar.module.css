@@ -159,7 +159,7 @@
 .list_info_img_div p
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C;
@@ -176,7 +176,7 @@
     padding-left: 12px;
     border-radius: 4px;
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C;
@@ -185,7 +185,7 @@
 .list_main_table td
 {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C; 
@@ -377,8 +377,8 @@
 /* Chart */
 .server_chart
 {
-    width: 209px!important;
-    height: 203px!important;
+    width: 250px!important;
+    height: 250px!important;
 }
 
 .server_chart_main_div
@@ -407,34 +407,6 @@
     margin-bottom: 25px;
 }
 
-.server_date_range_main_div
-{
-    position: relative;
-}
-.server_date
-{
-    width: 430px!important;
-    height: 40px!important;
-    padding-right: 16px!important;
-    padding-left: 16px!important;
-    border-radius: 999px!important;
-    border-width: 1px!important;
-    font-size: 14px!important;
-    line-height: 18px!important;
-    letter-spacing: 0%!important;
-    /* color: #898989!important; */
-    color: #00000082!important;
-}
-
-.server_cal_icon
-{
-    font-size: 14px;
-    /* color: #898989; */
-    color: #00000082;
-    position: absolute;
-    right: 17px;
-    top: 12px;
-}
 
 .server_utilisation_col_left
 {
@@ -560,10 +532,6 @@
     }
 
     /* Server Chart */
-    .server_date
-    {
-        width: 100%!important;
-    }
 
     .server_progress_main_div
     {
@@ -644,6 +612,15 @@
        justify-content: center;
     }
     /* End of View Leads Charts */
+
+    /* Server */
+
+    .server_progress_main_div
+    {
+       flex-direction: column;
+       gap: 10px;
+   }
+    /* End of Server */
 
      
 }

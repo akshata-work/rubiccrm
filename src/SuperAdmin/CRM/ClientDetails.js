@@ -168,6 +168,13 @@ function ClientDetails() {
    
     //Lead Tag
     const lead_tag = AddLeadTag
+
+    //Handle Change to add member
+    const [add_member_val,setAdd_member_val] = useState('')
+    const handleChange = (e) =>
+    {
+       setAdd_member_val(e.target.value)
+    }
    return (
     <>
     {/* Top Bar */}
@@ -861,8 +868,10 @@ function ClientDetails() {
        {
         add_member &&
         <Form.Group className={styles.add_form_grp}>
-            <Form.Select name='add_member'
-                        //  style={{ color: val.designation === "" ? "#CBCBCB" : "#000000" }}
+            <Form.Select name='add_member_val'
+                         value={add_member_val}
+                        style={{ color: add_member_val === "" ? "#CBCBCB" : "#000000" }}
+                        onChange={(e)=>handleChange(e)}
                          className={styles.add_form_input}>
                         <option value='' disabled>Select</option>
                        <option value='Vikash'>Vikash</option>

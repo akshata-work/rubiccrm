@@ -42,11 +42,11 @@ function LeadDetails() {
    },[location])
   
    //Token
-   const auth_token = useSelector((state) => state.crm_authData.user_token)
+   const auth_token = useSelector((state) => state.crm_authData.token)
    const get_lead_fun = async (id) =>
    {
      const res_data = await GetLeadsAPIData(id,auth_token)
-     //console.log('res_data:',res_data)
+     console.log('res_data:',res_data)
      if(res_data.status === '1')
      {
         setLead_data(res_data.data)
@@ -147,6 +147,7 @@ function LeadDetails() {
   //Get Lead Tag
   const get_lead_tag = (id_val) =>
   {
+    
     if(lead_tag.length !== 0)
       {
         const result = lead_tag.filter((val)=>val.value === id_val)
@@ -385,7 +386,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.source_id !== 'undefined' && lead_data.source_id !== null ? get_lead_source(lead_data.source_id) : ''}
+             {lead_data.source_name !== 'undefined' && lead_data.source_name !== null ? lead_data.source_name : ''}
              </p>
              </Col>
             </Row>
@@ -399,7 +400,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.industry_id !== 'undefined' && lead_data.industry_id !== null ? get_lead_industry(lead_data.industry_id) : ''}
+             {lead_data.industry_name !== 'undefined' && lead_data.industry_name !== null ? lead_data.industry_name : ''}
              </p>
              </Col>
             </Row>
@@ -472,7 +473,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? get_lead_status(lead_data.lead_status_id) : ''}
+             {lead_data.status_name !== 'undefined' && lead_data.status_name !== null ? lead_data.status_name : ''}
              </p>
              </Col>
             </Row>
