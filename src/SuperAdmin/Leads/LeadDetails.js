@@ -7,31 +7,35 @@ import styles from '../styles/Leads/LeadDetails.module.css'
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useLocation, useNavigate } from 'react-router-dom';
 
-//Image
-import user_img_dummy from '../../assets/dummy_user_img.jpeg'
-import { Col, Form, FormSelect, Row } from 'react-bootstrap';
-import AddMeeting from './TimeLineMeeting/AddMeeting';
+import { Col, Dropdown, Form, FormSelect, Row } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
-import useGetSources from '../../CustomHooks/useGetSources';
-import useGetIndustries from '../../CustomHooks/useGetIndustries';
 
 import {format} from 'date-fns'
 import { GetLeadsAPIData } from './GetLeadsAPIData';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 
+//Loader image
+import loader from '../../assets/loader.gif'
+import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
+import NoDataFound from '../CommonComponent/NoDataFound';
+
 function LeadDetails() {
    const navigate = useNavigate()
 
    const location = useLocation()
+   const [lead_id,setLead_id] = useState()
    const [lead_data,setLead_data] = useState({})
+   const [status_update_check,setStatus_update_check] = useState(false)
    useEffect(()=>{
+    setStatus_update_check(false)//update another time
     if(location.state !== null)
     {
       const {lead_id} = location.state;
       if(lead_id !== '')
       {
+        setLead_id(lead_id)
         get_lead_fun(lead_id)
       }
     }
@@ -39,17 +43,24 @@ function LeadDetails() {
     {
       navigate('/view-leads')
     }
-   },[location])
+   },[location,status_update_check])
   
    //Token
    const auth_token = useSelector((state) => state.crm_authData.token)
+   const [loading,setLoading] = useState(false)
+   const [meeting_data,setMeeting_data] = useState([])
+   const [timeline_data,setTimeline_data] = useState([])
+
    const get_lead_fun = async (id) =>
    {
      const res_data = await GetLeadsAPIData(id,auth_token)
      console.log('res_data:',res_data)
      if(res_data.status === '1')
      {
-        setLead_data(res_data.data)
+      setLoading(true)//disable loader
+      setLead_data(res_data.data.lead)//Lead Information
+      setTimeline_data(res_data.data.timeline)//Time line
+      setMeeting_data(res_data.data.meetings)
      }
      else
      {
@@ -58,40 +69,6 @@ function LeadDetails() {
      }
    }
 
-   //Timeline arr
-   const timeline_dummy_data = [
-    {
-        id:  1,
-        name: "Lead Image Uploaded",
-        date: "13-Feb-23",
-        by: "by Vikash Kumar Feb 19, 2025",
-        info:[
-            {
-                id: 1,
-                meeting_name: "Meeting with Design Team",
-                desg: "Lead",
-                date_by: " 12 November 2025, by Vikash Kumar"
-            },
-            {
-                id: 2,
-                meeting_name: "Meeting with Design Teams",
-                desg: "Leads",
-                date_by: " 12 November 2025, by Vikash Kumar"
-            }
-        ]
-    },
-    {
-        id:  2,
-        name: "Lead Image Uploaded",
-        date: "14-Feb-23",
-        by: "by Vikash Kumar Feb 19, 2025",
-        info:[]
-    }
-   ]
-
-
-   //Add Meeting
-   const [addMeeting_modal,setAddMeeting_modal] = useState(false)
 
    //Edit Page
    const edit_fun = () =>
@@ -103,8 +80,6 @@ function LeadDetails() {
     })
    }
 
-   //Add Note
-      const [add_note,setAdd_note] = useState(false)
 
   //Lead Status
   const lead_status = AddLeadStatus
@@ -112,37 +87,7 @@ function LeadDetails() {
   //Lead Tag
   const lead_tag = AddLeadTag
 
-  //Lead Source
-  const lead_src_arr = useGetSources()
-  const get_lead_source = (id_val) =>
-  {
-    if(lead_src_arr.length !== 0)
-    {
-      const result = lead_src_arr.filter((val)=>val.id === id_val)
-      return result[0].source_name
-    }
-  }
-
-  //Lead Industry
-  const lead_industry = useGetIndustries()
-  const get_lead_industry = (id_val) =>
-  {
-    if(lead_industry.length !== 0)
-      {
-        const result = lead_industry.filter((val)=>val.id === id_val)
-        return result[0].industry_name
-      }
-  }
   
-  //Get Lead Status
-  const get_lead_status = (id_val) =>
-  {
-    if(lead_status.length !== 0)
-      {
-        const result = lead_status.filter((val)=>val.id === id_val)
-        return result[0].name
-      }
-  }
 
   //Get Lead Tag
   const get_lead_tag = (id_val) =>
@@ -154,8 +99,30 @@ function LeadDetails() {
         return result[0].name
       }
   }
+
+  //Lead Status
+  const get_status = (id_val) =>
+  {
+    
+     if(lead_status.length !== 0)
+     {
+      const result = lead_status.filter((val)=>val.value === id_val)
+      return result[0].name
+     }
+  }
+
+  const [update_status_id,setUpdate_status_id] = useState('')
+      const [update_status_modal,setUpdate_status_modal] = useState(false)
+      const open_update_modal = (status_id) =>
+      {
+        setUpdate_status_id(status_id)
+         setUpdate_status_modal(true)
+      }
   return (
     <>
+    {
+      loading ?
+      <>
       {/* Top Bar */}
       <div className={styles.top_bar_main_div}>
         {/* User Info */}
@@ -193,11 +160,22 @@ function LeadDetails() {
            </button>
 
            {/* Action */}
-           <FormSelect name='action'
-                            className='tbl_common_action'>
-                            <option value='action'>Action</option>
-                            <option value='add'>Add</option>
-            </FormSelect>
+           <Dropdown align="end">
+      <Dropdown.Toggle className={styles.list_drp}>
+      Update Status
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu className={styles.list_drp_menu}>
+        {
+          lead_status.length !== 0 &&
+          lead_status.map((val,index)=>{
+            return <Dropdown.Item onClick={()=>open_update_modal(val.value)} key={index}>
+              {val.name}
+            </Dropdown.Item>
+          })
+        }
+      </Dropdown.Menu>
+    </Dropdown>
         </div>
       </div>
       {/* End of Top Bar */}
@@ -209,44 +187,20 @@ function LeadDetails() {
         <Col lg={8} className={`${styles.content_info_col} ps-0`}>
           {/* Contact Details */}
          <div className={styles.detail_content_main_div}>
-            <Row>
-                <Col md={5}>
-            <Row>
-                <Col md={5} xs={6}>
-             <p className={styles.detail_content_title}>
-             Lead Owner
-             </p>
-             </Col>
-             
-             <Col md={7} xs={6}>
-             <p className={styles.detail_content_info}>
-             
-             </p>
-             </Col>
-            </Row>
-
-                </Col>
-
-            <Col md={7}>
-            <p className={styles.details_last_update}>
-            Last Update : 
-            </p>
-            </Col>
-            </Row>
-           
-            <Row>
-            <Col md={2} xs={6}>
-             <p className={styles.detail_content_title}>
+         <Row>
+                <Col md={2} xs={6}>
+                <p className={styles.detail_content_title}>
              Email
              </p>
              </Col>
-              
+             
              <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
              {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : ''}
              </p>
              </Col>
             </Row>
+           
 
             <Row>
             <Col md={2} xs={6}>
@@ -321,19 +275,7 @@ function LeadDetails() {
             <Row>
               {/* First Col */}
                 <Col md={6}>
-            <Row>
-                <Col md={5} xs={6}>
-             <p className={styles.detail_content_title}>
-             Lead Owner
-             </p>
-             </Col>
-             
-             <Col md={7} xs={6}>
-             <p className={styles.detail_content_info}>
-             
-             </p>
-             </Col>
-            </Row>
+            
 
             <Row>
             <Col md={5} xs={6}>
@@ -345,20 +287,6 @@ function LeadDetails() {
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
              {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : ''}
-             </p>
-             </Col>
-            </Row>
-
-            <Row>
-            <Col md={5} xs={6}>
-             <p className={styles.detail_content_title}>
-             Phone No.
-             </p>
-             </Col>
-             
-             <Col md={7} xs={6}>
-             <p className={styles.detail_content_info}>
-             
              </p>
              </Col>
             </Row>
@@ -408,13 +336,13 @@ function LeadDetails() {
             <Row>
             <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
-             Annual Revenue
+             Estimated Revenue
              </p>
              </Col>
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-            
+             ₹ {lead_data.estimated_revenue !== 'undefined' && lead_data.estimated_revenue !== null ? lead_data.estimated_revenue : ''}
              </p>
              </Col>
             </Row>
@@ -495,27 +423,13 @@ function LeadDetails() {
             <Row>
             <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
-             No. of Employees
-             </p>
-             </Col>
-             
-             <Col md={7} xs={6}>
-             <p className={styles.detail_content_info}>
-             
-             </p>
-             </Col>
-            </Row>
-
-            <Row>
-            <Col md={5} xs={6}>
-             <p className={styles.detail_content_title}>
              Created By
              </p>
              </Col>
              
              <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
              </p>
              <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
              {
@@ -536,7 +450,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
              </p>
              <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
              {
@@ -651,65 +565,39 @@ function LeadDetails() {
         <p className={styles.detail_content_main_title}>
         Meeting
           </p>
-
-          <div className='mt-3'>
-            {/* Div 1 */}
-           <div className={styles.meeting_data_main_div}>
-            <div className={styles.meeting_dot_div}
-                 style={{backgroundColor: '#FF2D55'}}></div>
-            
-            <div>
-                <p className={styles.meeting_time}>
-                06:30 AM - 11:30 AM
-                </p>
-
-                <p className={styles.meeting_title}>
-                Meeting with Design Team
-                </p>
-            </div>
-           </div>
-
-           {/* Div 2 */}
-           <div className={styles.meeting_data_main_div}>
-            <div className={styles.meeting_dot_div}
-                 style={{backgroundColor: '#00E096'}}></div>
-            
-            <div>
-                <p className={styles.meeting_time}>
-                01:30 PM - 03:00 PM
-                </p>
-
-                <p className={styles.meeting_title}>
-                Design Review - The Circle Dashboard
-                </p>
-            </div>
-           </div>
-
-            {/* Div 3 */}
-            <div className={styles.meeting_data_main_div}>
-            <div className={styles.meeting_dot_div}
-                 style={{backgroundColor: '#0095FF'}}></div>
-            
-            <div>
-                <p className={styles.meeting_time}>
-                03:00 PM - 05:30 AM
-                </p>
-
-                <p className={styles.meeting_title}>
-                Setup Github Repository
-                </p>
-            </div>
-           </div>
-
+          
+          {
+            meeting_data.length !== 0 ?
+            <div className='mt-3'>
+              {
+                meeting_data.map((val,index) => {
+                  return <div className={styles.meeting_data_main_div} key={index}>
+                  <div className={styles.meeting_dot_div}
+                       style={{backgroundColor: '#1992BC'}}></div>
+                  
+                  <div>
+                      <p className={styles.meeting_time}>
+                      {
+                        val.meeting_time !== 'undefined' && val.meeting_time !== null ?
+                        val.meeting_time : ''
+                      }
+                      </p>
+      
+                      <p className={styles.meeting_title}>
+                      {
+                        val.meeting_title !== 'undefined' && val.meeting_title !== null ?
+                        val.meeting_title : ''
+                      }
+                      </p>
+                  </div>
+                 </div>
+                })
+              }
           </div>
-
-          {/* Add Note */}
-          <div className='d-flex justify-content-end mt-4'>
-          <button className={styles.timeline_add_note}
-                  onClick={()=> setAddMeeting_modal(true)}>
-            + New Meeting
-          </button>
-          </div>
+          :
+          <NoDataFound/>
+          }
+          
         </div>
         
         {/* Timeline */}
@@ -720,13 +608,13 @@ function LeadDetails() {
 
           {/* TimeLine */}
           {
-            timeline_dummy_data.length !== 0 &&
-            timeline_dummy_data.map((val,index) => {
+            timeline_data.length !== 0 &&
+            timeline_data.map((val,index) => {
                 return <div className={styles.detail_timeline_data_div} key={index}>
                   <div className={styles.timeline_dot_main_div}>
                     <div className={styles.timeline_dots_div}></div>
                     {
-                       index !== timeline_dummy_data.length - 1 &&
+                       index !== timeline_data.length - 1 &&
                        <div className={styles.timeline_dot_divider}></div>
                     }
                   </div>
@@ -734,60 +622,30 @@ function LeadDetails() {
                   {/* Data */}
                   <div>
                       <p className={styles.timeline_title}>
-                      {val.name !== 'undefined' && val.name !== null ? val.name : ''} <span>
-                        {val.date !== 'undefined' && val.date !== null ? val.date : ''}
+                      {val.status !== 'undefined' && val.status !== null ? get_status(val.status) : ''} <span>
+                        {val.date !== 'undefined' && val.date !== null ? 
+                          format(new Date(val.date),'dd-MMM-yy') :
+                           ''}
                         </span>
                       </p>
       
                       <p className={styles.timeline_by}>
-                      {val.by !== 'undefined' && val.by !== null ? val.by : ''}
+                      by {val.updated_by_name !== 'undefined' && val.updated_by_name !== null ? 
+                      val.updated_by_name : ''}  {val.date !== 'undefined' && val.date !== null ? 
+                          format(new Date(val.date),'MMM dd, yyyy') :
+                           ''}
                       </p>
-                      
-                      {/* Timeline Detail */}
-                      {
-                        val.info.length !== 0 &&
-                        val.info.map((info_val,info_index) => {
-                            return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
-                              <div className={styles.timeline_info_img_div}></div>
-            
-                              <div>
-                                <p className={styles.timeline_info_title}>
-                                {info_val.meeting_name !== 'undefined' && 
-                                info_val.meeting_name !== null ? 
-                                info_val.meeting_name : ''}
-                                </p>
-                                <p className={styles.timeline_info_lead}>
-                                {info_val.desg !== 'undefined' && 
-                                info_val.desg !== null ? 
-                                info_val.desg : ''} <span>.</span> {info_val.date_by !== 'undefined' && 
-                                    info_val.date_by !== null ? 
-                                    info_val.date_by : ''}                    
-                                </p>
-                              </div>
-                            </div>
-                        })
-                      }
+                      <p className={styles.timeline_info_title}
+                         style={{marginBottom: index !== timeline_data.length - 1 ? '20px' : '0px'}}>
+                        {val.note !== 'undefined' && val.note !== null ? 
+                          val.note : ''}
+                      </p>
+                    
                   </div>
                 </div>
             })
           }
           {/* End of TimeLine */}
-
-          {/* Add Note */}
-        <button className={styles.timeline_add_note}
-                onClick={()=> setAdd_note(!add_note)}>
-          Add Note
-        </button>
-
-        {/* Add Note */}
-       {
-        add_note &&
-        <Form.Group className={styles.add_form_grp}>
-            <Form.Control name='add_note'
-                          placeholder='Enter Note'
-                         className={styles.add_form_input}/>
-          </Form.Group>
-       }
 
         </div>
 
@@ -796,14 +654,20 @@ function LeadDetails() {
       }
       {/* End of Content */}
 
-        {/* Modal */}
-        <AddMeeting
-        show={addMeeting_modal}
-        onHide={() => setAddMeeting_modal(false)}
-        />
-        {/* End of Modal */}
+       {/* Modal */}
+            <MainUpdateStatusModal
+             show={update_status_modal}
+             onHide={()=>setUpdate_status_modal(false)}
+             status_id={update_status_id}
+             lead_id={lead_id}
+             setStatus_update_check={setStatus_update_check}/>
 
-        {console.log('lead_data:',lead_data)}
+      </>
+      :
+      <div className='loader_div'>
+      <img src={loader} alt='loader' className='loader'/>
+      </div>
+    }
     </>
   )
 }

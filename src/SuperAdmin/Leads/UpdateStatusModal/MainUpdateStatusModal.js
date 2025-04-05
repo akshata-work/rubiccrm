@@ -1,12 +1,12 @@
-import React, { createContext } from 'react'
+import React from 'react'
 
 //Css
 import styles from '../../styles/CommonCSS/AddModal.module.css'
 import Modal from 'react-bootstrap/Modal';
 
 
-import FollowUp from './FollowUp';
-import Lost from './Lost';
+import FollowUpMeeting from './FollowUpMeeting';
+import UpdateStatusForm from './UpdateStatusForm';
 
 
 function MainUpdateStatusModal(props) {
@@ -21,13 +21,10 @@ function MainUpdateStatusModal(props) {
           className={styles.timeline_modal}>
           
           {
-            props.status_name === 'follow-up' &&
-            <FollowUp props={props}/>
-          }
-
-          {
-            props.status_name === 'lost' &&
-            <Lost props={props}/>
+            props.status_id === '4' ? //Check the id coming from GetLeadStatus currently this api is not given
+            <FollowUpMeeting props={props}/>
+            :
+            <UpdateStatusForm props={props}/>
           }
           
           

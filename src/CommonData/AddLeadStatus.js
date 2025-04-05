@@ -1,42 +1,37 @@
 export const AddLeadStatus = [
     {
         id: 1,
-        name:  'Attempted to Contact',
+        name:  'New',
         value: '1'
     },
     {
         id: 2,
-        name:  'Contact in Future',
+        name:  'Qualified',
         value: '2'
     },
     {
         id: 3,
-        name:  'Contacted',
+        name:  'Proposal Sent',
         value: '3'
     },
     {
         id: 4,
-        name:  'Junk Lead',
+        name:  'Follow Ups',
         value: '4'
     },
     {
         id: 5,
-        name:  'Lost Lead',
+        name:  'On Hold',
         value: '5'
     },
     {
         id: 6,
-        name:  'Not Contacted',
+        name:  'Closed Won',
         value: '6'
     },
     {
         id: 7,
-        name:  'Pre-Qualified',
+        name:  'Closed Lost',
         value: '7'
-    },
-    {
-        id: 8,
-        name:  'Not Qualified',
-        value: '8'
     },
 ]

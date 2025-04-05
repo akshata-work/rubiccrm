@@ -1,5 +1,15 @@
 
-export const FunUpdateAPI = (res_body) => {
-//   return 
+export const FunUpdateAPI = async (res_body,auth_token) => {
+ const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/updateStatus`,{
+    method: 'POST',
+    headers:{
+        'Content-Type': 'application/json',
+        'x-auth-token': auth_token
+    },
+    body: JSON.stringify(res_body)
+ })
+
+ const res_data = await response.json()
+ return res_data
 }
 

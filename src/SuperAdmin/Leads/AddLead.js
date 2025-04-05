@@ -13,6 +13,11 @@ import useGetServices from '../../CustomHooks/useGetServices';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import { useSelector } from 'react-redux';
 
+//Icon
+import { FaArrowUpLong } from "react-icons/fa6";
+import { ScrollToTop } from '../../CommonFunctions/ScrollToTop';
+import MessageToast from '../CommonComponent/MessageToast';
+
 function AddLead() {
    
 
@@ -112,14 +117,20 @@ function AddLead() {
             if(value === '0')
             {
               setRefer_name_check(true)
+              newData[name] = value;
+              setFormData(newData)
             }
             else
             {
               setRefer_name_check(false)
+              newData[name] = value;
+              setFormData({
+                ...formData,
+                [name]: value,
+                refer_name: ''
+              })
             }
 
-            newData[name] = value;
-            setFormData(newData)
         }
         else if(name === 'estimated_revenue')
         {
@@ -139,7 +150,7 @@ function AddLead() {
               }
               else
               {
-                newData[name] = numericValue;
+                newData[name] = `₹${numericValue}`;
                 setFormData(newData)
               }
 
@@ -173,10 +184,12 @@ function AddLead() {
     //Acess reg_id
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const auth_token = useSelector((state)=>state.crm_authData.token)
-    console.log('auth_token:',auth_token)
     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
     const navigate = useNavigate()
     const [api_err,setApi_err] = useState('')
+    //Toast
+    const [toast_show,setToast_show] = useState(false)
+    const isValidUrl = urlPattern.test(formData.website_url);
     const handleSubmit = async (e) =>
     {
        e.preventDefault()
@@ -185,19 +198,22 @@ function AddLead() {
        {
         setErrors(formerrors)
        }
-       else if((formData.website_url !== '' && !urlPattern.test(formData.website_url)) || (formData.estimated_revenue === '.'))
-       {
-          setErrors({
-            ...errors,
-            ...(formData.website_url !== '' && !urlPattern.test(formData.website_url) && {
-              website_url: 'Enter valid url'
-            }),
-            ...(formData.estimated_revenue === '.' && {
-            estimated_revenue: 'Enter valid estimated revenue'
-            })
-            
-          })
-       }
+      else if(
+                    ((formData.website_url !== '') && (!isValidUrl)) || 
+                    (formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.')
+                  )
+            {
+               setErrors({
+                 ...errors,
+                 ...(((formData.website_url !== '') && (!isValidUrl)) && {
+                   website_url: 'Enter valid url'
+                 }),
+                 ...((formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.') && {
+                 estimated_revenue: 'Enter valid estimated revenue'
+                 })
+                 
+               })
+            }
        else
        {
         const res_body = {
@@ -221,7 +237,7 @@ function AddLead() {
           lead_tag: formData.lead_tag,
           notes: formData.note,
           status: 1,
-          estimated_revenue: formData.estimated_revenue,
+          estimated_revenue: formData.estimated_revenue.replace('₹',''),
           referrer_name: formData.refer_name
         }
       //console.log('res_body:',res_body)
@@ -244,6 +260,7 @@ function AddLead() {
         }
         else
         {
+          setToast_show(true);
           setApi_err(res_data.message)
         }
        }
@@ -803,6 +820,12 @@ function AddLead() {
         {/* End of Description Information */}
         </div>
         {/* End of Form */}
+
+         {/* Footer Icon */}
+         <div className='footer_take_top_icon_div' onClick={()=>ScrollToTop()}>
+          <FaArrowUpLong />
+         </div>
+        {/* End of Footer Icon */}
       </div>
       
       {/* {console.log('selectedServives:',selectedOptions)}
@@ -814,6 +837,13 @@ function AddLead() {
         show={close_modal}
         onHide={() => setClose_modal(false)}
         path= "/view-leads"/>
+
+        {/* Toast */}
+        <MessageToast
+              show={toast_show}
+              setShow={setToast_show}
+              api_msg={api_err}
+        />
     </>
   )
 }

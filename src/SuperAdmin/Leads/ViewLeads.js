@@ -26,28 +26,36 @@ import NoDataFound from '../CommonComponent/NoDataFound';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import useGetSources from '../../CustomHooks/useGetSources';
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
+import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
 
-    const [leads,setLeads] = useState([])
+    const [leadsData,setLeadsData] = useState([])
 
    const source_arr = useGetSources()
 
    const industry_arr = useGetIndustries()
+   const [status_update_check,setStatus_update_check] = useState(false)
+
+
+    //Pagination hook
+    const [page_id,setPage_id] = useState(1)
+    //const [total_leads,setTotal_leads] = useState(0)
    
     //Token
     const auth_token = useSelector((state)=>state.crm_authData.token)
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-    console.log('reg_id:',reg_id)
     useEffect(()=>{
-       
+       setStatus_update_check(false) //Change so that it could hit api again
         get_leads()
-    },[source_arr,industry_arr])
+    },[source_arr,industry_arr,status_update_check,page_id])
+
 
     const get_leads = async () =>
         {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=1`,{
+            //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -56,22 +64,22 @@ function ViewLeads() {
             })
 
             const res_data = await response.json()
-            console.log('res_data:',res_data)
+            //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
                 //console.log(data)
-                setLeads(res_data.leads)
+                setLeadsData(res_data)
             }
             else
             {
-                setLeads([])
+                setLeadsData([])
             }
         }
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
     const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(leads,setSelectedRows,selectAll)
+        handleHeaderCheckbox(leadsData.leads,setSelectedRows,selectAll)
         setSelectAll(!selectAll);
     };
 
@@ -84,8 +92,8 @@ function ViewLeads() {
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
     const handleSort = (column) => {
-    const sortedLeads = GetTableSortColumn(leads,column,sortConfig, setSortConfig)
-    setLeads(sortedLeads);
+    const sortedLeads = GetTableSortColumn(leadsData.leads,column,sortConfig, setSortConfig)
+    setLeadsData(sortedLeads);
     };
 
     const navigate = useNavigate()
@@ -93,25 +101,14 @@ function ViewLeads() {
     // Detail page
     const lead_detail_fun = (id) =>
     {
-    //    navigate('/lead-details',{
-    //     state:{
-    //     lead_id: id
-    //    }
-    // })
+       navigate('/lead-details',{
+        state:{
+        lead_id: id
+       }
+    })
     }
 
     // Doughnut Chart
-    // const data = {
-    //     labels: ['Hotel', 'Organic', 'PM', 'SEO','LinkedIn'],//Same for all the charts
-    //     datasets: [
-    //       {
-    //         //label: 'Payment Breakdown',
-    //         data: [453, 359, 20, 53],
-    //         backgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED','#21D373'],
-    //         hoverBackgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED','#21D373']
-    //       }
-    //     ]
-    // };
 
     const baseDataConfig = {
         labels: ['Hotel', 'Organic', 'PM', 'SEO', 'LinkedIn'],
@@ -317,72 +314,56 @@ function ViewLeads() {
        }
      },[filter_drp])
     //End of Closing the filter drp when clicked outside the div
+
+    const [formData,setFormData] = useState({
+        source_id: '',
+        industry_id: '',
+        sales: '',
+        status: ''
+    })
     const [filters, setFilters] = useState({});
    const handle_change = async (e) =>
    {
-    //  const {name,value,checked} = e.target
-    //  let updatedFilters = { ...filters };
+     const {name,value} = e.target
+     let updatedFilters = { ...filters };
 
-    //  if (checked) {
-    //     // If key exists, append value; otherwise, create an array
-    //     if (updatedFilters[name]) {
-    //         updatedFilters[name] = [...new Set([...updatedFilters[name], value])]; // Ensure unique values
-    //     } else {
-    //         updatedFilters[name] = [value]; // Store first value as array
-    //     }
-    // } else {
-    //     // Remove unchecked value
-    //     if (Array.isArray(updatedFilters[name])) {
-    //         updatedFilters[name] = updatedFilters[name].filter((v) => v !== value);
-    //         if (updatedFilters[name].length === 0) delete updatedFilters[name]; // Remove key if empty
-    //     } else {
-    //         delete updatedFilters[name];
-    //     }
-    // }
+     updatedFilters[name] = value;
+     setFormData(updatedFilters)
 
-    // //console.log("updatedFilters:", updatedFilters);
-    // setFilters(updatedFilters);
+    //console.log("updatedFilters:", updatedFilters);
+    setFilters(updatedFilters);
 
-    // // Convert object to query string, ensuring multiple values for the same key
-    // const queryString = Object.keys(updatedFilters)
-    //     .map((key) =>
-    //         updatedFilters[key]
-    //             .map((val) => `${encodeURIComponent(key)}=${encodeURIComponent(val)}`)
-    //             .join("&")
-    //     )
-    //     .join("&");
-    //  //API should be called if there is there data in queryString
-    //  if(queryString)
-    //  {
-    //     const url = `${process.env.REACT_APP_BASE_URL}leads/filter/?${queryString}`;
-    //     //console.log(url); // This will update dynamically based on checkboxes
+    // Convert object to query string, ensuring multiple values for the same key
+    const queryString = new URLSearchParams(updatedFilters).toString();
+     //console.log('queryString:',queryString)
+     //API should be called if there is there data in queryString
+     if(queryString)
+     {
+        const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
+        console.log(url); // This will update dynamically based on checkboxes
        
-    //     const response = await fetch(url,{
-    //         method: 'GET',
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //             'x-auth-token': auth_token
-    //         }
-    //     })
-    //     const res_data = await response.json()
-    //     //console.log('res_data:',res_data)
-    //     if(res_data.status === '1')
-    //     {
-    //         if(res_data.data.length !== 0)
-    //         {
-    //             setLeads(res_data)
-    //         }
-    //         else
-    //         {
-    //             setLeads([])
-    //         }
-    //     }
-    //     else
-    //     {
-    //         setLeads([])
-    //     }
+        const response = await fetch(url,{
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': auth_token
+            }
+        })
+        const res_data = await response.json()
+        //console.log('res_data_filter:',res_data)
+        if(res_data.status === '1')
+        {
+            setLeadsData(res_data)
 
-    //  }
+            //Hide the box
+            filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+        }
+        else
+        {
+            setLeadsData([])
+        }
+
+     }
     //  else //No filter
     //  {
     //     get_leads()
@@ -400,15 +381,24 @@ function ViewLeads() {
        }
 
        
-
+//Lead Status
+  const lead_status = AddLeadStatus
     //Open Update modal
-    const [update_status_name,setUpdate_status_name] = useState('')
-    const [update_status_modal,setUpdate_status_modal] = useState(false)
-    const open_update_modal = (status_name) =>
-    {
-        setUpdate_status_name(status_name)
-       setUpdate_status_modal(true)
-    }
+   const [update_status_id,setUpdate_status_id] = useState('')
+   const [lead_id,setLead_id] = useState()
+         const [update_status_modal,setUpdate_status_modal] = useState(false)
+         const open_update_modal = (status_id,lead_id_val) =>
+         {
+            setLead_id(lead_id_val)
+           setUpdate_status_id(status_id)
+            setUpdate_status_modal(true)
+         }
+
+  //Pagination
+  const handle_pagination_change = (e) =>
+  {
+    setPage_id(e.target.value)
+  }
   return (
     <>
 
@@ -476,14 +466,19 @@ function ViewLeads() {
                 Showing
             </Form.Label>
             <FormSelect name='page_num'
-                        className={styles.top_pag_drp}>
-                        <option value='1'>1</option>
-                        <option value='20'>20</option>
+                        className={styles.top_pag_drp}
+                        onChange={(e)=>handle_pagination_change(e)}>
+                            {
+                                leadsData.total_pages > 0 &&
+                                Array.from({ length: leadsData.total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                  return <option value={val} key={index}>{val}</option>
+                                })
+                            }
             </FormSelect>
          </Form.Group>
 
          <p className={styles.top_pag_remain_val}>
-            of <span>60</span> result
+            of <span>{leadsData.total_pages}</span> result
          </p>
         </div>
          </div>
@@ -501,51 +496,83 @@ function ViewLeads() {
             {/* Filter_drp_content */}
         <div className={styles.tbl_filter_content} ref={filter_option_ref}>
           {/* Source */}
-          <p className={styles.lead_filter_title}>
+           <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
             Source
-          </p>
-          <ul className={styles.lead_filter_ul}>
-            {
-                source_arr.length !== 0 &&
-                source_arr.map((val,index)=>{
-                    return  <li key={index}>
-                    <Form.Check 
-                 type='checkbox'
-                 label={val.source_name}
-                 name='source_id'
-                 className={styles.tbl_filter_check}
-                 value={val.id}
-                 onChange={(e)=>handle_change(e)}/>
-                    </li>
-                })
-               
-            }
-              
-          </ul>
-          
+            </Form.Label>
+            <Form.Select name='source_id'
+                         className={styles.add_form_input}
+                         value={formData.source_id}
+                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000" }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        {
+                            source_arr.length !== 0 &&
+                            source_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.source_name}</option>
+                            })
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
 
           {/* Industry */}
-          <p className={styles.lead_filter_title}>
-          Industry
-          </p>
-          <ul className={styles.lead_filter_ul}>
-            {
-                industry_arr.length !== 0 &&
-                industry_arr.map((val,index)=>{
-                    return  <li key={index}>
-                    <Form.Check 
-                 type='checkbox'
-                 label={val.industry_name}
-                 name='industry_id'
-                 className={styles.tbl_filter_check}
-                 value={val.id}
-                 onChange={(e)=>handle_change(e)}/>
-                    </li>
-                })
-               
-            }
-              
-          </ul>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Industry
+            </Form.Label>
+            <Form.Select name='industry_id'
+                         className={styles.add_form_input}
+                         value={formData.industry_id}
+                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000" }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        {
+                            industry_arr.length !== 0 &&
+                            industry_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.industry_name}</option>
+                            })
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Handled By */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Handled By
+            </Form.Label>
+            <Form.Select name='sales'
+                         className={styles.add_form_input}
+                         value={formData.sales}
+                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000" }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        <option value='1'>Sachin Patil</option>
+                        
+            </Form.Select>
+          </Form.Group>
+
+           {/* Status */}
+           <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Status
+            </Form.Label>
+            <Form.Select name='status'
+                         className={styles.add_form_input}
+                         value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        {
+                            lead_status.length !== 0 &&
+                            lead_status.map((val,index)=>{
+                                return <option value={val.value} key={index}>{val.name}</option>
+                            })
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
         </div>
             </div>
 
@@ -571,9 +598,11 @@ function ViewLeads() {
       {/* End of Top Bar */}
 
       {/* List */}
+      {
+        Object.keys(leadsData).length !== 0 &&
       <div className={styles.list_main_div}>
         {
-            leads.length !== 0 ?
+            leadsData.leads.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -634,7 +663,7 @@ function ViewLeads() {
                 </tr>
             </thead>
             <tbody>
-                {leads.map((lead,index) => (
+                {leadsData.leads.map((lead,index) => (
                     <tr key={index}>
                         <td>
                             <Form.Check
@@ -644,7 +673,8 @@ function ViewLeads() {
                             />
                         </td>
                         <td>
-                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(lead.lead_id)}>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                 onClick={() => lead_detail_fun(lead.lead_id)}>
                                 
                                 <p>
                             {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
@@ -691,13 +721,14 @@ function ViewLeads() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item onClick={()=>open_update_modal('new')}>New</Dropdown.Item>
-        <Dropdown.Item onClick={()=>open_update_modal('qualified')}>Qualified</Dropdown.Item>
-        <Dropdown.Item onClick={()=>open_update_modal('proposal')}>Proposal</Dropdown.Item>
-        <Dropdown.Item onClick={()=>open_update_modal('follow-up')}>Follow-up</Dropdown.Item>
-        <Dropdown.Item onClick={()=>open_update_modal('on-hold')}>On hold</Dropdown.Item>
-        <Dropdown.Item onClick={()=>open_update_modal('converted')}>Converted</Dropdown.Item>
-        <Dropdown.Item onClick={()=>open_update_modal('lost')}>Lost</Dropdown.Item>
+        {
+                  lead_status.length !== 0 &&
+                  lead_status.map((val,index)=>{
+                    return <Dropdown.Item onClick={()=>open_update_modal(val.value,lead.lead_id)} key={index}>
+                      {val.name}
+                    </Dropdown.Item>
+                  })
+                }
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -709,16 +740,20 @@ function ViewLeads() {
     <NoDataFound/>
         }
       </div>
+      }
       {/* End of List */}
 
       {/* {console.log('leads:',leads)} */}
 
       {/* Modal */}
       <MainUpdateStatusModal
-       show={update_status_modal}
-       onHide={()=>setUpdate_status_modal(false)}
-       status_name={update_status_name}
-       />
+             show={update_status_modal}
+             onHide={()=>setUpdate_status_modal(false)}
+             status_id={update_status_id}
+             lead_id={lead_id}
+             setStatus_update_check={setStatus_update_check}/>
+
+        {/* {console.log('formData:',formData)} */}
     </>
   )
 }

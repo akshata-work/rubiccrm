@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react'
 //Css
 import styles from '../styles/Leads/AddLead.module.css'
 import { Col, Form, Row } from 'react-bootstrap'
-import { AddLeadIndustry } from '../../CommonData/AddLeadIndustry'
 import Select from 'react-select';
 import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -14,46 +13,58 @@ import useGetServices from '../../CustomHooks/useGetServices';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import useGetSources from '../../CustomHooks/useGetSources';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
+import MessageToast from '../CommonComponent/MessageToast';
+
+//Icon
+import { FaArrowUpLong } from "react-icons/fa6";
+import { ScrollToTop } from '../../CommonFunctions/ScrollToTop';
+
+//Loader image
+import loader from '../../assets/loader.gif'
 
 function EditLead() {
-
-            //FormData
-            const [formData,setFormData] = useState({
-              company_name: '',
-              full_name: '',
-              email: '',
-              mobile_no: '',
-              website_url: '',
-              industry: '',
-              reffered_by: '',
-              source: '',
-              street: '',
-              zip: '',
-              city: '',
-              state: '',
-              lead_status: '',
-              lead_tag: '',
-              note: ''
-          })
-      
-          const [errors,setErrors] = useState({
-            company_name: '',
-            full_name: '',
-            email: '',
-            mobile_no: '',
-            website_url: '',
-            industry: '',
-            reffered_by: '',
-            source: '',
-            street: '',
-            zip: '',
-            city: '',
-            state: '',
-            service:'',
-            lead_status: '',
-            lead_tag: '',
-            note: ''
-          })
+            
+                //FormData
+                const [formData,setFormData] = useState({
+                    company_name: '',
+                    full_name: '',
+                    email: '',
+                    mobile_no: '',
+                    website_url: '',
+                    industry: '',
+                    reffered_by: '',
+                    refer_name: '',
+                    source: '',
+                    street: '',
+                    zip: '',
+                    city: '',
+                    state: '',
+                    lead_status: '',
+                    lead_tag: '',
+                    estimated_revenue: '',
+                    note: ''
+                })
+            
+                const [errors,setErrors] = useState({
+                  company_name: '',
+                  full_name: '',
+                  email: '',
+                  mobile_no: '',
+                  website_url: '',
+                  industry: '',
+                  reffered_by: '',
+                  source: '',
+                  street: '',
+                  zip: '',
+                  city: '',
+                  state: '',
+                  service:'',
+                  lead_status: '',
+                  lead_tag: '',
+                  estimated_revenue: '',
+                  note: ''
+                })
+            
 
           //Multiselect
         const [selectedOptions, setSelectedOptions] = useState([]);
@@ -68,6 +79,7 @@ function EditLead() {
 
   //Lead id
   const location = useLocation()
+  const [lead_id,setLead_id] = useState('')
   useEffect(()=>{
     if(location.state !== null)
     {
@@ -75,6 +87,7 @@ function EditLead() {
       if(edit_id !== '')
       {
         get_lead_detail(edit_id)
+        setLead_id(edit_id)
       }
       else
       {
@@ -85,12 +98,14 @@ function EditLead() {
 
   //Token
   const auth_token = useSelector((state) => state.crm_authData.token)
+  const [loading,setLoading] = useState(false)
   const get_lead_detail = async(id) =>
   {
     const res_data = await GetLeadsAPIData(id,auth_token)
     if(res_data.status === '1')
     {
-      const data = res_data.data
+      const data = res_data.data.lead
+      //console.log('edit_detail:',data)
       setFormData({
         company_name: data.company_name,
         full_name: data.full_name,
@@ -98,7 +113,7 @@ function EditLead() {
         mobile_no: data.mobile_number,
         website_url: data.website_url,
         industry: data.industry_id.toString(),
-        reffered_by: data.referred_by === null ? '' : data.referred_by,
+        reffered_by: data.referred_by.toString(),
         source: data.source_id.toString(),
         street: data.street,
         zip: data.zipcode,
@@ -106,14 +121,16 @@ function EditLead() {
         state: data.state,
         lead_status: data.lead_status_id.toString(),
         lead_tag: data.lead_tag,
-        note: data.notes
+        note: data.notes,
+        estimated_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '',
+        refer_name: data.referrer_name 
       })
 
       //Setting multiselect
-      const service_arr = data.services.split(',')
+      const service_arr = data.services
       const serv_final_arr = service_api_data.length !== 0 ?
       // Filter service_api_data where id matches an element in array1
-      service_api_data.filter(item => service_arr.includes(item.id.toString())).map((val)=>({
+      service_api_data.filter(item => service_arr.includes(item.service_code)).map((val)=>({
         value: val.id,
       label: val.service_name
       }))
@@ -121,6 +138,10 @@ function EditLead() {
       //console.log('serv_final_arr:',serv_final_arr)
       setSelectedOptions(serv_final_arr)
 
+      setRefer_name_check(data.referred_by.toString() === '0' ? true : false)
+      
+      //Loading
+      setLoading(true)
     }
     else
     {
@@ -129,69 +150,188 @@ function EditLead() {
   }
     
     
-         //Lead Status
-            const lead_status = AddLeadStatus
-        
-        
-        
-            // OnChange
-            const handleChange = (e) =>
-            {
-              const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-               const {name,value} = e.target
-               const newData = {...formData}
-               if(name !== 'website_url')
-               {
-                if(urlPattern.test(value))
-                {
-                  newData[name] = '';
-                setFormData(newData)
-                }
-                else
-                {
-               if((name === 'mobile_no') || (name === 'zip') || (name === 'reffered_by'))
-                {
-                    const val = e.target.value.replace(/[^0-9]/g,'')
-                    newData[name] = val;
+  //Lead Status
+  const lead_status = AddLeadStatus
+         
+  // OnChange
+  const [refer_name_check,setRefer_name_check] = useState(false)
+
+  const handleChange = (e) =>
+  {
+                  setApi_msg('')
+                  const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+                   const {name,value} = e.target
+                   const newData = {...formData}
+                   if(name !== 'website_url')
+                   {
+                    if(urlPattern.test(value))
+                    {
+                      newData[name] = '';
                     setFormData(newData)
-                }
-                else
-                {
+                    }
+                    else
+                    {
+                   if((name === 'mobile_no') || (name === 'zip'))
+                    {
+                        const val = e.target.value.replace(/[^0-9]/g,'')
+                        newData[name] = val;
+                        setFormData(newData)
+                    }
+                    else if(name === 'reffered_by')
+                    {
+                        if(value === '0')
+                        {
+                          setRefer_name_check(true)
+                          newData[name] = value;
+                          setFormData(newData)
+                        }
+                        else
+                        {
+                          setRefer_name_check(false)
+                          newData[name] = value;
+                          setFormData({
+                            ...formData,
+                            [name]: value,
+                            refer_name: ''
+                          })
+                        }
+            
+                    }
+                    else if(name === 'estimated_revenue')
+                    {
+                      if(value === '')
+                        {
+                            //newData[name] = '';
+                            newData[name] = '';
+                            setFormData(newData)
+                          return
+                        }
+                        else
+                        {
+                          const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+                          if ((numericValue.match(/\./g) || []).length > 1) {
+                            e.target.value = ''
+                            return; // Prevent the change if there's more than one dot
+                          }
+                          else
+                          {
+                            newData[name] = `₹${numericValue}`;
+                            setFormData(newData)
+                          }
+            
+                        }
+                    }
+                    else
+                    {
+                        newData[name] = value;
+                        setFormData(newData) 
+                    }
+                  }
+                  }
+                  else
+                  {
                     newData[name] = value;
                     setFormData(newData) 
+                  }
+            
+                    //Clearing errors
+                    if(!!errors[name])
+                    {
+                        setErrors({
+                            ...errors,
+                            [name]: null
+                        })
+                    }
                 }
-              }
-              }
-              else
-              {
-                newData[name] = value;
-                setFormData(newData) 
-              }
-        
-                //Clearing errors
-                if(!!errors[name])
-                {
-                    setErrors({
-                        ...errors,
-                        [name]: null
-                    })
-                }
-            }
-            // End of OnChange
+                // End of OnChange
     
         //On Submit
         const navigate = useNavigate()
-        const handleSubmit = (e) =>
+        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+        const [api_msg,setApi_msg] = useState('')
+        const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+        //Toast
+        const [toast_show,setToast_show] = useState(false)
+        const isValidUrl = urlPattern.test(formData.website_url);
+
+        const handleSubmit = async (e) =>
         {
            e.preventDefault()
            const formerrors = validate()
            if(Object.keys(formerrors).length > 0)
-           {
-            setErrors(formerrors)
-           }
+            {
+             setErrors(formerrors)
+            }
+            else if(
+                    ((formData.website_url !== '') && (!isValidUrl)) || 
+                    (formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.')
+                  )
+            {
+               setErrors({
+                 ...errors,
+                 ...(((formData.website_url !== '') && (!isValidUrl)) && {
+                   website_url: 'Enter valid url'
+                 }),
+                 ...((formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.') && {
+                 estimated_revenue: 'Enter valid estimated revenue'
+                 })
+                 
+               })
+            }
            else
            {
-            navigate('/view-leads')
+            const res_body = {
+              reg_id: parseInt(reg_id),
+              company_name: formData.company_name,
+              full_name: formData.full_name,
+              mobile_number: formData.mobile_no,
+              email: formData.email,
+              website_url: formData.website_url,
+              industry_id: parseInt(formData.industry),
+              referred_by: formData.reffered_by,
+              source_id: parseInt(formData.source),
+              street: formData.street,
+              city: formData.city,
+              state: formData.state,
+              zipcode: formData.zip,
+              services: selectedOptions.map(val=>
+                val.value
+              ).toString(),
+              lead_status_id: parseInt(formData.lead_status),
+              lead_tag: formData.lead_tag,
+              notes: formData.note,
+              status: 1,
+              estimated_revenue: formData.estimated_revenue.replace('₹',''),
+              referrer_name: formData.refer_name
+            }
+         // console.log('res_body:',res_body)
+            //API
+            try{
+             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/${parseInt(lead_id)}`,{
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': auth_token
+              },
+              body: JSON.stringify(res_body)
+             })
+
+             const res_data = await response.json()
+             //console.log('res_data:',res_data)
+            if(res_data.status === '1')
+            {
+              navigate('/view-leads')
+            }
+            else //No changes are done
+            {
+              setToast_show(true);
+              setApi_msg(res_data.message)
+            }
+            }
+            catch(error)
+            {
+              console.error('API error:',error)
+            }
            }
         }
     
@@ -203,8 +343,8 @@ function EditLead() {
               full_name,
               email,
               mobile_no,
-              website_url,
               industry,
+              reffered_by,
               source,
               street,
               zip,
@@ -219,8 +359,6 @@ function EditLead() {
   
           const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
           const email_check = email.match(emailFormat);
-  
-          const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
           
           if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
   
@@ -234,11 +372,9 @@ function EditLead() {
   
           if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
   
-          if(website_url === '') {newErrors.website_url = 'Please enter the website url'}
-  
-          if(website_url !== '' && !urlPattern.test(website_url)) {newErrors.website_url = 'Please enter the valid website url'}
-  
           if(industry === '') {newErrors.industry = 'Please select industry'}
+  
+          if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
   
           if(source === '') {newErrors.source = 'Please select the source'}
   
@@ -294,7 +430,11 @@ function EditLead() {
         //Get Lead Tag
         const get_lead_tag = AddLeadTag
   return (
+    
     <>
+    {
+      loading ?
+      <>
     <div className={styles.add_lead_main_div}>
       {/* Top Bar */}
       <div className={styles.add_top_bar_main_div}>
@@ -404,7 +544,7 @@ function EditLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Website URL <span>*</span>
+            Website URL
             </Form.Label>
             <Form.Control type='text'
                           name='website_url'
@@ -446,19 +586,41 @@ function EditLead() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Reffered By
+            Referred By <span>*</span>
             </Form.Label>
             <Form.Select name='reffered_by'
                          className={styles.add_form_input}
                          value={formData.reffered_by}
                          style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000" }}
-                          onChange={(e)=> handleChange(e)}>
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.reffered_by}>
                         <option value='' disabled>Select</option>
                         <option value='1'>Preeti</option>
+                        <option value='0'>Other</option>
                         
             </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.reffered_by}
+            </Form.Control.Feedback>
           </Form.Group>
           </Col>
+
+          {
+            refer_name_check &&
+            <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Referrer Name
+            </Form.Label>
+            <Form.Control type='text'
+                          name='refer_name'
+                          placeholder='Enter Refer Name'
+                          className={styles.add_form_input}
+                          value={formData.refer_name}
+                          onChange={(e)=> handleChange(e)}/>
+          </Form.Group>
+          </Col>
+          }
 
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
@@ -586,7 +748,7 @@ function EditLead() {
         Lead Status
         </p>
           <Row className='mb-4'>
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Services <span>*</span>
@@ -615,7 +777,7 @@ function EditLead() {
           </Col>
 
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Status <span>*</span>
@@ -640,7 +802,7 @@ function EditLead() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Tag <span>*</span>
@@ -663,6 +825,24 @@ function EditLead() {
            <Form.Control.Feedback type='invalid'>
                {errors.lead_tag}
            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Estimated Revenue
+            </Form.Label>
+            <Form.Control type='text'
+                          name='estimated_revenue'
+                          placeholder='Enter Estimated Revenue'
+                          className={styles.add_form_input}
+                          value={formData.estimated_revenue}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.estimated_revenue}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.estimated_revenue}
+            </Form.Control.Feedback>
           </Form.Group>
           </Col>
 
@@ -696,23 +876,40 @@ function EditLead() {
           </Col>
 
           </Row>
-
-         
           
         </>
         {/* End of Description Information */}
         </div>
         {/* End of Form */}
+
+        {/* Footer Icon */}
+        <div className='footer_take_top_icon_div' onClick={()=>ScrollToTop()}>
+        <FaArrowUpLong />
+        </div>
+        {/* End of Footer Icon */}
     </div>
     
-    {console.log('selectedServives:',selectedOptions)}
-    {console.log('formData:',formData)}
+    {/* {console.log('selectedServives:',selectedOptions)} */}
+    {/* {console.log('formData:',formData)} */}
 
     {/* Modal */}
     <CloseModal
       show={close_modal}
       onHide={() => setClose_modal(false)}
       path= "/view-leads"/>
+
+      {/* Toast */}
+      <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_msg}
+      />
+      </>
+      :
+      <div className='loader_div'>
+        <img src={loader} alt='loader' className='loader'/>
+      </div>
+    }
   </>
   )
 }

@@ -64,6 +64,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 {
   color: #9B9B9B!important;
 }
+
+.css-9jq23d {
+  color: #212529 !important;
+  font-size: 16px!important;
+}
 /* Common css */
 .dashboard
 {
@@ -310,6 +315,66 @@ button
 }
 /* End of Tab */
 
+/* Toast */
+.message_toast .toast-container
+{
+  top: 20px !important;
+  right: 10px !important;
+  z-index: 11;
+}
+
+.message_toast .toast
+{
+   border-width: 0px 0px 0px 2px !important;
+   border-style: solid;
+   border-color: #dc3545;
+   border-radius: 10px;
+   background-color: #FFFFFF!important;
+}
+
+.message_toast .toast-body
+{
+   font-size: 12px!important;
+   padding: 12px 12px 12px 15px!important;
+}
+
+/* Footer take top icon div */
+.footer_take_top_icon_div
+{
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background-color: #FFFFFF;
+  box-shadow: 0px 0px 4px 4px #0000002e;
+  position: fixed;
+  right: 10px;
+  bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+  font-size: 16px;
+  cursor: pointer;
+}
+/* End of Footer take top icon div */
+
+  /* Form Loader */
+  .loader_div
+  {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 600px;
+  }
+  
+  .loader
+  {
+      width: 200px;
+      height: 200px;
+  }
+  /* End of Form Loader */
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {
@@ -336,6 +401,12 @@ button
   }
   /* End of Date Range Picker */
 
+  /* Loader */
+  .loader_div
+  {
+    height: 400px;
+  }
+  /* End of Loader */
 }
 /* End of Mobile View */
 
@@ -351,6 +422,13 @@ button
   {
     padding: 10px;
   }
+
+  /* Loader */
+  .loader_div
+  {
+    height: 400px;
+  }
+  /* End of Loader */
 }
 /* End of Tablet View */
 
@@ -366,6 +444,13 @@ button
   {
     padding: 10px;
   }
+
+  /* Loader */
+  .loader_div
+  {
+    height: 400px;
+  }
+  /* End of Loader */
 }
 /* End of Mini Screen */
 
