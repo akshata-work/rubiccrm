@@ -15,17 +15,20 @@ import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import AddModal from './AddModal';
 import EditModal from './EditModal';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function Users() {
    const dummy_users = [
           { id: 1, name: 'Neeraj Shah', role: 'Hotel', dept: 'Marketing', dob: '10 March 1998', last_login: '30 Apr, 2025' },
-          { id: 2, name: 'John Doe', role: 'Manager', dept: 'Company', dob: '20 March 1998', last_login: '14 Apr, 2025' },
+          { id: 2, name: 'John Doe', role: 'Manager', dept: 'Company', dob: '20 March 1997', last_login: '14 Apr, 2025' },
       ];
   
       const [users,setUsers] = useState([])
+      const [orignalUser,setOrignalUser] = useState([])
   
       useEffect(()=>{
           setUsers(dummy_users)
+          setOrignalUser(dummy_users)
       },[])
      
       const [selectedRows, setSelectedRows] = useState([]);
@@ -59,6 +62,21 @@ function Users() {
        const onHandle_fun = (e) =>
       {
         setSearch_val(e.target.value)
+        if(e.target.value !== '')
+        {
+            const filteredData = orignalUser.filter((val)=>
+                val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.role?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.dept?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.dob?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.last_login?.toLowerCase().includes(e.target.value.toLowerCase()) 
+            )
+            setUsers(filteredData)
+        }
+        else
+        {
+            setUsers(orignalUser)
+        }
       }
   return (
     <>
@@ -108,7 +126,7 @@ function Users() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            users.length !== 0 &&
+            users.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -212,6 +230,8 @@ function Users() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}

@@ -85,7 +85,7 @@ function DoughnutGraph() {
                    <div style="
                               position: absolute;
                               bottom: -20px;
-                              left: -20%;
+                              left: -19%;
                               transform: translateX(-50%);
                              width: 0; 
                              height: 0; 

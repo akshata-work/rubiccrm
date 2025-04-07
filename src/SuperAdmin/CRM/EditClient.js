@@ -7,6 +7,9 @@ import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
 import { useNavigate } from 'react-router-dom'
 import CloseModal from '../../CommonModal/CloseModal'
 import Select from 'react-select';
+import useGetIndustries from '../../CustomHooks/useGetIndustries'
+import useGetSources from '../../CustomHooks/useGetSources'
+import { AddLeadStatus } from '../../CommonData/AddLeadStatus'
 
 function EditClient() {
 
@@ -433,6 +436,15 @@ function EditClient() {
             navigate('/view-clients')
         }
      }
+
+     //Industry
+          const industry_arr = useGetIndustries()
+     
+          //Source
+          const source_arr = useGetSources()
+     
+          //Status
+          const status_arr = AddLeadStatus
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -497,7 +509,12 @@ function EditClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry_type}>
                         <option value='' disabled>Select</option>
-                        <option value='Hotel'>Hotel</option>
+                        {
+                          industry_arr.length !== 0 &&
+                          industry_arr.map((val,index) => {
+                            return <option value={val.id} key={index}>{val.industry_name}</option>
+                          })
+                        }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.industry_type}
@@ -648,7 +665,12 @@ function EditClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
-                        <option value='Source1'>Source</option>
+                        {
+                          source_arr.length !== 0 &&
+                          source_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.source_name}</option>
+                          })
+                        }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.source}
@@ -1076,7 +1098,12 @@ function EditClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>
-                        <option value='approved'>Approved</option>
+                        {
+                          status_arr.length !== 0 &&
+                          status_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                        }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.status}

@@ -213,9 +213,9 @@ function ClientDetails() {
          </button>
 
          {/* Dots */}
-         <button className={styles.top_bar_edit_btn}>
+         {/* <button className={styles.top_bar_edit_btn}>
           <HiOutlineDotsHorizontal/>
-         </button>
+         </button> */}
       </div>
     </div>
     {/* End of Top Bar */}

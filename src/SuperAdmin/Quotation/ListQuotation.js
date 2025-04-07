@@ -14,17 +14,20 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function ListQuotation() {
     const dummy_quotation = [
-        { id: 1, name: 'Neeraj Shah', cost: "23,680", status: 'Social Media',type: 'Yearly', due_date: '7 March 2025', owner: 'Sachin Patil'},
-        { id: 2, name: 'John Doe', cost: "25,680", status: 'Website',type: 'Monthly', due_date: '23 March 2025', owner: 'Jane Smith'},
+        { id: 1, name: 'Neeraj Shah', cost: "23680", status: 'Social Media',type: 'Yearly', due_date: '7 March 2025', owner: 'Sachin Patil'},
+        { id: 2, name: 'John Doe', cost: "25680", status: 'Website',type: 'Monthly', due_date: '23 March 2025', owner: 'Jane Smith'},
     ];
 
     const [quotation,setQuotation] = useState([])
+    const [originalQuotation,setOriginalQuotation] = useState([])
 
     useEffect(()=>{
         setQuotation(dummy_quotation)
+        setOriginalQuotation(dummy_quotation)
     },[])
    
     const [selectedRows, setSelectedRows] = useState([]);
@@ -61,6 +64,24 @@ function ListQuotation() {
         const onHandle_fun = (e) =>
         {
             setSearch_val(e.target.value)
+
+            if(e.target.value !== '')
+            {
+                const filtered_data = originalQuotation.filter((val)=>
+                 val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.due_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                )
+                setQuotation(filtered_data)
+            }
+            else
+            {
+                setQuotation(originalQuotation)
+            }
+
         }
   return (
     <>
@@ -136,7 +157,7 @@ function ListQuotation() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            quotation.length !== 0 &&
+            quotation.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -276,6 +297,8 @@ function ListQuotation() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}

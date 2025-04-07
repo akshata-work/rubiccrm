@@ -138,7 +138,12 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                     <NavLink to={sub_val.menu_path}
                            className={({ isActive }) => {
                             return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` : styles.sidebar_drp_link;
-                          }}>
+                          }}
+                           onTouchStart={(e) => {
+                           navigate(sub_val.menu_path);
+                           toggle_mob_fun(); // Call your sidebar close function
+                           }} 
+                           >
                    <div className={styles.siberbar_drp_link_sub_div}>        
                   <GoDotFill className={styles.sidebar_drp_dot_icon}/> <span>{sub_val.menu_name}</span>
                   </div> 
@@ -155,7 +160,12 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                    className={({ isActive }) => {
                     return isActive ? `${styles.sidebar_active_link} ${styles.sidebar_link}` : styles.sidebar_link;
                   }}
-                  onClick={()=>remove_active_drp_fun()}>
+                  onClick={()=>remove_active_drp_fun()}
+                  onTouchStart={(e) => {
+                           navigate(val.path);
+                           toggle_mob_fun(); // Call your sidebar close function
+                           }}
+                  >
          <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
          </NavLink>
          </li>
@@ -195,7 +205,12 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                     <NavLink to={sub_val.menu_path}
                            className={({ isActive }) => {
                             return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` : styles.sidebar_drp_link;
-                          }}>
+                          }}
+                           onTouchStart={(e) => {
+                           navigate(sub_val.menu_path);
+                           toggle_mob_fun(); // Call your sidebar close function
+                           }}
+                          >
                   <GoDotFill className={styles.sidebar_icon}/> <span>{sub_val.menu_name}</span>
                  </NavLink>
                     </li>
@@ -210,7 +225,11 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                    className={({ isActive }) => {
                     return isActive ? `${styles.sidebar_active_link} ${styles.sidebar_link}` : styles.sidebar_link;
                   }}
-                  onClick={()=>remove_active_drp_fun()}>
+                  onClick={()=>remove_active_drp_fun()}
+                  onTouchStart={(e) => {
+                           navigate(val.path);
+                           toggle_mob_fun(); // Call your sidebar close function
+                           }}>
          <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
          </NavLink>
          </li>

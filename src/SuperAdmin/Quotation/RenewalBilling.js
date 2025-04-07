@@ -14,23 +14,26 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function RenewalBilling() {
     const dummy_quotation = [
-        { id: 1, due_date: '7 March 2025', name: 'Neeraj Shah', cost: "23,680", status: 'Social Media',type: 'Yearly', owner: 'Sachin Patil'},
-        { id: 2, due_date: '23 March 2025', name: 'John Doe', cost: "25,680", status: 'Website',type: 'Monthly', owner: 'Jane Smith'},
+        { id: 1, due_date: '7 March 2025', name: 'Neeraj Shah', cost: "23680", status: 'Social Media',type: 'Yearly', owner: 'Sachin Patil'},
+        { id: 2, due_date: '23 March 2025', name: 'John Doe', cost: "25680", status: 'Website',type: 'Monthly', owner: 'Jane Smith'},
     ];
 
-    const [quotation,setQuotation] = useState([])
+    const [bills,setBills] = useState([])
+    const [orignalBills,setOrignalBills] = useState([])
 
     useEffect(()=>{
-        setQuotation(dummy_quotation)
+        setBills(dummy_quotation)
+        setOrignalBills(dummy_quotation)
     },[])
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
     const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(quotation,setSelectedRows,selectAll)
+        handleHeaderCheckbox(bills,setSelectedRows,selectAll)
         setSelectAll(!selectAll);
     };
 
@@ -43,8 +46,8 @@ function RenewalBilling() {
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
     const handleSort = (column) => {
-    const sortedQuotation = GetTableSortColumn(quotation,column,sortConfig, setSortConfig)
-    setQuotation(sortedQuotation);
+    const sortedBills = GetTableSortColumn(bills,column,sortConfig, setSortConfig)
+    setBills(sortedBills);
     };
 
     const navigate = useNavigate()
@@ -61,6 +64,23 @@ function RenewalBilling() {
             const onHandle_fun = (e) =>
             {
                 setSearch_val(e.target.value)
+                if(e.target.value !== '')
+                {
+                    const filteredData = orignalBills.filter((val)=>
+                        val.due_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                    )
+
+                    setBills(filteredData)
+                }
+                else
+                {
+                    setBills(orignalBills)
+                }
             }
   return (
     <>
@@ -77,7 +97,7 @@ function RenewalBilling() {
       value={search_val}
       onChange={(e)=>onHandle_fun(e)}
       style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
-        placeholder="Search Quotations"
+        placeholder="Search Renewals & Billing"
         />
     </InputGroup>
 
@@ -130,7 +150,7 @@ function RenewalBilling() {
     {/* List */}
     <div className={styles.list_main_div}>
       {
-          quotation.length !== 0 &&
+          bills.length !== 0 ?
     <Table className={styles.list_main_table} responsive>
     <thead>
               <tr>
@@ -199,7 +219,7 @@ function RenewalBilling() {
               </tr>
           </thead>
           <tbody>
-              {quotation.map((val,index) => (
+              {bills.map((val,index) => (
                   <tr key={index}>
                       <td>
                           <Form.Check
@@ -272,6 +292,8 @@ function RenewalBilling() {
               ))}
           </tbody>
   </Table>
+  :
+  <NoDataFound/>
       }
     </div>
     {/* End of List */}

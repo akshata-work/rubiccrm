@@ -15,17 +15,20 @@ import { GetTableSortColumn } from '../../../../CommonFunctions/GetTableSortColu
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 import AddModal from './AddModal';
+import NoDataFound from '../../../CommonComponent/NoDataFound';
 
 function Section2() {
     const dummy_server = [
-        { id: 1, name: 'Neeraj Shah', server_type: "GoDaddy", amount: '23,491', status: 'Yearly', industry: 'Hotel', owner: 'Sachin Patil'},
-        { id: 2, name: 'John Doe', server_type: "AWS", amount: '25,491', status: 'Monthly', industry: 'IT', owner: 'Jane Smith'},
+        { id: 1, name: 'Neeraj Shah', server_type: "GoDaddy", amount: '23491', status: 'Yearly', industry: 'Hotel', owner: 'Sachin Patil'},
+        { id: 2, name: 'John Doe', server_type: "AWS", amount: '25491', status: 'Monthly', industry: 'IT', owner: 'Jane Smith'},
     ];
 
     const [server,setServer] = useState([])
+    const [originalServer,setOriginalServer] = useState([])
 
     useEffect(()=>{
         setServer(dummy_server)
+        setOriginalServer(dummy_server)
     },[])
    
     const [selectedRows, setSelectedRows] = useState([]);
@@ -65,6 +68,23 @@ function Section2() {
     const onHandle_fun = (e) =>
     {
         setSearch_val(e.target.value)
+
+        if(e.target.value !== '')
+        {
+            const filteredData = originalServer.filter((val)=>
+                val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.server_type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.amount?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.industry?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.owner?.toLowerCase().includes(e.target.value.toLowerCase())
+            )
+            setServer(filteredData)
+        }
+        else
+        {
+            setServer(originalServer)
+        }
     }
   return (
     <>
@@ -122,7 +142,7 @@ function Section2() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            server.length !== 0 &&
+            server.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -244,6 +264,8 @@ function Section2() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}

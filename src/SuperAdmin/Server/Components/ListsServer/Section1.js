@@ -196,7 +196,7 @@ const handleEvent = (event, picker) => {
     <div className={styles.server_chart_main_div}>
         {/* Lead Industry */}
         <Row className='m-0'>
-        <Col md={3} className='p-0'>
+        <Col lg={3} md={5} className={`${styles.server_chart_col} p-0`}>
         <p className={styles.sever_chart_prog_title}>
         Server Information
         </p>
@@ -206,7 +206,7 @@ const handleEvent = (event, picker) => {
                     className={styles.server_chart} />
         </Col>
 
-        <Col md={9}  className={styles.progress_server_col}>
+        <Col lg={9}  md={7} className={styles.progress_server_col}>
         <div className={styles.server_progress_main_div}>
         <p className={`${styles.sever_chart_prog_title} mb-0`}>
         Utilisation

@@ -15,6 +15,7 @@ import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 import AddPMS from './AddPMS';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function ListPMS() {
      const dummy_pms = [
@@ -23,9 +24,11 @@ function ListPMS() {
         ];
     
         const [pms,setPms] = useState([])
+        const [orignalPms,setOrignalPms] = useState([])
     
         useEffect(()=>{
             setPms(dummy_pms)
+            setOrignalPms(dummy_pms)
         },[])
        
         const [selectedRows, setSelectedRows] = useState([]);
@@ -65,6 +68,24 @@ function ListPMS() {
            const onHandle_fun = (e) =>
            {
                setSearch_val(e.target.value)
+
+               if(e.target.value !== '')
+               {
+                const filteredData = orignalPms.filter((val)=>
+                    val.id?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.percentage?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
+                )
+                setPms(filteredData)
+               }
+               else
+               {
+                setPms(orignalPms)
+               }
            }
   return (
     <>
@@ -132,7 +153,7 @@ function ListPMS() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            pms.length !== 0 &&
+            pms.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -266,6 +287,8 @@ function ListPMS() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}

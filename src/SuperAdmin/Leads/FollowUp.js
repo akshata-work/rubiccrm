@@ -13,6 +13,7 @@ import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function FollowUp() {
      const dummy_leads = [
@@ -21,9 +22,11 @@ function FollowUp() {
         ];
     
         const [leads,setLeads] = useState([])
+        const [orignalLeads,setOrignalLeads] = useState([])
     
         useEffect(()=>{
             setLeads(dummy_leads)
+            setOrignalLeads(dummy_leads)
         },[])
        
         const [selectedRows, setSelectedRows] = useState([]);
@@ -51,6 +54,23 @@ function FollowUp() {
             const onHandle_fun = (e) =>
             {
                 setSearch_val(e.target.value)
+
+                if(e.target.value !== '')
+                {
+                    const filteredData = orignalLeads.filter((val)=>
+                    val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.industry?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.remark?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                    )
+                    setLeads(filteredData)
+                }
+                else
+                {
+                    setLeads(orignalLeads)
+                }
+                
             }
   return (
     <>
@@ -116,7 +136,7 @@ function FollowUp() {
     {/* List */}
     <div className={styles.list_main_div}>
       {
-          leads.length !== 0 &&
+          leads.length !== 0 ?
     <Table className={styles.list_main_table} responsive>
     <thead>
               <tr>
@@ -229,6 +249,8 @@ function FollowUp() {
               ))}
           </tbody>
   </Table>
+  :
+  <NoDataFound/>
       }
     </div>
     {/* End of List */}

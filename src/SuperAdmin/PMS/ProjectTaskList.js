@@ -18,6 +18,7 @@ import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/G
 import { useNavigate } from 'react-router-dom';
 import AddTask from './AddTask';
 import AddSubTask from './AddSubTask';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 
 function ProjectTaskList() {
@@ -28,9 +29,11 @@ function ProjectTaskList() {
     ];
 
     const [pms,setPms] = useState([])
+    const [orignalPmsTask,setOrignalPmsTask] = useState([])
 
     useEffect(()=>{
         setPms(dummy_pms)
+        setOrignalPmsTask(dummy_pms)
     },[])
    
     const [selectedRows, setSelectedRows] = useState([]);
@@ -104,6 +107,23 @@ function ProjectTaskList() {
        const onHandle_fun = (e) =>
        {
            setSearch_val(e.target.value)
+           if(e.target.value !== '')
+           {
+            const filteredData = orignalPmsTask.filter((val)=>
+                val.id?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.priority?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.completion?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
+            )
+            setPms(filteredData)
+           }
+           else
+           {
+            setPms(orignalPmsTask)
+           }
        }
   return (
     <>
@@ -179,7 +199,7 @@ function ProjectTaskList() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            pms.length !== 0 &&
+            pms.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -319,6 +339,8 @@ function ProjectTaskList() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}

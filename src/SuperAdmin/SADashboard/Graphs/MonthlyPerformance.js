@@ -48,11 +48,11 @@ const team_options = {
       tooltip: {
         enabled: false, // Disable default tooltip
         external: function (context) {
-          let tooltipEl = document.getElementById('chart-tooltip-doughnut');
+          let tooltipEl = document.getElementById('chart-tooltip-performance');
       
           if (!tooltipEl) {
             tooltipEl = document.createElement('div');
-            tooltipEl.id = 'chart-tooltip-doughnut';
+            tooltipEl.id = 'chart-tooltip-performance';
             tooltipEl.style.width = '90px';
             tooltipEl.style.position = 'absolute';
             tooltipEl.style.background = '#FFFFFFE0';

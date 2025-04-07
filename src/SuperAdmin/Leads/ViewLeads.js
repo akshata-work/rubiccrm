@@ -32,6 +32,8 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 function ViewLeads() {
 
     const [leadsData,setLeadsData] = useState([])
+    const [originalDataLeads,setOriginalDataLeads] = useState([]) //For search store the original data
+    const [total_pages,setTotal_pages] = useState()
 
    const source_arr = useGetSources()
 
@@ -54,6 +56,7 @@ function ViewLeads() {
 
     const get_leads = async () =>
         {
+            console.log('page_id:',page_id)
             //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
                 method: 'GET',
@@ -67,8 +70,10 @@ function ViewLeads() {
             //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
-                //console.log(data)
-                setLeadsData(res_data)
+                console.log(res_data)
+                setLeadsData(res_data.leads)
+                setOriginalDataLeads(res_data.leads) //For search bar
+                setTotal_pages(res_data.total_pages)
             }
             else
             {
@@ -79,7 +84,7 @@ function ViewLeads() {
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
     const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(leadsData.leads,setSelectedRows,selectAll)
+        handleHeaderCheckbox(leadsData,setSelectedRows,selectAll)
         setSelectAll(!selectAll);
     };
 
@@ -92,7 +97,7 @@ function ViewLeads() {
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
     const handleSort = (column) => {
-    const sortedLeads = GetTableSortColumn(leadsData.leads,column,sortConfig, setSortConfig)
+    const sortedLeads = GetTableSortColumn(leadsData,column,sortConfig, setSortConfig)
     setLeadsData(sortedLeads);
     };
 
@@ -340,7 +345,7 @@ function ViewLeads() {
      if(queryString)
      {
         const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
-        console.log(url); // This will update dynamically based on checkboxes
+        //console.log(url); // This will update dynamically based on checkboxes
        
         const response = await fetch(url,{
             method: 'GET',
@@ -353,7 +358,9 @@ function ViewLeads() {
         //console.log('res_data_filter:',res_data)
         if(res_data.status === '1')
         {
-            setLeadsData(res_data)
+            setLeadsData(res_data.leads)
+            setOriginalDataLeads(res_data.leads) //For search bar
+            //setTotal_pages(res_data.total_pages) //Set the total pages
 
             //Hide the box
             filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
@@ -364,12 +371,25 @@ function ViewLeads() {
         }
 
      }
-    //  else //No filter
-    //  {
-    //     get_leads()
-    //  }
- 
     
+   }
+
+   //No filter
+   const no_filter_fun = () =>
+   {
+    //Call get_lead function and the page_id is set to 1
+    setPage_id(1)
+    get_leads()
+    //Clearing the filters
+    setFormData({
+        source_id: '',
+        industry_id: '',
+        sales: '',
+        status: ''
+    })
+    
+     //Hide the box
+     filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
    }
 
     //Search bar
@@ -378,6 +398,25 @@ function ViewLeads() {
        const onHandle_fun = (e) =>
        {
            setSearch_val(e.target.value)
+           
+           if(e.target.value !== '')
+           {
+            //Filtering
+            const filtered_data = originalDataLeads.filter((val)=>
+             val.lead_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.source?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
+             val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase())
+            )
+             
+            //console.log('filtered_data:',filtered_data)
+            setLeadsData(filtered_data) //updating the leads data
+           }
+           else //When searchbar is empty
+           {
+            setLeadsData(originalDataLeads) //updating the leads data
+           }
        }
 
        
@@ -469,8 +508,8 @@ function ViewLeads() {
                         className={styles.top_pag_drp}
                         onChange={(e)=>handle_pagination_change(e)}>
                             {
-                                leadsData.total_pages > 0 &&
-                                Array.from({ length: leadsData.total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                total_pages > 0 &&
+                                Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
                                   return <option value={val} key={index}>{val}</option>
                                 })
                             }
@@ -478,7 +517,7 @@ function ViewLeads() {
          </Form.Group>
 
          <p className={styles.top_pag_remain_val}>
-            of <span>{leadsData.total_pages}</span> result
+            of <span>{total_pages}</span> result
          </p>
         </div>
          </div>
@@ -573,6 +612,11 @@ function ViewLeads() {
                         
             </Form.Select>
           </Form.Group>
+
+          {/* Clear */}
+          <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
+            Clear
+          </button>
         </div>
             </div>
 
@@ -598,11 +642,9 @@ function ViewLeads() {
       {/* End of Top Bar */}
 
       {/* List */}
-      {
-        Object.keys(leadsData).length !== 0 &&
       <div className={styles.list_main_div}>
         {
-            leadsData.leads.length !== 0 ?
+            leadsData.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -663,7 +705,7 @@ function ViewLeads() {
                 </tr>
             </thead>
             <tbody>
-                {leadsData.leads.map((lead,index) => (
+                {leadsData.map((lead,index) => (
                     <tr key={index}>
                         <td>
                             <Form.Check
@@ -740,7 +782,7 @@ function ViewLeads() {
     <NoDataFound/>
         }
       </div>
-      }
+      
       {/* End of List */}
 
       {/* {console.log('leads:',leads)} */}

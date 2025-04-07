@@ -470,10 +470,118 @@ const dummy_data = [
       </div>
       </Tab> */}
       <Tab eventKey="top_10_clients" title="Top 10 Clients">
-      {/* <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div> */}
-        <NoDataFound/>
+        <ol>
+          {/* 1 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           Rubiq
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹4000</span> - <span>Digital Marketing</span>
+          </p>
+          </li>
+
+          {/* 2 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           Veara
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹5000</span> - <span>SEO</span>
+          </p>
+          </li>
+
+          {/* 3 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           Neelams
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹6000</span> - <span>SEO</span>
+          </p>
+          </li>
+
+          {/* 4 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           29Tech
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹9000</span> - <span>Development</span>
+          </p>
+          </li>
+
+           {/* 5 */}
+           <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           Yacht Club
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹10000</span> - <span>Hosting</span>
+          </p>
+          </li>
+
+          {/* 6 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           Mudra Art Academy
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹11000</span> - <span>Digital marketing</span>
+          </p>
+          </li>
+
+          {/* 7 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+           VVR
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹50000</span> - <span>Development</span>
+          </p>
+          </li>
+
+          {/* 8 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+          Vibrant Villa
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹30000</span> - <span>Digital marketing</span>
+          </p>
+          </li>
+
+          {/* 9 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+          HomeGuru
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹90000</span> - <span>SEO</span>
+          </p>
+          </li>
+
+          {/* 10 */}
+          <li className={styles.dash_top_clients_main_div}>
+          <p className={styles.dash_top_client_name}>
+          IndoThai
+          </p>
+
+          <p className={styles.dash_top_clients_info}>
+           <span>₹80000</span> - <span>Digital marketing</span>
+          </p>
+
+          </li>
+        </ol>
       </Tab>
     </Tabs>
       </div>

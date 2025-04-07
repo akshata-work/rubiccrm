@@ -545,6 +545,35 @@
 {
     display: block;
 }
+
+/* Top 10 clients */
+.dash_top_clients_main_div
+{
+   margin-bottom: 12px;
+}
+
+.dash_top_clients_main_div:last-child
+{
+    margin-bottom: 0px;
+}
+
+.dash_top_client_name
+{
+    font-size: 16px;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 0px;
+}
+
+.dash_top_clients_info
+{
+    font-size: 14px;
+    font-weight: 300;
+    color: #00000080;
+    margin-bottom: 0px;
+}
+/* End of Top 10 clients */
+
 /* Funnel Progress Bar */
 .funnel_graph_div
 {

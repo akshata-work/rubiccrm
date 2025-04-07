@@ -16,17 +16,20 @@ import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/G
 import { useNavigate } from 'react-router-dom';
 import Onboarding from './Onboarding';
 import Allocate from './Allocate';
+import NoDataFound from '../CommonComponent/NoDataFound';
 
 function ViewClients() {
     const dummy_clients = [
-          { id: 1, name: 'Neeraj Shah',industry: 'Hotel', status: 'Social Media',  mobile_no: '94829 29389', reffered_by: 'Sachin Patil' },
-          { id: 2, name: 'John Doe',industry: 'IT', status: 'Hosting', mobile_no: '94829 29389', reffered_by: 'Jane Smith' },
+          { id: 1, name: 'Neeraj Shah',industry: 'Hotel', status: 'Social Media',  mobile_no: '9482929389', reffered_by: 'Sachin Patil' },
+          { id: 2, name: 'John Doe',industry: 'IT', status: 'Hosting', mobile_no: '9950419992', reffered_by: 'Jane Smith' },
       ];
   
       const [clients,setClients] = useState([])
+      const [originalClientData,setOriginalClientData] = useState([])
   
       useEffect(()=>{
           setClients(dummy_clients)
+          setOriginalClientData(dummy_clients)
       },[])
      
       const [selectedRows, setSelectedRows] = useState([]);
@@ -70,6 +73,22 @@ function ViewClients() {
     const onHandle_fun = (e) =>
     {
         setSearch_val(e.target.value)
+
+        if(e.target.value !== '')
+        {
+            const filteredData = originalClientData.filter((val) => 
+                val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.industry?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.mobile_no?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.reffered_by?.toLowerCase().includes(e.target.value.toLowerCase())
+            )
+            setClients(filteredData)
+        }
+        else
+        {
+            setClients(originalClientData)
+        }
     }
   return (
     <>
@@ -118,7 +137,7 @@ function ViewClients() {
       {/* List */}
       <div className={styles.list_main_div}>
         {
-            clients.length !== 0 &&
+            clients.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -234,6 +253,8 @@ function ViewClients() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
       </div>
       {/* End of List */}

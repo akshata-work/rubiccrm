@@ -375,6 +375,17 @@
     line-height: 24px;
     letter-spacing: 0px;
 }
+
+.no_filter_option
+{
+    background-color: transparent;
+    border: none;
+    font-weight: 400!important;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    color: #2D2E2E;
+}
 /* End of View Leads & Chart */
 
 /* Users Switch */
@@ -518,7 +529,11 @@
     {
         flex-direction: column;
     }
-
+    
+    .topbar_filt_add_div
+    {
+        flex-wrap: wrap;
+    }
     /* End of Top Bar */
 
 
@@ -636,8 +651,37 @@
        flex-direction: column;
        gap: 10px;
    }
+
+   .server_chart
+   {
+       width: 100% !important;
+       height: auto !important;
+   }
+
+   .server_chart_col
+   {
+       padding: 0px 12px!important;
+   }
     /* End of Server */
 
      
 }
 /* End of Tablet Screen */
+
+/* Mini screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+    /* Server */
+    .server_chart
+    {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .server_chart_col
+    {
+        padding: 0px 12px!important;
+    }
+    /* End of Server */
+}
+/* End of Mini screen */
