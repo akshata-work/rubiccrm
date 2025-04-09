@@ -7,6 +7,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 10px;
 }
 
 .top_bar_arrow
@@ -35,7 +36,7 @@
 
 .top_bar_lead_name
 {
-    font-weight: 400;
+    font-weight: 300;
     font-size: 18px;
     line-height: 100%;
     color: #A5A5A5;
@@ -45,19 +46,11 @@
 .top_bar_lead_name span
 {
     font-weight: 600;
-    font-size: 24px;
+    font-size: 20px;
     color: #000000;
     margin-right: 5px;
 }
 
-.top_bar_lead_date
-{
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 100%;
-    color: #A2A2A2;
-    margin-bottom: 0px;
-}
 
 .top_bar_edit_btn
 {

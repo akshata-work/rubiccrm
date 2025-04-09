@@ -13,6 +13,19 @@
     font-size: 20px;
 }
 
+.close_modal :global(.modal-header)
+{
+    justify-content: center;
+}
+
+.close_btn_main_div
+{
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
 .close_modal_no_btn
 {
     height: 36px;

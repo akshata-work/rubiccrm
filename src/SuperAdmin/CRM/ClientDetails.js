@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../styles/CRM/ClientDetails.module.css'
 
 //Icons
 import { FaArrowLeftLong } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
 
 //Image
@@ -15,9 +15,55 @@ import AddMeeting from './TimeLineMeeting/AddMeeting';
 import Onboarding from './Onboarding';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
+import { useSelector } from 'react-redux';
+import { GetClientDetailAPI } from './GetClientDetailAPI';
+//Loader image
+import loader from '../../assets/loader.gif'
+import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
+import { format } from 'date-fns';
+import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation';
+import { AddPayScale } from '../../CommonData/AddPayScale';
+import useGetServices from '../../CustomHooks/useGetServices';
 
 function ClientDetails() {
     const navigate = useNavigate()
+    const location = useLocation()
+    const [clientId,setClientId] = useState()
+
+    useEffect(()=>{
+      if(location.state !== null)
+      {
+        const {client_id} = location.state;
+        if(client_id !== '')
+        {
+          setClientId(client_id)
+          get_client_details(client_id)
+        }
+      }
+      else
+      {
+        navigate('/view-clients')
+      }
+    },[location])
+   
+    //Token
+    const auth_token = useSelector((state) => state.crm_authData.token)
+    const [loading,setLoading] = useState(false)
+    const [clientData,setClientData] = useState({})
+    const get_client_details = async (id) =>
+    {
+        const res_data = await GetClientDetailAPI(id,auth_token)
+        console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+          setLoading(true)
+          setClientData(res_data.data)
+        }
+        else
+        {
+          setClientData({})
+        }
+    }
 
    //Timeline arr
    const timeline_dummy_data = [
@@ -62,64 +108,6 @@ function ClientDetails() {
     navigate('/edit-client')
    }
 
-   //Coordination Point
-   const coord_dummy_data = [
-    {
-        id: 1,
-        name: "Vivek Singh",
-        designation: "Senior Manager ",
-        email: "email@gmail.com",
-        phone: "+91 9950419191",
-        date: "09 Apr, 2023"
-    },
-    {
-        id: 2,
-        name: "Vivek Singh",
-        designation: "Senior Manager ",
-        email: "email@gmail.com",
-        phone: "+91 9950419191",
-        date: "09 Apr, 2023"
-    },
-    {
-        id: 3,
-        name: "Vivek Singh",
-        designation: "Senior Manager ",
-        email: "email@gmail.com",
-        phone: "+91 9950419191",
-        date: "09 Apr, 2023"
-    }
-   ]
-   //End of Coordination Point
-
-   // Service Information
-   const service_dummy_data = [
-    {
-        id: 1,
-        service: "Hosting",
-        pay_circle: "Monthly",
-        starting_date: "10 Mar, 2025",
-        timelines: "20 days",
-        assigned: "Preeti , Vikash ,Preeti, Vikash",
-        cost: "60000.50"
-    },
-    {
-        id: 2,
-        service: "Hosting",
-        pay_circle: "Monthly",
-        starting_date: "10 Mar, 2025",
-        timelines: "20 days",
-        assigned: "Preeti , Vikash ,Preeti, Vikash",
-        cost: "100"
-    }
-   ]
-   // End of Service Information
-  
-   //Get total
-   const get_total_fun = () =>
-   {
-    const total = service_dummy_data.reduce((sum, amt) => amt.cost !== '' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
-    return total
-   }
 
    //Teams
    const team_dummy_data = [
@@ -175,8 +163,57 @@ function ClientDetails() {
     {
        setAdd_member_val(e.target.value)
     }
+
+    //Status
+    const status_arr = AddStatusCRM
+
+    //Designation
+    const desgn_arr = AddCRMDesignation
+
+    const get_designation = (id) =>
+    {
+      if(desgn_arr.length !== 0)
+      {
+        const result = desgn_arr.filter((val) => val.value === parseInt(id))
+        return result[0].name
+      }
+    }
+
+    //Services
+    const service_arr = useGetServices()
+
+    const get_service = (id_val) =>
+    {
+      if(service_arr.length !== 0)
+      {
+        const result = service_arr.filter((val) => val.id === parseInt(id_val))
+        return result[0].service_name
+      }
+    }
+
+    //Pay cycle
+    const pay_arr = AddPayScale
+
+    const get_pay_cycle = (id_val) =>
+    {
+      if(pay_arr.length !== 0)
+      {
+        const result = pay_arr.filter((val) => val.value === id_val)
+        return result[0].name
+      }
+    }
+
+     //Get total
+   const get_total_fun = () =>
+    {
+     const total =  clientData.services.reduce((sum, amt) => amt.cost !== '' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
+     return total
+    }
    return (
     <>
+    {
+      loading ?
+      <>
     {/* Top Bar */}
     <div className={styles.top_bar_main_div}>
       {/* User Info */}
@@ -185,16 +222,20 @@ function ClientDetails() {
 
         <div className='d-flex gap-2 align-items-center'>
           <div className={styles.dummy_name_div}>
-          {GetFirstLetters('Ravi Savant')}
+          {
+            clientData.company_name !== 'undefined' && clientData.company_name !== null ?
+          GetFirstLetters(clientData.company_name) :''
+          }
           </div>
 
           <div>
               <p className={styles.top_bar_lead_name}>
-              <span>Mr Ravi Savant</span> - Agency Name
-              </p>
-
-              <p className={styles.top_bar_lead_date}>
-              Enrolled Date
+              <span>
+                {
+                  clientData.company_name !== 'undefined' && clientData.company_name !== null ?
+                  clientData.company_name : ''
+                }
+              </span>
               </p>
           </div>
         </div>
@@ -227,19 +268,6 @@ function ClientDetails() {
        <div className={styles.detail_content_main_div}>
           <Row>
               <Col md={5}>
-          <Row>
-              <Col md={5} xs={6}>
-           <p className={styles.detail_content_title}>
-           Lead Owner
-           </p>
-           </Col>
-           
-           <Col md={7} xs={6}>
-           <p className={styles.detail_content_info}>
-           Vikash Kumar
-           </p>
-           </Col>
-          </Row>
 
           <Row>
           <Col md={5} xs={6}>
@@ -250,7 +278,10 @@ function ClientDetails() {
             
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           client@gmail.com
+           {
+              clientData.email !== 'undefined' && clientData.email !== null ?
+              clientData.email : ''
+            }
            </p>
            </Col>
           </Row>
@@ -264,7 +295,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           0291 3248923
+           {
+              clientData.phone_no !== 'undefined' && clientData.phone_no !== null ?
+              clientData.phone_no : ''
+            }
            </p>
            </Col>
           </Row>
@@ -272,37 +306,23 @@ function ClientDetails() {
           <Row>
           <Col md={5} xs={6}>
            <p className={styles.detail_content_title}>
-           Lead Status
+           Status
            </p>
            </Col>
 
-           <Col md={7} xs={6}>
-           <Form.Select name='pitched' className={styles.detials_drp}>
-             <option value='' disabled>Select</option>
-              <option value='Pitched'>Pitched</option>
-             </Form.Select>
-           </Col>
-          </Row>
-
-          <Row>
-          <Col md={5} xs={6}>
-           <p className={styles.detail_content_title}>
-           Tag
-           </p>
-           </Col>
-           
            <Col md={7} xs={6}>
            <Form.Select name='pitched' className={styles.detials_drp}>
              <option value='' disabled>Select</option>
              {
-              lead_tag.length !== 0 &&
-              lead_tag.map((val,index)=>{
-                return <option value={val.value} key={index}>{val.value}</option>
+              status_arr.length !== 0 &&
+              status_arr.map((val,index)=>{
+                return  <option value={val.value} key={index}>{val.name}</option>
               })
              }
              </Form.Select>
            </Col>
           </Row>
+
               </Col>
 
           <Col md={7}></Col>
@@ -310,10 +330,10 @@ function ClientDetails() {
         
       </div>
 
-      {/* Lead Information */}
+      {/* Client Information */}
       <div className={styles.detail_content_main_div}>
           <p className={styles.detail_content_main_title}>
-          Lead Information
+          Client Information
           </p>
           <Row>
               <Col md={6}>
@@ -326,7 +346,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           Veara Creatives LLP Goa
+           {
+              clientData.company_name !== 'undefined' && clientData.company_name !== null ?
+              clientData.company_name : ''
+            }
            </p>
            </Col>
           </Row>
@@ -340,7 +363,10 @@ function ClientDetails() {
             
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           Service Provide
+           {
+              clientData.industry_type !== 'undefined' && clientData.industry_type !== null ?
+              clientData.industry_type : ''
+            }
            </p>
            </Col>
           </Row>
@@ -354,7 +380,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           https://xyz.com
+           {
+              clientData.website_url !== 'undefined' && clientData.website_url !== null ?
+              clientData.website_url : ''
+            }
            </p>
            </Col>
           </Row>
@@ -368,7 +397,10 @@ function ClientDetails() {
 
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           client@gmail.com
+           {
+              clientData.email !== 'undefined' && clientData.email !== null ?
+              clientData.email : ''
+            }
            </p>
            </Col>
           </Row>
@@ -382,7 +414,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           0291 3248923
+           {
+              clientData.phone_no !== 'undefined' && clientData.phone_no !== null ?
+              clientData.phone_no : ''
+            }
            </p>
            </Col>
           </Row>
@@ -396,7 +431,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           94829 29389
+           {
+              clientData.mobile_no !== 'undefined' && clientData.mobile_no !== null ?
+              clientData.mobile_no : ''
+            }
            </p>
            </Col>
           </Row>
@@ -410,7 +448,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           -
+           {
+              clientData.no_of_employees !== 'undefined' && clientData.no_of_employees !== null ?
+              clientData.no_of_employees : ''
+            }
            </p>
            </Col>
           </Row>
@@ -427,7 +468,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           ₹12,95,000
+           {
+              clientData.annual_revenue !== 'undefined' && clientData.annual_revenue !== null ?
+              `₹${clientData.annual_revenue}` : ''
+            }
            </p>
            </Col>
           </Row>
@@ -441,7 +485,10 @@ function ClientDetails() {
             
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           -
+           {
+              clientData.gst_no !== 'undefined' && clientData.gst_no !== null ?
+              clientData.gst_no : ''
+            }
            </p>
            </Col>
           </Row>
@@ -455,7 +502,10 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           Cold Call
+           {
+              clientData.source!== 'undefined' && clientData.source !== null ?
+              clientData.source : ''
+            }
            </p>
            </Col>
           </Row>
@@ -469,7 +519,10 @@ function ClientDetails() {
 
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           Preeti Savant
+           {
+              clientData.referred_by!== 'undefined' && clientData.referred_by !== null ?
+              clientData.referred_by : ''
+            }
            </p>
            </Col>
           </Row>
@@ -483,10 +536,16 @@ function ClientDetails() {
            
            <Col md={7} xs={6}>
            <p className={`${styles.detail_content_info} mb-1`}>
-           Vikash Kumar
+           {
+              clientData.company_name!== 'undefined' && clientData.company_name !== null ?
+              clientData.company_name : ''
+            }
            </p>
            <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
-           Web, 20  Feb 2025 12:23 AM
+           {
+              clientData.created_date!== 'undefined' && clientData.created_date !== null ?
+              format(new Date(clientData.created_date),'EEE, dd LLL yyyy hh:mm 	aa')  : ''
+            }
            </p>
            </Col>
           </Row>
@@ -512,7 +571,10 @@ function ClientDetails() {
            
            <Col md={10} xs={10} className={styles.details_addr_col_right}>
            <p className={styles.detail_content_info}>
-           Veara Creatives LLP
+           {
+              clientData.street!== 'undefined' && clientData.street !== null ?
+              clientData.street : ''
+            }
            </p>
            </Col>
           </Row>
@@ -526,7 +588,10 @@ function ClientDetails() {
            
            <Col md={10} xs={10} className={styles.details_addr_col_right}>
            <p className={styles.detail_content_info}>
-           Goa
+           {
+              clientData.city !== 'undefined' && clientData.city !== null ?
+              clientData.city : ''
+            }
            </p>
            </Col>
           </Row>
@@ -540,7 +605,10 @@ function ClientDetails() {
 
            <Col md={10} xs={10} className={styles.details_addr_col_right}>
            <p className={styles.detail_content_info}>
-           Goa
+           {
+              clientData.state !== 'undefined' && clientData.state !== null ?
+              'Goa' : ''
+            }
            </p>
            </Col>
           </Row>
@@ -554,7 +622,10 @@ function ClientDetails() {
             
            <Col md={10} xs={10} className={styles.details_addr_col_right}>
            <p className={styles.detail_content_info}>
-           3421900
+           {
+              clientData.pincode !== 'undefined' && clientData.pincode !== null ?
+              clientData.pincode : ''
+            }
            </p>
            </Col>
           </Row>
@@ -567,7 +638,7 @@ function ClientDetails() {
 
        {/* Coordination Point */}
        {
-        coord_dummy_data.length !== 0 &&
+        clientData.contacts.length !== 0 &&
        <div className={styles.detail_content_main_div}>
         <p className={styles.detail_content_main_title}>
          Coordination Point
@@ -586,14 +657,38 @@ function ClientDetails() {
       </thead>
       <tbody>
         {
-            coord_dummy_data.map((val,index)=>{
+            clientData.contacts.map((val,index)=>{
                 return  <tr key={index}>
                 <td>{index+1}.</td>
-                <td>{val.name}</td>
-                <td>{val.designation}</td>
-                <td>{val.email}</td>
-                <td>{val.phone}</td>
-                <td>{val.date}</td>
+                <td>
+                {
+              val.full_name !== 'undefined' && val.full_name !== null ?
+              val.full_name : ''
+            }
+                </td>
+                <td>
+                {
+              val.designation !== 'undefined' && val.designation !== null ?
+              get_designation(val.designation) : ''
+            }
+                </td>
+                <td>
+                {
+              val.email !== 'undefined' && val.email !== null ?
+              val.email : ''
+            }
+                </td>
+                <td>
+                {
+              val.phone !== 'undefined' && val.phone !== null ?
+              val.phone : ''
+            }
+                </td>
+                <td>
+                {
+              val.dob !== 'undefined' && val.dob !== null ?
+              format(new Date(val.dob),'dd MMM, yyyy') : ''
+            }</td>
               </tr>
             })
         }
@@ -607,7 +702,7 @@ function ClientDetails() {
 
         {/* Service Information */}
         {
-        coord_dummy_data.length !== 0 &&
+        clientData.services.length !== 0 &&
        <div className={styles.detail_content_main_div}>
         <p className={styles.detail_content_main_title}>
          Service Information 
@@ -621,21 +716,45 @@ function ClientDetails() {
           <th>Pay Circle </th>
           <th>Starting Date</th>
           <th>Timelines</th>
-          <th>Assigned</th>
+          {/* <th>Assigned</th> */}
           <th>Cost</th>
         </tr>
       </thead>
       <tbody>
         {
-            service_dummy_data.map((val,index)=>{
+            clientData.services.map((val,index)=>{
                 return  <tr key={index}>
                 <td>{index+1}.</td>
-                <td>{val.service}</td>
-                <td>{val.pay_circle}</td>
-                <td>{val.starting_date}</td>
-                <td>{val.timelines}</td>
-                <td>{get_two_names(val.assigned)}</td>
-                <td>₹{val.cost}</td>
+                <td>
+                {
+              val.service_name !== 'undefined' && val.service_name !== null ?
+              get_service(val.service_name) : ''
+            }
+                </td>
+                <td>
+                {
+              val.pay_cycle !== 'undefined' && val.pay_cycle !== null ?
+              get_pay_cycle(val.pay_cycle) : ''
+            }
+                </td>
+                <td>
+                {
+              val.starting_date !== 'undefined' && val.starting_date !== null ?
+              format(new Date(val.starting_date),'dd MMM, yyyy') : ''
+            }
+                </td>
+                <td>
+                {
+              val.timelines !== 'undefined' && val.timelines !== null ?
+              val.timelines : ''
+            }
+                </td>
+                {/* <td>{get_two_names(val.assigned)}</td> */}
+                <td>
+                {
+              val.cost !== 'undefined' && val.cost !== null ?
+              `₹${val.cost}` : ''
+            }</td>
               </tr>
             })
         }
@@ -916,6 +1035,12 @@ function ClientDetails() {
       onHide={()=>setOnboarding(false)}
       />
       {/* End of Modal */}
+      </>
+      :
+      <div className='loader_div'>
+      <img src={loader} alt='loader' className='loader'/>
+      </div>
+    }
   </>
   )
 }

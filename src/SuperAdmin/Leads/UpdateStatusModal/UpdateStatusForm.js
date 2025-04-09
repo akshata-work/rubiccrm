@@ -11,7 +11,7 @@ import { Form } from 'react-bootstrap';
 import { useState } from 'react';
 import { FunUpdateAPI } from './FunUpdateAPI';
 import { useSelector } from 'react-redux';
-import { AddLeadStatus } from '../../../CommonData/AddLeadStatus';
+import useLeadStatus from '../../../CustomHooks/useLeadStatus';
 
 function UpdateStatusForm({props}) {
      //FormData
@@ -120,7 +120,7 @@ function UpdateStatusForm({props}) {
                  }
    
    //Get lead status
-   const lead_status_arr = AddLeadStatus
+   const lead_status_arr = useLeadStatus()
   return (
     <>
     <Modal.Header className='d-flex justify-content-between align-items-center'>
@@ -147,7 +147,7 @@ function UpdateStatusForm({props}) {
                         {
                            lead_status_arr.length !== 0 &&
                            lead_status_arr.map((val,index)=>{
-                              return <option value={val.value}>{val.name}</option>
+                              return <option value={val.id}>{val.status_name}</option>
                            })
                         }
                         

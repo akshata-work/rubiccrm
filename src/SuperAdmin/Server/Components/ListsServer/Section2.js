@@ -232,7 +232,7 @@ function Section2() {
                         </td>
 
                         <td>
-                        ₹{val.amount !== 'undefined' && val.amount !== null ? val.amount : ''}
+                        {val.amount !== 'undefined' && val.amount !== null ? `₹${val.amount}` : ''}
                         </td>
                         <td>
                         {

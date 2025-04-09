@@ -9,7 +9,7 @@ import CloseModal from '../../CommonModal/CloseModal'
 import Select from 'react-select';
 import useGetIndustries from '../../CustomHooks/useGetIndustries'
 import useGetSources from '../../CustomHooks/useGetSources'
-import { AddLeadStatus } from '../../CommonData/AddLeadStatus'
+import useLeadStatus from '../../CustomHooks/useLeadStatus'
 
 function EditClient() {
 
@@ -444,7 +444,7 @@ function EditClient() {
           const source_arr = useGetSources()
      
           //Status
-          const status_arr = AddLeadStatus
+          const status_arr = useLeadStatus()
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -1101,7 +1101,7 @@ function EditClient() {
                         {
                           status_arr.length !== 0 &&
                           status_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.name}</option>
+                            return <option value={val.id} key={index}>{val.status_name}</option>
                           })
                         }
             </Form.Select>

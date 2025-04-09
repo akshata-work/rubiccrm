@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react'
 import styles from '../styles/Leads/AddLead.module.css'
 import { Col, Form, Row } from 'react-bootstrap'
 import Select from 'react-select';
-import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CloseModal from '../../CommonModal/CloseModal';
 import { useSelector } from 'react-redux';
@@ -21,6 +20,7 @@ import { ScrollToTop } from '../../CommonFunctions/ScrollToTop';
 
 //Loader image
 import loader from '../../assets/loader.gif'
+import useLeadStatus from '../../CustomHooks/useLeadStatus';
 
 function EditLead() {
             
@@ -151,7 +151,7 @@ function EditLead() {
     
     
   //Lead Status
-  const lead_status = AddLeadStatus
+  const lead_status = useLeadStatus()
          
   // OnChange
   const [refer_name_check,setRefer_name_check] = useState(false)
@@ -791,7 +791,7 @@ function EditLead() {
                         <option value='' disabled>Select</option>
               {
                  lead_status.map((val,index)=>{
-                    return <option value={val.value} key={index}>{val.name}</option>
+                    return <option value={val.id} key={index}>{val.status_name}</option>
                  })
               }
             </Form.Select>

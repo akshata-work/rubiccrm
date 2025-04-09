@@ -51,16 +51,6 @@
     margin-right: 5px;
 }
 
-.top_bar_lead_date
-{
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 100%;
-    /* letter-spacing: -2.5px; */
-    color: #A2A2A2;
-    margin-bottom: 0px;
-}
-
 .top_bar_edit_btn
 {
     width: 62px;

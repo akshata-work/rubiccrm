@@ -24,7 +24,7 @@ function CloseModal(props) {
           Do you want to go back?
         </p>
         
-        <div className='d-flex gap-2 justify-content-center'>
+        <div className={styles.close_btn_main_div}>
         <button className={styles.close_modal_yes_btn}
                 onClick={()=>navigate(props.path)}>
            Yes

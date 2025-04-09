@@ -4,7 +4,6 @@ import React, { useState } from 'react'
 import styles from '../styles/Leads/AddLead.module.css'
 import { Col, Form, Row } from 'react-bootstrap'
 import Select from 'react-select';
-import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { useNavigate } from 'react-router-dom';
 import CloseModal from '../../CommonModal/CloseModal';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
@@ -17,6 +16,7 @@ import { useSelector } from 'react-redux';
 import { FaArrowUpLong } from "react-icons/fa6";
 import { ScrollToTop } from '../../CommonFunctions/ScrollToTop';
 import MessageToast from '../CommonComponent/MessageToast';
+import useLeadStatus from '../../CustomHooks/useLeadStatus';
 
 function AddLead() {
    
@@ -45,7 +45,7 @@ function AddLead() {
     : []
 
     //Lead Status
-    const lead_status = AddLeadStatus
+    const lead_status = useLeadStatus()
 
     //FormData
     const [formData,setFormData] = useState({
@@ -723,7 +723,7 @@ function AddLead() {
                         <option value='' disabled>Select</option>
               {
                  lead_status.map((val,index)=>{
-                    return <option value={val.value} key={index}>{val.name}</option>
+                    return <option value={val.id} key={index}>{val.status_name}</option>
                  })
               }
             </Form.Select>

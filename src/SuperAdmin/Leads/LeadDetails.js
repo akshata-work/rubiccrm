@@ -9,7 +9,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Col, Dropdown, Form, FormSelect, Row } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
-import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 
 import {format} from 'date-fns'
@@ -20,6 +19,7 @@ import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 import loader from '../../assets/loader.gif'
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import NoDataFound from '../CommonComponent/NoDataFound';
+import useLeadStatus from '../../CustomHooks/useLeadStatus';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -82,7 +82,8 @@ function LeadDetails() {
 
 
   //Lead Status
-  const lead_status = AddLeadStatus
+  const lead_status = useLeadStatus()
+  //console.log(lead_status)
 
   //Lead Tag
   const lead_tag = AddLeadTag
@@ -106,8 +107,8 @@ function LeadDetails() {
     
      if(lead_status.length !== 0)
      {
-      const result = lead_status.filter((val)=>val.value === id_val)
-      return result[0].name
+      const result = lead_status.filter((val)=>val.id === parseInt(id_val))
+      return result[0].status_name
      }
   }
 
@@ -129,7 +130,7 @@ function LeadDetails() {
         <div className='d-flex gap-3 align-items-center'>
           <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
-          <div className='d-flex gap-2 align-items-center'>
+          <div className='d-flex gap-3 align-items-center'>
             
              <div className={styles.dummy_name_div}>
              {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? 
@@ -144,9 +145,6 @@ function LeadDetails() {
                   </span> - {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : ''}
                 </p>
 
-                <p className={styles.top_bar_lead_date}>
-                Enrolled Date
-                </p>
             </div>
           </div>
         </div>
@@ -169,8 +167,8 @@ function LeadDetails() {
         {
           lead_status.length !== 0 &&
           lead_status.map((val,index)=>{
-            return <Dropdown.Item onClick={()=>open_update_modal(val.value)} key={index}>
-              {val.name}
+            return <Dropdown.Item onClick={()=>open_update_modal(val.id)} key={index}>
+              {val.status_name}
             </Dropdown.Item>
           })
         }
@@ -224,20 +222,9 @@ function LeadDetails() {
              </Col>
 
              <Col md={10} xs={6}>
-             <Form.Select name='lead_status' 
-                          className={styles.lead_detials_drp}
-                          value={
-                            lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? lead_data.lead_status_id : ''
-                          }>
-             <option value='' disabled>Select</option>
-             {
-              lead_status.length !== 0 &&
-              lead_status.map((val,index)=>{
-                return <option value={val.value} key={index}>{val.name}</option>
-              })
-              
-             }
-             </Form.Select>
+             <p className={styles.detail_content_info}>
+             {lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? get_status(lead_data.lead_status_id) : ''}
+             </p>
              </Col>
             </Row>
 
@@ -342,7 +329,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             ₹ {lead_data.estimated_revenue !== 'undefined' && lead_data.estimated_revenue !== null ? lead_data.estimated_revenue : ''}
+            {lead_data.estimated_revenue !== 'undefined' && lead_data.estimated_revenue !== null ? `₹${lead_data.estimated_revenue}` : ''}
              </p>
              </Col>
             </Row>
@@ -622,11 +609,7 @@ function LeadDetails() {
                   {/* Data */}
                   <div>
                       <p className={styles.timeline_title}>
-                      {val.status !== 'undefined' && val.status !== null ? get_status(val.status) : ''} <span>
-                        {val.date !== 'undefined' && val.date !== null ? 
-                          format(new Date(val.date),'dd-MMM-yy') :
-                           ''}
-                        </span>
+                      {val.status !== 'undefined' && val.status !== null ? get_status(val.status) : ''}
                       </p>
       
                       <p className={styles.timeline_by}>

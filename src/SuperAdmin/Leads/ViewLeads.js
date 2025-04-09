@@ -26,7 +26,7 @@ import NoDataFound from '../CommonComponent/NoDataFound';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import useGetSources from '../../CustomHooks/useGetSources';
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
-import { AddLeadStatus } from '../../CommonData/AddLeadStatus';
+import useLeadStatus from '../../CustomHooks/useLeadStatus';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -368,6 +368,9 @@ function ViewLeads() {
         else
         {
             setLeadsData([])
+            setOriginalDataLeads([])
+            //Hide the box
+            filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
         }
 
      }
@@ -421,7 +424,7 @@ function ViewLeads() {
 
        
 //Lead Status
-  const lead_status = AddLeadStatus
+  const lead_status = useLeadStatus()
     //Open Update modal
    const [update_status_id,setUpdate_status_id] = useState('')
    const [lead_id,setLead_id] = useState()
@@ -606,7 +609,7 @@ function ViewLeads() {
                         {
                             lead_status.length !== 0 &&
                             lead_status.map((val,index)=>{
-                                return <option value={val.value} key={index}>{val.name}</option>
+                                return <option value={val.id} key={index}>{val.status_name}</option>
                             })
                         }
                         
@@ -766,8 +769,8 @@ function ViewLeads() {
         {
                   lead_status.length !== 0 &&
                   lead_status.map((val,index)=>{
-                    return <Dropdown.Item onClick={()=>open_update_modal(val.value,lead.lead_id)} key={index}>
-                      {val.name}
+                    return <Dropdown.Item onClick={()=>open_update_modal(val.id,lead.lead_id)} key={index}>
+                      {val.status_name}
                     </Dropdown.Item>
                   })
                 }

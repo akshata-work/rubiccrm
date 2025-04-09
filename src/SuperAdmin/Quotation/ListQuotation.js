@@ -240,7 +240,7 @@ function ListQuotation() {
                         </td>
 
                         <td>
-                        ₹{val.cost !== 'undefined' && val.cost !== null ? val.cost : ''}
+                        {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : ''}
                             
                         </td>
 

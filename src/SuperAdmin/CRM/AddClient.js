@@ -9,7 +9,10 @@ import CloseModal from '../../CommonModal/CloseModal'
 import Select from 'react-select';
 import useGetIndustries from '../../CustomHooks/useGetIndustries'
 import useGetSources from '../../CustomHooks/useGetSources'
-import { AddLeadStatus } from '../../CommonData/AddLeadStatus'
+import useGetServices from '../../CustomHooks/useGetServices'
+import { AddPayScale } from '../../CommonData/AddPayScale'
+import { useSelector } from 'react-redux'
+import { AddStatusCRM } from '../../CommonData/AddStatusCRM'
 
 function AddClient() {
 
@@ -39,11 +42,14 @@ function AddClient() {
         ],
         service_info:[
             {
-                service: '',
+                service_name: '',
                 pay_cycle: '',
-                sarting_date: '',
+                starting_date: '',
                 timelines: '',
                 cost: '',
+                // //New feilds
+                // package: '',
+                // sub_services: ''
             }
         ],
         street: '',
@@ -58,9 +64,9 @@ function AddClient() {
 
         const [selectedOptions, setSelectedOptions] = useState([]);
                 const service_data = [
-                    { value: 'vikash kumar', label: 'Vikash Kumar' },
-                    { value: 'preeti savant', label: 'Preeti savant' },
-                    { value: 'amit', label: 'Amit' },
+                    { value: '1', label: 'Vikash Kumar' },
+                    { value: '2', label: 'Preeti Savant' },
+                    { value: '3', label: 'Amit' },
                 ];
 
     const [errors,setErrors] = useState({
@@ -86,11 +92,14 @@ function AddClient() {
         ],
         service_info:[
             {
-                service: '',
+                service_name: '',
                 pay_cycle: '',
-                sarting_date: '',
+                starting_date: '',
                 timelines: '',
                 cost: '',
+                // //New feilds
+                // package: '',
+                // sub_services: ''
             }
         ],
         street: '',
@@ -108,6 +117,19 @@ function AddClient() {
     {
         const {name,value} = e.target
         const newData = {...formData}
+        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+
+        if(name !== 'website_url')
+        {
+          if(urlPattern.test(value))
+          {
+            setFormData({
+              ...formData,
+              [name]: ''
+           })
+          }
+          else
+          { 
         if((name === 'phone_no') || (name === 'mobile_no') || 
            (name === 'number_employee') || (name === 'zip'))
          {
@@ -141,7 +163,7 @@ function AddClient() {
                      //newData[name] = numericValue;
                      setFormData({
                         ...formData,
-                        [name]: numericValue
+                        [name]: `₹${numericValue}`
                      })
                    }
      
@@ -155,6 +177,15 @@ function AddClient() {
                 [name]: value
              })
          }
+        }
+        }
+        else
+        {
+          setFormData({
+            ...formData,
+            [name]: value
+         })
+        }
  
          //Clearing errors
          if(!!errors[name])
@@ -170,9 +201,22 @@ function AddClient() {
     const handleChange_multiForms = (e,form_name,id) =>
     {
        const {name,value} = e.target
+       const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
 
        if(form_name === 'coordination')
        {
+
+       if(urlPattern.test(value))
+        {
+          setFormData((prevData)=>({
+            ...prevData,
+            coordination_info: prevData.coordination_info.map((form_val,index)=>
+                id === index ? {...form_val,[name]: ''} : form_val
+            )
+          }))
+        }
+        else
+        {
         if(name === 'phone')
          {
           const val = e.target.value.replace(/[^0-9]/g,'')
@@ -192,7 +236,7 @@ function AddClient() {
             )
             }))
          }
-
+        }
          //Clearing the errors
          if (errors.coordination_info && errors.coordination_info[id]?.[name]) {
             setErrors((prevData) => ({
@@ -205,6 +249,17 @@ function AddClient() {
        }
        else if(form_name === 'serviceInfo')
        {
+        if(urlPattern.test(value))
+        {
+          setFormData((prevData)=>({
+            ...prevData,
+            service_info: prevData.service_info.map((form_val,index)=>
+                id === index ? {...form_val,[name]: ''} : form_val
+            )
+            }))
+        }
+        else
+        {
         if(name === 'cost')
             {
                 if(value === '')
@@ -229,7 +284,7 @@ function AddClient() {
                         setFormData((prevData)=>({
                             ...prevData,
                             service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: numericValue} : form_val
+                                id === index ? {...form_val,[name]: `₹${numericValue}`} : form_val
                             )
                             }))
                       }
@@ -245,6 +300,7 @@ function AddClient() {
                )
                }))
             }
+          }
 
              //Clearing the errors
          if (errors.service_info && errors.service_info[id]?.[name]) {
@@ -299,9 +355,9 @@ function AddClient() {
             service_info: [
                 ...prevData.service_info,
                 {
-                    service: '',
+                    service_name: '',
                     pay_cycle: '',
-                    sarting_date: '',
+                    starting_date: '',
                     cost: '',
                 }
             ]
@@ -313,9 +369,9 @@ function AddClient() {
         service_info: [
             ...prevErrors.service_info,
             {
-                service: '',
+                service_name: '',
                 pay_cycle: '',
-                sarting_date: '',
+                starting_date: '',
                 cost: '',
             }
         ]
@@ -352,21 +408,56 @@ function AddClient() {
   
 
     //Submitt
+    //Acess reg_id
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const navigate = useNavigate()
     const save_fun = () =>
     {
         if (validateForm()) //If returning true than submits
         {
-                navigate('/view-clients')
+          const res_body = {
+              reg_id: parseInt(reg_id),
+              company_name: formData.company_name,
+              industry_type: formData.industry_type,
+              website_url: formData.website_url,
+              email: formData.email,
+              mobile_no: formData.mobile_no,
+              phone_no: formData.phone_no,
+              no_of_employees: parseInt(formData.number_employee),
+              annual_revenue: formData.annual_revenue.replace('₹',''),
+              gst_no: formData.gst_no,
+              source: formData.source,
+              referred_by: formData.referred_by,
+              street: formData.street,
+              city: formData.city,
+              state: formData.state,
+              pincode: formData.zip,
+              assigned_to: selectedOptions.map((val)=>val.value).toString(),
+              lead_id: 0,
+              minutes_of_meeting: formData.meeting_of_minutes,
+              remarks: formData.remarks,
+              current_revenue: get_total_cost(),
+              contact_persons: formData.coordination_info,
+              services: formData.service_info.map((val)=>({
+                ...val,
+                cost: val.cost.replace('₹','')
+              })),
+              status: formData.status
+          }
+          console.log('res_body:',res_body)
+                //navigate('/view-clients')
         } 
     }
 
     const validateForm = () => {
         const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         const newErrors = {
             company_name: formData.company_name ? '' : 'Company name is required',
             industry_type: formData.industry_type ? '' : 'Industry type is required',
-            website_url: formData.website_url ? '' : 'Website URL is required',
+            website_url: formData.website_url === '' ? 'Website URL is required' : 
+                          formData.website_url !== '' &&  !urlPattern.test(formData.website_url) ?
+                          'Valid website url is needed' : '',
             mobile_no: formData.mobile_no === '' ? 'Mobile No is required' : 
                        formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
             email: formData.email === '' ? 'Email is required' : 
@@ -374,7 +465,10 @@ function AddClient() {
             phone_no: formData.phone_no === '' ? 'Phone is required' : 
                       formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
             number_employee: formData.number_employee ? '' : 'Number of employees is required',
-            annual_revenue: formData.annual_revenue === '' || formData.annual_revenue === '.' ? 'Annual revenue is required' : '',
+            annual_revenue: formData.annual_revenue === '' 
+                            || formData.annual_revenue === '.' || 
+                            formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
+                            'Annual revenue is required' : '',
             gst_no: formData.gst_no ? '' : 'GST number is required',
             source: formData.source ?  '' : 'Sorce is required',
             coordination_info: formData.coordination_info.map((info) => ({
@@ -386,10 +480,11 @@ function AddClient() {
                 designation: info.designation ? '' : 'Designation is required',
             })),
             service_info: formData.service_info.map((service) => ({
-                service: service.service ? '' : 'Service is required',
+                service_name: service.service_name ? '' : 'Service is required',
                 pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
-                sarting_date: service.sarting_date ? '' : 'Starting date is required',
-                cost: service.cost === '' || service.cost === '.' ? 'Cost is required' : '',
+                starting_date: service.starting_date ? '' : 'Starting date is required',
+                cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
+                      ? 'Cost is required' : '',
             })),
             street: formData.street ? '' : 'Street is required',
             zip: formData.zip === '' ? 'Zip Code is required' : 
@@ -417,7 +512,9 @@ function AddClient() {
     //Total Cost
     const get_total_cost = () =>
     {
-        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
+        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
+        sum + parseFloat(amt.cost.replace('₹','')) : 
+        sum, 0).toFixed(2);
         return total
     }
 
@@ -451,7 +548,13 @@ function AddClient() {
      const source_arr = useGetSources()
 
      //Status
-     const status_arr = AddLeadStatus
+     const status_arr = AddStatusCRM
+
+     //Get services
+     const service_arr = useGetServices()
+
+     //Get PayScale
+     const pay_cycle_arr = AddPayScale
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -785,6 +888,7 @@ function AddClient() {
                     DOB <span>*</span>
                     </Form.Label>
                     <Form.Control type='date'
+                                  max="1999-12-31"
                                   name='dob'
                                   className={styles.add_form_input}
                                   value={val.dob}
@@ -859,15 +963,24 @@ function AddClient() {
                 <Form.Label className={styles.add_form_label}>
                 Service <span>*</span>
                 </Form.Label>
-                <Form.Control type='text'
-                              name='service'
-                              placeholder='Enter Service'
-                              className={styles.add_form_input}
-                              value={val_ser.service}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].service}/>
+                <Form.Select name='service_name'
+                             className={styles.add_form_input}
+                             value={val_ser.service_name}
+                             style={{ color: val_ser.service_name === "" ? "#CBCBCB" : "#000000" }}
+                             onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
+                            isInvalid={!!errors.service_info[ser_index].service_name}
+                              >
+                            <option value='' disabled>Select</option>
+                            {
+                              service_arr.length !== 0 &&
+                              service_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.service_name}</option>
+                              })
+                            }
+                            
+                </Form.Select>
                     <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].service}
+                        {errors.service_info[ser_index].service_name}
                     </Form.Control.Feedback>
               </Form.Group>
               </Col>
@@ -885,7 +998,12 @@ function AddClient() {
                             isInvalid={!!errors.service_info[ser_index].pay_cycle}
                               >
                             <option value='' disabled>Select</option>
-                            <option value='cycle1'>Cycle1</option>
+                            {
+                              pay_cycle_arr.length !== 0 &&
+                              pay_cycle_arr.map((val,index)=>{
+                                return <option value={val.value} key={index}>{val.name}</option>
+                              })
+                            }
                 </Form.Select>
                 <Form.Control.Feedback type='invalid'>
                         {errors.service_info[ser_index].pay_cycle}
@@ -899,14 +1017,14 @@ function AddClient() {
                 Starting Date <span>*</span>
                 </Form.Label>
                 <Form.Control type='date'
-                              name='sarting_date'
+                              name='starting_date'
                               className={styles.add_form_input}
-                              value={val_ser.sarting_date}
-                              style={{ color: val_ser.sarting_date === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                              value={val_ser.starting_date}
+                              style={{ color: val_ser.starting_date === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                               onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].sarting_date}/>
+                             isInvalid={!!errors.service_info[ser_index].starting_date}/>
                     <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].sarting_date}
+                        {errors.service_info[ser_index].starting_date}
                     </Form.Control.Feedback>
               </Form.Group>
               </Col>
@@ -1030,7 +1148,7 @@ function AddClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
-                        <option value='Goa'>Goa</option>
+                        <option value='1'>Goa</option>
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}

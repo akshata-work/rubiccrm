@@ -21,7 +21,7 @@ function MainUpdateStatusModal(props) {
           className={styles.timeline_modal}>
           
           {
-            props.status_id === '4' ? //Check the id coming from GetLeadStatus currently this api is not given
+            props.status_id === 4 ? //Check the id coming from GetLeadStatus currently this api is not given
             <FollowUpMeeting props={props}/>
             :
             <UpdateStatusForm props={props}/>

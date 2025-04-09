@@ -270,10 +270,10 @@ function Allocate(props) {
    </Modal.Body>
    
  </Modal>
-
+{/* 
  {console.log('formData:',formData)}
  {console.log('selected:',selectedOptions)}
- {console.log('errors:',errors)}
+ {console.log('errors:',errors)} */}
  </>
   )
 }
