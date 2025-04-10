@@ -33,11 +33,11 @@ export const SASettingList = [
         submenu: false,
         icon_val: LuUsers,
     },
-    {
-        id: 5,
-        name: 'Sources',
-        path: '/sources',
-        submenu: false,
-        icon_val: GrAttachment,
-    },
+    // {
+    //     id: 5,
+    //     name: 'Sources',
+    //     path: '/sources',
+    //     submenu: false,
+    //     icon_val: GrAttachment,
+    // },
 ]

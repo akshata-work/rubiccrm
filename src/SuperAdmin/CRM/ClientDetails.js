@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, useEffect, useState } from 'react'
 
 //Css
 import styles from '../styles/CRM/ClientDetails.module.css'
@@ -11,10 +11,8 @@ import { HiOutlineDotsHorizontal } from "react-icons/hi";
 //Image
 import user_img_dummy from '../../assets/dummy_user_img.jpeg'
 import { Col, Form, FormSelect, Row, Table } from 'react-bootstrap';
-import AddMeeting from './TimeLineMeeting/AddMeeting';
-import Onboarding from './Onboarding';
+
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
-import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import { useSelector } from 'react-redux';
 import { GetClientDetailAPI } from './GetClientDetailAPI';
 //Loader image
@@ -24,6 +22,9 @@ import { format } from 'date-fns';
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation';
 import { AddPayScale } from '../../CommonData/AddPayScale';
 import useGetServices from '../../CustomHooks/useGetServices';
+
+//Modal
+const Onboarding = lazy(() => import('./Onboarding'));
 
 function ClientDetails() {
     const navigate = useNavigate()
@@ -53,7 +54,7 @@ function ClientDetails() {
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           setLoading(true)
@@ -69,73 +70,34 @@ function ClientDetails() {
    const timeline_dummy_data = [
     {
         id:  1,
-        name: "Lead Image Uploaded",
+        name: "Digital Marketing",
         date: "13-Feb-23",
-        by: "by Vikash Kumar Feb 19, 2025",
+        by: "Project description",
         info:[
             {
                 id: 1,
                 name: 'Vikash Kumar',
                 meeting_name: "Meeting with Design Team",
-                desg: "Lead",
+                desg: "Complete",
                 date_by: " 12 November 2025, by Vikash Kumar"
             },
-            {
-                id: 2,
-                name: 'Vikash Kumar',
-                meeting_name: "Meeting with Design Teams",
-                desg: "Leads",
-                date_by: " 12 November 2025, by Vikash Kumar"
-            }
         ]
     },
     {
         id:  2,
-        name: "Lead Image Uploaded",
+        name: "Digital Marketing",
         date: "14-Feb-23",
-        by: "by Vikash Kumar Feb 19, 2025",
+        by: "Project description",
         info:[]
     }
    ]
-
-
-   //Add Meeting
-   const [addMeeting_modal,setAddMeeting_modal] = useState(false)
 
    //Edit Page
    const edit_fun = () =>
    {
     navigate('/edit-client')
    }
-
-
-   //Teams
-   const team_dummy_data = [
-    {
-        id: 1,
-        name: "Preeti Savant",
-        desgn: "Node Js",
-        date: "10 March 2025"
-    },
-    {
-        id: 2,
-        name: "Amit",
-        desgn: "Marketing",
-        date: "10 March 2025"
-    }
-   ]
-
-   //To display text on hover
-   const [hover_display,setHover_display] = useState({id: null, text: false})
-
-   //Remove the data
-   const remove_fun = (id) =>
-   {
-     //API
-   }
    
-   //Add Member
-   const [add_member,setAdd_member] = useState(false)
 
    //Add Note
    const [add_note,setAdd_note] = useState(false)
@@ -143,7 +105,7 @@ function ClientDetails() {
     // Remark
     const [remark_data,setRemark_data] = useState([])
 
-    //Get only first two name
+    //Get only first two name assigned to
     const get_two_names = (val) =>
     {
       const uniqueNames = [...new Set(val.split(',').map(name => name.trim()))];
@@ -153,16 +115,6 @@ function ClientDetails() {
    
     // Onoarding
     const [onboarding,setOnboarding] = useState(false)
-   
-    //Lead Tag
-    const lead_tag = AddLeadTag
-
-    //Handle Change to add member
-    const [add_member_val,setAdd_member_val] = useState('')
-    const handleChange = (e) =>
-    {
-       setAdd_member_val(e.target.value)
-    }
 
     //Status
     const status_arr = AddStatusCRM
@@ -206,8 +158,16 @@ function ClientDetails() {
      //Get total
    const get_total_fun = () =>
     {
-     const total =  clientData.services.reduce((sum, amt) => amt.cost !== '' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
+     const total =  clientData.services.reduce((sum, amt) => amt.cost !== '' && amt.cost !== 'undefined' && amt.cost !== null ? 
+     sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
      return total
+    }
+
+    //State
+  //API integration
+  const get_state = (id_val) =>
+    {
+      return 'Goa'
     }
    return (
     <>
@@ -470,7 +430,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.annual_revenue !== 'undefined' && clientData.annual_revenue !== null ?
-              `₹${clientData.annual_revenue}` : ''
+              `₹ ${clientData.annual_revenue}` : ''
             }
            </p>
            </Col>
@@ -488,23 +448,6 @@ function ClientDetails() {
            {
               clientData.gst_no !== 'undefined' && clientData.gst_no !== null ?
               clientData.gst_no : ''
-            }
-           </p>
-           </Col>
-          </Row>
-
-          <Row>
-          <Col md={5} xs={6}>
-           <p className={styles.detail_content_title}>
-           Lead Source
-           </p>
-           </Col>
-           
-           <Col md={7} xs={6}>
-           <p className={styles.detail_content_info}>
-           {
-              clientData.source!== 'undefined' && clientData.source !== null ?
-              clientData.source : ''
             }
            </p>
            </Col>
@@ -565,7 +508,7 @@ function ClientDetails() {
           <Row>
               <Col md={2} xs={2}>
            <p className={styles.detail_content_title}>
-           Street
+           Address
            </p>
            </Col>
            
@@ -574,62 +517,19 @@ function ClientDetails() {
            {
               clientData.street!== 'undefined' && clientData.street !== null ?
               clientData.street : ''
-            }
-           </p>
-           </Col>
-          </Row>
-             
-          <Row>
-          <Col md={2} xs={2}>
-           <p className={styles.detail_content_title}>
-           City
-           </p>
-           </Col>
-           
-           <Col md={10} xs={10} className={styles.details_addr_col_right}>
-           <p className={styles.detail_content_info}>
-           {
+            },{
               clientData.city !== 'undefined' && clientData.city !== null ?
               clientData.city : ''
-            }
-           </p>
-           </Col>
-          </Row>
-
-          <Row>
-          <Col md={2} xs={2}>
-           <p className={styles.detail_content_title}>
-           State
-           </p>
-           </Col>
-
-           <Col md={10} xs={10} className={styles.details_addr_col_right}>
-           <p className={styles.detail_content_info}>
-           {
+            },{
               clientData.state !== 'undefined' && clientData.state !== null ?
-              'Goa' : ''
-            }
-           </p>
-           </Col>
-          </Row>
-
-          <Row>
-          <Col md={2} xs={2}>
-           <p className={styles.detail_content_title}>
-           Zip Code
-           </p>
-           </Col>
-            
-           <Col md={10} xs={10} className={styles.details_addr_col_right}>
-           <p className={styles.detail_content_info}>
-           {
+              get_state(clientData.state) : ''
+            },{
               clientData.pincode !== 'undefined' && clientData.pincode !== null ?
               clientData.pincode : ''
             }
            </p>
            </Col>
           </Row>
-
           
               </div>
 
@@ -753,7 +653,7 @@ function ClientDetails() {
                 <td>
                 {
               val.cost !== 'undefined' && val.cost !== null ?
-              `₹${val.cost}` : ''
+              `₹ ${val.cost}` : ''
             }</td>
               </tr>
             })
@@ -766,7 +666,7 @@ function ClientDetails() {
         <div className={styles.divider}></div>
 
         <p className={styles.detail_service_total}>
-        Total Business Worth : ₹{get_total_fun()}
+        Total Business Worth : ₹ {get_total_fun()}
         </p>
       </div>
        }
@@ -774,76 +674,12 @@ function ClientDetails() {
       </Col>
 
       <Col lg={4} className='pe-0'>
-      {/* Meeting */}
-      <div className={styles.detail_timeline_meeting_main_div}>
-      <p className={styles.detail_content_main_title}>
-      Meeting
-        </p>
-
-        <div className='mt-3'>
-          {/* Div 1 */}
-         <div className={styles.meeting_data_main_div}>
-          <div className={styles.meeting_dot_div}
-               style={{backgroundColor: '#FF2D55'}}></div>
-          
-          <div>
-              <p className={styles.meeting_time}>
-              06:30 AM - 11:30 AM
-              </p>
-
-              <p className={styles.meeting_title}>
-              Meeting with Design Team
-              </p>
-          </div>
-         </div>
-
-         {/* Div 2 */}
-         <div className={styles.meeting_data_main_div}>
-          <div className={styles.meeting_dot_div}
-               style={{backgroundColor: '#00E096'}}></div>
-          
-          <div>
-              <p className={styles.meeting_time}>
-              01:30 PM - 03:00 PM
-              </p>
-
-              <p className={styles.meeting_title}>
-              Design Review - The Circle Dashboard
-              </p>
-          </div>
-         </div>
-
-          {/* Div 3 */}
-          <div className={styles.meeting_data_main_div}>
-          <div className={styles.meeting_dot_div}
-               style={{backgroundColor: '#0095FF'}}></div>
-          
-          <div>
-              <p className={styles.meeting_time}>
-              03:00 PM - 05:30 AM
-              </p>
-
-              <p className={styles.meeting_title}>
-              Setup Github Repository
-              </p>
-          </div>
-         </div>
-
-        </div>
-
-        {/* Add Note */}
-        <div className='d-flex justify-content-end mt-4'>
-        <button className={styles.timeline_add_note}
-                onClick={()=> setAddMeeting_modal(true)}>
-          + New Meeting
-        </button>
-        </div>
-      </div>
+     
 
       {/* Timeline */}
       <div className={styles.detail_timeline_meeting_main_div}>
         <p className={styles.detail_content_main_title}>
-        Timeline
+        Projects
         </p>
 
         {/* TimeLine */}
@@ -862,7 +698,7 @@ function ClientDetails() {
                 {/* Data */}
                 <div>
                     <p className={styles.timeline_title}>
-                    {val.name !== 'undefined' && val.name !== null ? val.name : ''} <span>
+                    {val.name !== 'undefined' && val.name !== null ? val.name : ''} - <span>
                       {val.date !== 'undefined' && val.date !== null ? val.date : ''}
                       </span>
                     </p>
@@ -875,7 +711,7 @@ function ClientDetails() {
                     {
                       val.info.length !== 0 &&
                       val.info.map((info_val,info_index) => {
-                          return <div className='d-flex gap-3 align-items-center mb-2' key={info_index}>
+                          return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
                             <div className={styles.timeline_info_img_div}>
                                 {
                                   GetFirstLetters(info_val.name)
@@ -906,11 +742,7 @@ function ClientDetails() {
         }
         {/* End of TimeLine */}
 
-        {/* Add Note */}
-        <button className={styles.timeline_add_note}
-                onClick={()=> setAdd_note(!add_note)}>
-          Add Note
-        </button>
+        
 
         {/* Add Note */}
        {
@@ -922,83 +754,6 @@ function ClientDetails() {
           </Form.Group>
        }
       </div>
-
-      {/* Team */}
-      {
-        team_dummy_data.length !== 0 &&
-      <div className={styles.detail_timeline_meeting_main_div}>
-      <p className={styles.detail_content_main_title}>
-      Team
-        </p>
-
-        <div className='mt-3'>
-            {
-                team_dummy_data.map((val,index)=>{
-                    return <div className={styles.team_data_main_div} key={index}
-                            onMouseEnter={()=>setHover_display({id: index,text: true})}
-                            onMouseLeave={()=>setHover_display({id: null,text: false})}>
-                     <div>
-                         <p className={styles.team_title}>
-                         {
-                            val.name !=='undefined' && val.name !== null ? val.name : ''
-                         }
-                         </p>
-                         <p className={styles.team_subtitle}>
-                         {
-                            val.desgn !=='undefined' && val.desgn !== null ? val.desgn : ''
-                         }
-                         </p>
-           
-                     </div>
-           
-                     <div>
-
-                        {
-                            hover_display.id === index && hover_display.text ?
-                            <p className={styles.team_remove}
-                               onClick={()=>remove_fun(index)}>
-                            Remove
-                           </p>
-                           :
-                           <p className={styles.team_date}>
-                            {
-                                val.date !=='undefined' && val.date !== null ? val.date : ''
-                            }
-                            </p>
-                        }
-
-                   </div>
-                    </div>
-                })
-            }
-
-
-        </div>
-
-        {/* Add New Member */}
-        <div className='d-flex justify-content-end mt-4'>
-        <button className={styles.timeline_add_note}
-                onClick={() => setAdd_member(!add_member)}>
-          + Add New Member
-        </button>
-        </div>
-       
-       {/* Add Member */}
-       {
-        add_member &&
-        <Form.Group className={styles.add_form_grp}>
-            <Form.Select name='add_member_val'
-                         value={add_member_val}
-                        style={{ color: add_member_val === "" ? "#CBCBCB" : "#000000" }}
-                        onChange={(e)=>handleChange(e)}
-                         className={styles.add_form_input}>
-                        <option value='' disabled>Select</option>
-                       <option value='Vikash'>Vikash</option>
-            </Form.Select>
-          </Form.Group>
-       }
-      </div>
-      }
      
      {/* Remarks */}
     <div className={styles.detail_timeline_meeting_main_div}>
@@ -1025,15 +780,13 @@ function ClientDetails() {
     {/* End of Content */}
 
       {/* Modal */}
-      <AddMeeting
-      show={addMeeting_modal}
-      onHide={() => setAddMeeting_modal(false)}
-      />
-
+     {
+      onboarding &&
       <Onboarding
       show={onboarding}
       onHide={()=>setOnboarding(false)}
       />
+     }
       {/* End of Modal */}
       </>
       :

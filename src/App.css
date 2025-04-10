@@ -250,7 +250,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 button
 {
-  font-weight: 300!important;
+  font-weight: 400!important;
 }
 
 /* DateRange picker */

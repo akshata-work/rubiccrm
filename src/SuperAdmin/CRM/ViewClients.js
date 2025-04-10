@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState,lazy } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -14,11 +14,13 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
-import Onboarding from './Onboarding';
-import Allocate from './Allocate';
+
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
+const Archieve = lazy(() => import('./Archieve'));
+const Onboarding = lazy(() => import('./Onboarding'));
+const Allocate = lazy(()=>import('./Allocate'));
 
 function ViewClients() {
   
@@ -44,7 +46,7 @@ function ViewClients() {
         })
 
         const res_data = await response.json()
-        //console.log('res_data:',res_data)
+        //console.log('res_data_list:',res_data)
         if(res_data.status === '1')
         {
             const data = res_data.clients.map((val)=>({
@@ -230,6 +232,16 @@ function ViewClients() {
 
       //Hide the box
       filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+    }
+
+    //Delete Lead
+     //Toast
+    const [archive_modal,setArchive_modal] = useState(false)
+    const [client_id,setClient_id] = useState()
+    const delete_lead = async (id) =>
+    {
+        setClient_id(id)
+        setArchive_modal(true)
     }
   return (
     <>
@@ -468,6 +480,7 @@ function ViewClients() {
         <Dropdown.Item onClick={()=>setOnboarding(true)}>Onboarding</Dropdown.Item>
         <Dropdown.Item onClick={()=>setAllocate(true)}>Allocate</Dropdown.Item>
         <Dropdown.Item>Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -482,15 +495,30 @@ function ViewClients() {
       {/* End of List */}
      
      {/* Modal */}
-     <Onboarding
-     show={onboarding}
-     onHide={()=> setOnboarding(false)}
-     />
+     {
+        onboarding &&
+        <Onboarding
+        show={onboarding}
+        onHide={()=> setOnboarding(false)}
+        />
+     }
+     
+     {
+        allocate &&
+        <Allocate
+        show={allocate}
+        onHide={()=> setAllocate(false)}
+        />
+     }
 
-     <Allocate
-     show={allocate}
-     onHide={()=> setAllocate(false)}
-     />
+      {/* Toast */}
+      {
+        archive_modal &&
+        <Archieve
+        show={archive_modal}
+        onHide={()=> setArchive_modal(false)}
+        client_id={client_id}/>
+      }
     </>
   )
 }

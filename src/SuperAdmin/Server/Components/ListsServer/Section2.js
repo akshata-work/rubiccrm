@@ -27,6 +27,7 @@ function Section2() {
     const [originalServer,setOriginalServer] = useState([])
 
     useEffect(()=>{
+        //check status how it is coming from ai if it is coming as digit than convert
         setServer(dummy_server)
         setOriginalServer(dummy_server)
     },[])

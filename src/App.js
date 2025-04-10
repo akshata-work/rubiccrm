@@ -35,6 +35,8 @@ import ListTasks from './SuperAdmin/Tasks/ListTasks';
 import ListPMS from './SuperAdmin/PMS/ListPMS';
 import ProjectTaskList from './SuperAdmin/PMS/ProjectTaskList';
 import TaskDetail from './SuperAdmin/PMS/TaskDetail';
+import Department from './SuperAdmin/Department/Department';
+import Services from './SuperAdmin/Services/Services';
 
 function App() {
   //Redux
@@ -110,6 +112,10 @@ function App() {
           <Route path='pms' element={<ListPMS/>}/>
           <Route path='project-task-list' element={<ProjectTaskList/>}/>
           <Route path='task-details' element={<TaskDetail/>}/>
+          {/* Departments */}
+          <Route path='departments' element={<Department/>}/>
+          {/* Services */}
+          <Route path='services' element={<Services/>}/>
           </Route>
         }
 

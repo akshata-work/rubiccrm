@@ -204,13 +204,14 @@
     line-height: 20px!important;
     letter-spacing: 0.42px!important;
     color: #6C757D!important;
+    transition: 1s;
 }
 
 .list_drp:hover
 {
-    background-color: #E9ECEF;
-    border-color: #E9ECEF;
-    color: #6C757D;
+    background-color: #E9ECEF!important;
+    border-color: #E9ECEF!important;
+    color: #6C757D!important;
 }
 
 
@@ -247,6 +248,11 @@
 .list_drp_menu :global(.dropdown-item):hover
 {
     background-color: transparent;
+}
+
+.list_drp:focus-visible
+{
+    box-shadow: none!important;
 }
 
 .list_angle
@@ -515,6 +521,38 @@
 {
     gap: 10px;
 }
+
+/* Department,Services */
+.dept_serv_action_main_div
+{
+    display: flex;
+    gap: 10px;
+}
+
+.dept_serv_action_div
+{
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #2a2a3c38;
+    background-color: #F4F4F4;
+    color: #9B9B9B;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.dept_serv_action_div:hover
+{
+    color: #FFFFFF;
+    background-color: #9B9B9B;
+    border-color: #9B9B9B;
+}
+/* End of Department,Services */
+
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
@@ -636,6 +674,7 @@
      {
          text-align: center;
      }
+     
       /* View Leads Chart */
     .chart_main_div
     {

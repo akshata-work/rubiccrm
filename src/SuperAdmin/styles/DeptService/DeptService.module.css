@@ -1,0 +1,43 @@
+.title
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0%;
+    padding: 10px 13px;
+    color: #000000;
+    margin-bottom: 0px;
+}
+
+.form_table_main_div
+{
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 20px 30px;
+}
+
+.sub_title
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 26px;
+    letter-spacing: 0%;
+    color: #000000;
+    margin-bottom: 5px;
+}
+
+.form_table_scroll_div
+{
+    position: sticky;
+    top: 90px;
+}
+
+/* Mobile Screen */
+@media only screen and (max-width: 500px)
+{
+    .list_tbl_col
+    {
+        margin-top: 10px;
+    }
+}
+/* End of Mobile Screen */

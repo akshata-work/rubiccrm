@@ -97,13 +97,14 @@
     line-height: 20px!important;
     letter-spacing: 0.42px!important;
     color: #2A2A3C!important;
+    transition: 1s;
 }
 
 .list_drp:hover
 {
-    background-color: #E9ECEF;
-    border-color: #E9ECEF;
-    color: #6C757D;
+    background-color: #2A2A3C!important;
+    border-color: #2A2A3C!important;
+    color: #FFFFFF!important;
 }
 
 .list_drp_menu
@@ -139,6 +140,11 @@
 .list_drp_menu :global(.dropdown-item):hover
 {
     background-color: transparent;
+}
+
+.list_drp:focus-visible
+{
+    box-shadow: none!important;
 }
 /* End of Top Bar */
 

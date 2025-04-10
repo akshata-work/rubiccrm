@@ -119,6 +119,13 @@ function LeadDetails() {
         setUpdate_status_id(status_id)
          setUpdate_status_modal(true)
       }
+
+  //State
+  //API integration
+  const get_state = (id_val) =>
+  {
+    return 'Goa'
+  }
   return (
     <>
     {
@@ -469,52 +476,15 @@ function LeadDetails() {
              
              <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             {lead_data.street !== 'undefined' && lead_data.street !== null ? lead_data.street : ''}
-             </p>
-             </Col>
-            </Row>
-
-            <Row>
-            <Col md={2} xs={2}>
-             <p className={styles.detail_content_title}>
-             Zip Code
-             </p>
-             </Col>
-              
-             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
-             <p className={styles.detail_content_info}>
+             {lead_data.street !== 'undefined' && lead_data.street !== null ? lead_data.street : ''},
+             {lead_data.city !== 'undefined' && lead_data.city !== null ? lead_data.city : ''},
+             {lead_data.state !== 'undefined' && lead_data.state !== null ? get_state(lead_data.state) : ''},
              {lead_data.zipcode !== 'undefined' && lead_data.zipcode !== null ? lead_data.zipcode : ''}
+
              </p>
              </Col>
             </Row>
 
-            <Row>
-            <Col md={2} xs={2}>
-             <p className={styles.detail_content_title}>
-             City
-             </p>
-             </Col>
-             
-             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
-             <p className={styles.detail_content_info}>
-             {lead_data.city !== 'undefined' && lead_data.city !== null ? 'Panjim' : ''}
-             </p>
-             </Col>
-            </Row>
-
-            <Row>
-            <Col md={2} xs={2}>
-             <p className={styles.detail_content_title}>
-             State
-             </p>
-             </Col>
-
-             <Col md={10} xs={10} className={styles.detail_addr_col_right}>
-             <p className={styles.detail_content_info}>
-             {lead_data.city !== 'undefined' && lead_data.city !== null ? 'Goa' : ''}
-             </p>
-             </Col>
-            </Row>
                 </div>
 
           
