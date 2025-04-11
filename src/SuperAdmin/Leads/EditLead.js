@@ -14,13 +14,11 @@ import useGetSources from '../../CustomHooks/useGetSources';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import MessageToast from '../CommonComponent/MessageToast';
 
-//Icon
-import { FaArrowUpLong } from "react-icons/fa6";
-import { ScrollToTop } from '../../CommonFunctions/ScrollToTop';
 
 //Loader image
 import loader from '../../assets/loader.gif'
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import Scrolltop from '../../CommonComponents/Scrolltop';
 
 function EditLead() {
             
@@ -883,9 +881,7 @@ function EditLead() {
         {/* End of Form */}
 
         {/* Footer Icon */}
-        <div className='footer_take_top_icon_div' onClick={()=>ScrollToTop()}>
-        <FaArrowUpLong />
-        </div>
+        <Scrolltop/>
         {/* End of Footer Icon */}
     </div>
     

@@ -12,11 +12,11 @@ import useGetServices from '../../CustomHooks/useGetServices';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import { useSelector } from 'react-redux';
 
-//Icon
-import { FaArrowUpLong } from "react-icons/fa6";
-import { ScrollToTop } from '../../CommonFunctions/ScrollToTop';
+
+
 import MessageToast from '../CommonComponent/MessageToast';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import Scrolltop from '../../CommonComponents/Scrolltop';
 
 function AddLead() {
    
@@ -822,9 +822,7 @@ function AddLead() {
         {/* End of Form */}
 
          {/* Footer Icon */}
-         <div className='footer_take_top_icon_div' onClick={()=>ScrollToTop()}>
-          <FaArrowUpLong />
-         </div>
+        <Scrolltop/>
         {/* End of Footer Icon */}
       </div>
       

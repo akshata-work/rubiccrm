@@ -1,18 +1,31 @@
-import React, { useState } from 'react'
+import React, { lazy, useEffect, useRef, useState } from 'react'
 
 //Css
 import styles from '../styles/CRM/AddClient.module.css'
-import { Col, Form, Row } from 'react-bootstrap'
+import { Col, Form, Row,InputGroup, Table } from 'react-bootstrap'
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
 import { useNavigate } from 'react-router-dom'
-import CloseModal from '../../CommonModal/CloseModal'
+
 import Select from 'react-select';
 import useGetIndustries from '../../CustomHooks/useGetIndustries'
 import useGetSources from '../../CustomHooks/useGetSources'
-import useGetServices from '../../CustomHooks/useGetServices'
-import { AddPayScale } from '../../CommonData/AddPayScale'
 import { useSelector } from 'react-redux'
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM'
+
+
+//Icons
+import { IoSearch } from "react-icons/io5";
+import { IoEyeOutline } from "react-icons/io5";
+import { FaRegEdit } from "react-icons/fa";
+import { RiDeleteBinLine } from "react-icons/ri";
+import { AddPayScale } from '../../CommonData/AddPayScale'
+import Scrolltop from '../../CommonComponents/Scrolltop'
+
+
+
+const CloseModal = lazy(()=>import('../../CommonModal/CloseModal')) 
+const AddServices = lazy(()=>import('./ServiceModal/AddServices')) 
+const EditServices = lazy(()=>import('./ServiceModal/EditServices')) 
 
 function AddClient() {
 
@@ -40,18 +53,8 @@ function AddClient() {
                 designation: '',
             }
         ],
-        service_info:[
-            {
-                service_name: '',
-                pay_cycle: '',
-                starting_date: '',
-                timelines: '',
-                cost: '',
-                // //New feilds
-                // package: '',
-                // sub_services: ''
-            }
-        ],
+        services: '',
+        service_info:[],
         street: '',
         zip: '',
         city: '',
@@ -90,18 +93,7 @@ function AddClient() {
                 designation: '',
             }
         ],
-        service_info:[
-            {
-                service_name: '',
-                pay_cycle: '',
-                starting_date: '',
-                timelines: '',
-                cost: '',
-                // //New feilds
-                // package: '',
-                // sub_services: ''
-            }
-        ],
+        services: '',
         street: '',
         zip: '',
         city: '',
@@ -247,71 +239,7 @@ function AddClient() {
             }));
         }
        }
-       else if(form_name === 'serviceInfo')
-       {
-        if(urlPattern.test(value))
-        {
-          setFormData((prevData)=>({
-            ...prevData,
-            service_info: prevData.service_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: ''} : form_val
-            )
-            }))
-        }
-        else
-        {
-        if(name === 'cost')
-            {
-                if(value === '')
-                    {
-                        setFormData((prevData)=>({
-                            ...prevData,
-                            service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: ''} : form_val
-                            )
-                            }))
-                      return
-                    }
-                    else
-                    {
-                      const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                      if ((numericValue.match(/\./g) || []).length > 1) {
-                        e.target.value = ''
-                        return; // Prevent the change if there's more than one dot
-                      }
-                      else
-                      {
-                        setFormData((prevData)=>({
-                            ...prevData,
-                            service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: `₹${numericValue}`} : form_val
-                            )
-                            }))
-                      }
-        
-                    }
-            }
-            else
-            {
-              setFormData((prevData)=>({
-               ...prevData,
-               service_info: prevData.service_info.map((form_val,index)=>
-                   id === index ? {...form_val,[name]: value} : form_val
-               )
-               }))
-            }
-          }
-
-             //Clearing the errors
-         if (errors.service_info && errors.service_info[id]?.[name]) {
-            setErrors((prevData) => ({
-                ...prevData,
-                service_info: prevData.service_info.map((form_val, index) =>
-                    id === index ? { ...form_val, [name]: '' } : form_val
-                )
-            }));
-        }
-       }
+      
     }
     
     //Add Forms
@@ -348,35 +276,6 @@ function AddClient() {
         ]
     }));
     }
-    else if(form_name === 'serviceInfo')
-    {
-        setFormData((prevData)=>({
-            ...prevData,
-            service_info: [
-                ...prevData.service_info,
-                {
-                    service_name: '',
-                    pay_cycle: '',
-                    starting_date: '',
-                    cost: '',
-                }
-            ]
-           }))
-
-        //Because error need to be set for the index also
-       setErrors((prevErrors) => ({
-        ...prevErrors,
-        service_info: [
-            ...prevErrors.service_info,
-            {
-                service_name: '',
-                pay_cycle: '',
-                starting_date: '',
-                cost: '',
-            }
-        ]
-    }));
-    }
    }
 
    //Cancel Form
@@ -393,25 +292,16 @@ function AddClient() {
 
       }
     }
-    else if(form_name === 'serviceInfo')
-    {
-      if(formData.service_info.length !== 1)
-        {
-        setFormData((prevData)=>({
-            ...prevData,
-            service_info: prevData.service_info.filter((val,index)=>index!==id)
-          }))
-        }
-    }
    }
     // End of Add Forms
   
 
     //Submitt
+     const auth_token = useSelector((state)=>state.crm_authData.token)
     //Acess reg_id
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const navigate = useNavigate()
-    const save_fun = () =>
+    const save_fun = async () =>
     {
         if (validateForm()) //If returning true than submits
         {
@@ -432,19 +322,41 @@ function AddClient() {
               city: formData.city,
               state: formData.state,
               pincode: formData.zip,
-              assigned_to: selectedOptions.map((val)=>val.value).toString(),
+              //assigned_to: selectedOptions.map((val)=>val.value).toString(),
+              assigned_to: 1,//time beign
               lead_id: 0,
               minutes_of_meeting: formData.meeting_of_minutes,
               remarks: formData.remarks,
               current_revenue: get_total_cost(),
               contact_persons: formData.coordination_info,
-              services: formData.service_info.map((val)=>({
-                ...val,
+              services: formData.service_info.map((val)=>({ //Time been pass this way later need to change
+                service_name: 1,//Time beign
+                pay_cycle: val.pay_cycle,
+                starting_date: val.starting_date,
+                timelines: "6 months engagement",
                 cost: val.cost.replace('₹','')
               })),
               status: formData.status
           }
           console.log('res_body:',res_body)
+          try
+          {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/add`,{
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': auth_token
+              },
+              body: JSON.stringify(res_body)
+            })
+            const res_data = await response.json()
+            console.log('res_data:',res_data)
+            navigate('/view-clients')
+          }
+          catch(error)
+          {
+            console.error('Application error:',error)
+          }
                 //navigate('/view-clients')
         } 
     }
@@ -479,13 +391,7 @@ function AddClient() {
                 dob: info.dob ? '' : 'Date of birth is required',
                 designation: info.designation ? '' : 'Designation is required',
             })),
-            service_info: formData.service_info.map((service) => ({
-                service_name: service.service_name ? '' : 'Service is required',
-                pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
-                starting_date: service.starting_date ? '' : 'Starting date is required',
-                cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
-                      ? 'Cost is required' : '',
-            })),
+            services: formData.services ? '' : 'Please search for the service and add services',
             street: formData.street ? '' : 'Street is required',
             zip: formData.zip === '' ? 'Zip Code is required' : 
                  formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
@@ -550,11 +456,118 @@ function AddClient() {
      //Status
      const status_arr = AddStatusCRM
 
-     //Get services
-     const service_arr = useGetServices()
+     //Search Services
+     const search_service_bar_ref = useRef(null)
+     const search_service_list_ref = useRef(null)
+     const [search_service,setSearch_service] = useState(false)
 
-     //Get PayScale
-     const pay_cycle_arr = AddPayScale
+     const handleChange_search_service = (e) =>
+     {
+        const {name,value} = e.target
+        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+
+          if(urlPattern.test(value))
+          {
+            setFormData({
+              ...formData,
+              [name]: ''
+           })
+          }
+          else
+          { 
+            setFormData({
+              ...formData,
+              [name]: value
+           })
+
+           //Displaying the list
+           if(value !== '')
+           {
+            search_service_list_ref.current.classList.add(styles.service_list_display_div)
+            setSearch_service(!search_service)
+           }
+           else
+           {
+           search_service_list_ref.current.classList.remove(styles.service_list_display_div)
+           setSearch_service(!search_service)
+           }
+        }
+ 
+         //Clearing errors
+         if(!!errors[name])
+         {
+             setErrors({
+                 ...errors,
+                 [name]: ''
+             })
+         }
+     }
+
+     //Onclick outside removing the drp
+     const handleClickOutside = (event) =>
+     {
+      if(
+        search_service_bar_ref.current && !search_service_bar_ref.current.contains(event.target) &&
+        search_service_list_ref.current && !search_service_list_ref.current.contains(event.target)
+        )
+        {
+          search_service_list_ref.current.classList.remove(styles.service_list_display_div)
+        }
+     }
+
+     useEffect(()=>{
+      if(search_service)
+      {
+        document.addEventListener('mousedown',handleClickOutside)
+      }
+      else
+      {
+        document.removeEventListener('mousedown',handleClickOutside)
+      }
+     },[search_service])
+     
+     const [service_modal,setService_modal] = useState()
+     const [service_id,setService_id] = useState()
+     const [service_save,setService_save] = useState(false)
+     const service_details_fun = (id) =>
+     {
+      setService_modal(true)
+      setService_id(id)
+     }
+    //  End of Search Services
+  
+    //Pay Cycle
+    const pay_cycle_arr = AddPayScale
+    const getPayCycle = (name) =>
+    {
+      if(pay_cycle_arr.length !== 0)
+      {
+        const result = pay_cycle_arr.filter((val)=>val.value === name)
+        return result[0].name
+      }
+    }
+
+    //Delete Service
+    const delete_service_info = (id) =>
+    {
+      const deleted_id_arr = formData.service_info.filter((val,index) => index !== id)
+     // console.log('deleted_id_arr',deleted_id_arr)
+      setFormData((prevData)=>({
+        ...prevData,
+        service_info: deleted_id_arr
+       }))
+    }
+
+    //Edit service
+    const [edit_modal,setEdit_modal] = useState(false)
+    const [edit_id,setEdit_id] = useState()
+    const edit_service_info = (id) =>
+    {
+      setEdit_modal(true)
+      setEdit_id(id)
+    }
+
+
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -953,139 +966,149 @@ function AddClient() {
         <p className={styles.add_form_subtitle}>
         Service Information
         </p>
-        {
-            formData.service_info.map((val_ser,ser_index)=>{
-                return <Row key={ser_index}>
-                <Col md={11}>
-            <Row className='mb-3'>
-              <Col lg={2} md={6} className={styles.coordinate_service_col}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Service <span>*</span>
-                </Form.Label>
-                <Form.Select name='service_name'
-                             className={styles.add_form_input}
-                             value={val_ser.service_name}
-                             style={{ color: val_ser.service_name === "" ? "#CBCBCB" : "#000000" }}
-                             onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                            isInvalid={!!errors.service_info[ser_index].service_name}
-                              >
-                            <option value='' disabled>Select</option>
-                            {
-                              service_arr.length !== 0 &&
-                              service_arr.map((val,index)=>{
-                                return <option value={val.id} key={index}>{val.service_name}</option>
-                              })
-                            }
-                            
-                </Form.Select>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].service_name}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={2} md={6} className={styles.coordinate_service_col}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Pay Cycle <span>*</span>
-                </Form.Label>
-                <Form.Select name='pay_cycle'
-                             className={styles.add_form_input}
-                             value={val_ser.pay_cycle}
-                             style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#000000" }}
-                             onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                            isInvalid={!!errors.service_info[ser_index].pay_cycle}
-                              >
-                            <option value='' disabled>Select</option>
-                            {
-                              pay_cycle_arr.length !== 0 &&
-                              pay_cycle_arr.map((val,index)=>{
-                                return <option value={val.value} key={index}>{val.name}</option>
-                              })
-                            }
-                </Form.Select>
-                <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].pay_cycle}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={2} md={6} className={styles.coordinate_service_col}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Starting Date <span>*</span>
-                </Form.Label>
-                <Form.Control type='date'
-                              name='starting_date'
-                              className={styles.add_form_input}
-                              value={val_ser.starting_date}
-                              style={{ color: val_ser.starting_date === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].starting_date}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].starting_date}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-
-              <Col lg={2} md={6} className={styles.coordinate_service_col}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Timelines
-                </Form.Label>
-                <Form.Control type='text'
-                              name='timelines'
-                              placeholder='Enter Timelines'
-                              className={styles.add_form_input}
-                              value={val_ser.timelines}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].timelines}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].timelines}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={4} md={6} className={styles.coordinate_service_col}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Cost <span>*</span>
-                </Form.Label>
-                <Form.Control type='text'
-                              name='cost'
-                              placeholder='Enter Cost'
-                              className={styles.add_form_input}
-                              value={val_ser.cost}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].cost}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].cost}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-            </Row>
-                </Col>
-    
-                <Col md={1} className='d-flex align-items-center'>
-                <button className={styles.cross_btn} onClick={()=>cancel_form_fun('serviceInfo',ser_index)}>
-                    X
-                </button>
-                </Col>
-            </Row>
-            })
-        }
+        {/* Service Search bar */}
+        <div className={styles.service_search_main_div}>
+        <Form.Group className={styles.add_form_grp}>
+        <Form.Label className={styles.add_form_label}>
+          Service <span>*</span>
+        </Form.Label>
+        <InputGroup className={styles.search_service_input_group}>
+        <InputGroup.Text style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}>
+        <IoSearch/>
+        </InputGroup.Text>
+          <Form.Control type='text'
+                        name='services'
+                        placeholder='Search our services'
+                        className={styles.add_form_input}
+                        style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}
+                        value={formData.services}
+                        onChange={(e)=> handleChange_search_service(e)}
+                        ref={search_service_bar_ref}
+                        isInvalid={!!errors.services}/>
+        <Form.Control.Feedback type='invalid'>
+          {errors.services}
+        </Form.Control.Feedback>
+      </InputGroup>
+        </Form.Group>
+        {/* Service List */}
         
-        <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mt-1 mb-5`}
-                onClick={()=>add_form_fun('serviceInfo')}>
-            + Add
-        </button>
+        <div className={styles.service_list_div} ref={search_service_list_ref}>
+           {/* Div 1 */}
+           <div className={styles.service_list_content_div}>
+            <p className={styles.service_name}
+               onClick={()=>service_details_fun(1)}>
+              Hosting
+            </p>
+            
+            <p className={styles.service_info}>
+            AWS | Godaddy | Hostingar
+            </p>
+           </div>
+
+            {/* Div 2 */}
+            <div className={styles.service_list_content_div}>
+            <p className={styles.service_name}
+               onClick={()=>service_details_fun(2)}>
+            Digital Marketing
+            </p>
+            
+            <p className={styles.service_info}>
+            SEO | Video | Marketing
+            </p>
+           </div>
         </div>
+        </div>
+        {
+           formData.service_info.length !== 0 && service_save &&
+           <>
+            <Table className={styles.list_service_table} responsive>
+                 <thead>
+                           <tr>
+                               <th>
+                                  Service Name
+                               </th>
+
+                               <th>
+                                  Sub Service
+                               </th>
+
+                               <th>
+                                  Pay Cycle
+                               </th>
+
+                               <th>
+                                  Starting Date
+                               </th>
+
+                               <th>
+                                  Timelines
+                               </th>
+
+                               <th>
+                                  Cost
+                               </th>
+                               <th></th>
+                           </tr>
+                       </thead>
+                       <tbody>
+           {
+             formData.service_info.map((val_ser,ser_index)=>{
+              return <tr key={ser_index}>
+              <td>
+              {val_ser.service_name}
+              </td>
+
+              <td>
+              {val_ser.sub_services}
+              </td>
+
+              <td>
+              {getPayCycle(val_ser.pay_cycle)}
+              </td>
+
+              <td>
+              {val_ser.starting_date}
+              </td>
+
+              <td>
+              {val_ser.timelines !== '' ? val_ser.timelines : '-'}
+              </td>
+
+              <td>
+              {val_ser.cost}
+              </td>
+
+              <td>
+              <div className={styles.service_action_main_div}>
+
+                           {/* Delete */}
+                           <div className={styles.service_action_div}
+                                onClick={()=>delete_service_info(ser_index)}>
+                             <RiDeleteBinLine/>
+                          </div>
+
+                           {/* Edit */}
+                           <div className={styles.service_action_div}
+                                onClick={()=>edit_service_info(ser_index)}>
+                             <FaRegEdit/>
+                          </div>
+
+                        </div>
+              </td>
+              
+             
+          </tr>
+          })
+           }
+                       </tbody>
+               </Table>
+        
 
         <p className={styles.add_service_total}>
         Total Business Worth : ₹{get_total_cost()}
         </p>
+        </>
+        }
         </>
         {/* End Service Information */}
 
@@ -1292,17 +1315,47 @@ function AddClient() {
         </div>
         {/* End of Form */}
       </div>
-
+       
+       {/* Scroll Top */}
+       <Scrolltop/>
       {/* {console.log('errors:',errors)}
       {console.log('formData:',formData)} */}
-
+      
       {/* Modal */}
-      <CloseModal
-       show={close_modal}
-       onHide={()=>setClose_modal(false)}
-       path="/view-clients"
-       />
+      {
+        close_modal &&
+        <CloseModal
+         show={close_modal}
+         onHide={()=>setClose_modal(false)}
+         path="/view-clients"
+         />
+      }
+
+      {
+        service_modal &&
+        <AddServices
+        show={service_modal}
+        onHide={()=>setService_modal(false)}
+        formData={formData}
+        setFormData={setFormData}
+        service_id={service_id}
+        setService_save={setService_save}
+        />
+      }
+
+      {
+        edit_modal &&
+        <EditServices
+        show={edit_modal}
+        onHide={()=>setEdit_modal(false)}
+        formData={formData}
+        setFormData={setFormData}
+        edit_id={edit_id}
+        />
+      }
       {/* End of Modal */}
+      {/* {console.log('formData:',formData)}
+      {console.log('service_save:',service_save)} */}
     </>
   )
 }

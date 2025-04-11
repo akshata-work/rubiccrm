@@ -95,7 +95,11 @@ function ClientDetails() {
    //Edit Page
    const edit_fun = () =>
    {
-    navigate('/edit-client')
+    navigate('/edit-client',{
+      state: {
+        edit_id_val: clientId
+      }
+    })
    }
    
 

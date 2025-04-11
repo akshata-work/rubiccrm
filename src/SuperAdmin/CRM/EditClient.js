@@ -1,468 +1,704 @@
-import React, { useState } from 'react'
+import React, { lazy, useEffect, useRef, useState } from 'react'
 
 //Css
 import styles from '../styles/CRM/AddClient.module.css'
-import { Col, Form, Row } from 'react-bootstrap'
+import { Col, Form, Row,InputGroup, Table } from 'react-bootstrap'
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
-import { useNavigate } from 'react-router-dom'
-import CloseModal from '../../CommonModal/CloseModal'
+import { useLocation, useNavigate } from 'react-router-dom'
+
 import Select from 'react-select';
 import useGetIndustries from '../../CustomHooks/useGetIndustries'
 import useGetSources from '../../CustomHooks/useGetSources'
-import useLeadStatus from '../../CustomHooks/useLeadStatus'
+import { useSelector } from 'react-redux'
+import { AddStatusCRM } from '../../CommonData/AddStatusCRM'
+
+
+//Icons
+import { IoSearch } from "react-icons/io5";
+import { IoEyeOutline } from "react-icons/io5";
+import { FaRegEdit } from "react-icons/fa";
+import { RiDeleteBinLine } from "react-icons/ri";
+import { AddPayScale } from '../../CommonData/AddPayScale'
+import Scrolltop from '../../CommonComponents/Scrolltop'
+import { GetClientDetailAPI } from './GetClientDetailAPI'
+
+
+
+const CloseModal = lazy(()=>import('../../CommonModal/CloseModal')) 
+const AddServices = lazy(()=>import('./ServiceModal/AddServices')) 
+const EditServices = lazy(()=>import('./ServiceModal/EditServices')) 
 
 function EditClient() {
 
-    const desg_data = AddCRMDesignation
+  const desg_data = AddCRMDesignation
 
-    //FormData
-    const [formData,setFormData] = useState({
-        company_name: '',
-        industry_type: '',
-        website_url: '',
-        mobile_no: '',
-        email: '',
-        phone_no: '',
-        number_employee: '',
-        annual_revenue: '',
-        gst_no: '',
-        source: '',
-        referred_by: '',
-        coordination_info:[
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ],
-        service_info:[
-            {
-                service: '',
-                pay_cycle: '',
-                sarting_date: '',
-                timelines: '',
-                cost: '',
-            }
-        ],
-        street: '',
-        zip: '',
-        city: '',
-        state: '',
-        status: '',
-        meeting_of_minutes: '',
-        remarks: '',
-            
-        })
+  //FormData
+  const [formData,setFormData] = useState({
+      company_name: '',
+      industry_type: '',
+      website_url: '',
+      mobile_no: '',
+      email: '',
+      phone_no: '',
+      number_employee: '',
+      annual_revenue: '',
+      gst_no: '',
+      source: '',
+      referred_by: '',
+      // coordination_info:[
+      //     {
+      //         full_name: '',
+      //         email: '',
+      //         phone: '',
+      //         dob: '',
+      //         designation: '',
+      //     }
+      // ],
+      services: '',
+      service_info:[],
+      street: '',
+      zip: '',
+      city: '',
+      state: '',
+      status: '',
+      meeting_of_minutes: '',
+      remarks: '',
+          
+      })
 
-         const [selectedOptions, setSelectedOptions] = useState([]);
-                        const service_data = [
-                            { value: 'vikash kumar', label: 'Vikash Kumar' },
-                            { value: 'preeti savant', label: 'Preeti savant' },
-                            { value: 'amit', label: 'Amit' },
-                        ];
+      const [selectedOptions, setSelectedOptions] = useState([]);
+              const service_data = [
+                  { value: '1', label: 'Vikash Kumar' },
+                  { value: '2', label: 'Preeti Savant' },
+                  { value: '3', label: 'Amit' },
+              ];
 
-    const [errors,setErrors] = useState({
-        company_name: '',
-        industry_type: '',
-        website_url: '',
-        mobile_no: '',
-        email: '',
-        phone_no: '',
-        number_employee: '',
-        annual_revenue: '',
-        gst_no: '',
-        source: '',
-        referred_by: '',
-        coordination_info:[
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ],
-        service_info:[
-            {
-                service: '',
-                pay_cycle: '',
-                sarting_date: '',
-                timelines: '',
-                cost: '',
-            }
-        ],
-        street: '',
-        zip: '',
-        city: '',
-        state: '',
-        assigned_to: '',
-        status: '',
-        meeting_of_minutes: '',
-        remarks: '',
-    })
-
-    //OnChange
-    const handleChange = (e) =>
-    {
-        const {name,value} = e.target
-        const newData = {...formData}
-        if((name === 'phone_no') || (name === 'mobile_no') || 
-           (name === 'number_employee') || (name === 'zip'))
-         {
-             const val = e.target.value.replace(/[^0-9]/g,'')
-             //newData[name] = val;
-             setFormData({
-                ...formData,
-                [name]: val
-             })
-         }
-         else if(name === 'annual_revenue')
-         {
-             if(value === '')
-                 {
-                     //newData[name] = '';
-                     setFormData({
-                        ...formData,
-                        [name]: ''
-                     })
-                   return
-                 }
-                 else
-                 {
-                   const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                   if ((numericValue.match(/\./g) || []).length > 1) {
-                     e.target.value = ''
-                     return; // Prevent the change if there's more than one dot
-                   }
-                   else
-                   {
-                     //newData[name] = numericValue;
-                     setFormData({
-                        ...formData,
-                        [name]: numericValue
-                     })
-                   }
-     
-                 }
-         }
-         else
-         {
-             //newData[name] = value;
-             setFormData({
-                ...formData,
-                [name]: value
-             })
-         }
- 
-         //Clearing errors
-         if(!!errors[name])
-         {
-             setErrors({
-                 ...errors,
-                 [name]: null
-             })
-         }
-    }
-
-    //Add_forms
-    const handleChange_multiForms = (e,form_name,id) =>
-    {
-       const {name,value} = e.target
-
-       if(form_name === 'coordination')
-       {
-        if(name === 'phone')
-         {
-          const val = e.target.value.replace(/[^0-9]/g,'')
-          setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: val} : form_val
-            )
-          }))
-          }
-         else
-         {
-           setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: value} : form_val
-            )
-            }))
-         }
-
-         //Clearing the errors
-         if (errors.coordination_info && errors.coordination_info[id]?.[name]) {
-            setErrors((prevData) => ({
-                ...prevData,
-                coordination_info: prevData.coordination_info.map((form_val, index) =>
-                    id === index ? { ...form_val, [name]: '' } : form_val
-                )
-            }));
-        }
-       }
-       else if(form_name === 'serviceInfo')
-       {
-        if(name === 'cost')
-            {
-                if(value === '')
-                    {
-                        setFormData((prevData)=>({
-                            ...prevData,
-                            service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: ''} : form_val
-                            )
-                            }))
-                      return
-                    }
-                    else
-                    {
-                      const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                      if ((numericValue.match(/\./g) || []).length > 1) {
-                        e.target.value = ''
-                        return; // Prevent the change if there's more than one dot
-                      }
-                      else
-                      {
-                        setFormData((prevData)=>({
-                            ...prevData,
-                            service_info: prevData.service_info.map((form_val,index)=>
-                                id === index ? {...form_val,[name]: numericValue} : form_val
-                            )
-                            }))
-                      }
-        
-                    }
-            }
-            else
-            {
-              setFormData((prevData)=>({
-               ...prevData,
-               service_info: prevData.service_info.map((form_val,index)=>
-                   id === index ? {...form_val,[name]: value} : form_val
-               )
-               }))
-            }
-
-             //Clearing the errors
-         if (errors.service_info && errors.service_info[id]?.[name]) {
-            setErrors((prevData) => ({
-                ...prevData,
-                service_info: prevData.service_info.map((form_val, index) =>
-                    id === index ? { ...form_val, [name]: '' } : form_val
-                )
-            }));
-        }
-       }
-    }
-    
-    //Add Forms
-   const add_form_fun = (form_name) =>
-   {
-    if(form_name === 'coordination')
-    {
-       setFormData((prevData)=>({
-        ...prevData,
-        coordination_info: [
-            ...prevData.coordination_info,
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ]
-       }))
-
-       //Because error need to be set for the index also
-       setErrors((prevErrors) => ({
-        ...prevErrors,
-        coordination_info: [
-            ...prevErrors.coordination_info,
-            {
-                full_name: '',
-                email: '',
-                phone: '',
-                dob: '',
-                designation: '',
-            }
-        ]
-    }));
-    }
-    else if(form_name === 'serviceInfo')
-    {
-        setFormData((prevData)=>({
-            ...prevData,
-            service_info: [
-                ...prevData.service_info,
-                {
-                    service: '',
-                    pay_cycle: '',
-                    sarting_date: '',
-                    cost: '',
-                }
-            ]
-           }))
-
-        //Because error need to be set for the index also
-       setErrors((prevErrors) => ({
-        ...prevErrors,
-        service_info: [
-            ...prevErrors.service_info,
-            {
-                service: '',
-                pay_cycle: '',
-                sarting_date: '',
-                cost: '',
-            }
-        ]
-    }));
-    }
-   }
-
-   //Cancel Form
-   const cancel_form_fun = (form_name,id) =>
-   {
-    if(form_name === 'coordination')
-    {
-      setFormData((prevData)=>({
-        ...prevData,
-        coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
-      }))
-    }
-    else if(form_name === 'serviceInfo')
-    {
-        setFormData((prevData)=>({
-            ...prevData,
-            service_info: prevData.service_info.filter((val,index)=>index!==id)
-          }))
-    }
-   }
-    // End of Add Forms
+  const [errors,setErrors] = useState({
+      company_name: '',
+      industry_type: '',
+      website_url: '',
+      mobile_no: '',
+      email: '',
+      phone_no: '',
+      number_employee: '',
+      annual_revenue: '',
+      gst_no: '',
+      source: '',
+      referred_by: '',
+      // coordination_info:[
+      //     {
+      //         full_name: '',
+      //         email: '',
+      //         phone: '',
+      //         dob: '',
+      //         designation: '',
+      //     }
+      // ],
+      services: '',
+      street: '',
+      zip: '',
+      city: '',
+      state: '',
+      assigned_to: '',
+      status: '',
+      meeting_of_minutes: '',
+      remarks: '',
+  })
   
-
-    //Submitt
-    const navigate = useNavigate()
-    const save_fun = () =>
+  //Preffilling the data
+  const location = useLocation()
+  const [client_id,setClient_id] = useState('')
+  useEffect(()=>
     {
-        if (validateForm()) //If returning true than submits
+      if(location.state !== null)
+      {
+        const {edit_id_val} = location.state;
+        if(edit_id_val !== '')
         {
-                navigate('/view-clients')
-        } 
-    }
-
-    const validateForm = () => {
-        const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-        const newErrors = {
-            company_name: formData.company_name ? '' : 'Company name is required',
-            industry_type: formData.industry_type ? '' : 'Industry type is required',
-            website_url: formData.website_url ? '' : 'Website URL is required',
-            mobile_no: formData.mobile_no === '' ? 'Mobile No is required' : 
-                       formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
-            email: formData.email === '' ? 'Email is required' : 
-                   formData.email !== '' && formData.email.match(emailFormat) === null ? 'Valid Email is required' : '',
-            phone_no: formData.phone_no === '' ? 'Phone is required' : 
-                      formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
-            number_employee: formData.number_employee ? '' : 'Number of employees is required',
-            annual_revenue: formData.annual_revenue ? '' : 'Annual revenue is required',
-            gst_no: formData.gst_no ? '' : 'GST number is required',
-            source: formData.source ?  '' : 'Sorce is required',
-            coordination_info: formData.coordination_info.map((info) => ({
-                full_name: info.full_name ? '' : 'Full name is required',
-                email: info.email === '' ? 'Email is required' : 
-                       info.email !== '' && info.email.match(emailFormat) === null ? 'Valid Email is required' : '',
-                phone: info.phone === '' ? 'Phone is required' : info.phone !== '' && info.phone.length < 10 ? 'Valid Phone is required' : '',
-                dob: info.dob ? '' : 'Date of birth is required',
-                designation: info.designation ? '' : 'Designation is required',
-            })),
-            service_info: formData.service_info.map((service) => ({
-                service: service.service ? '' : 'Service is required',
-                pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
-                sarting_date: service.sarting_date ? '' : 'Starting date is required',
-                cost: service.cost === '' || service.cost === '.' ? 'Cost is required' : '',
-            })),
-            street: formData.street ? '' : 'Street is required',
-            zip: formData.zip === '' ? 'Zip Code is required' : 
-                 formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
-            city: formData.city ? '' : 'City is required',
-            state: formData.state ? '' : 'State is required',
-            assigned_to: formData.assigned_to ? '' : 'Assigned to is required',
-            status: formData.status ? '' : 'Status is required',
-            meeting_of_minutes: formData.meeting_of_minutes ? '' : 'Meeting of Minutes is required',
-            remarks: formData.remarks ? '' : 'Remarks are required',
-        };
-    
-        setErrors(newErrors);
-    
-        // Check if there are no errors
-        return Object.values(newErrors).every( //every returns tru if the conditon are met condition is value === ''
-            (value) =>
-                value === '' || // For single fields it checks that there is no error meaning the value is ''
-                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-                    Object.values(item).every((val) => val === '')
-                )) // For arrays like coordination_info and service_info
-        );
-    };
-
-    //Total Cost
-    const get_total_cost = () =>
-    {
-        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' ? sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
-        return total
-    }
-
-    //Close Modal
-    const [close_modal,setClose_modal] = useState(false)
-     const close_fun = () =>
-     {
-        //To check if the formData is not equal to empty
-        const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
-            (value) =>
-                value !== '' || // For single fields it checks that there is no error meaning the value is ''
-                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-                    Object.values(item).every((val) => val !== '')
-                )) // For arrays like coordination_info and service_info
-        );
-
-        if(isFormDataFilled)
-        {
-           setClose_modal(true)
+          get_client_detail(edit_id_val)
+          setClient_id(edit_id_val)
         }
         else
         {
-            navigate('/view-clients')
+           navigate('/view-clients')
         }
-     }
+      }
+    },[location])
+   
+    const auth_token = useSelector((state) => state.crm_authData.token)
+    const [loading,setLoading] = useState(false)
+    const get_client_detail = async (id) =>
+    {
+       const res_data = await GetClientDetailAPI(id,auth_token)
+       if(res_data.status === '1')
+       {
+           const data = res_data.data
+           //console.log('data:',data)
+           setFormData({
+            company_name: data.company_name !== 'undefined' && data.company_name !== null ? data.company_name : '',
+            industry_type: data.industry_type !== 'undefined' && data.industry_type !== null ? data.industry_type : '',
+            website_url: data.website_url !== 'undefined' && data.website_url !== null ? data.website_url : '',
+            mobile_no: data.mobile_no !== 'undefined' && data.mobile_no !== null ? data.mobile_no : '',
+            email: data.email !== 'undefined' && data.email !== null ? data.email : '',
+            phone_no: data.phone_no !== 'undefined' && data.phone_no !== null ? data.phone_no : '',
+            number_employee: data.no_of_employees !== 'undefined' && data.no_of_employees !== null ? data.no_of_employees.toString() : '',
+            annual_revenue: data.annual_revenue !== 'undefined' && data.annual_revenue !== null ? `₹${data.annual_revenue}` : '',
+            gst_no: data.gst_no !== 'undefined' && data.gst_no !== null ? data.gst_no : '',
+            source: data.source !== 'undefined' && data.source !== null ? data.source : '',
+            referred_by: data.referred_by !== 'undefined' && data.referred_by !== null ? data.referred_by : '',
+           // coordination_info: data.contacts !== 'undefined' && data.contacts !== null ? data.contacts : [],
+            services: '',
+            service_info: data.services !== 'undefined' && data.services !== null ?
+            data.services.map((val)=>({ //Time been pass this way later need to change
+              service_name: val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '',
+              sub_services: val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '',
+              pay_cycle: val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? val.pay_cycle : '',
+              starting_date: val.starting_date !== 'undefined' && val.starting_date !== null ? val.starting_date : '',
+              timelines: "",
+              cost: val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : '',
+            })) : [],
+            street: data.street !== 'undefined' && data.street !== null ? data.street : '',
+            zip: data.pincode !== 'undefined' && data.pincode !== null ? data.pincode : '',
+            city: data.city !== 'undefined' && data.city !== null ? data.city : '',
+            state: data.state !== 'undefined' && data.state !== null ? data.state : '',
+            status: data.status !== 'undefined' && data.status !== null ? data.status.toString() : '',
+            meeting_of_minutes: data.minutes_of_meeting !== 'undefined' && data.minutes_of_meeting !== null ? data.minutes_of_meeting : '',
+            remarks: data.remarks !== 'undefined' && data.remarks !== null ? data.remarks : '',
+           })
+          
+           //Assign this once assigned to is fxed from backend
+           //Setting multiselect
+      // const service_arr = data.assigned_to
+      // const serv_final_arr = service_api_data.length !== 0 ?
+      // // Filter service_api_data where id matches an element in array1
+      // service_api_data.filter(item => service_arr.includes(item.service_code)).map((val)=>({
+      //   value: val.id,
+      // label: val.service_name
+      // }))
+      // : []
+      // //console.log('serv_final_arr:',serv_final_arr)
+      // setSelectedOptions(serv_final_arr)
 
-     //Industry
-          const industry_arr = useGetIndustries()
-     
-          //Source
-          const source_arr = useGetSources()
-     
-          //Status
-          const status_arr = useLeadStatus()
+      // setErrors({
+      //   company_name: '',
+      //   industry_type: '',
+      //   website_url: '',
+      //   mobile_no: '',
+      //   email: '',
+      //   phone_no: '',
+      //   number_employee: '',
+      //   annual_revenue: '',
+      //   gst_no: '',
+      //   source: '',
+      //   referred_by: '',
+      //   coordination_info:data.contacts !== 'undefined' && data.contacts !== null ?
+      //   data.contacts.map((val)=> ({
+      //     full_name: '',
+      //     email: '',
+      //     phone: '',
+      //     dob: '',
+      //     designation: ''
+      //   })) : {
+      //     full_name: '',
+      //     email: '',
+      //     phone: '',
+      //     dob: '',
+      //     designation: ''
+      //   },
+      //   services: '',
+      //   street: '',
+      //   zip: '',
+      //   city: '',
+      //   state: '',
+      //   assigned_to: '',
+      //   status: '',
+      //   meeting_of_minutes: '',
+      //   remarks: '',
+      // })
+       }
+    }
+  //OnChange
+  const handleChange = (e) =>
+  {
+      const {name,value} = e.target
+      const newData = {...formData}
+      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+
+      if(name !== 'website_url')
+      {
+        if(urlPattern.test(value))
+        {
+          setFormData({
+            ...formData,
+            [name]: ''
+         })
+        }
+        else
+        { 
+      if((name === 'phone_no') || (name === 'mobile_no') || 
+         (name === 'number_employee') || (name === 'zip'))
+       {
+           const val = e.target.value.replace(/[^0-9]/g,'')
+           //newData[name] = val;
+           setFormData({
+              ...formData,
+              [name]: val
+           })
+       }
+       else if(name === 'annual_revenue')
+       {
+           if(value === '')
+               {
+                   //newData[name] = '';
+                   setFormData({
+                      ...formData,
+                      [name]: ''
+                   })
+                 return
+               }
+               else
+               {
+                 const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+                 if ((numericValue.match(/\./g) || []).length > 1) {
+                   e.target.value = ''
+                   return; // Prevent the change if there's more than one dot
+                 }
+                 else
+                 {
+                   //newData[name] = numericValue;
+                   setFormData({
+                      ...formData,
+                      [name]: `₹${numericValue}`
+                   })
+                 }
+   
+               }
+       }
+       else
+       {
+           //newData[name] = value;
+           setFormData({
+              ...formData,
+              [name]: value
+           })
+       }
+      }
+      }
+      else
+      {
+        setFormData({
+          ...formData,
+          [name]: value
+       })
+      }
+
+       //Clearing errors
+       if(!!errors[name])
+       {
+           setErrors({
+               ...errors,
+               [name]: null
+           })
+       }
+  }
+
+//   //Add_forms
+//   const handleChange_multiForms = (e,form_name,id) =>
+//   {
+//      const {name,value} = e.target
+//      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+
+//      if(form_name === 'coordination')
+//      {
+
+//      if(urlPattern.test(value))
+//       {
+//         setFormData((prevData)=>({
+//           ...prevData,
+//           coordination_info: prevData.coordination_info.map((form_val,index)=>
+//               id === index ? {...form_val,[name]: ''} : form_val
+//           )
+//         }))
+//       }
+//       else
+//       {
+//       if(name === 'phone')
+//        {
+//         const val = e.target.value.replace(/[^0-9]/g,'')
+//         setFormData((prevData)=>({
+//           ...prevData,
+//           coordination_info: prevData.coordination_info.map((form_val,index)=>
+//               id === index ? {...form_val,[name]: val} : form_val
+//           )
+//         }))
+//         }
+//        else
+//        {
+//          setFormData((prevData)=>({
+//           ...prevData,
+//           coordination_info: prevData.coordination_info.map((form_val,index)=>
+//               id === index ? {...form_val,[name]: value} : form_val
+//           )
+//           }))
+//        }
+//       }
+//        //Clearing the errors
+//        if (errors.coordination_info && errors.coordination_info[id]?.[name]) {
+//           setErrors((prevData) => ({
+//               ...prevData,
+//               coordination_info: prevData.coordination_info.map((form_val, index) =>
+//                   id === index ? { ...form_val, [name]: '' } : form_val
+//               )
+//           }));
+//       }
+//      }
+    
+//   }
+  
+//   //Add Forms
+//  const add_form_fun = (form_name) =>
+//  {
+//   if(form_name === 'coordination')
+//   {
+//      setFormData((prevData)=>({
+//       ...prevData,
+//       coordination_info: [
+//           ...prevData.coordination_info,
+//           {
+//               full_name: '',
+//               email: '',
+//               phone: '',
+//               dob: '',
+//               designation: '',
+//           }
+//       ]
+//      }))
+
+//      //Because error need to be set for the index also
+//      setErrors((prevErrors) => ({
+//       ...prevErrors,
+//       coordination_info: [
+//           ...prevErrors.coordination_info,
+//           {
+//               full_name: '',
+//               email: '',
+//               phone: '',
+//               dob: '',
+//               designation: '',
+//           }
+//       ]
+//   }));
+//   }
+//  }
+
+//  //Cancel Form
+//  const cancel_form_fun = (form_name,id) =>
+//  {
+//   if(form_name === 'coordination')
+//   {
+//     if(formData.coordination_info.length !== 1)
+//     {
+//       setFormData((prevData)=>({
+//         ...prevData,
+//         coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
+//       }))
+
+//     }
+//   }
+//  }
+//   // End of Add Forms
+
+
+  //Submitt
+  //Acess reg_id
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const navigate = useNavigate()
+  const save_fun = async () =>
+  {
+      if (validateForm()) //If returning true than submits
+      {
+        const res_body = {
+            reg_id: parseInt(reg_id),
+            company_name: formData.company_name,
+            industry_type: formData.industry_type,
+            website_url: formData.website_url,
+            email: formData.email,
+            mobile_no: formData.mobile_no,
+            phone_no: formData.phone_no,
+            no_of_employees: parseInt(formData.number_employee),
+            annual_revenue: formData.annual_revenue.replace('₹',''),
+            gst_no: formData.gst_no,
+            source: formData.source,
+            referred_by: formData.referred_by,
+            street: formData.street,
+            city: formData.city,
+            state: formData.state,
+            pincode: formData.zip,
+            //assigned_to: selectedOptions.map((val)=>val.value).toString(),
+            assigned_to: 1,//time beign
+            lead_id: 0,
+            minutes_of_meeting: formData.meeting_of_minutes,
+            remarks: formData.remarks,
+            current_revenue: get_total_cost(),
+           // contact_persons: formData.coordination_info,
+            services: formData.service_info.map((val)=>({ //Time been pass this way later need to change
+              service_name: 1,//Time beign
+              pay_cycle: val.pay_cycle,
+              starting_date: val.starting_date,
+              timelines: "6 months engagement",
+              cost: val.cost.replace('₹','')
+            })),
+            //status: formData.status
+        }
+        console.log('res_body:',res_body)
+        try
+          {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/add`,{
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': auth_token
+              },
+              body: JSON.stringify(res_body)
+            })
+            const res_data = await response.json()
+            console.log('res_data:',res_data)
+           // navigate('/view-clients')
+          }
+          catch(error)
+          {
+            console.error('Application error:',error)
+          }
+              
+      } 
+  }
+
+  const validateForm = () => {
+      const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+      const newErrors = {
+          company_name: formData.company_name ? '' : 'Company name is required',
+          industry_type: formData.industry_type ? '' : 'Industry type is required',
+          website_url: formData.website_url === '' ? 'Website URL is required' : 
+                        formData.website_url !== '' &&  !urlPattern.test(formData.website_url) ?
+                        'Valid website url is needed' : '',
+          mobile_no: formData.mobile_no === '' ? 'Mobile No is required' : 
+                     formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
+          email: formData.email === '' ? 'Email is required' : 
+                 formData.email !== '' && formData.email.match(emailFormat) === null ? 'Valid Email is required' : '',
+          phone_no: formData.phone_no === '' ? 'Phone is required' : 
+                    formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
+          number_employee: formData.number_employee ? '' : 'Number of employees is required',
+          annual_revenue: formData.annual_revenue === '' 
+                          || formData.annual_revenue === '.' || 
+                          formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
+                          'Annual revenue is required' : '',
+          gst_no: formData.gst_no ? '' : 'GST number is required',
+          source: formData.source ?  '' : 'Sorce is required',
+          // coordination_info: formData.coordination_info.map((info) => ({
+          //     full_name: info.full_name ? '' : 'Full name is required',
+          //     email: info.email === '' ? 'Email is required' : 
+          //            info.email !== '' && info.email.match(emailFormat) === null ? 'Valid Email is required' : '',
+          //     phone: info.phone === '' ? 'Phone is required' : info.phone !== '' && info.phone.length < 10 ? 'Valid Phone is required' : '',
+          //     dob: info.dob ? '' : 'Date of birth is required',
+          //     designation: info.designation ? '' : 'Designation is required',
+          // })),
+          services: formData.services === '' && formData.service_info.length === 0 ? 'Please search for the service and add services' : '',
+          street: formData.street ? '' : 'Street is required',
+          zip: formData.zip === '' ? 'Zip Code is required' : 
+               formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
+          city: formData.city ? '' : 'City is required',
+          state: formData.state ? '' : 'State is required',
+          assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
+          status: formData.status ? '' : 'Status is required',
+          meeting_of_minutes: formData.meeting_of_minutes ? '' : 'Meeting of Minutes is required',
+          remarks: formData.remarks ? '' : 'Remarks are required',
+      };
+  
+      setErrors(newErrors);
+  
+      // Check if there are no errors
+      return Object.values(newErrors).every( //every returns tru if the conditon are met condition is value === ''
+          (value) =>
+              value === '' || // For single fields it checks that there is no error meaning the value is ''
+              (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
+                  Object.values(item).every((val) => val === '')
+              )) // For arrays like coordination_info and service_info
+      );
+  };
+
+  //Total Cost
+  const get_total_cost = () =>
+  {
+      const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
+      sum + parseFloat(amt.cost.replace('₹','')) : 
+      sum, 0).toFixed(2);
+      return total
+  }
+
+  //Close Modal
+  const [close_modal,setClose_modal] = useState(false)
+   const close_fun = () =>
+   {
+      //To check if the formData is not equal to empty
+      const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
+          (value) =>
+              value !== '' || // For single fields it checks that there is no error meaning the value is ''
+              (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
+                  Object.values(item).every((val) => val !== '')
+              )) // For arrays like coordination_info and service_info
+      );
+
+      if(isFormDataFilled)
+      {
+         setClose_modal(true)
+      }
+      else
+      {
+          navigate('/view-clients')
+      }
+   }
+
+   //Industry
+   const industry_arr = useGetIndustries()
+
+   //Source
+   const source_arr = useGetSources()
+
+   //Status
+   const status_arr = AddStatusCRM
+
+   //Search Services
+   const search_service_bar_ref = useRef(null)
+   const search_service_list_ref = useRef(null)
+   const [search_service,setSearch_service] = useState(false)
+
+   const handleChange_search_service = (e) =>
+   {
+      const {name,value} = e.target
+      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+
+        if(urlPattern.test(value))
+        {
+          setFormData({
+            ...formData,
+            [name]: ''
+         })
+        }
+        else
+        { 
+          setFormData({
+            ...formData,
+            [name]: value
+         })
+
+         //Displaying the list
+         if(value !== '')
+         {
+          search_service_list_ref.current.classList.add(styles.service_list_display_div)
+          setSearch_service(!search_service)
+         }
+         else
+         {
+         search_service_list_ref.current.classList.remove(styles.service_list_display_div)
+         setSearch_service(!search_service)
+         }
+      }
+
+       //Clearing errors
+       if(!!errors[name])
+       {
+           setErrors({
+               ...errors,
+               [name]: ''
+           })
+       }
+   }
+
+   //Onclick outside removing the drp
+   const handleClickOutside = (event) =>
+   {
+    if(
+      search_service_bar_ref.current && !search_service_bar_ref.current.contains(event.target) &&
+      search_service_list_ref.current && !search_service_list_ref.current.contains(event.target)
+      )
+      {
+        search_service_list_ref.current.classList.remove(styles.service_list_display_div)
+      }
+   }
+
+   useEffect(()=>{
+    if(search_service)
+    {
+      document.addEventListener('mousedown',handleClickOutside)
+    }
+    else
+    {
+      document.removeEventListener('mousedown',handleClickOutside)
+    }
+   },[search_service])
+   
+   const [service_modal,setService_modal] = useState()
+   const [service_id,setService_id] = useState()
+   const [service_save,setService_save] = useState(false)
+   const service_details_fun = (id) =>
+   {
+    setService_modal(true)
+    setService_id(id)
+   }
+  //  End of Search Services
+
+  //Pay Cycle
+  const pay_cycle_arr = AddPayScale
+  const getPayCycle = (name) =>
+  {
+    if(pay_cycle_arr.length !== 0)
+    {
+      const result = pay_cycle_arr.filter((val)=>val.value === name)
+      return result[0].name
+    }
+  }
+
+  //Delete Service
+  const delete_service_info = (id) =>
+  {
+    const deleted_id_arr = formData.service_info.filter((val,index) => index !== id)
+    console.log('deleted_id_arr',deleted_id_arr)
+    setFormData((prevData)=>({
+      ...prevData,
+      service_info: deleted_id_arr
+     }))
+  }
+
+  //Edit service
+  const [edit_modal,setEdit_modal] = useState(false)
+  const [edit_id,setEdit_id] = useState()
+  const edit_service_info = (id) =>
+  {
+    setEdit_modal(true)
+    setEdit_id(id)
+  }
+
   return (
     <>
       <div className={styles.add_lead_main_div}>
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
         <p>
-        Edit Client
+        Add New Client
         </p>
 
         <div className='d-flex gap-2'>
             {/* Cancel */}
             <button className={`${styles.crm_export_btn} tbl_filter_btn`}
+                    //className={styles.add_cancel_save_new_btn}
                     onClick={()=>close_fun()}>
                 Cancel
             </button>
 
             {/* Save */}
             <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
+                    //className={styles.add_save_btn} 
                     onClick={()=>save_fun()}>
                 Save
             </button>
@@ -505,7 +741,7 @@ function EditClient() {
             <Form.Select name='industry_type'
                          className={styles.add_form_input}
                          value={formData.industry_type}
-                         style={{ color: formData.industry_type === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.industry_type === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry_type}>
                         <option value='' disabled>Select</option>
@@ -662,6 +898,7 @@ function EditClient() {
             <Form.Select name='source'
                          className={styles.add_form_input}
                          value={formData.source}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
@@ -671,6 +908,7 @@ function EditClient() {
                             return <option value={val.id} key={index}>{val.source_name}</option>
                           })
                         }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.source}
@@ -703,132 +941,7 @@ function EditClient() {
          {/* Divider */}
          <div className={styles.add_divider}></div>
 
-         {/* Coordination Point */}
-         <>
-        <p className={styles.add_form_subtitle}>
-        Coordination Point
-        </p>
-        {
-            formData.coordination_info.map((val,index)=>{
-                return <Row key={index}>
-                    <Col md={11}>
-                <Row className='mb-3'>
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Full Name <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='text'
-                                  name='full_name'
-                                  placeholder='Enter Full Name'
-                                  className={styles.add_form_input}
-                                  value={val.full_name}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].full_name}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].full_name}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Email <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='email'
-                                  name='email'
-                                  placeholder='Enter Email'
-                                  className={styles.add_form_input}
-                                  value={val.email}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].email}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].email}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Phone <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='text'
-                                  name='phone'
-                                  maxLength={10}
-                                  placeholder='Enter Phone'
-                                  className={styles.add_form_input}
-                                  value={val.phone}
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].phone}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].phone}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={2} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    DOB <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='date'
-                                  name='dob'
-                                  className={styles.add_form_input}
-                                  value={val.dob}
-                                  style={{ color: val.dob === "" ? "#CBCBCB" : "#000000" }} 
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].dob}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].dob}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-        
-                  <Col lg={4} md={6}>
-                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                   Designation <span>*</span>
-                    </Form.Label>
-                    <Form.Select name='designation'
-                                 className={styles.add_form_input}
-                                 value={val.designation}
-                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#000000" }} 
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].designation}>
-                                <option value='' disabled>Select</option>
-                                {
-                                    desg_data.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
-                                    })
-                                }
-                    </Form.Select>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].designation}
-                    </Form.Control.Feedback>
-                  </Form.Group>
-                  </Col>
-                </Row>
-                    </Col>
-        
-                    <Col md={1} className='d-flex align-items-center'>
-                    <button className={styles.cross_btn} onClick={()=>cancel_form_fun('coordination',index)}>
-                        X
-                    </button>
-                    </Col>
-                </Row>
-            })
-        }
-       
-       <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mb-4 mt-0`}
-                onClick={()=>add_form_fun('coordination')}>
-            + Add
-        </button>
-        </div>
-        </>
-        {/* End Coordination Point */}
+         
 
         {/* Divider */}
         <div className={styles.add_divider}></div>
@@ -838,125 +951,149 @@ function EditClient() {
         <p className={styles.add_form_subtitle}>
         Service Information
         </p>
-        {
-            formData.service_info.map((val_ser,ser_index)=>{
-                return <Row key={ser_index}>
-                <Col md={11}>
-            <Row className='mb-3'>
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Service <span>*</span>
-                </Form.Label>
-                <Form.Control type='text'
-                              name='service'
-                              placeholder='Enter Service'
-                              className={styles.add_form_input}
-                              value={val_ser.service}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].service}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].service}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Pay Cycle <span>*</span>
-                </Form.Label>
-                <Form.Select name='pay_cycle'
-                             className={styles.add_form_input}
-                             value={val_ser.pay_cycle}
-                             style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#000000" }} 
-                             onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                            isInvalid={!!errors.service_info[ser_index].pay_cycle}
-                              >
-                            <option value='' disabled>Select</option>
-                            <option value='cycle1'>Cycle1</option>
-                </Form.Select>
-                <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].pay_cycle}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Starting Date <span>*</span>
-                </Form.Label>
-                <Form.Control type='date'
-                              name='sarting_date'
-                              className={styles.add_form_input}
-                              value={val_ser.sarting_date}
-                              style={{ color: val_ser.sarting_date === "" ? "#CBCBCB" : "#000000" }} 
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].sarting_date}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].sarting_date}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-
-              <Col lg={2} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Timelines
-                </Form.Label>
-                <Form.Control type='text'
-                              name='timelines'
-                              placeholder='Enter Timelines'
-                              className={styles.add_form_input}
-                              value={val_ser.timelines}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].timelines}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].timelines}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-    
-              <Col lg={4} md={6}>
-              <Form.Group className={styles.add_form_grp}>
-                <Form.Label className={styles.add_form_label}>
-                Cost <span>*</span>
-                </Form.Label>
-                <Form.Control type='text'
-                              name='cost'
-                              placeholder='Enter Cost'
-                              className={styles.add_form_input}
-                              value={val_ser.cost}
-                              onChange={(e)=> handleChange_multiForms(e,'serviceInfo',ser_index)}
-                             isInvalid={!!errors.service_info[ser_index].cost}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.service_info[ser_index].cost}
-                    </Form.Control.Feedback>
-              </Form.Group>
-              </Col>
-            </Row>
-                </Col>
-    
-                <Col md={1} className='d-flex align-items-center'>
-                <button className={styles.cross_btn} onClick={()=>cancel_form_fun('serviceInfo',ser_index)}>
-                    X
-                </button>
-                </Col>
-            </Row>
-            })
-        }
+        {/* Service Search bar */}
+        <div className={styles.service_search_main_div}>
+        <Form.Group className={styles.add_form_grp}>
+        <Form.Label className={styles.add_form_label}>
+          Service <span>*</span>
+        </Form.Label>
+        <InputGroup className={styles.search_service_input_group}>
+        <InputGroup.Text style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}>
+        <IoSearch/>
+        </InputGroup.Text>
+          <Form.Control type='text'
+                        name='services'
+                        placeholder='Search our services'
+                        className={styles.add_form_input}
+                        style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}
+                        value={formData.services}
+                        onChange={(e)=> handleChange_search_service(e)}
+                        ref={search_service_bar_ref}
+                        isInvalid={!!errors.services}/>
+        <Form.Control.Feedback type='invalid'>
+          {errors.services}
+        </Form.Control.Feedback>
+      </InputGroup>
+        </Form.Group>
+        {/* Service List */}
         
-        <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mt-1 mb-5`}
-                onClick={()=>add_form_fun('serviceInfo')}>
-            + Add
-        </button>
+        <div className={styles.service_list_div} ref={search_service_list_ref}>
+           {/* Div 1 */}
+           <div className={styles.service_list_content_div}>
+            <p className={styles.service_name}
+               onClick={()=>service_details_fun(1)}>
+              Hosting
+            </p>
+            
+            <p className={styles.service_info}>
+            AWS | Godaddy | Hostingar
+            </p>
+           </div>
+
+            {/* Div 2 */}
+            <div className={styles.service_list_content_div}>
+            <p className={styles.service_name}
+               onClick={()=>service_details_fun(2)}>
+            Digital Marketing
+            </p>
+            
+            <p className={styles.service_info}>
+            SEO | Video | Marketing
+            </p>
+           </div>
         </div>
+        </div>
+        {
+           formData.service_info.length !== 0 &&
+           <>
+            <Table className={styles.list_service_table} responsive>
+                 <thead>
+                           <tr>
+                               <th>
+                                  Service Name
+                               </th>
+
+                               <th>
+                                  Sub Service
+                               </th>
+
+                               <th>
+                                  Pay Cycle
+                               </th>
+
+                               <th>
+                                  Starting Date
+                               </th>
+
+                               <th>
+                                  Timelines
+                               </th>
+
+                               <th>
+                                  Cost
+                               </th>
+                               <th></th>
+                           </tr>
+                       </thead>
+                       <tbody>
+           {
+             formData.service_info.map((val_ser,ser_index)=>{
+              return <tr key={ser_index}>
+              <td>
+              {val_ser.service_name}
+              </td>
+
+              <td>
+              {val_ser.sub_services}
+              </td>
+
+              <td>
+              {getPayCycle(val_ser.pay_cycle)}
+              </td>
+
+              <td>
+              {val_ser.starting_date}
+              </td>
+
+              <td>
+              {val_ser.timelines !== '' ? val_ser.timelines : '-'}
+              </td>
+
+              <td>
+              {val_ser.cost}
+              </td>
+
+              <td>
+              <div className={styles.service_action_main_div}>
+
+                           {/* Delete */}
+                           <div className={styles.service_action_div}
+                                onClick={()=>delete_service_info(ser_index)}>
+                             <RiDeleteBinLine/>
+                          </div>
+
+                           {/* Edit */}
+                           <div className={styles.service_action_div}
+                                onClick={()=>edit_service_info(ser_index)}>
+                             <FaRegEdit/>
+                          </div>
+
+                        </div>
+              </td>
+              
+             
+          </tr>
+          })
+           }
+                       </tbody>
+               </Table>
+        
 
         <p className={styles.add_service_total}>
         Total Business Worth : ₹{get_total_cost()}
         </p>
+        </>
+        }
         </>
         {/* End Service Information */}
 
@@ -1019,7 +1156,7 @@ function EditClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
-                        <option value='Goa'>Goa</option>
+                        <option value='1'>Goa</option>
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
@@ -1101,9 +1238,10 @@ function EditClient() {
                         {
                           status_arr.length !== 0 &&
                           status_arr.map((val,index)=>{
-                            return <option value={val.id} key={index}>{val.status_name}</option>
+                            return <option value={val.value} key={index}>{val.name}</option>
                           })
                         }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.status}
@@ -1162,17 +1300,47 @@ function EditClient() {
         </div>
         {/* End of Form */}
       </div>
-
+      
+      {/* Scroll Top */}
+      <Scrolltop/>
       {/* {console.log('errors:',errors)}
       {console.log('formData:',formData)} */}
 
       {/* Modal */}
-      <CloseModal
-       show={close_modal}
-       onHide={()=>setClose_modal(false)}
-       path="/view-clients"
-       />
+      {
+        close_modal &&
+        <CloseModal
+         show={close_modal}
+         onHide={()=>setClose_modal(false)}
+         path="/view-clients"
+         />
+      }
+
+      {
+        service_modal &&
+        <AddServices
+        show={service_modal}
+        onHide={()=>setService_modal(false)}
+        formData={formData}
+        setFormData={setFormData}
+        service_id={service_id}
+        setService_save={setService_save}
+        />
+      }
+
+      {
+        edit_modal &&
+        <EditServices
+        show={edit_modal}
+        onHide={()=>setEdit_modal(false)}
+        formData={formData}
+        setFormData={setFormData}
+        edit_id={edit_id}
+        />
+      }
       {/* End of Modal */}
+      {console.log('formData:',formData)}
+      {/* {console.log('service_save:',service_save)} */}
     </>
   )
 }
