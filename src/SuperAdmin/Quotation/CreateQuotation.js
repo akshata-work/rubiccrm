@@ -13,17 +13,23 @@ import { MdCurrencyRupee } from "react-icons/md";
 
 //Image
 import logo_img from '../../assets/logo.png'
+import useGetServices from '../../CustomHooks/useGetServices';
+import useGetClients from '../../CustomHooks/useGetClients';
+import { useSelector } from 'react-redux';
+import MessageToast from '../CommonComponent/MessageToast';
+import Scrolltop from '../../CommonComponents/Scrolltop';
 
 function CreateQuotation() {
     //FormData
     const [formData,setFormData] = useState({
+        client_id: '',
         client_name: '',
         date: '',
         addr: '',
         validity_date: '',
         item:[
             {
-                item: '',
+                service: '',
                 quantity: '',
                 unit: '',
                 rate: '',
@@ -37,13 +43,14 @@ function CreateQuotation() {
 
     //Errors
     const [errors,setErrors] = useState({
+        client_id: '',
         client_name: '',
         date: '',
         addr: '',
         validity_date: '',
         item:[
             {
-                item: '',
+               service: '',
                 quantity: '',
                 unit: '',
                 rate: '',
@@ -59,11 +66,22 @@ function CreateQuotation() {
     const handleChange = (e) =>
     {
         const {name,value} = e.target
-        setFormData({
-            ...formData,
-            [name]: value
-        })
-
+        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+        if(urlPattern.test(value))
+          {
+            setFormData({
+              ...formData,
+              [name]: ''
+          })
+          }
+          else
+          {
+            setFormData({
+              ...formData,
+              [name]: value
+          })
+          }
+      
         //Checking errors
         if(!!errors[name])
         {
@@ -83,7 +101,7 @@ function CreateQuotation() {
             item: [
                 ...formData.item,
                 {
-                    item: '',
+                    service: '',
                     quantity: '',
                     unit: '',
                     rate: '',
@@ -98,7 +116,7 @@ function CreateQuotation() {
             item: [
                 ...errors.item,
                 {
-                    item: '',
+                  service: '',
                     quantity: '',
                     unit: '',
                     rate: '',
@@ -124,6 +142,16 @@ function CreateQuotation() {
     const handleChange_multiForms = (e,id) =>
     {
         const {name,value} = e.target
+        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+        if(urlPattern.test(value))
+          {
+            setFormData({
+              ...formData,
+              [name]: ''
+          })
+          }
+          else
+          {
         if((name === 'rate') || (name === 'amount'))
         {
             if(value === '')
@@ -176,6 +204,7 @@ function CreateQuotation() {
                 )
             })
          }
+        }
 
 
              //Clearing the errors
@@ -198,11 +227,53 @@ function CreateQuotation() {
 
     //Save Form
     const navigate = useNavigate()
-    const save_fun = () =>
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const [api_err,setApi_err] = useState('')
+    //Toast
+    const [toast_show,setToast_show] = useState(false)
+    const save_fun = async () =>
     {
       if(validateForm())
       {
-        navigate('/view-quotations')
+        const res_body = {  
+         client_id: formData.client_id,
+         client_name: formData.client_name,
+         address: formData.addr,
+         quotation_date: formData.date,
+         validity_date: formData.validity_date,
+         includes_gst: formData.estimate === 'yes' ? true : false,
+         note: formData.note,
+         terms: formData.term_condition,
+         total: get_total_amt(),
+         items: formData.item.map((val,index)=>({
+           service_id: val.service,
+           item_name: 'Marketing',//Remove later once it is removed from backend
+           quantity: val.quantity,
+           unit: val.unit,
+           rate: val.rate,
+           amount: val.amount
+         }))
+        }
+        //console.log('res_body:',res_body)
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/add`,{
+         method: 'POST',
+         headers: {
+          'Content-Type' : 'application/json',
+          'x-auth-token' : auth_token
+         },
+         body: JSON.stringify(res_body)
+        })
+        const res_data = await response.json()
+        console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+          navigate('/view-quotations')
+        }
+        else
+        {
+          setToast_show(true);
+          setApi_err(res_data.message)
+        }
       }
     }
     
@@ -210,12 +281,13 @@ function CreateQuotation() {
     const validateForm = () =>
     {
         const newErrors = {
+            client_id: formData.client_id ? '' : 'Select the company name',
             client_name: formData.client_name ? '' : 'Enter the client name',
             date: formData.date ? '' : 'Select the date',
             addr: formData.addr ? '' : 'Enter the address',
             validity_date: formData.validity_date ? '' : 'Select the validity date',
             item:formData.item.map((val)=>({
-                item: val.item ? '' : 'Enter the item',
+                service: val.service ? '' : 'Select the service',
                 quantity: val.quantity ? '' : 'Enter the quantity',
                 unit: val.unit ? '' : 'Enter the unit',
                 rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : '',
@@ -260,6 +332,13 @@ function CreateQuotation() {
         navigate('/view-quotations')
     }
     }
+   
+    //Services
+    const service_arr = useGetServices()
+
+    //Get Client
+    const client_details_arr = useGetClients()
+    //console.log('client_details:',client_details)
   return (
     <>
       <div className={styles.create_main_div}>
@@ -290,7 +369,32 @@ function CreateQuotation() {
         <>
         {/* Client Name & Date */}
         <Row>
-        <Col md={6}>
+        <Col md={4}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Company <span>*</span>
+            </Form.Label>
+            <Form.Select name='client_id'
+                         className={styles.add_form_input}
+                         style={{ color: formData.client_id === "" ? "#CBCBCB" : "#000000" }} 
+                         value={formData.client_id}
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.client_id}>
+                        <option value='' disabled>Select</option>
+                        {
+                          client_details_arr.length !== 0 &&
+                          client_details_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.company_name}</option>
+                          })
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.client_id}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+
+        <Col md={4}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Client Name <span>*</span>
@@ -308,7 +412,7 @@ function CreateQuotation() {
           </Form.Group>
         </Col>
         
-        <Col md={6}>
+        <Col md={4}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Date <span>*</span>
@@ -386,17 +490,24 @@ function CreateQuotation() {
                   {index + 1}
                 </td>
                 <td>
-                <Form.Group>
-                  <Form.Control type='text'
-                                name='item'
-                                placeholder='Add Item'
-                                className={styles.add_form_input}
-                                value={val.item}
-                                onChange={(e)=> handleChange_multiForms(e,index)}
-                                 isInvalid={!!errors.item[index].item}/>
-                  <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].item}
-                  </Form.Control.Feedback>
+                <Form.Group className={styles.item_tbl_form_grp}>
+            <Form.Select name='service'
+                         className={styles.add_form_input}
+                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000" }} 
+                         value={val.service}
+                         onChange={(e)=> handleChange_multiForms(e,index)}
+                          isInvalid={!!errors.item[index].service}>
+                        <option value='' disabled>Select</option>
+                        {
+                          service_arr.length !== 0 &&
+                          service_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.service_name}</option>
+                          })
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+            {errors.item[index].service}
+            </Form.Control.Feedback>
                 </Form.Group>
                 </td>
 
@@ -575,6 +686,9 @@ function CreateQuotation() {
           <img src={logo_img} alt='rubiq' className={styles.create_powered_logo_img}/>
         </div>
       </div>
+
+      {/* footer */}
+      <Scrolltop/>
      
      {/* Modal */}
      <CloseModal 
@@ -582,7 +696,14 @@ function CreateQuotation() {
      onHide={()=>setClose_modal(false)}
      path='/view-quotations'
      />
-      {console.log('formData:',formData)}
+
+      {/* Toast */}
+             <MessageToast
+                   show={toast_show}
+                   setShow={setToast_show}
+                   api_msg={api_err}
+             />
+      {/* {console.log('formData:',formData)} */}
     </>
   )
 }

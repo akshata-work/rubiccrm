@@ -15,6 +15,8 @@ import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../CommonComponent/NoDataFound';
+import { useSelector } from 'react-redux';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 
 function ListQuotation() {
     const dummy_quotation = [
@@ -26,9 +28,36 @@ function ListQuotation() {
     const [originalQuotation,setOriginalQuotation] = useState([])
 
     useEffect(()=>{
-        setQuotation(dummy_quotation)
-        setOriginalQuotation(dummy_quotation)
+        //API
+        getQuotation_list()
+       
     },[])
+    
+    //Token
+    const auth_token = useSelector((state)=>state.crm_authData.token) 
+    const getQuotation_list = async () =>
+    {
+       const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/list`,{
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token' : auth_token
+        }
+       })
+
+       const res_data = await response.json()
+       //console.log('res_data:',res_data)
+       if(res_data.status === '1')
+       {
+        setQuotation(res_data.data)
+        setOriginalQuotation(res_data.data)
+       }
+       else
+       {
+        setQuotation([])
+        setOriginalQuotation([])
+       }
+    }
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
@@ -55,7 +84,11 @@ function ListQuotation() {
     // Detail page
     const detail_fun = (id) =>
     {
-      
+      navigate('/quotation-details',{
+        state: {
+            quotation_id: id
+        }
+      })
     }
 
      //Search bar
@@ -68,12 +101,11 @@ function ListQuotation() {
             if(e.target.value !== '')
             {
                 const filtered_data = originalQuotation.filter((val)=>
-                 val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.due_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                 val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.quotation_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.validity_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.payment_status?.toLowerCase().includes(e.target.value.toLowerCase())
                 )
                 setQuotation(filtered_data)
             }
@@ -172,49 +204,41 @@ function ListQuotation() {
                         <div className='d-flex gap-2 align-items-center'>
                             Client Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Quotation Date <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('quotation_date')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('quotation_date')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Cost <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('cost')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('cost')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Service <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('total')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('total')}/>
                                 </div>
                         </div>
                     </th>
 
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Type <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('type')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('type')}/>
+                    Validity Date <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Due Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Managed By <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                            Payment Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('payment_status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('payment_status')}/>
                                 </div>
                         </div>
                     </th>
@@ -233,50 +257,42 @@ function ListQuotation() {
                             />
                         </td>
                         <td>
-                            <div className={styles.list_info_img_div} onClick={() => detail_fun(val.id)}>
-                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                 onClick={() => detail_fun(val.id)}>
+                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
                             </div>
                             
                         </td>
 
                         <td>
-                        {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : ''}
+                        {val.quotation_date !== 'undefined' && val.quotation_date !== null ? 
+                          <div
+                          className={styles.list_status_div}
+                          style={{ backgroundColor: '#AEE5AE54' }}
+                      >
+                          {val.quotation_date}
+                      </div> 
+                          : ''}
                             
                         </td>
 
                         <td>
-                        {val.status !== 'undefined' && val.status !== null ? val.status : ''}
-                            
+                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : ''}
                         </td>
                         <td>
                         {
-                        val.type !== 'undefined' && val.type !== null ? 
+                        val.validity_date !== 'undefined' && val.validity_date !== null ? 
                         <div
                         className={styles.list_status_div}
                         style={{ backgroundColor: '#AEE5AE54' }}
                     >
-                        {val.type}
+                        {val.validity_date}
                     </div> 
                     : ''}
                             
                         </td>
                         <td>
-                        {
-                        val.due_date !== 'undefined' && val.due_date !== null ? 
-                        <div
-                        className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
-                    >
-                        {val.due_date}
-                    </div> 
-                    : ''}
-                            
-                        </td>
-
-                        <td>
-                            <div className={styles.list_info_img_div}>
-                            {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
-                            </div>
+                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : ''}
                             
                         </td>
                        

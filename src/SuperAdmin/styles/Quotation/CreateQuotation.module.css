@@ -242,6 +242,11 @@
     height: 19px;
     
 }
+
+.item_tbl_form_grp
+{
+    width: 200px;
+}
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {

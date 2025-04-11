@@ -21,6 +21,9 @@ import { RiDeleteBinLine } from "react-icons/ri";
 import { AddPayScale } from '../../CommonData/AddPayScale'
 import Scrolltop from '../../CommonComponents/Scrolltop'
 import { GetClientDetailAPI } from './GetClientDetailAPI'
+import MessageToast from '../CommonComponent/MessageToast'
+import Loader from '../../CommonComponents/Loader'
+import { CheckFeild } from './CommonFunction/CheckFeild'
 
 
 
@@ -168,16 +171,17 @@ function EditClient() {
           
            //Assign this once assigned to is fxed from backend
            //Setting multiselect
-      // const service_arr = data.assigned_to
-      // const serv_final_arr = service_api_data.length !== 0 ?
-      // // Filter service_api_data where id matches an element in array1
-      // service_api_data.filter(item => service_arr.includes(item.service_code)).map((val)=>({
-      //   value: val.id,
-      // label: val.service_name
-      // }))
-      // : []
-      // //console.log('serv_final_arr:',serv_final_arr)
-      // setSelectedOptions(serv_final_arr)
+      const service_arr = data.assigned_to.split(',')
+      const serv_final_arr = service_data.length !== 0 ?
+      // Filter service_api_data where id matches an element in array1
+      service_data.filter(item => service_arr.includes(item.value)).map((val)=>({
+        value: val.value,
+      label: val.label
+      }))
+      : []
+      setSelectedOptions(serv_final_arr)
+
+      setLoading(true)
 
       // setErrors({
       //   company_name: '',
@@ -413,6 +417,9 @@ function EditClient() {
   //Acess reg_id
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
   const navigate = useNavigate()
+  const [api_err,setApi_err] = useState('')
+  //Toast
+  const [toast_show,setToast_show] = useState(false)
   const save_fun = async () =>
   {
       if (validateForm()) //If returning true than submits
@@ -434,8 +441,7 @@ function EditClient() {
             city: formData.city,
             state: formData.state,
             pincode: formData.zip,
-            //assigned_to: selectedOptions.map((val)=>val.value).toString(),
-            assigned_to: 1,//time beign
+            assigned_to: selectedOptions.map((val)=>val.value).toString(),
             lead_id: 0,
             minutes_of_meeting: formData.meeting_of_minutes,
             remarks: formData.remarks,
@@ -450,11 +456,11 @@ function EditClient() {
             })),
             //status: formData.status
         }
-        console.log('res_body:',res_body)
+        //console.log('res_body:',res_body)
         try
           {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/add`,{
-              method: 'POST',
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/edit/${client_id}`,{
+              method: 'PUT',
               headers: {
                 'Content-Type': 'application/json',
                 'x-auth-token': auth_token
@@ -462,7 +468,16 @@ function EditClient() {
               body: JSON.stringify(res_body)
             })
             const res_data = await response.json()
-            console.log('res_data:',res_data)
+            //console.log('res_data:',res_data)
+            if(res_data.status === '1')
+              {
+               navigate('/view-clients')
+              }
+              else
+              {
+                setToast_show(true);
+                setApi_err(res_data.message)
+              }
            // navigate('/view-clients')
           }
           catch(error)
@@ -540,23 +555,15 @@ function EditClient() {
   const [close_modal,setClose_modal] = useState(false)
    const close_fun = () =>
    {
-      //To check if the formData is not equal to empty
-      const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
-          (value) =>
-              value !== '' || // For single fields it checks that there is no error meaning the value is ''
-              (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-                  Object.values(item).every((val) => val !== '')
-              )) // For arrays like coordination_info and service_info
-      );
-
-      if(isFormDataFilled)
-      {
-         setClose_modal(true)
-      }
-      else
-      {
+      
+        if(CheckFeild(formData) || selectedOptions.length === 0) //all feilds are empty
+        {
           navigate('/view-clients')
-      }
+        }
+        else
+        {
+          setClose_modal(true)
+        }
    }
 
    //Industry
@@ -681,6 +688,9 @@ function EditClient() {
 
   return (
     <>
+    {
+      loading ?
+      <>
       <div className={styles.add_lead_main_div}>
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
@@ -1338,9 +1348,20 @@ function EditClient() {
         edit_id={edit_id}
         />
       }
+
+      {/* Toast */}
+                    <MessageToast
+                          show={toast_show}
+                          setShow={setToast_show}
+                          api_msg={api_err}
+                    />
       {/* End of Modal */}
-      {console.log('formData:',formData)}
+      {/* {console.log('formData:',formData)} */}
       {/* {console.log('service_save:',service_save)} */}
+      </>
+      :
+      <Loader/>
+    }
     </>
   )
 }

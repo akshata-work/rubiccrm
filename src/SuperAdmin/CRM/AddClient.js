@@ -20,6 +20,8 @@ import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
 import { AddPayScale } from '../../CommonData/AddPayScale'
 import Scrolltop from '../../CommonComponents/Scrolltop'
+import MessageToast from '../CommonComponent/MessageToast'
+import { CheckFeild } from './CommonFunction/CheckFeild'
 
 
 
@@ -301,6 +303,9 @@ function AddClient() {
     //Acess reg_id
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const navigate = useNavigate()
+    const [api_err,setApi_err] = useState('')
+    //Toast
+    const [toast_show,setToast_show] = useState(false)
     const save_fun = async () =>
     {
         if (validateForm()) //If returning true than submits
@@ -322,8 +327,7 @@ function AddClient() {
               city: formData.city,
               state: formData.state,
               pincode: formData.zip,
-              //assigned_to: selectedOptions.map((val)=>val.value).toString(),
-              assigned_to: 1,//time beign
+              assigned_to: selectedOptions.map((val)=>val.value).toString(),
               lead_id: 0,
               minutes_of_meeting: formData.meeting_of_minutes,
               remarks: formData.remarks,
@@ -336,9 +340,9 @@ function AddClient() {
                 timelines: "6 months engagement",
                 cost: val.cost.replace('₹','')
               })),
-              status: formData.status
+              //status: formData.status //commented timebeing
           }
-          console.log('res_body:',res_body)
+          //console.log('res_body:',res_body)
           try
           {
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/add`,{
@@ -350,8 +354,16 @@ function AddClient() {
               body: JSON.stringify(res_body)
             })
             const res_data = await response.json()
-            console.log('res_data:',res_data)
-            navigate('/view-clients')
+            //console.log('res_data:',res_data)
+            if(res_data.status === '1')
+            {
+             navigate('/view-clients')
+            }
+            else
+            {
+              setToast_show(true);
+              setApi_err(res_data.message)
+            }
           }
           catch(error)
           {
@@ -428,22 +440,13 @@ function AddClient() {
     const [close_modal,setClose_modal] = useState(false)
      const close_fun = () =>
      {
-        //To check if the formData is not equal to empty
-        const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
-            (value) =>
-                value !== '' || // For single fields it checks that there is no error meaning the value is ''
-                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-                    Object.values(item).every((val) => val !== '')
-                )) // For arrays like coordination_info and service_info
-        );
-
-        if(isFormDataFilled)
+        if(CheckFeild(formData) || selectedOptions.length === 0) //all feilds are empty
         {
-           setClose_modal(true)
+          navigate('/view-clients')
         }
         else
         {
-            navigate('/view-clients')
+          setClose_modal(true)
         }
      }
  
@@ -1353,6 +1356,13 @@ function AddClient() {
         edit_id={edit_id}
         />
       }
+
+       {/* Toast */}
+              <MessageToast
+                    show={toast_show}
+                    setShow={setToast_show}
+                    api_msg={api_err}
+              />
       {/* End of Modal */}
       {/* {console.log('formData:',formData)}
       {console.log('service_save:',service_save)} */}
