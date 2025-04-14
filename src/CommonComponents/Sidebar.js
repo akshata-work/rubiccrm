@@ -190,12 +190,12 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
             <li className={styles.sidebar_drp_li} key={index}>
             <div className={styles.sidebar_drp_main_div}
                   ref={(el) => drp_title_ref.current[index] = el}
-                  onClick={(e)=>toggle_drp_fun(index)}>
-             <p className={`${styles.sidebar_drp_link} m-0`}>
+                  onClick={(e)=>toggle_drp_fun(index,val.sub_menu_arr[0].menu_path)}>
+             <p className='m-0 d-flex gap-2 align-items-center'>
              <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
              </p>
    
-             <FaAngleDown className={styles.sidebar_icon}/>
+             <FaAngleDown className={styles.sidebar_drp_angle_icon}/>
             </div>
             <ul className={styles.sidebar_drp_ul}
                ref={(el) => drp_ref.current[index] = el}>
@@ -211,7 +211,9 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                            toggle_mob_fun(); // Call your sidebar close function
                            }}
                           >
-                  <GoDotFill className={styles.sidebar_icon}/> <span>{sub_val.menu_name}</span>
+                  <div className={styles.siberbar_drp_link_sub_div}>        
+                  <GoDotFill className={styles.sidebar_drp_dot_icon}/> <span>{sub_val.menu_name}</span>
+                  </div>        
                  </NavLink>
                     </li>
                   })

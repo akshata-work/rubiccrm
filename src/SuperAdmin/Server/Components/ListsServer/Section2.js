@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -14,23 +14,43 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
-import AddModal from './AddModal';
-import NoDataFound from '../../../CommonComponent/NoDataFound';
 
-function Section2() {
-    const dummy_server = [
-        { id: 1, name: 'Neeraj Shah', server_type: "GoDaddy", amount: '23491', status: 'Yearly', industry: 'Hotel', owner: 'Sachin Patil'},
-        { id: 2, name: 'John Doe', server_type: "AWS", amount: '25491', status: 'Monthly', industry: 'IT', owner: 'Jane Smith'},
-    ];
+import NoDataFound from '../../../CommonComponent/NoDataFound';
+import { format } from 'date-fns';
+
+
+
+const AddModal = lazy(()=>import('./AddModal')) ;
+const EditModal = lazy(()=>import('./EditModal')) ;
+const DeleteModal = lazy(()=>import('../../DeleteModal')) ;
+
+function Section2({getListServer}) {
 
     const [server,setServer] = useState([])
     const [originalServer,setOriginalServer] = useState([])
+    const [add_modal,setAdd_modal] = useState(false)
+    const [edit_modal,setEdit_modal] = useState(false)
+    const [delete_modal,setDelete_modal] = useState(false)
 
     useEffect(()=>{
-        //check status how it is coming from ai if it is coming as digit than convert
-        setServer(dummy_server)
-        setOriginalServer(dummy_server)
-    },[])
+       getDataFun()
+        
+    },[getListServer,add_modal,edit_modal,delete_modal])
+    const getDataFun = async () =>
+    {
+        const res_data = await getListServer()
+        //console.log(res_data)
+        if(res_data.status === 1)
+            {
+                setServer(res_data.data)
+                setOriginalServer(res_data.data)
+            }
+            else
+            {
+                setServer([])
+                setOriginalServer([])
+            }
+    }
    
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
@@ -57,11 +77,14 @@ function Section2() {
     // Detail page
     const detail_fun = (id) =>
     {
-       navigate('/server-details')
+       navigate('/server-details', {
+       state: {
+        server_id : id
+       }
+       })
     }
 
     //Add Modal
-    const [add_modal,setAdd_modal] = useState(false)
     
     //Search bar
     const [search_val,setSearch_val] = useState('')
@@ -74,11 +97,11 @@ function Section2() {
         {
             const filteredData = originalServer.filter((val)=>
                 val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.server_type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.amount?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.industry?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.owner?.toLowerCase().includes(e.target.value.toLowerCase())
+                val.type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.renewal_cost.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.renewal_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.space_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.bandwidth_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase())
             )
             setServer(filteredData)
         }
@@ -86,6 +109,23 @@ function Section2() {
         {
             setServer(originalServer)
         }
+    }
+
+    //Edit Modal
+    const [edit_id,setEdit_id] = useState()
+    
+    const edit_fun = (id) =>
+    {
+        setEdit_id(id)
+        setEdit_modal(true)
+    }
+
+    //Delete
+    const [delete_id,setDelete_id] = useState()
+    const delete_fun = (id) =>
+    {
+        setDelete_id(id)
+        setDelete_modal(true)
     }
   return (
     <>
@@ -166,45 +206,46 @@ function Section2() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Server Type <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('server_type')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('server_type')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('type')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('type')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Amount <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('amount')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('amount')}/>
+                            Cost <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_cost')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_cost')}/>
                                 </div>
                         </div>
                     </th>
 
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Status <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                            Renewal Date <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_date')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_date')}/>
                                 </div>
                         </div>
                     </th>
 
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Industry <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
+                            Space <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Lead Owner <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                            Bandwidth <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
                                 </div>
                         </div>
                     </th>
+                    <th></th>
                     
                 </tr>
             </thead>
@@ -229,38 +270,45 @@ function Section2() {
                         </td>
 
                         <td>
-                        {val.server_type !== 'undefined' && val.server_type !== null ? val.server_type : ''}
+                        {val.type !== 'undefined' && val.type !== null ? val.type : ''}
                         </td>
 
                         <td>
-                        {val.amount !== 'undefined' && val.amount !== null ? `₹${val.amount}` : ''}
+                        {val.renewal_cost !== 'undefined' && val.renewal_cost !== null ? `₹ ${val.renewal_cost}` : ''}
                         </td>
                         <td>
                         {
-                        val.status !== 'undefined' && val.status !== null ? 
+                        val.renewal_date !== 'undefined' && val.renewal_date !== null ? 
                         <div
                         className={styles.list_status_div}
                         style={{ backgroundColor: '#AEE5AE54' }}
                     >
-                        {val.status}
+                        {format(new Date(val.renewal_date),'yyyy-MM-dd')}
                     </div> 
                     : ''}
                             
                         </td>
                         <td>
-                        {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}
+                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : ''}
                         </td>
 
                         <td>
-                            <div className={styles.list_info_img_div}>
-                               
-                                <p>
-                                {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
-                            </p>
-                            </div>
+                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : ''}
                             
                         </td>
-                       
+                        
+                         <td>
+                              <Dropdown align="end">
+                              <Dropdown.Toggle className={styles.list_drp}>
+                              Action
+                              </Dropdown.Toggle>
+                        
+                              <Dropdown.Menu className={styles.list_drp_menu}>
+                                <Dropdown.Item onClick={()=>edit_fun(val.id)}>Edit</Dropdown.Item>
+                                <Dropdown.Item onClick={()=>delete_fun(val.id)}>Delete</Dropdown.Item>
+                              </Dropdown.Menu>
+                            </Dropdown>
+                                                </td>
                     </tr>
                 ))}
             </tbody>
@@ -272,10 +320,31 @@ function Section2() {
       {/* End of List */}
 
       {/* Modal */}
-      <AddModal 
-      show={add_modal}
-      onHide={()=>setAdd_modal(false)}
-      />
+      {
+        add_modal &&
+        <AddModal 
+        show={add_modal}
+        onHide={()=>setAdd_modal(false)}
+        />
+      }
+
+      {
+        edit_modal &&
+        <EditModal 
+        show={edit_modal}
+        onHide={()=>setEdit_modal(false)}
+        edit_id = {edit_id}
+        />
+      }
+
+      {
+        delete_modal &&
+        <DeleteModal 
+        show={delete_modal}
+        onHide={()=>setDelete_modal(false)}
+        delete_id={delete_id}
+        />
+      }
       </>
    
   )

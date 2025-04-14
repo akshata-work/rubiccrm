@@ -2,45 +2,13 @@ import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../../styles/Leads/OverView.module.css'
-import { useSelector } from 'react-redux'
-import NoDataFound from '../../CommonComponent/NoDataFound'
 
-function Section1() {
-    //API
-    useEffect(()=>{
-        getStats_fun()
-    },[])
-   
-    //Reg id
-    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-    const auth_token = useSelector((state)=> state.crm_authData.token)
-    const [card_data,setCard_data] = useState({})
-
-    const getStats_fun = async() =>
-    {
-        const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/dashboard/summary/${reg_id}`,{
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-auth-token' : auth_token
-            }
-        })
-
-        const res_data = await response.json()
-        //console.log('res_data:',res_data)
-        if(res_data.status === '1')
-        {
-            setCard_data(res_data.data)
-        }
-        else
-        {
-            setCard_data({})
-        }
-    }
+function Section1({card_data}) {
+  
   return (
     <>
     {
-        Object.keys(card_data).length > 0 ?
+        Object.keys(card_data).length > 0 &&
         <>
 
          {/* Card */}
@@ -116,8 +84,6 @@ function Section1() {
        </div>
        {/* End of Card */}
         </>
-       :
-       <NoDataFound/>
     }
        
     </>

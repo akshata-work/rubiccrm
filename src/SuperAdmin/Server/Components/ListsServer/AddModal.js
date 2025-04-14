@@ -9,16 +9,19 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Form } from 'react-bootstrap';
 import { useState } from 'react';
+import { AddServerSpaceBandwidth } from '../../../../CommonData/AddServerSpaceBandwidth';
+import { useSelector } from 'react-redux';
 
 function AddModal(props) {
     //FormData
          const [formData,setFormData] = useState({
-            server_name: '',
-            server_type: '',
-            capacity: '',
-            type: '',
-            server_amount: '',
-            note: '',
+          server_name: '',
+          server_type: '',
+          space: '',
+          bandwidth: '',
+          server_amount: '',
+          renewal_date: '',
+          note: '',
          })
      
          const [errors,setErrors] = useState({})
@@ -27,6 +30,7 @@ function AddModal(props) {
          // OnChange
          const handleChange = (e) =>
          {
+          setApi_msg('')
             const {name,value} = e.target
             const newData = {...formData}
             if(name === 'server_amount')
@@ -47,7 +51,7 @@ function AddModal(props) {
                       }
                       else
                       {
-                        newData[name] = numericValue;
+                        newData[name] = `₹${numericValue}`;
                         setFormData(newData) 
                       }
         
@@ -71,9 +75,14 @@ function AddModal(props) {
          // End of OnChange
      
          //On Submit
-         const handleSubmit = (e) =>
+         const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+         const auth_token = useSelector((state)=>state.crm_authData.token)
+         const [api_msg,setApi_msg] = useState('')
+
+         const handleSubmit = async (e) =>
          {
             e.preventDefault()
+            setApi_msg('')
             const formerrors = validate()
             if(Object.keys(formerrors).length > 0)
             {
@@ -81,16 +90,54 @@ function AddModal(props) {
             }
             else
             {
+              try
+              {
+                
+              const res_body = {
+                reg_id: reg_id,
+                name: formData.server_name,
+                description: formData.note,
+                space_gb: formData.space,
+                bandwidth_gb: formData.bandwidth,
+                renewal_cost: formData.server_amount.replace('₹',''),
+                renewal_date: formData.renewal_date,
+                type: formData.server_type
+              }
+              //console.log('res_body:',res_body)
+              const response = await fetch(`${process.env.REACT_APP_BASE_URL}server/add?reg_id=${reg_id}`,{
+                method: 'POST',
+                headers: {
+                  'Content-Type' : 'application/json',
+                  'x-auth-token' : auth_token
+                },
+                body: JSON.stringify(res_body)
+              })
+
+              const res_data = await response.json()
+              //console.log('res_data:',res_data)
+              if(res_data.status === 1)
+              {
              setFormData({
-                server_name: '',
-                server_type: '',
-                capacity: '',
-                type: '',
-                server_amount: '',
-                note: '',
+              server_name: '',
+              server_type: '',
+              space: '',
+              bandwidth: '',
+              server_amount: '',
+              renewal_date: '',
+              note: '',
              })
      
              props.onHide()
+              }
+              else
+              {
+                setApi_msg('Something went wrong!!')
+              }
+            }
+            catch(error)
+            {
+              console.error('API error:',error)
+            }
             }
          }
      
@@ -98,12 +145,13 @@ function AddModal(props) {
          const validate = () =>
          {
              const {
-                server_name,
-                server_type,
-                capacity,
-                type,
-                server_amount,
-                note,
+              server_name,
+              server_type,
+              space,
+              bandwidth,
+              server_amount,
+              renewal_date,
+              note,
              } = {...formData}
      
              const newErrors = {}
@@ -113,11 +161,14 @@ function AddModal(props) {
     
              if(server_type === '') {newErrors.server_type = 'Please select the server type'}
     
-             if(capacity === '') {newErrors.capacity = 'Please select the capacity'}
-    
-             if(type === '') {newErrors.type = 'Please select type'}
+             if(space === '') {newErrors.space = 'Please select the space'}
 
-             if(server_amount === '' || server_amount === '.') {newErrors.server_amount = 'Please enter the amount'}
+             if(bandwidth === '') {newErrors.bandwidth = 'Please select the bandwidth'}
+
+             if(server_amount === '' || server_amount === '.' || server_amount === '₹' || server_amount === '₹.') 
+              {newErrors.server_amount = 'Please enter the amount'}
+             
+             if(renewal_date === '') {newErrors.renewal_date = 'Please select the date'}
 
              if(note === '') {newErrors.note = 'Please enter the note'}
 
@@ -129,24 +180,30 @@ function AddModal(props) {
          const close_fun = () => 
          {
              setFormData({
-                server_name: '',
-                server_type: '',
-                capacity: '',
-                type: '',
-                server_amount: '',
-                note: '',
+              server_name: '',
+              server_type: '',
+              space: '',
+              bandwidth: '',
+              server_amount: '',
+              renewal_date: '',
+              note: '',
              })
      
              setErrors({
-                server_name: '',
-                server_type: '',
-                capacity: '',
-                type: '',
-                server_amount: '',
-                note: '',
+              server_name: '',
+              server_type: '',
+              space: '',
+              bandwidth: '',
+              server_amount: '',
+              renewal_date: '',
+              note: '',
              })
              props.onHide()
          }
+
+  //Server Space,Bandwidth
+  const serv_bandwidth_arr = AddServerSpaceBandwidth
+
   return (
     <>
        <Modal
@@ -201,37 +258,64 @@ function AddModal(props) {
 
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Capacity (Size) <span>*</span>
+            Space <span>*</span>
             </Form.Label>
-            <Form.Select name='capacity'
+            <Form.Select name='space'
                          className={styles.add_form_input}
-                         value={formData.capacity}
-                         style={{ color: formData.capacity === "" ? "#CBCBCB" : "#000000" }}
+                         value={formData.space}
+                         style={{ color: formData.space === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.capacity}>
+                          isInvalid={!!errors.space}>
                         <option value='' disabled>Select</option>
-                        <option value='256GB'>256GB</option>
+                        {
+                          serv_bandwidth_arr.length !== 0 &&
+                          serv_bandwidth_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.value}</option>
+                          })
+                        }
+                       
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
-                {errors.capacity}
+                {errors.space}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Bandwidth <span>*</span>
+            </Form.Label>
+            <Form.Select name='bandwidth'
+                         className={styles.add_form_input}
+                         value={formData.bandwidth}
+                         style={{ color: formData.bandwidth === "" ? "#CBCBCB" : "#000000" }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.bandwidth}>
+                        <option value='' disabled>Select</option>
+                        {
+                          serv_bandwidth_arr.length !== 0 &&
+                          serv_bandwidth_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.value}</option>
+                          })
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.bandwidth}
             </Form.Control.Feedback>
           </Form.Group>
          
          <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Type <span>*</span>
+            Renewal Date <span>*</span>
             </Form.Label>
-            <Form.Select name='type'
+            <Form.Control type='date'
+                         name='renewal_date'
                          className={styles.add_form_input}
-                         value={formData.type}
-                         style={{ color: formData.type === "" ? "#CBCBCB" : "#000000" }}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.type}>
-                        <option value='' disabled>Select</option>
-                        <option value='yearly'>Yearly</option>
-            </Form.Select>
+                         value={formData.renewal_date}
+                         style={{ color: formData.renewal_date === "" ? "#CBCBCB" : "#000000" }}
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.renewal_date}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.type}
+                {errors.renewal_date}
             </Form.Control.Feedback>
           </Form.Group>
 
@@ -268,6 +352,13 @@ function AddModal(props) {
                 {errors.note}
             </Form.Control.Feedback>
           </Form.Group>
+
+        {
+          api_msg !== '' &&
+          <p className='error_form_msg'>
+           {api_msg}
+          </p>
+        }
         <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save

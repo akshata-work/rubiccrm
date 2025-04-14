@@ -22,9 +22,21 @@ export const SASettingList = [
     {
         id: 3,
         name: 'Servers',
-        path: '/servers',
-        submenu: false,
+        path: '',
+        submenu: true,
         icon_val: RiDatabase2Line,
+        sub_menu_arr: [
+        {
+            id: 1,
+            menu_name: 'Servers',
+            menu_path: '/servers',
+        },
+        {
+            id: 2,
+            menu_name: 'Packages',
+            menu_path: '/packages',
+        }
+        ]
     },
     {
         id: 4,

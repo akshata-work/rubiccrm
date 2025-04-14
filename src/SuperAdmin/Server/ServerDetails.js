@@ -1,97 +1,72 @@
-import React, { useState } from 'react'
+import React, { lazy, useEffect, useState } from 'react'
 
 //Css
 import styles from '../styles/Server/ServerDetails.module.css'
 
 //Icons
 import { FaArrowLeftLong } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import { Col, Form, ProgressBar, Row } from 'react-bootstrap';
 
-// line Chart
-import { Line } from 'react-chartjs-2';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
-  Legend
-} from 'chart.js';
-import EditModal from './Components/ListsServer/EditModal';
 import ProgressBarComp from '../CommonComponent/ProgressBarComp';
+import { useSelector } from 'react-redux';
+import GetServerDetailsAPI from './GetServerDetailsAPI';
+import Loader from '../../CommonComponents/Loader';
+import { format } from 'date-fns';
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
-  Legend
-);
+const EditModal = lazy(() => import('./Components/ListsServer/EditModal'));
+
 
 function ServerDetails() {
+   const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const navigate = useNavigate()
-    
-    //Line Graph
-    const data = {
-        labels: ['1 min ago', '30 sec ago', 'Now'],
-        datasets: [
-          {
-            label: 'CPU Usage (%)',
-            data: [35, 40, 45], // Sample data
-            borderColor: 'red',
-            backgroundColor: 'rgba(255, 0, 0, 0.2)',
-            tension: 0.4, // For smooth curve
-            pointRadius: 3, // Remove data points for a cleaner look
-          },
-        ],
-      };
-    
-      const options = {
-        responsive: true,
-        plugins: {
-          legend: {
-            display: true,
-            labels: {
-              color: '#0b0d1e80',
-              font: {
-                size: 12,   // Correct way to set font size
-                weight: '500' // Correct way to set font weight (e.g., 'bold', '600', '700')
-              }
-            },
-          },
-        },
-        scales: {
-          x: {
-            ticks: {
-                color: '#0b0d1e80',  // Custom color for x-axis values
-                font: {
-                    size: 10,       // Custom font size for x-axis values
-                }
-            },
-            grid: { color: '#E0E0E0' },
-          },
-          y: {
-            ticks: {
-                color: '#0b0d1e80',  // Custom color for x-axis values
-                font: {
-                    size: 10,       // Custom font size for x-axis values
-                }
-            },
-            grid: { color: '#E0E0E0' },
-            suggestedMin: 35, // Optional: Adjust based on data
-            suggestedMax: 45, // Optional: Adjust based on data
-          },
-        },
-      };
+    const location = useLocation()
+    const [edit_id,setEdit_id] = useState()
+    const [server_details,setServer_details] = useState({})
+    const [loading,setloading] = useState(false)
+    const [edit_modal,setEdit_modal] = useState(false)
+    useEffect(()=>{
+      if(location.state !== null)
+      {
+        const {server_id} = location.state
+        setEdit_id(server_id)
+        getServerDetailsAPI(server_id)
+      }
+    },[location,edit_modal])
 
+    const getServerDetailsAPI = async(id) =>
+    {
+       const res_data = await GetServerDetailsAPI(id,auth_token,reg_id);
+       if(res_data.status === '1')
+       {
+        setServer_details(res_data.data)
+        setloading(true)
+       }
+       else
+       {
+        setloading(false)
+       }
+    }
+    
       //Edit Modal
-      const [edit_modal,setEdit_modal] = useState(false)
+
+      const edit_fun = () =>
+      {
+        setEdit_modal(true)
+      }
+
+  //Server Name
+  const getServer_type = (id) =>
+  {
+    return 'AWS'
+  }
   return (
     <>
+    {
+      loading ?
+      <>
        {/* Top Bar */}
     <div className={styles.top_bar_main_div}>
       {/* User Info */}
@@ -99,7 +74,9 @@ function ServerDetails() {
         <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
        <p className={styles.top_bar_server_name}>
-       Server Name
+       {server_details.name !== 'undefined' && server_details.name !== null ?
+            server_details.name : ''
+           }
        </p>
       </div>
 
@@ -107,7 +84,7 @@ function ServerDetails() {
       <div className='d-flex gap-2'>
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
-                 onClick={()=>setEdit_modal(true)}>
+                 onClick={()=>edit_fun()}>
           Edit
          </button>
 
@@ -138,7 +115,9 @@ function ServerDetails() {
            
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           Server-01
+           {server_details.name !== 'undefined' && server_details.name !== null ?
+            server_details.name : ''
+           }
            </p>
            </Col>
          </Row>
@@ -147,13 +126,15 @@ function ServerDetails() {
          <Row>
          <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           IP Address
+           Type
            </p>
            </Col>
           
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           192.168.1.1
+           {server_details.type !== 'undefined' && server_details.type !== null ?
+            getServer_type(server_details.type) : ''
+           }
            </p>
            </Col>
          </Row>
@@ -162,13 +143,15 @@ function ServerDetails() {
          <Row>
          <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           Location
+           Space
            </p>
            </Col>
             
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           Mumbai Data Center
+           {server_details.space_gb !== 'undefined' && server_details.space_gb !== null ?
+            server_details.space_gb : ''
+           }
            </p>
            </Col>
          </Row>
@@ -177,15 +160,16 @@ function ServerDetails() {
           <Row>
           <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           Status
+           Bandwidth
            </p>
            </Col>
             
            <Col md={7} xs={7}>
-           <Form.Select name='active' className={styles.detials_drp}>
-             <option value='' disabled>Select</option>
-              <option value='Active'>Active</option>
-            </Form.Select>
+           <p className={styles.serv_info}>
+           {server_details.bandwidth_gb !== 'undefined' && server_details.bandwidth_gb !== null ?
+            server_details.bandwidth_gb : ''
+           }
+           </p>
             </Col>
          </Row>
 
@@ -201,13 +185,15 @@ function ServerDetails() {
          <Row>
             <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           Operating System
+           Cost
            </p>
            </Col>
            
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           Ubuntu 22.04 LTS
+           {server_details.renewal_cost !== 'undefined' && server_details.renewal_cost !== null ?
+            `₹ ${server_details.renewal_cost}` : ''
+           }
            </p>
            </Col>
          </Row>
@@ -216,61 +202,36 @@ function ServerDetails() {
          <Row>
          <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           Amount
+           Renewal Date
            </p>
            </Col>
           
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           45,000
+           {server_details.renewal_date !== 'undefined' && server_details.renewal_date !== null ?
+            format(new Date(server_details.renewal_date),'yyyy-MM-dd') : ''
+           }
            </p>
            </Col>
          </Row>
 
-         {/* Div2 */}
+         {/* Div3 */}
          <Row>
          <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           RAM
+           Description
            </p>
            </Col>
             
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           32GB DDR4
+           {server_details.description !== 'undefined' && server_details.description !== null ?
+            server_details.description : ''
+           }
            </p>
            </Col>
          </Row>
 
-          {/* Div3 */}
-          <Row>
-          <Col md={5} xs={5} className='pe-0'>
-           <p className={styles.server_info_name}>
-           Storage
-           </p>
-           </Col>
-            
-           <Col md={7} xs={7}>
-           <p className={styles.serv_info}>
-           2TB SSD
-           </p>
-            </Col>
-         </Row>
-
-         {/* Div4 */}
-         <Row>
-          <Col md={5} xs={5} className='pe-0'>
-           <p className={styles.server_info_name}>
-           Network Speed
-           </p>
-           </Col>
-            
-           <Col md={7} xs={7}>
-           <p className={styles.serv_info}>
-           1Gbps
-           </p>
-            </Col>
-         </Row>
 
         </div>
 
@@ -293,21 +254,21 @@ function ServerDetails() {
         </div>
     </div>
 
-    {/* Graph */}
-    <div className={styles.serv_info_graph_main_div}>
-     <p>
-        CPU Usage Trend
-     </p>
-
-     <Line data={data} options={options} />
-    </div>
     </>
 
     {/* Modal */}
-    <EditModal
-    show={edit_modal}
-    onHide={()=>setEdit_modal(false)}
-    />
+    {
+      edit_modal &&
+      <EditModal
+      show={edit_modal}
+      onHide={()=>setEdit_modal(false)}
+      edit_id={edit_id}
+      />
+    }
+    </>
+    :
+    <Loader/>
+  }
     </>
   )
 }

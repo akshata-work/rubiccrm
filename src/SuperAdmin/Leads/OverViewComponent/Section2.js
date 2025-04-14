@@ -6,162 +6,53 @@ import styles from '../../styles/Leads/OverView.module.css'
 //Icons
 import { GoDotFill } from "react-icons/go";
 import { format  } from 'date-fns';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
-function Section2({arr}) {
+function Section2({arr,sec2_data}) {
      // Table
      const [overviewData,setOverviewData] = useState([])
-     const over_table_name = ['Staah', 'Website', 'Maintance', 'Social Media', 'LinkedIn', 'SEO', 'PM'];
+     const over_table_name = [
+        {
+            id: 1,
+            name: 'Staah'
+        },
+        {
+            id: 2,
+            name: 'Website'
+        },
+        {
+            id: 3,
+            name: 'Maintance'
+        },
+        {
+            id: 4,
+            name: 'Social Media'
+        },
+        {
+            id: 5,
+            name: 'LinkedIn'
+        },
+        {
+            id: 6,
+            name: 'SEO'
+        },
+        {
+            id: 7,
+            name: 'PM'
+        }
+    ];
  
-     const dummy_data = [
-         {
-             id: 1,
-             name: "Hotel Devedeep",
-             info:[
-             {
-             id: 1,
-             type: "Maintance",
-             tag: "Closed",
-             color:  '#0DB22B',
-             tag_info:{
-             amt: "10",
-             status: "Closed",
-             date: "2024-10-21"
-             }
-             },
-             {
-             id: 1,
-             type: "PM",
-             tag: "Closed",
-             color:  '#0DB22B',
-             tag_info: {
-             amt: "100",
-             status: "Closed",
-             date: "2024-11-21"
-             }
-             }
-             ]
-             
-         },
-         {
-             id: 2,
-             name: "Ayra Resort",
-             info:[
-             {
-             id: 1,
-             type: "Staah",
-             tag: "Closed",
-             color:  '#0DB22B',
-             tag_info: {
-             amt: "10",
-             status: "Closed",
-             date: "2024-10-21"
-             }
-             },
-             {
-             id: 1,
-             type: "SEO",
-             tag: "Expected",
-             color:  '#FF8F0D',
-             tag_info: {
-             amt: "100",
-             status: "Expected",
-             date: "2024-01-21"
-             }
-             }
-             ]
-             
-         },
-         {
-             id: 3,
-             name: "SmartLine Goa",
-             info:[
-             {
-             id: 1,
-             type: "Social Media",
-             tag: "Pitched",
-             color:  '#1992BC',
-             tag_info: {
-             amt: "10",
-             status: "Pitched",
-             date: "2024-10-21"
-             }
-             }
-             ]
-             
-         },
-         {
-             id: 4,
-             name: "Jesus Emmaunel - bonny",
-             info:[
-             {
-             id: 1,
-             type: "Wedsite",
-             tag: "Closed",
-             color:  '#0DB22B',
-             tag_info: {
-             amt: "10",
-             status: "Closed",
-             date: "2024-10-23"
-             }
-             }
-             ]
-             
-         },
-         {
-             id: 5,
-             name: "Golden Sands",
-             info:[
-             {
-             id: 1,
-             type: "Social Media",
-             tag: "Pitched",
-             color:  '#1992BC',
-             tag_info: {
-             amt: "10",
-             status: "Pitched",
-             date: "2024-10-23"
-             }
-             }
-             ]
-             
-         },
-         {
-             id: 6,
-             name: "Kalki Resort",
-             info:[
-             {
-             id: 1,
-             type: "LinkedIn",
-             tag: "Pitched",
-             color:  '#1992BC',
-             tag_info: {
-             amt: "10",
-             status: "Pitched",
-             date: "2024-10-23"
-             }
-             }
-             ]
-             
-         },
-         {
-             id: 7,
-             name: "Cloud Resort",
-             info:[
-             {
-             id: 1,
-             type: "Website",
-             tag: "Closed",
-             color:  '#0DB22B',
-             tag_info: {
-             amt: "10",
-             status: "Closed",
-             date: "2024-10-20"
-             }
-             }
-             ]
-             
-         },
-     ]
+    
+    //GetType
+    const getTypeFun = (id) =>
+    {
+        if(over_table_name.length !== 0)
+        {
+            const result = over_table_name.filter((val)=>val.id === parseInt(id))
+            return result[0].name
+        }
+    }
+     
      
      //On Hover to display the data
      const [hoverData,setHoverData] = useState({ row: null, col: null, data: null })
@@ -170,7 +61,7 @@ function Section2({arr}) {
         useEffect(()=>
          {
              //Call the API in CommonFunction and store it in variable
-             const apiData = dummy_data
+             const apiData = sec2_data
              if(arr.length !== 0) //OnFilter
              {
                  const filteredData = apiData.filter((item) =>
@@ -182,7 +73,7 @@ function Section2({arr}) {
              {
                setOverviewData(apiData) //On Load
              }
-         },[arr])
+         },[arr,sec2_data])
   return (
     <>
       <>
@@ -205,7 +96,7 @@ function Section2({arr}) {
 
       {/* Information */}
       {
-        overviewData.length !== 0 &&
+        overviewData.length !== 0 ?
       <div className={styles.overview_main_info_tbl_div}>
         {/* column name div */}
         <div className={styles.overview_tbl_title_info__div}>
@@ -216,7 +107,7 @@ function Section2({arr}) {
              {
                 over_table_name.map((val,index)=> {
                     return  <div className={styles.overview_title_div} key={index}>
-                    {val}
+                    {val.name}
                     </div>
                 })
              }
@@ -237,7 +128,7 @@ function Section2({arr}) {
                     
                     {
                         over_table_name.map((val_col_name,colindex) => {
-                            const columnData = val.info.find((item)=> item.type === val_col_name)
+                            const columnData = val.info.find((item)=> getTypeFun(item.type) === val_col_name.name)
                             //console.log(columnData)
                             //find returns object and once it gets the element it comes out of the loop
                             //No data found than it return undefined
@@ -300,6 +191,8 @@ function Section2({arr}) {
             })
         }
       </div>
+      :
+      <NoDataFound/>
       }
       </>
     </>

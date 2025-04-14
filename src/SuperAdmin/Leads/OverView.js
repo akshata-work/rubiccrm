@@ -16,6 +16,8 @@ import 'bootstrap-daterangepicker/daterangepicker.css';
 import { FaCalendarAlt } from 'react-icons/fa';
 import Section1 from './OverViewComponent/Section1';
 import Section2 from './OverViewComponent/Section2';
+import { useSelector } from 'react-redux';
+import Loader from '../../CommonComponents/Loader';
 
 function OverView() {
 
@@ -84,7 +86,66 @@ function OverView() {
           //   `${picker.startDate.format('MM/DD/YYYY')} - ${picker.endDate.format('MM/DD/YYYY')}`
           // );
         };
+  
+  //Section1 api data
+    //API
+    useEffect(()=>{
+      getStats_fun()
+  },[])
+ 
+  //Reg id
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const auth_token = useSelector((state)=> state.crm_authData.token)
+  const [card_data,setCard_data] = useState({})
 
+  const getStats_fun = async() =>
+  {
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/dashboard/summary/${reg_id}`,{
+          method: 'GET',
+          headers: {
+              'Content-Type': 'application/json',
+              'x-auth-token' : auth_token
+          }
+      })
+
+      const res_data = await response.json()
+      //console.log('res_data:',res_data)
+      if(res_data.status === '1')
+      {
+          setCard_data(res_data.data)
+      }
+      else
+      {
+          setCard_data({})
+      }
+  }
+
+  //Section 2
+  const [sec2_data,setSec2_data] = useState([])
+  useEffect(()=>{
+    getOverviewData()
+  },[])
+
+  const getOverviewData = async () =>
+  {
+    const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/dashboard/table/${reg_id}`,{
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          'x-auth-token' : auth_token
+      }
+  })
+  const res_data = await response.json()
+      //console.log('res_data:',res_data)
+      if(res_data.status === '1')
+      {
+        setSec2_data(res_data.data)
+      }
+      else
+      {
+        setSec2_data([])
+      }
+  }
   return (
     <div className={styles.overview_content_main_div}>
       {/* Top bar */}
@@ -151,13 +212,20 @@ function OverView() {
         </div>
         {/* End of Filter */}
       </div>
-     
+     {
+      (Object.keys(card_data).length !== 0 &&
+      sec2_data.length !== 0) ?
+      <>
      {/* Card */}
-     <Section1 />
+     <Section1 card_data={card_data}/>
 
       {/* Information */}
-      <Section2 arr={arr}/>
+      <Section2 arr={arr} sec2_data={sec2_data}/>
       {/* End of Information */}
+      </>
+      :
+      <Loader/>
+     }
 
       {/* {console.log('dateRange:',dateRange)} */}
     </div>

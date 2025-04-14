@@ -6,7 +6,7 @@ import styles from '../styles/CRM/ClientDetails.module.css'
 //Icons
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useLocation, useNavigate } from 'react-router-dom';
-import { HiOutlineDotsHorizontal } from "react-icons/hi";
+import { FaRegEdit } from "react-icons/fa";
 
 //Image
 import user_img_dummy from '../../assets/dummy_user_img.jpeg'
@@ -551,19 +551,19 @@ function ClientDetails() {
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
-          <th></th>
           <th>Name</th>
           <th>Designation</th>
           <th>Email</th>
           <th>Phone No.</th>
           <th>Date of Birth</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
         {
             clientData.contacts.map((val,index)=>{
                 return  <tr key={index}>
-                <td>{index+1}.</td>
+                
                 <td>
                 {
               val.full_name !== 'undefined' && val.full_name !== null ?
@@ -593,6 +593,14 @@ function ClientDetails() {
               val.dob !== 'undefined' && val.dob !== null ?
               format(new Date(val.dob),'dd MMM, yyyy') : ''
             }</td>
+
+            <td>
+              {/* Edit */}
+              <div className={styles.edit_action_div}>
+                <FaRegEdit/>
+              </div>
+            </td>
+
               </tr>
             })
         }
@@ -615,20 +623,20 @@ function ClientDetails() {
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
-          <th></th>
           <th>Service</th>
           <th>Pay Circle </th>
           <th>Starting Date</th>
           <th>Timelines</th>
           {/* <th>Assigned</th> */}
           <th>Cost</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
         {
             clientData.services.map((val,index)=>{
                 return  <tr key={index}>
-                <td>{index+1}.</td>
+                
                 <td>
                 {
               val.service_name !== 'undefined' && val.service_name !== null ?
@@ -659,6 +667,12 @@ function ClientDetails() {
               val.cost !== 'undefined' && val.cost !== null ?
               `₹ ${val.cost}` : ''
             }</td>
+            <td>
+              {/* Edit */}
+              <div className={styles.edit_action_div}>
+                <FaRegEdit/>
+              </div>
+            </td>
               </tr>
             })
         }

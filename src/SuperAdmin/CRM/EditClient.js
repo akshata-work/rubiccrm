@@ -953,9 +953,6 @@ function EditClient() {
 
          
 
-        {/* Divider */}
-        <div className={styles.add_divider}></div>
-
          {/* Service Information */}
          <>
         <p className={styles.add_form_subtitle}>

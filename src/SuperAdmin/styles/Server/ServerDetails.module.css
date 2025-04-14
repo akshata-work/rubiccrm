@@ -142,22 +142,6 @@
 
 /* End of Progress Bar */
 
-/* Graph */
-.serv_info_graph_main_div
-{
-    border-radius: 8px;
-    background-color: #FFFFFF;
-    padding: 20px;
-    margin-top: 10px;
-}
-
-.serv_info_graph_main_div p
-{
-    font-size: 18px;
-    color: #0B0D1E;
-    font-weight: 500;
-}
-/* End of Graph */
 /* End of Info */
 
 /* Mobile Screen */

@@ -38,6 +38,7 @@ import TaskDetail from './SuperAdmin/PMS/TaskDetail';
 import Department from './SuperAdmin/Department/Department';
 import Services from './SuperAdmin/Services/Services';
 import QuotationDetails from './SuperAdmin/Quotation/QuotationDetails';
+import ListPackages from './SuperAdmin/Server/Packages/ListPackages';
 
 function App() {
   //Redux
@@ -103,6 +104,8 @@ function App() {
           {/* Servers */}
           <Route path='servers' element={<ListServer/>}/>
           <Route path='server-details' element={<ServerDetails/>}/>
+          <Route path='packages' element={<ListPackages/>}/>
+
           {/* Quotation */}
           <Route path='view-quotations' element={<ListQuotation/>}/>
           <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>

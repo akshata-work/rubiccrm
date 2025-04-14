@@ -20,16 +20,56 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js
 import { Doughnut } from 'react-chartjs-2';
 import ProgressBarComp from '../../../CommonComponent/ProgressBarComp';
 import { format } from 'date-fns';
+import NoDataFound from '../../../CommonComponent/NoDataFound';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-function Section1() {
+function Section1({getDoughnutData,getProgressBar}) {
+   
+    useEffect(()=>{
+      fetchDoughnutData()
+      fetchProgressBar()
+    },[getDoughnutData,getProgressBar])
+    
+    //Doughnut data
+    const [doughnut_data,setDoughnut_data] = useState([])
+    const fetchDoughnutData = async () =>
+    {
+      const res_data = await getDoughnutData()
+      //console.log('res_data:',res_data)
+      if(res_data.status === '1')
+          {
+            setDoughnut_data(res_data.servers)
+          }
+          else
+          {
+            setDoughnut_data([])
+          }
+    }
+    
+    //Progress Bar
+    const [progress_data,setProgress_data] = useState([])
+    const fetchProgressBar = async () =>
+    {
+      const res_data = await getProgressBar()
+      //console.log('res_data_utilisation:',res_data)
+      if(res_data.status === '1')
+          {
+            setProgress_data(res_data.utilisation)
+          }
+          else
+          {
+            setProgress_data([])
+          }
+    }
     // Doughnut Chart
     
     const baseDataConfig = {
-        labels: ['AWS', 'Godaddy', 'Indialinks', 'Hostinger', 'Other'],
+        labels: doughnut_data.map((val)=>
+          val.server_name
+        ),
         datasets: [
             {
-                backgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373'],
+                backgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373'],//Need to change according to api later
                 hoverBackgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373']
             }
         ]
@@ -163,15 +203,26 @@ function Section1() {
             ctx.fillText(`₹${subText}`, centerX, centerY + 8);  // Reduced vertical gap
         }
     };
+
+    //Total revenue
+    const get_doughnut_total = () =>
+    {
+      const total = doughnut_data.reduce((sum, amt) => amt.revenue !== 'undefined' && amt.revenue !== null ? 
+        sum + parseFloat(amt.revenue) : 
+        sum, 0).toFixed(2);
+        return total
+    }
     
     //The different Data for all the three doughnut
     const chart1Data = { ...baseDataConfig, 
-                         datasets: [{ ...baseDataConfig.datasets[0], data: [1500, 1000, 500, 600,300] }],
+                         datasets: [{ ...baseDataConfig.datasets[0], data: doughnut_data.map((val)=>
+                                                                            val.revenue
+                                                                           ) }],
                         };
 
     const options1 = {
               ...options,
-           customText: { main: 'Total', sub: '1,93,491' }
+           customText: { main: 'Total', sub: get_doughnut_total() }
    };
 
 //Date Range
@@ -196,7 +247,12 @@ const handleEvent = (event, picker) => {
     <div className={styles.server_chart_main_div}>
         {/* Lead Industry */}
         <Row className='m-0'>
+         
         <Col lg={3} md={5} className={`${styles.server_chart_col} p-0`}>
+        
+          {
+          doughnut_data.length !== 0 ?
+          <>
         <p className={styles.sever_chart_prog_title}>
         Server Information
         </p>
@@ -204,9 +260,16 @@ const handleEvent = (event, picker) => {
                     doughnutLabel
                    ]}
                     className={styles.server_chart} />
+        </>
+          :
+          <NoDataFound/>
+          }
         </Col>
 
         <Col lg={9}  md={7} className={styles.progress_server_col}>
+        {
+          progress_data.length !== 0 ?
+          <>
         <div className={styles.server_progress_main_div}>
         <p className={`${styles.sever_chart_prog_title} mb-0`}>
         Utilisation
@@ -228,31 +291,20 @@ const handleEvent = (event, picker) => {
          {/* Progress bar */}
         
          <Row>
-             {/* Row 1 */}
-            <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
-           <ProgressBarComp name='AWS' percentage='90'/>
-            </Col>
-
-            <Col md={6} className={`${styles.server_utilisation_col_right} ${styles.server_utilisation_col}`}>
-            <ProgressBarComp name='GoDaddy' percentage='60'/>
-            </Col>
-
-         {/* Row 2 */}
-            <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
-            <ProgressBarComp name='Indialinks' percentage='70'/>
-            
-            </Col>
-
-            <Col md={6} className={`${styles.server_utilisation_col_right} ${styles.server_utilisation_col}`}>
-            <ProgressBarComp name='Hostinger' percentage='60'/>
-           
-            </Col>
-
-            <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
-            <ProgressBarComp name='Other' percentage='20'/>
-            
-            </Col>
+          {
+            progress_data.map((val,index)=>{
+              return <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`} key={index}>
+              <ProgressBarComp name={val.server_name !== 'undefined' && val.server_name !== null ? val.server_name : ''} 
+                               percentage={val.usage_percent !== 'undefined' && val.usage_percent !== null ? val.usage_percent : 0}
+              />
+               </Col>
+            })
+          }
          </Row>
+          </>
+          :
+          <NoDataFound/>
+        }
         </Col>
     
     
