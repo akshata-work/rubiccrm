@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useState } from 'react'
+import React, { lazy, useContext, useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -17,6 +17,7 @@ import { useNavigate } from 'react-router-dom';
 
 import NoDataFound from '../../../CommonComponent/NoDataFound';
 import { format } from 'date-fns';
+import { ServerListContext } from '../../ListServer';
 
 
 
@@ -25,12 +26,13 @@ const EditModal = lazy(()=>import('./EditModal')) ;
 const DeleteModal = lazy(()=>import('../../DeleteModal')) ;
 
 function Section2({getListServer}) {
+    const {add_modal,setAdd_modal,edit_modal,setEdit_modal,delete_modal,setDelete_modal} = useContext(ServerListContext)
 
     const [server,setServer] = useState([])
     const [originalServer,setOriginalServer] = useState([])
-    const [add_modal,setAdd_modal] = useState(false)
-    const [edit_modal,setEdit_modal] = useState(false)
-    const [delete_modal,setDelete_modal] = useState(false)
+    // const [add_modal,setAdd_modal] = useState(false)
+    // const [edit_modal,setEdit_modal] = useState(false)
+    // const [delete_modal,setDelete_modal] = useState(false)
 
     useEffect(()=>{
        getDataFun()

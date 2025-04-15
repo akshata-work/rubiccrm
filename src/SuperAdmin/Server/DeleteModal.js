@@ -8,7 +8,6 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 function DeleteModal(props) {
-     const navigate = useNavigate()
     
         //Token
         const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -37,6 +36,11 @@ function DeleteModal(props) {
                     setApi_msg(res_data.message)
                 }
             }
+            const no_fun = () =>
+              {
+                setApi_msg('')
+                props.onHide()
+              }
   return (
     <>
     <Modal
@@ -67,7 +71,7 @@ function DeleteModal(props) {
         Yes
      </button>
 
-     <button className={styles.close_modal_no_btn} onClick={props.onHide}>
+     <button className={styles.close_modal_no_btn} onClick={()=>no_fun()}>
         No
      </button>
      </div>

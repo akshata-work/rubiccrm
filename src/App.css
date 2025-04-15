@@ -25,6 +25,8 @@ body
 .form-control::placeholder
 {
   color: #CBCBCB!important;
+  /* font-size: 13px!important;
+  font-weight: 300!important; */
 }
 
 .form-control:focus
@@ -51,6 +53,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .css-1jqq78o-placeholder
 {
   color: #CBCBCB!important;
+  /* font-size: 13px!important;
+  font-weight: 300!important; */
 }
 
 .css-1p3m7a8-multiValue 

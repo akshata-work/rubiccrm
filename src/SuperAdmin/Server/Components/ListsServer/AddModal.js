@@ -179,6 +179,7 @@ function AddModal(props) {
          //Close
          const close_fun = () => 
          {
+          setApi_msg('')
              setFormData({
               server_name: '',
               server_type: '',

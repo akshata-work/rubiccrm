@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { createContext, useEffect, useState } from 'react'
 import Section1 from './Components/ListsServer/Section1';
 import Section2 from './Components/ListsServer/Section2';
 import { useSelector } from 'react-redux';
 import Loader from '../../CommonComponents/Loader';
 import { GetServerList } from './GetServerList';
 
-
+//Context API
+export const ServerListContext = createContext()
 function ListServer() {
   //Token 
   const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -52,6 +53,9 @@ function ListServer() {
     }
     catch(error)
     {
+      setDoughnutData({});
+      setProgressBarData({});
+      setListServerData({});
      console.error('Api error:',error)
     }
   }
@@ -71,6 +75,9 @@ function ListServer() {
     }
     catch(error)
     {
+      setDoughnutData({});
+      setProgressBarData({});
+      setListServerData({});
      console.error('Api error:',error)
     }
   }
@@ -78,30 +85,50 @@ function ListServer() {
   //Section 2
   
   const getListServer = async () =>
-  {
-     const res_data = await GetServerList(auth_token,reg_id)
-     return res_data
+  {  
+    try
+    {
+      const res_data = await GetServerList(auth_token,reg_id)
+      return res_data
+    }
+    catch(error)
+    {
+      setDoughnutData({});
+      setProgressBarData({});
+      setListServerData({});
+      console.log('API error:',error)
+    }
   }
+
+  const [add_modal,setAdd_modal] = useState(false)
+  const [edit_modal,setEdit_modal] = useState(false)
+  const [delete_modal,setDelete_modal] = useState(false)
   return (
     <>
     {
-      (
-      Object.keys(doughnutData).length !== 0 && 
+      (Object.keys(doughnutData).length !== 0 && 
       Object.keys(progressBarData).length !== 0 &&
       Object.keys(listServerData).length !== 0) ?
       <>
+      <ServerListContext.Provider 
+        value={{add_modal,setAdd_modal,edit_modal,setEdit_modal,delete_modal,setDelete_modal}}>
     {/* Chart & Progress Bar */}
     <Section1 getDoughnutData={getDoughnutData} getProgressBar={getProgressBar}/>
 
     {/* Table */}
     <Section2 getListServer={getListServer}/>
+    </ServerListContext.Provider>
       </>
       :
       <Loader/>
     }
-     {/* {console.log('doughnutData',doughnutData)}
+     {console.log('doughnutData',Object.keys(doughnutData).length)}
      {console.log('progressBarData',progressBarData)}
-     {console.log('listServerData',listServerData)} */}
+     {console.log('listServerData',listServerData)}
+
+{/* {console.log('add_modal',add_modal)}
+     {console.log('edit_modal',edit_modal)}
+     {console.log('delete_modal',delete_modal)}  */}
     </>
   )
 }

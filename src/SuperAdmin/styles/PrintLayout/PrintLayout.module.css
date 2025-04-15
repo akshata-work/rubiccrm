@@ -1,0 +1,145 @@
+.print_layout_main_div
+{
+    padding: 30px;
+    font-family: "Inter", sans-serif;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+}
+
+.print_logo
+{
+    width: 100px;
+    height: 30px;
+    margin-bottom: 20px;
+}
+
+.print_addr
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 25px;
+    letter-spacing: 0px;
+    color: #000000;
+}
+
+.print_data_title
+{
+    font-weight: 500;
+    font-size: 16px;
+    color: #000000;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.print_data_title span
+{
+    font-weight: 300;
+    font-size: 14px;
+}
+
+.print_total_amt
+{
+    width: 100%;
+    font-weight: 500;
+    font-size: 16px;
+    color: #000000;
+    display: flex;
+    gap: 20px;
+    justify-content: end;
+    margin-bottom: 10px;
+    padding: 2px 10px;
+}
+
+.print_grand_total_amt
+{
+    width: 100%;
+    font-weight: 500;
+    font-size: 16px;
+    background-color: #383737;
+    color: #FFFFFF;
+    display: flex;
+    gap: 20px;
+    justify-content: end;
+    padding: 10px 10px;
+    margin-bottom: 0px;
+}
+
+
+.print_terms_ul
+{
+    padding-left: 30px;
+}
+
+.print_terms_ul li
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 25px;
+    letter-spacing: 0px;
+    color: #000000;
+}
+
+.print_tbl
+{
+    border-color: #383737;
+    margin-bottom: 0px;
+}
+.print_tbl thead th
+{
+    background-color: #383737;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 500;
+    border-width: 0.5px;
+    border-style: solid;
+    border-color: #EFF3F5;
+}
+
+.print_tbl tbody
+{
+    border-width: 1px;
+}
+
+.print_tbl tbody tr td
+{
+   font-size: 14px;
+    font-weight: 300;
+    border-right-color: transparent;
+    height: 50px;
+}
+
+.print_tbl tbody tr td :last-child
+{
+    border-right-color: #383737;
+}
+
+.print_tbl tbody tr
+{
+    border-bottom-color: #383737!important;
+}
+
+.print_total_amt_main_div
+{
+    border-width: 0px 1px 1px 1px;
+    border-style: solid;
+    border-color: #383737;
+}
+
+.print_terms_condition_div
+{
+    border: 1px solid #383737;
+    margin-top: 30px;
+}
+
+.print_term_title
+{
+    font-weight: 500;
+    font-size: 16px;
+    color: #FFFFFF;
+    background-color: #383737;
+    padding: 10px 10px;
+    margin-bottom: 15px;
+}

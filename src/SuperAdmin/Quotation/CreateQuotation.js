@@ -65,6 +65,7 @@ function CreateQuotation() {
     //OnChange
     const handleChange = (e) =>
     {
+      setApi_err('')
         const {name,value} = e.target
         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         if(urlPattern.test(value))
@@ -141,6 +142,7 @@ function CreateQuotation() {
     //OnChange
     const handleChange_multiForms = (e,id) =>
     {
+      setApi_err('')
         const {name,value} = e.target
         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         if(urlPattern.test(value))

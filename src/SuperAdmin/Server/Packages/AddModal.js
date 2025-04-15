@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 //Css
 import styles from '../../styles/CommonCSS/AddModal.module.css'
@@ -167,7 +167,7 @@ function AddModal(props) {
      
          //Close
          const close_fun = () => 
-         {
+         {setApi_msg('')
              setFormData({
               server_id: '',
               package_name: '',
@@ -190,7 +190,25 @@ function AddModal(props) {
   const serv_bandwidth_arr = AddServerSpaceBandwidth
 
   //Server Name
-  const server_name_arr = GetServerList()
+  const [serverList,setServerList] = useState([])
+  useEffect(()=>{
+    getServerListData()
+  },[])
+
+  const getServerListData = async() =>
+  {
+    const res_data = await GetServerList(auth_token,reg_id)
+    //console.log('res_data:',res_data)
+    if(res_data.status === 1)
+    {
+      setServerList(res_data.data)
+    }
+    else
+    {
+      setServerList([])
+    }
+
+  }
 
   return (
     <>
@@ -221,8 +239,8 @@ function AddModal(props) {
                           isInvalid={!!errors.server_id}>
                         <option value='' disabled>Select</option>
                         {
-                          server_name_arr.length !== 0 &&
-                          server_name_arr.map((val,index) => {
+                          serverList.length !== 0 &&
+                          serverList.map((val,index) => {
                             return <option value={val.id} key={index}>{val.name}</option>
                           })
                         }
@@ -252,12 +270,12 @@ function AddModal(props) {
             <Form.Label className={styles.add_form_label}>
             Space <span>*</span>
             </Form.Label>
-            <Form.Select name='space'
+            <Form.Select name='space_gb'
                          className={styles.add_form_input}
-                         value={formData.space}
-                         style={{ color: formData.space === "" ? "#CBCBCB" : "#000000" }}
+                         value={formData.space_gb}
+                         style={{ color: formData.space_gb === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.space}>
+                          isInvalid={!!errors.space_gb}>
                         <option value='' disabled>Select</option>
                         {
                           serv_bandwidth_arr.length !== 0 &&
@@ -268,7 +286,7 @@ function AddModal(props) {
                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
-                {errors.space}
+                {errors.space_gb}
             </Form.Control.Feedback>
           </Form.Group>
 
@@ -276,12 +294,12 @@ function AddModal(props) {
             <Form.Label className={styles.add_form_label}>
             Bandwidth <span>*</span>
             </Form.Label>
-            <Form.Select name='bandwidth'
+            <Form.Select name='bandwidth_gb'
                          className={styles.add_form_input}
-                         value={formData.bandwidth}
-                         style={{ color: formData.bandwidth === "" ? "#CBCBCB" : "#000000" }}
+                         value={formData.bandwidth_gb}
+                         style={{ color: formData.bandwidth_gb === "" ? "#CBCBCB" : "#000000" }}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.bandwidth}>
+                          isInvalid={!!errors.bandwidth_gb}>
                         <option value='' disabled>Select</option>
                         {
                           serv_bandwidth_arr.length !== 0 &&
@@ -291,57 +309,23 @@ function AddModal(props) {
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
-                {errors.bandwidth}
+                {errors.bandwidth_gb}
             </Form.Control.Feedback>
           </Form.Group>
-         
-         <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Renewal Date <span>*</span>
-            </Form.Label>
-            <Form.Control type='date'
-                         name='renewal_date'
-                         className={styles.add_form_input}
-                         value={formData.renewal_date}
-                         style={{ color: formData.renewal_date === "" ? "#CBCBCB" : "#000000" }}
-                         onChange={(e)=> handleChange(e)}
-                         isInvalid={!!errors.renewal_date}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.renewal_date}
-            </Form.Control.Feedback>
-          </Form.Group>
-
 
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Server Amount <span>*</span>
+            Cost <span>*</span>
             </Form.Label>
             <Form.Control type='text'
-                          name='server_amount'
-                          placeholder='Enter Server Amount'
+                          name='cost'
+                          placeholder='Enter Cost'
                           className={styles.add_form_input}
-                          value={formData.server_amount}
+                          value={formData.cost}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.server_amount}/>
+                          isInvalid={!!errors.cost}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.server_amount}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-      <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Note <span>*</span>
-            </Form.Label>
-            <Form.Control as='textarea'
-                          rows={5}
-                          name='note'
-                          placeholder='Enter address'
-                          className={`${styles.add_form_input} h-auto`}
-                          value={formData.note}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.note}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.note}
+                {errors.cost}
             </Form.Control.Feedback>
           </Form.Group>
 

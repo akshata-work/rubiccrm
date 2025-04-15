@@ -190,6 +190,7 @@
     letter-spacing: 0px;
     color: #2A2A3C; 
     vertical-align: middle;
+    height: 60px;
 }
 
 .list_drp
@@ -553,6 +554,15 @@
 }
 /* End of Department,Services */
 
+/* Print to hide and show */
+.print_content {
+    display: none;
+  
+    @media print {
+      display: block;
+    }
+  }
+/* End of Print to hide and show */
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {

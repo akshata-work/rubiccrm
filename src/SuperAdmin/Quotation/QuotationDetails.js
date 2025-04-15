@@ -122,7 +122,7 @@ function QuotationDetails() {
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
         <p className={styles.create_title}>
-        Create Estimate/Quotation
+        Estimate/Quotation Details
         </p>
 
         {/* <div className='d-flex gap-2'>

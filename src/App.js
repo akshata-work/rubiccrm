@@ -13,7 +13,6 @@ import Sidebar from './CommonComponents/Sidebar';
 import { SAMainMenuList } from './SuperAdmin/SASidebarList/SAMainMenuList';
 import Navbar from './CommonComponents/Navbar';
 import SADashboard from './SuperAdmin/SADashboard/SADashboard';
-import { SASettingList } from './SuperAdmin/SASidebarList/SASettingList';
 import { useRef, useState } from 'react';
 import OverView from './SuperAdmin/Leads/OverView';
 import ViewLeads from './SuperAdmin/Leads/ViewLeads';
@@ -66,8 +65,7 @@ function App() {
                  element={
                   <ProtectedRoute>
                     <div className='dashboard'>
-                      <Sidebar main_list={SAMainMenuList} 
-                               setting_list={SASettingList}
+                      <Sidebar main_list={SAMainMenuList}
                                sidebar_ref={sidebar_ref}
                                drp_ref={drp_ref}
                                drp_title_ref={drp_title_ref}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -7,29 +7,71 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { FormSelect, Table } from 'react-bootstrap';
-import { PiSlidersHorizontal } from "react-icons/pi";
-import { FaPlus } from "react-icons/fa6";
+import { Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
-import AddModal from './AddModal';
-import EditModal from './EditModal';
+
 import NoDataFound from '../CommonComponent/NoDataFound';
+import { useSelector } from 'react-redux';
+import Loader from '../../CommonComponents/Loader';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
+
+import {format} from 'date-fns'
+import { AddUserRole } from '../../CommonData/AddUserRole';
+
+const AddModal =lazy(()=>import('./AddModal')) ;
+const EditModal =lazy(()=>import('./EditModal')) ;
 
 function Users() {
-   const dummy_users = [
-          { id: 1, name: 'Neeraj Shah', role: 'Hotel', dept: 'Marketing', dob: '10 March 1998', last_login: '30 Apr, 2025' },
-          { id: 2, name: 'John Doe', role: 'Manager', dept: 'Company', dob: '20 March 1997', last_login: '14 Apr, 2025' },
-      ];
+
+      //Token
+      const auth_token = useSelector((state)=>state.crm_authData.token)
   
       const [users,setUsers] = useState([])
       const [orignalUser,setOrignalUser] = useState([])
-  
+      const [loading,setLoading] = useState(false)
+      //Add Modal
+      const [add_modal,setAdd_modal] = useState(false)
+
+      //Edit Modal
+      const [edit_modal,setEditModal] = useState(false)
+
       useEffect(()=>{
-          setUsers(dummy_users)
-          setOrignalUser(dummy_users)
-      },[])
+        getUserData()
+          
+      },[add_modal,edit_modal])
+
+      const getUserData = async () =>
+      {
+        try
+        {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/list`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token': auth_token
+                }
+             })
+             const res_data = await response.json()
+             console.log('res_data:',res_data)
+             if(res_data.status === '1')
+            {
+                setUsers(res_data.data)
+                setOrignalUser(res_data.data)
+                setLoading(true)
+            }
+            else
+            {
+                setUsers([])
+                setOrignalUser([])
+            }
+        }
+        catch(error)
+        {
+            console.error('API error:',error)
+        }
+      }
      
       const [selectedRows, setSelectedRows] = useState([]);
       const [selectAll, setSelectAll] = useState(false);
@@ -51,11 +93,7 @@ function Users() {
       setUsers(sortedLeads);
       };
   
-      //Add Modal
-      const [add_modal,setAdd_modal] = useState(false)
-
-      //Edit Modal
-      const [edit_modal,setEditModal] = useState(false)
+  
       //Search bar
        const [search_val,setSearch_val] = useState('')
             
@@ -65,11 +103,12 @@ function Users() {
         if(e.target.value !== '')
         {
             const filteredData = orignalUser.filter((val)=>
-                val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.role?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.dept?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.dob?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.last_login?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                val.first_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.last_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.email?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.mobile_number?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.user_role?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.joining_date?.toLowerCase().includes(e.target.value.toLowerCase()) 
             )
             setUsers(filteredData)
         }
@@ -78,8 +117,30 @@ function Users() {
             setUsers(orignalUser)
         }
       }
+
+    //User Role
+    const user_role_arr = AddUserRole
+    const get_user_role = (rol_name) =>
+    {
+       if(user_role_arr.length !== 0)
+       {
+        const result = user_role_arr.filter((val)=> val.value === rol_name)
+        return result[0].name
+       }
+    }
+
+    //Edit
+    const [edit_id,setEdit_id] = useState()
+    const edit_modal_fun = (id) =>
+    {
+        setEdit_id(id)
+        setEditModal(true)
+    }
   return (
     <>
+    {
+        loading ?
+        <>
        {/* Top Bar */}
        <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
@@ -139,45 +200,56 @@ function Users() {
                     </th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
-                            Name <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
+                           First Name <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('first_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('first_name')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Role <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('role')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('role')}/>
+                            Last Name <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('last_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('last_name')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    Department <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('dept')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('dept')}/>
+                    Email <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('email')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('email')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    DOB <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('dob')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('dob')}/>
+                    Mobile <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile_number')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile_number')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Last Login <div className='d-flex gap-0 flex-column'>
+                           Role <div className='d-flex gap-0 flex-column'>
                               {/* last_login This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('last_login')}/> 
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('last_login')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('user_role')}/> 
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('user_role')}/>
                                 </div>
                         </div>
                     </th>
+
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                           Joining Date <div className='d-flex gap-0 flex-column'>
+                              {/* last_login This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('joining_date')}/> 
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('joining_date')}/>
+                                </div>
+                        </div>
+                    </th>
+
                     <th>User Status</th>
                 </tr>
             </thead>
@@ -193,37 +265,41 @@ function Users() {
                         </td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
-                                 onClick={()=>setEditModal(true)}>
+                                 onClick={()=>edit_modal_fun(val.id)}>
                                 <p>
-                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                            {val.first_name !== 'undefined' && val.first_name !== null ? val.first_name : ''}
                             </p>
                             </div>
                             
                         </td>
                         <td>
-                        {val.role !== 'undefined' && val.role !== null ? val.role : ''}
+                        {val.last_name !== 'undefined' && val.last_name !== null ? val.last_name : ''}
                             
                         </td>
                         <td>
-                        {val.dept !== 'undefined' && val.dept !== null ? val.dept : ''}
+                        {val.email !== 'undefined' && val.email !== null ? val.email : ''}
+                        </td>
+                       
+                        <td>
+                        {val.mobile_number !== 'undefined' && val.mobile_number !== null ? val.mobile_number : ''}
                         </td>
 
                         <td>
-                            <div className={styles.list_info_img_div}>
-                                <div className={styles.list_img_div}></div>
-                                <p>
-                                {val.dob !== 'undefined' && val.dob !== null ? val.dob : ''}
-                            </p>
-                            </div>
+                        {val.user_role !== 'undefined' && val.user_role !== null ? get_user_role(val.user_role) : ''}
+                        </td>
+
+                        <td>
+                        {val.joining_date !== 'undefined' && val.joining_date !== null ?
+                                format(new Date(val.joining_date),'MM-dd-yyyy') : ''}
                             
                         </td>
-                        <td>
-                        {val.last_login !== 'undefined' && val.last_login !== null ? val.last_login : ''}
-                        </td>
+                        
                         <td>
                         <Form.Check // prettier-ignore
                          type="switch"
                          className={styles.user_switch}
+                         checked={val.status !== 'undefined' && val.status !== null ? 
+                                  val.status === 1 ? true : false : false}
                          />
                         </td>
                     </tr>
@@ -237,14 +313,26 @@ function Users() {
       {/* End of List */}
 
       {/* Modal */}
-      <AddModal 
-       show={add_modal}
-       onHide={()=>setAdd_modal(false)}/>
-
-       <EditModal
-        show={edit_modal}
-        onHide={()=>setEditModal(false)}/>
+      {
+        add_modal &&
+        <AddModal 
+         show={add_modal}
+         onHide={()=>setAdd_modal(false)}/>
+      }
+     
+     {
+        edit_modal &&
+        <EditModal
+         show={edit_modal}
+         onHide={()=>setEditModal(false)}
+         edit_id={edit_id}
+         />
+     }
       {/* End of Modal */}
+        </>
+        :
+        <Loader/>
+    }
     </>
   )
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 
 //Css
@@ -21,14 +21,17 @@ import { Doughnut } from 'react-chartjs-2';
 import ProgressBarComp from '../../../CommonComponent/ProgressBarComp';
 import { format } from 'date-fns';
 import NoDataFound from '../../../CommonComponent/NoDataFound';
+import { ServerListContext } from '../../ListServer';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function Section1({getDoughnutData,getProgressBar}) {
+
+   const {add_modal,edit_modal,delete_modal} = useContext(ServerListContext)
    
     useEffect(()=>{
       fetchDoughnutData()
       fetchProgressBar()
-    },[getDoughnutData,getProgressBar])
+    },[getDoughnutData,getProgressBar,add_modal,edit_modal,delete_modal])
     
     //Doughnut data
     const [doughnut_data,setDoughnut_data] = useState([])
@@ -249,13 +252,13 @@ const handleEvent = (event, picker) => {
         <Row className='m-0'>
          
         <Col lg={3} md={5} className={`${styles.server_chart_col} p-0`}>
-        
-          {
-          doughnut_data.length !== 0 ?
-          <>
         <p className={styles.sever_chart_prog_title}>
         Server Information
         </p>
+          {
+          doughnut_data.length !== 0 ?
+          <>
+       
         <Doughnut data={chart1Data} options={options1} plugins={[
                     doughnutLabel
                    ]}
@@ -267,9 +270,6 @@ const handleEvent = (event, picker) => {
         </Col>
 
         <Col lg={9}  md={7} className={styles.progress_server_col}>
-        {
-          progress_data.length !== 0 ?
-          <>
         <div className={styles.server_progress_main_div}>
         <p className={`${styles.sever_chart_prog_title} mb-0`}>
         Utilisation
@@ -287,6 +287,9 @@ const handleEvent = (event, picker) => {
       </div>
           </DateRangePicker>
         </div>
+        {
+          progress_data.length !== 0 ?
+          <>
          
          {/* Progress bar */}
         

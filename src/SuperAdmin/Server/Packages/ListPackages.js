@@ -16,6 +16,7 @@ import { handleHeaderCheckbox, handleRowCheckbox } from '../../../CommonFunction
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import { format } from 'date-fns';
 import { useSelector } from 'react-redux';
+import Loader from '../../../CommonComponents/Loader';
 
 
 
@@ -34,6 +35,7 @@ function ListPackages()
         const [add_modal,setAdd_modal] = useState(false)
         const [edit_modal,setEdit_modal] = useState(false)
         const [delete_modal,setDelete_modal] = useState(false)
+        const [loading,setLoading] = useState(false)
     
         useEffect(()=>{
            getDataFun()
@@ -50,11 +52,12 @@ function ListPackages()
         }
        })
        const res_data = await response.json()
-       console.log('res_data:',res_data)
+       //console.log('res_data:',res_data)
        if(res_data.status === 1)
        {
           setServer_package(res_data.data)
           setOriginalPackage(res_data.data)
+          setLoading(true)
        }
        else
        {
@@ -133,6 +136,9 @@ function ListPackages()
         }
   return (
     <>
+    {
+        loading ?
+        <>
       {/* Top Bar */}
       <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
@@ -287,7 +293,7 @@ function ListPackages()
       {/* End of List */}
 
       {/* Modal */}
-      {/* {
+      {
         add_modal &&
         <AddModal 
         show={add_modal}
@@ -311,7 +317,11 @@ function ListPackages()
         onHide={()=>setDelete_modal(false)}
         delete_id={delete_id}
         />
-      } */}
+      }
+      </>
+      :
+      <Loader/>
+  }
       </>
   )
 }

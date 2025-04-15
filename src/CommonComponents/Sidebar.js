@@ -6,10 +6,6 @@ import styles from  '../styles/CommonComponents/Sidebar.module.css'
 //Image
 import logo from '../assets/logo.png'
 
-import Form from 'react-bootstrap/Form';
-import InputGroup from 'react-bootstrap/InputGroup';
-import { IoIosSearch } from "react-icons/io";
-
 
 import { NavLink, useNavigate } from 'react-router-dom';
 import { FaAngleDown } from 'react-icons/fa6';
@@ -18,7 +14,7 @@ import { GoDotFill } from "react-icons/go";
 import { IoSettingsOutline } from "react-icons/io5";
 import { AiOutlineCloseCircle } from "react-icons/ai";
 
-function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOpenDropdown}) {
+function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOpenDropdown}) {
 
 
   //Toggle Drp
@@ -100,21 +96,9 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
         <div className={styles.sidebar_content_main_div}>
           {/* Search,Menu */}
           <div>
-        {/* <InputGroup className={styles.sidebar_search}>
-        <InputGroup.Text>
-        <IoIosSearch/>
-        </InputGroup.Text>
-        <Form.Control
-          placeholder="Search"
-          aria-label="Search"
-        />
-      </InputGroup> */}
 
       {/* Main Menu */}
       <>
-      <p className={styles.sidebar_menu_title}>
-      Main Menu
-      </p>
 
       <ul className={styles.sidebar_menu_ul}>
         {
@@ -166,72 +150,6 @@ function Sidebar({main_list,setting_list,sidebar_ref,drp_ref,drp_title_ref,openD
                            toggle_mob_fun(); // Call your sidebar close function
                            }}
                   >
-         <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
-         </NavLink>
-         </li>
-          })
-        }
-         
-
-
-      </ul>
-      </>
-
-      {/* Setting Menu */}
-      <>
-      <p className={`${styles.sidebar_menu_title} mt-4 mb-2`}>
-      Setting
-      </p>
-
-      <ul className={styles.sidebar_menu_ul}>
-        {
-          setting_list.map((val,index) => {
-            return val.submenu ? 
-            <li className={styles.sidebar_drp_li} key={index}>
-            <div className={styles.sidebar_drp_main_div}
-                  ref={(el) => drp_title_ref.current[index] = el}
-                  onClick={(e)=>toggle_drp_fun(index,val.sub_menu_arr[0].menu_path)}>
-             <p className='m-0 d-flex gap-2 align-items-center'>
-             <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
-             </p>
-   
-             <FaAngleDown className={styles.sidebar_drp_angle_icon}/>
-            </div>
-            <ul className={styles.sidebar_drp_ul}
-               ref={(el) => drp_ref.current[index] = el}>
-                {
-                  val.sub_menu_arr.map((sub_val,index)=>{
-                    return  <li key={index}>
-                    <NavLink to={sub_val.menu_path}
-                           className={({ isActive }) => {
-                            return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` : styles.sidebar_drp_link;
-                          }}
-                           onTouchStart={(e) => {
-                           navigate(sub_val.menu_path);
-                           toggle_mob_fun(); // Call your sidebar close function
-                           }}
-                          >
-                  <div className={styles.siberbar_drp_link_sub_div}>        
-                  <GoDotFill className={styles.sidebar_drp_dot_icon}/> <span>{sub_val.menu_name}</span>
-                  </div>        
-                 </NavLink>
-                    </li>
-                  })
-                }
-              
-            </ul>
-            </li>
-            :
-            <li key={index}>
-         <NavLink to={val.path} 
-                   className={({ isActive }) => {
-                    return isActive ? `${styles.sidebar_active_link} ${styles.sidebar_link}` : styles.sidebar_link;
-                  }}
-                  onClick={()=>remove_active_drp_fun()}
-                  onTouchStart={(e) => {
-                           navigate(val.path);
-                           toggle_mob_fun(); // Call your sidebar close function
-                           }}>
          <val.icon_val className={styles.sidebar_icon}/> <span>{val.name}</span>
          </NavLink>
          </li>

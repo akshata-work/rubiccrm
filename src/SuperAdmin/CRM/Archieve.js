@@ -37,6 +37,12 @@ function Archieve(props) {
                 setApi_msg(res_data.message)
             }
         }
+
+      const no_fun = () =>
+      {
+        setApi_msg('')
+        props.onHide()
+      }
   return (
     <>
        <Modal
@@ -67,7 +73,7 @@ function Archieve(props) {
            Yes
         </button>
 
-        <button className={styles.close_modal_no_btn} onClick={props.onHide}>
+        <button className={styles.close_modal_no_btn} onClick={()=> no_fun()}>
            No
         </button>
         </div>

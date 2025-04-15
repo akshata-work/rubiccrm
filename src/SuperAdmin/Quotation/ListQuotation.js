@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -17,12 +17,11 @@ import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
+import { useReactToPrint } from 'react-to-print';
+import Loader from '../../CommonComponents/Loader';
+import PrintQuotation from './PrintQuotation/PrintQuotation';
 
 function ListQuotation() {
-    const dummy_quotation = [
-        { id: 1, name: 'Neeraj Shah', cost: "23680", status: 'Social Media',type: 'Yearly', due_date: '7 March 2025', owner: 'Sachin Patil'},
-        { id: 2, name: 'John Doe', cost: "25680", status: 'Website',type: 'Monthly', due_date: '23 March 2025', owner: 'Jane Smith'},
-    ];
 
     const [quotation,setQuotation] = useState([])
     const [originalQuotation,setOriginalQuotation] = useState([])
@@ -35,6 +34,7 @@ function ListQuotation() {
     
     //Token
     const auth_token = useSelector((state)=>state.crm_authData.token) 
+    const [loading,setLoading] = useState(false)
     const getQuotation_list = async () =>
     {
        const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/list`,{
@@ -51,6 +51,7 @@ function ListQuotation() {
        {
         setQuotation(res_data.data)
         setOriginalQuotation(res_data.data)
+        setLoading(true)
        }
        else
        {
@@ -115,8 +116,27 @@ function ListQuotation() {
             }
 
         }
+
+   //Download PDF
+   const [download_id,setDownLoad_id] = useState()
+   const [shouldPrint, setShouldPrint] = useState(false);
+   const [download_trigger, setDownload_trigger] = useState(0); // a counter
+   const contentRef = useRef(null)
+   const print_pdf = useReactToPrint({
+    contentRef: contentRef,
+    documentTitle: 'Quotation Details'
+   })
+   const download_pdf = (id) =>
+   {
+    setDownLoad_id(id);
+    setDownload_trigger(prev => prev + 1);  // this always changes so that getDetails in Print is getting hit and the print opens for same id
+    setShouldPrint(true); // trigger print once data is ready
+   }
   return (
     <>
+    {
+        loading ?
+        <>
       {/* Top Bar */}
       <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
@@ -303,9 +323,8 @@ function ListQuotation() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Edit Service</Dropdown.Item>
-        <Dropdown.Item>Update Quotation Download</Dropdown.Item>
-        <Dropdown.Item>Download</Dropdown.Item>
+        <Dropdown.Item>Update Payment Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -318,6 +337,26 @@ function ListQuotation() {
         }
       </div>
       {/* End of List */}
+
+      {/* Print */}
+      {
+        download_id &&
+        <div className={styles.print_content} ref={contentRef}>
+          <PrintQuotation download_id={download_id}
+                          trigger={download_trigger}
+                          onReadyToPrint={() => {
+                            if (shouldPrint) {
+                              setShouldPrint(false); // reset
+                              print_pdf(); // now safe to print
+                            }
+                          }}
+                          />
+        </div>
+      }
+        </>
+        :
+        <Loader/>
+    }
     </>
   )
 }

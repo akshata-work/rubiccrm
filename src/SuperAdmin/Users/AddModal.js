@@ -9,6 +9,9 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
+import useGetDepartments from '../../CustomHooks/useGetDepartments';
+import { useSelector } from 'react-redux';
+import { AddUserRole } from '../../CommonData/AddUserRole';
 
 function AddModal(props) {
     //FormData
@@ -21,7 +24,8 @@ function AddModal(props) {
             dept: '',
             dob: '',
             joining_date: '',
-            addr: ''
+            addr: '',
+            password: ''
          })
      
          const [errors,setErrors] = useState({})
@@ -30,6 +34,7 @@ function AddModal(props) {
          // OnChange
          const handleChange = (e) =>
          {
+          setApi_msg('')
             const {name,value} = e.target
             const newData = {...formData}
             if(name === 'mobile')
@@ -56,7 +61,10 @@ function AddModal(props) {
          // End of OnChange
      
          //On Submit
-         const handleSubmit = (e) =>
+          const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+          const auth_token = useSelector((state)=>state.crm_authData.token)
+          const [api_msg,setApi_msg] = useState('')
+         const handleSubmit = async (e) =>
          {
             e.preventDefault()
             const formerrors = validate()
@@ -66,19 +74,70 @@ function AddModal(props) {
             }
             else
             {
-             setFormData({
-                fname: '',
-                lname: '',
-                email: '',
-                mobile: '',
-                role: '',
-                dept: '',
-                dob: '',
-                joining_date: '',
-                addr: ''
-             })
+            
+              try
+              {
+                
+              const res_body = {
+                 reg_id: reg_id,
+                 first_name: formData.fname,
+                 last_name: formData.lname,
+                 email: formData.email,
+                 mobile_number: formData.mobile,
+                 user_role: formData.role,
+                 department: formData.dept,
+                 dob: formData.dob,
+                 joining_date: formData.joining_date,
+                 address: formData.addr,
+                 password_hash: formData.password
+              }
+              //console.log('res_body:',res_body)
+              const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/add`,{
+                method: 'POST',
+                headers: {
+                  'Content-Type' : 'application/json',
+                  'x-auth-token' : auth_token
+                },
+                body: JSON.stringify(res_body)
+              })
+
+              const res_data = await response.json()
+              //console.log('res_data:',res_data)
+              if(res_data.status === '1')
+              {
+                if(res_data.data.status === '1')
+                {
+                  setFormData({
+                    fname: '',
+                    lname: '',
+                    email: '',
+                    mobile: '',
+                    role: '',
+                    dept: '',
+                    dob: '',
+                    joining_date: '',
+                    addr: '',
+                    password: ''
+                 })
+       
+              props.onHide()
+                }
+                else
+                {
+                  setApi_msg(res_data.data.message)
+                }
+              }
+              else
+              {
+                setApi_msg('Something went wrong!!')
+              }
+            }
+            catch(error)
+            {
+              console.error('API error:',error)
+            }
+             
      
-             props.onHide()
             }
          }
      
@@ -94,7 +153,8 @@ function AddModal(props) {
                 dept,
                 dob,
                 joining_date,
-                addr
+                addr,
+                password
              } = {...formData}
      
              const newErrors = {}
@@ -124,13 +184,15 @@ function AddModal(props) {
 
              if(addr === '') {newErrors.addr = 'Please enter the address'}
 
+             if(password === '') {newErrors.password = 'Please enter the password'}
+
              return newErrors
      
          }
      
          //Close
          const close_fun = () => 
-         {
+         {setApi_msg('')
              setFormData({
                 fname: '',
                 lname: '',
@@ -140,7 +202,8 @@ function AddModal(props) {
                 dept: '',
                 dob: '',
                 joining_date: '',
-                addr: ''
+                addr: '',
+                password: ''
              })
      
              setErrors({
@@ -152,10 +215,17 @@ function AddModal(props) {
                 dept: '',
                 dob: '',
                 joining_date: '',
-                addr: ''
+                addr: '',
+                password: ''
              })
              props.onHide()
          }
+
+    //Departments
+    const dept_arr = useGetDepartments()
+
+    //User Role
+    const user_role_arr = AddUserRole
   return (
     <>
        <Modal
@@ -220,7 +290,7 @@ function AddModal(props) {
             </Form.Label>
             <Form.Control type='email'
                           name='email'
-                          placeholder='Enter Email'
+                          placeholder='Enter email'
                           className={styles.add_form_input}
                           value={formData.email}
                           onChange={(e)=> handleChange(e)}
@@ -238,7 +308,7 @@ function AddModal(props) {
             <Form.Control type='text'
                           name='mobile'
                           maxLength={10}
-                          placeholder='Enter Mobile No'
+                          placeholder='Enter mobile no'
                           className={styles.add_form_input}
                           value={formData.mobile}
                           onChange={(e)=> handleChange(e)}
@@ -260,7 +330,13 @@ function AddModal(props) {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.role}>
                         <option value='' disabled>Select</option>
-                        <option value='Role1'>Role1</option>
+                        {
+                          user_role_arr.length !== 0 &&
+                          user_role_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                        }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.role}
@@ -279,7 +355,13 @@ function AddModal(props) {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.dept}>
                         <option value='' disabled>Select</option>
-                        <option value='Department1'>Department1</option>
+                        {
+                          dept_arr.length !== 0 &&
+                          dept_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.department_name}</option>
+                          })
+                        }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.dept}
@@ -293,6 +375,7 @@ function AddModal(props) {
             </Form.Label>
             <Form.Control type='date'
                           name='dob'
+                          max="1999-12-31"
                           className={styles.add_form_input}
                           value={formData.dob}
                           style={{ color: formData.dob === "" ? "#CBCBCB" : "#000000" }}
@@ -337,6 +420,31 @@ function AddModal(props) {
                 {errors.addr}
             </Form.Control.Feedback>
           </Form.Group>
+
+          {/* password */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Password <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='password'
+                          placeholder='Enter password'
+                          className={styles.add_form_input}
+                          value={formData.password}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.password}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.password}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {
+          api_msg !== '' &&
+          <p className='error_form_msg'>
+           {api_msg}
+          </p>
+        }
+
         <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save

@@ -4,6 +4,10 @@ import { AiOutlineShop } from "react-icons/ai";
 import { TbGraph } from "react-icons/tb";
 import { FiPieChart } from "react-icons/fi";
 import { CgNotes } from "react-icons/cg";
+import { MdOutlineDashboardCustomize } from "react-icons/md";
+import { RiSettingsLine } from "react-icons/ri";
+import { RiDatabase2Line } from "react-icons/ri";
+import { LuUsers } from "react-icons/lu";
 
 export const SAMainMenuList = [
     {
@@ -88,5 +92,45 @@ export const SAMainMenuList = [
         path: '/tasks',
         submenu: false,
         icon_val: CgNotes,
+    },
+    {
+        id: 7,
+        name: 'Departments',
+        path: '/departments',
+        submenu: false,
+        icon_val: MdOutlineDashboardCustomize,
+    },
+    {
+        id: 8,
+        name: 'Services',
+        path: '/services',
+        submenu: false,
+        icon_val: RiSettingsLine,
+    },
+    {
+        id: 9,
+        name: 'Servers',
+        path: '',
+        submenu: true,
+        icon_val: RiDatabase2Line,
+        sub_menu_arr: [
+        {
+            id: 1,
+            menu_name: 'Servers',
+            menu_path: '/servers',
+        },
+        {
+            id: 2,
+            menu_name: 'Packages',
+            menu_path: '/packages',
+        }
+        ]
+    },
+    {
+        id: 10,
+        name: 'Users',
+        path: '/users',
+        submenu: false,
+        icon_val: LuUsers,
     },
 ]

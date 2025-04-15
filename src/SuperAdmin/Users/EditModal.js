@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 //Css
 import styles from '../styles/CommonCSS/AddModal.module.css'
@@ -9,348 +9,482 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
+import useGetDepartments from '../../CustomHooks/useGetDepartments';
+import { AddUserRole } from '../../CommonData/AddUserRole';
+import { useSelector } from 'react-redux';
+import { GetUserDetails } from './GetUserDetails';
 
 function EditModal(props) {
     //FormData
-         const [formData,setFormData] = useState({
-            fname: '',
-            lname: '',
-            email: '',
-            mobile: '',
-            role: '',
-            dept: '',
-            dob: '',
-            joining_date: '',
-            addr: ''
-         })
-     
-         const [errors,setErrors] = useState({})
-     
-     
-         // OnChange
-         const handleChange = (e) =>
-         {
-            const {name,value} = e.target
-            const newData = {...formData}
-            if(name === 'mobile')
-                {
-                    const val = e.target.value.replace(/[^0-9]/g,'')
-                    newData[name] = val;
-                    setFormData(newData)
-                }
-                else
-                {
-                    newData[name] = value;
-                    setFormData(newData) 
-                }
-     
-             //Clearing errors
-             if(!!errors[name])
-             {
-                 setErrors({
-                     ...errors,
-                     [name]: null
-                 })
-             }
-         }
-         // End of OnChange
-     
-         //On Submit
-         const handleSubmit = (e) =>
-         {
-            e.preventDefault()
-            const formerrors = validate()
-            if(Object.keys(formerrors).length > 0)
-            {
-             setErrors(formerrors)
-            }
-            else
-            {
-             setFormData({
-                fname: '',
-                lname: '',
-                email: '',
-                mobile: '',
-                role: '',
-                dept: '',
-                dob: '',
-                joining_date: '',
-                addr: ''
-             })
-     
-             props.onHide()
-            }
-         }
-     
-         //Validate
-         const validate = () =>
-         {
-             const {
-                fname,
-                lname,
-                email,
-                mobile,
-                role,
-                dept,
-                dob,
-                joining_date,
-                addr
-             } = {...formData}
-     
-             const newErrors = {}
+    const [formData,setFormData] = useState({
+      fname: '',
+      lname: '',
+      email: '',
+      mobile: '',
+      role: '',
+      dept: '',
+      dob: '',
+      joining_date: '',
+      addr: '',
+      password: ''
+   })
 
-             const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-             const email_check = email.match(emailFormat);
-     
-             if(fname === '') {newErrors.fname = 'Please enter the first name'}
-    
-             if(lname === '') {newErrors.lname = 'Please enter the last name'}
-    
-             if(email === '') {newErrors.email = 'Please enter the email'}
-    
-             if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
-    
-             if(mobile === '') {newErrors.mobile = 'Please enter the mobile number'}
+   const [errors,setErrors] = useState({})
 
-             if(mobile !== '' && mobile.length < 10) {newErrors.mobile = 'Please enter the valid mobile number'}
-             
-             if(role === '') {newErrors.role = 'Please select the role'}
+   useEffect(()=>{
+    getEditDetail()
+   },[props.edit_id])
+   
+   const getEditDetail = async() =>
+   {
+    const res_data = await GetUserDetails(props.edit_id,auth_token)
+    //console.log('res_data_edit:',res_data)
+    if(res_data.status === '1')
+    {
+      const data = res_data.data
+       setFormData({
+        fname: data.first_name !== 'undefined' && data.first_name !== null ? data.first_name : '',
+        lname: data.last_name !== 'undefined' && data.last_name !== null ? data.last_name : '',
+        email: data.email !== 'undefined' && data.email !== null ? data.email : '',
+        mobile: data.mobile_number !== 'undefined' && data.mobile_number !== null ? data.mobile_number : '',
+        role: data.user_role !== 'undefined' && data.user_role !== null ? data.user_role : '',
+        dept: data.department ? data.department !== 'undefined' && data.department !== null ? data.department : '' : '',
+        dob: data.dob ? data.dob !== 'undefined' && data.dob !== null ? data.dob : '' : '',
+        joining_date: data.joining_date !== 'undefined' && data.joining_date !== null ? data.joining_date : '',
+        addr: data.address ? data.address !== 'undefined' && data.address !== null ? data.address : '' : '',
+        password: data.password_hash !== 'undefined' && data.password_hash !== null ? data.password_hash : '',
+       })
+    }
+   }
 
-             if(dept === '') {newErrors.dept = 'Please select department'}
+   // OnChange
+   const handleChange = (e) =>
+   {
+    setApi_msg('')
+      const {name,value} = e.target
+      const newData = {...formData}
+      if(name === 'mobile')
+          {
+              const val = e.target.value.replace(/[^0-9]/g,'')
+              newData[name] = val;
+              setFormData(newData)
+          }
+          else
+          {
+              newData[name] = value;
+              setFormData(newData) 
+          }
 
-             if(dob === '') {newErrors.dob = 'Please enter the dob'}
+       //Clearing errors
+       if(!!errors[name])
+       {
+           setErrors({
+               ...errors,
+               [name]: null
+           })
+       }
+   }
+   // End of OnChange
 
-             if(joining_date === '') {newErrors.joining_date = 'Please enter the joining date'}
+   //On Submit
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const [api_msg,setApi_msg] = useState('')
+   const handleSubmit = async (e) =>
+   {
+      e.preventDefault()
+      const formerrors = validate()
+      if(Object.keys(formerrors).length > 0)
+      {
+       setErrors(formerrors)
+      }
+      else
+      {
+      
+        try
+        {
+          
+        const res_body = {
+           reg_id: reg_id,
+           first_name: formData.fname,
+           last_name: formData.lname,
+           email: formData.email,
+           mobile_number: formData.mobile,
+           user_role: formData.role,
+           department: formData.dept,
+           dob: formData.dob,
+           joining_date: formData.joining_date,
+           address: formData.addr,
+           password_hash: formData.password
+        }
+        //console.log('res_body:',res_body)
+        props.onHide() //remove later on api integration
+        // const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/add`,{
+        //   method: 'POST',
+        //   headers: {
+        //     'Content-Type' : 'application/json',
+        //     'x-auth-token' : auth_token
+        //   },
+        //   body: JSON.stringify(res_body)
+        // })
 
-             if(addr === '') {newErrors.addr = 'Please enter the address'}
+        // const res_data = await response.json()
+        // //console.log('res_data:',res_data)
+        // if(res_data.status === '1')
+        // {
+        //   if(res_data.data.status === '1')
+        //   {
+        //     setFormData({
+        //       fname: '',
+        //       lname: '',
+        //       email: '',
+        //       mobile: '',
+        //       role: '',
+        //       dept: '',
+        //       dob: '',
+        //       joining_date: '',
+        //       addr: '',
+        //       password: ''
+        //    })
+ 
+        // props.onHide()
+        //   }
+        //   else
+        //   {
+        //     setApi_msg(res_data.data.message)
+        //   }
+        // }
+        // else
+        // {
+        //   setApi_msg('Something went wrong!!')
+        // }
+      }
+      catch(error)
+      {
+        console.error('API error:',error)
+      }
+       
 
-             return newErrors
-     
-         }
-     
-         //Close
-         const close_fun = () => 
-         {
-             setFormData({
-                fname: '',
-                lname: '',
-                email: '',
-                mobile: '',
-                role: '',
-                dept: '',
-                dob: '',
-                joining_date: '',
-                addr: ''
-             })
-     
-             setErrors({
-                fname: '',
-                lname: '',
-                email: '',
-                mobile: '',
-                role: '',
-                dept: '',
-                dob: '',
-                joining_date: '',
-                addr: ''
-             })
-             props.onHide()
-         }
+      }
+   }
+
+   //Validate
+   const validate = () =>
+   {
+       const {
+          fname,
+          lname,
+          email,
+          mobile,
+          role,
+          dept,
+          dob,
+          joining_date,
+          addr,
+          password
+       } = {...formData}
+
+       const newErrors = {}
+
+       const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+       const email_check = email.match(emailFormat);
+
+       if(fname === '') {newErrors.fname = 'Please enter the first name'}
+
+       if(lname === '') {newErrors.lname = 'Please enter the last name'}
+
+       if(email === '') {newErrors.email = 'Please enter the email'}
+
+       if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
+
+       if(mobile === '') {newErrors.mobile = 'Please enter the mobile number'}
+
+       if(mobile !== '' && mobile.length < 10) {newErrors.mobile = 'Please enter the valid mobile number'}
+       
+       if(role === '') {newErrors.role = 'Please select the role'}
+
+       if(dept === '') {newErrors.dept = 'Please select department'}
+
+       if(dob === '') {newErrors.dob = 'Please enter the dob'}
+
+       if(joining_date === '') {newErrors.joining_date = 'Please enter the joining date'}
+
+       if(addr === '') {newErrors.addr = 'Please enter the address'}
+
+       if(password === '') {newErrors.password = 'Please enter the password'}
+
+       return newErrors
+
+   }
+
+   //Close
+   const close_fun = () => 
+   {setApi_msg('')
+       setFormData({
+          fname: '',
+          lname: '',
+          email: '',
+          mobile: '',
+          role: '',
+          dept: '',
+          dob: '',
+          joining_date: '',
+          addr: '',
+          password: ''
+       })
+
+       setErrors({
+          fname: '',
+          lname: '',
+          email: '',
+          mobile: '',
+          role: '',
+          dept: '',
+          dob: '',
+          joining_date: '',
+          addr: '',
+          password: ''
+       })
+       props.onHide()
+   }
+
+//Departments
+const dept_arr = useGetDepartments()
+
+//User Role
+const user_role_arr = AddUserRole
   return (
     <>
-       <Modal
-      {...props}
-      size="md"
-      aria-labelledby="contained-modal-title-vcenter"
-      centered
-      className={styles.timeline_modal}>
-      <Modal.Header className='d-flex justify-content-between align-items-center'>
-       <p className={styles.timeline_modal_title}>
-            Edit User
-            </p>
+    <Modal
+   {...props}
+   size="md"
+   aria-labelledby="contained-modal-title-vcenter"
+   centered
+   className={styles.timeline_modal}>
+   <Modal.Header className='d-flex justify-content-between align-items-center'>
+    <p className={styles.timeline_modal_title}>
+         Add User
+         </p>
 
-            <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
-          
-      </Modal.Header>
-      <Modal.Body>
-        <Row>
-          <Col lg={6}>
-           {/* fname */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            First Name <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='fname'
-                          placeholder='Enter first name'
-                          className={styles.add_form_input}
-                          value={formData.fname}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.fname}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.fname}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
+         <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
+       
+   </Modal.Header>
+   <Modal.Body>
+     <Row>
+       <Col lg={6}>
+       {/* fname */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         First Name <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='fname'
+                       placeholder='Enter first name'
+                       className={styles.add_form_input}
+                       value={formData.fname}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.fname}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.fname}
+         </Form.Control.Feedback>
+       </Form.Group>
+       </Col>
 
-          <Col lg={6} className='ps-lg-0'>
-
+       <Col lg={6} className='ps-lg-0'>
         {/* lname */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Last Name <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='lname'
-                          placeholder='Enter last name'
-                          className={styles.add_form_input}
-                          value={formData.lname}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.lname}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.lname}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-        </Row>
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Last Name <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='lname'
+                       placeholder='Enter last name'
+                       className={styles.add_form_input}
+                       value={formData.lname}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.lname}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.lname}
+         </Form.Control.Feedback>
+       </Form.Group>
+       </Col>
+     </Row>
+    
+     {/* email */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Email <span>*</span>
+         </Form.Label>
+         <Form.Control type='email'
+                       name='email'
+                       placeholder='Enter email'
+                       className={styles.add_form_input}
+                       value={formData.email}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.email}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.email}
+         </Form.Control.Feedback>
+       </Form.Group>
       
-        {/* email */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Email <span>*</span>
-            </Form.Label>
-            <Form.Control type='email'
-                          name='email'
-                          placeholder='Enter Email'
-                          className={styles.add_form_input}
-                          value={formData.email}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.email}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.email}
-            </Form.Control.Feedback>
-          </Form.Group>
-         
-         {/* Mobile No */}
-         <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Mobile No <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='mobile'
-                          maxLength={10}
-                          placeholder='Enter Mobile No'
-                          className={styles.add_form_input}
-                          value={formData.mobile}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.mobile}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.mobile}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-          {/* Role */}
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Role <span>*</span>
-            </Form.Label>
-            <Form.Select name='role'
-                         className={styles.add_form_input}
-                         value={formData.role}
-                         style={{ color: formData.role === "" ? "#CBCBCB" : "#000000" }} 
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.role}>
-                        <option value='' disabled>Select</option>
-                        <option value='Role1'>Role1</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.role}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-          {/* Department */}
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Department <span>*</span>
-            </Form.Label>
-            <Form.Select name='dept'
-                         className={styles.add_form_input}
-                         value={formData.dept}
-                         style={{ color: formData.dept === "" ? "#CBCBCB" : "#000000" }} 
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.dept}>
-                        <option value='' disabled>Select</option>
-                        <option value='Department1'>Department1</option>
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.dept}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-           {/* DOB */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            DOB <span>*</span>
-            </Form.Label>
-            <Form.Control type='date'
-                          name='dob'
-                          className={styles.add_form_input}
-                          value={formData.dob}
-                          style={{ color: formData.dob === "" ? "#CBCBCB" : "#000000" }}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.dob}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.dob}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-            {/* Joining Date */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Joining Date <span>*</span>
-            </Form.Label>
-            <Form.Control type='date'
-                          name='joining_date'
-                          className={styles.add_form_input}
-                          value={formData.joining_date}
-                          style={{ color: formData.joining_date === "" ? "#CBCBCB" : "#000000" }}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.joining_date}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.joining_date}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-       {/* Address */}
+      {/* Mobile No */}
       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Address <span>*</span>
-            </Form.Label>
-            <Form.Control as='textarea'
-                          rows={3}
-                          name='addr'
-                          placeholder='Enter address'
-                          className={`${styles.add_form_input} h-auto`}
-                          value={formData.addr}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.addr}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.addr}
-            </Form.Control.Feedback>
-          </Form.Group>
-        <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Update
-        </button>
+         <Form.Label className={styles.add_form_label}>
+         Mobile No <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='mobile'
+                       maxLength={10}
+                       placeholder='Enter mobile no'
+                       className={styles.add_form_input}
+                       value={formData.mobile}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.mobile}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.mobile}
+         </Form.Control.Feedback>
+       </Form.Group>
 
-        <button className={styles.close_btn} onClick={()=>close_fun()}>
-           Cancel
-        </button>
-        </div>
-      </Modal.Body>
-      
-    </Modal>
-    </>
+       {/* Role */}
+       <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Role <span>*</span>
+         </Form.Label>
+         <Form.Select name='role'
+                      className={styles.add_form_input}
+                      value={formData.role}
+                      style={{ color: formData.role === "" ? "#CBCBCB" : "#000000" }} 
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.role}>
+                     <option value='' disabled>Select</option>
+                     {
+                       user_role_arr.length !== 0 &&
+                       user_role_arr.map((val,index)=>{
+                         return <option value={val.value} key={index}>{val.name}</option>
+                       })
+                     }
+                     
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.role}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+       {/* Department */}
+       <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Department <span>*</span>
+         </Form.Label>
+         <Form.Select name='dept'
+                      className={styles.add_form_input}
+                      value={formData.dept}
+                      style={{ color: formData.dept === "" ? "#CBCBCB" : "#000000" }} 
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.dept}>
+                     <option value='' disabled>Select</option>
+                     {
+                       dept_arr.length !== 0 &&
+                       dept_arr.map((val,index)=>{
+                         return <option value={val.id} key={index}>{val.department_name}</option>
+                       })
+                     }
+                     
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.dept}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+        {/* DOB */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         DOB <span>*</span>
+         </Form.Label>
+         <Form.Control type='date'
+                       name='dob'
+                       max="1999-12-31"
+                       className={styles.add_form_input}
+                       value={formData.dob}
+                       style={{ color: formData.dob === "" ? "#CBCBCB" : "#000000" }}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.dob}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.dob}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+         {/* Joining Date */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Joining Date <span>*</span>
+         </Form.Label>
+         <Form.Control type='date'
+                       name='joining_date'
+                       className={styles.add_form_input}
+                       value={formData.joining_date}
+                       style={{ color: formData.joining_date === "" ? "#CBCBCB" : "#000000" }}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.joining_date}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.joining_date}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+    {/* Address */}
+   <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Address <span>*</span>
+         </Form.Label>
+         <Form.Control as='textarea'
+                       rows={3}
+                       name='addr'
+                       placeholder='Enter address'
+                       className={`${styles.add_form_input} h-auto`}
+                       value={formData.addr}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.addr}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.addr}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+       {/* password */}
+    <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Password <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
+                       name='password'
+                       placeholder='Enter password'
+                       className={styles.add_form_input}
+                       value={formData.password}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.password}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.password}
+         </Form.Control.Feedback>
+       </Form.Group>
+
+       {
+       api_msg !== '' &&
+       <p className='error_form_msg'>
+        {api_msg}
+       </p>
+     }
+
+     <div className={styles.add_btn_main_div}>
+     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
+        Save
+     </button>
+
+     <button className={styles.close_btn} onClick={()=>close_fun()}>
+        Cancel
+     </button>
+     </div>
+   </Modal.Body>
+   
+ </Modal>
+ </>
   )
 }
 
