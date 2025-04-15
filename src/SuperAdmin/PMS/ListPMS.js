@@ -9,7 +9,6 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 import { IoSearch } from "react-icons/io5";
 import { Col, Dropdown, FormSelect, Row, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
-import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
@@ -140,7 +139,7 @@ function ListPMS() {
             {/* Add New Project */}
             <div>
                 <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
-                 <FaPlus/> Add
+                 + Add
                 </button>
             </div>
             </div>

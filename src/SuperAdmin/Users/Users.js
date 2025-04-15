@@ -174,7 +174,7 @@ function Users() {
             {/* Add New Lead */}
             <div>
                 <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
-                Add
+                + Add
                 </button>
             </div>
             </div>

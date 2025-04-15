@@ -548,6 +548,7 @@ function ClientDetails() {
          Coordination Point
         </p>
           
+          <div className={styles.detail_table_main_div}>
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
@@ -596,7 +597,7 @@ function ClientDetails() {
 
             <td>
               {/* Edit */}
-              <div className={styles.edit_action_div}>
+              <div className='action_view_edit_del_div'>
                 <FaRegEdit/>
               </div>
             </td>
@@ -606,7 +607,8 @@ function ClientDetails() {
         }
        
       </tbody>
-    </Table>
+        </Table>
+       </div>
         
       </div>
        }
@@ -620,6 +622,7 @@ function ClientDetails() {
          Service Information 
         </p>
           
+          <div className={styles.detail_table_main_div}>
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
@@ -669,7 +672,7 @@ function ClientDetails() {
             }</td>
             <td>
               {/* Edit */}
-              <div className={styles.edit_action_div}>
+              <div className='action_view_edit_del_div'>
                 <FaRegEdit/>
               </div>
             </td>
@@ -678,11 +681,9 @@ function ClientDetails() {
         }
        
       </tbody>
-    </Table>
+        </Table>
+       </div>
         
-        {/* Divider */}
-        <div className={styles.divider}></div>
-
         <p className={styles.detail_service_total}>
         Total Business Worth : ₹ {get_total_fun()}
         </p>

@@ -378,7 +378,9 @@ function CreateQuotation() {
             </Form.Label>
             <Form.Select name='client_id'
                          className={styles.add_form_input}
-                         style={{ color: formData.client_id === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.client_id === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.client_id === "" ? "13px" : "16px",
+                          fontWeight: formData.client_id === "" ? "300px" : "400", }} 
                          value={formData.client_id}
                          onChange={(e)=> handleChange(e)}
                          isInvalid={!!errors.client_id}>
@@ -423,7 +425,9 @@ function CreateQuotation() {
                           name='date'
                           className={styles.add_form_input}
                           value={formData.date}
-                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000" }}
+                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.date === "" ? "13px" : "16px",
+                            fontWeight: formData.date === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                            isInvalid={!!errors.date}/>
             <Form.Control.Feedback type='invalid'>
@@ -462,7 +466,9 @@ function CreateQuotation() {
                           name='validity_date'
                           className={styles.add_form_input}
                           value={formData.validity_date}
-                          style={{ color: formData.validity_date === "" ? "#CBCBCB" : "#000000" }}
+                          style={{ color: formData.validity_date === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.validity_date === "" ? "13px" : "16px",
+                            fontWeight: formData.validity_date === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                            isInvalid={!!errors.validity_date}/>
             <Form.Control.Feedback type='invalid'>
@@ -495,7 +501,9 @@ function CreateQuotation() {
                 <Form.Group className={styles.item_tbl_form_grp}>
             <Form.Select name='service'
                          className={styles.add_form_input}
-                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000",
+                          fontSize: val.service === "" ? "13px" : "16px",
+                          fontWeight: val.service === "" ? "300px" : "400",  }} 
                          value={val.service}
                          onChange={(e)=> handleChange_multiForms(e,index)}
                           isInvalid={!!errors.item[index].service}>

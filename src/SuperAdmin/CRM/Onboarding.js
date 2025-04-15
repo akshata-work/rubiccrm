@@ -268,7 +268,9 @@ function Onboarding(props) {
             <Form.Select name='payment_status'
                          className={styles.add_form_input}
                          value={formData.payment_status}
-                         style={{ color: formData.payment_status === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.payment_status === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.payment_status === "" ? "13px" : "16px",
+                            fontWeight: formData.payment_status === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.payment_status}>
                         <option value='' disabled>Select</option>

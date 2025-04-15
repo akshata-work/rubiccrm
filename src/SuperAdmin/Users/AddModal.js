@@ -326,7 +326,9 @@ function AddModal(props) {
             <Form.Select name='role'
                          className={styles.add_form_input}
                          value={formData.role}
-                         style={{ color: formData.role === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.role === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.role === "" ? "13px" : "16px",
+                          fontWeight: formData.role === "" ? "300px" : "400", }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.role}>
                         <option value='' disabled>Select</option>
@@ -351,7 +353,9 @@ function AddModal(props) {
             <Form.Select name='dept'
                          className={styles.add_form_input}
                          value={formData.dept}
-                         style={{ color: formData.dept === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.dept === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.dept === "" ? "13px" : "16px",
+                          fontWeight: formData.dept === "" ? "300px" : "400", }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.dept}>
                         <option value='' disabled>Select</option>
@@ -378,7 +382,9 @@ function AddModal(props) {
                           max="1999-12-31"
                           className={styles.add_form_input}
                           value={formData.dob}
-                          style={{ color: formData.dob === "" ? "#CBCBCB" : "#000000" }}
+                          style={{ color: formData.dob === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.dob === "" ? "13px" : "16px",
+                            fontWeight: formData.dob === "" ? "300px" : "400",  }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.dob}/>
             <Form.Control.Feedback type='invalid'>
@@ -395,7 +401,9 @@ function AddModal(props) {
                           name='joining_date'
                           className={styles.add_form_input}
                           value={formData.joining_date}
-                          style={{ color: formData.joining_date === "" ? "#CBCBCB" : "#000000" }}
+                          style={{ color: formData.joining_date === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.joining_date === "" ? "13px" : "16px",
+                            fontWeight: formData.joining_date === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.joining_date}/>
             <Form.Control.Feedback type='invalid'>

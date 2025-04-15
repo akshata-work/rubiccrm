@@ -552,6 +552,10 @@
    margin-bottom: 12px;
 }
 
+.dash_top_clients_ol li::marker
+{
+    font-weight: 300;
+}
 .dash_top_clients_main_div:last-child
 {
     margin-bottom: 0px;
@@ -560,7 +564,7 @@
 .dash_top_client_name
 {
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 300;
     color: #000000;
     margin-bottom: 0px;
 }

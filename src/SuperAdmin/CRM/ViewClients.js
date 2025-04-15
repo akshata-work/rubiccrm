@@ -314,7 +314,9 @@ function ViewClients() {
                         <Form.Select name='status'
                                      className={styles.add_form_input}
                                      value={formData.status}
-                                     style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }} 
+                                     style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                                      fontSize: formData.status === "" ? "13px" : "16px",
+                                      fontWeight: formData.status === "" ? "300px" : "400", }} 
                                       onChange={(e)=> handle_change(e)}>
                                     <option value='' disabled>Select</option>
                                     {
@@ -335,7 +337,9 @@ function ViewClients() {
                         <Form.Select name='assigned_to'
                                      className={styles.add_form_input}
                                      value={formData.assigned_to}
-                                     style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000" }} 
+                                     style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                                      fontSize: formData.assigned_to === "" ? "13px" : "16px",
+                                      fontWeight: formData.assigned_to === "" ? "300px" : "400", }} 
                                       onChange={(e)=> handle_change(e)}>
                                     <option value='' disabled>Select</option>
                                     <option value='1'>Vikash Kumar</option>
@@ -355,7 +359,7 @@ function ViewClients() {
             {/* Add New Lead */}
             <div>
                 <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={() => navigate('/add-client')}>
-                 Add
+                 + Add
                 </button>
             </div>
             </div>

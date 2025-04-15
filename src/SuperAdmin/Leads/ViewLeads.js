@@ -9,7 +9,6 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 import { IoSearch } from "react-icons/io5";
 import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
-import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
@@ -545,7 +544,9 @@ function ViewLeads() {
             <Form.Select name='source_id'
                          className={styles.add_form_input}
                          value={formData.source_id}
-                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.source_id === "" ? "13px" : "16px",
+                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
@@ -566,7 +567,9 @@ function ViewLeads() {
             <Form.Select name='industry_id'
                          className={styles.add_form_input}
                          value={formData.industry_id}
-                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.industry_id === "" ? "13px" : "16px",
+                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
@@ -587,7 +590,9 @@ function ViewLeads() {
             <Form.Select name='sales'
                          className={styles.add_form_input}
                          value={formData.sales}
-                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.sales === "" ? "13px" : "16px",
+                            fontWeight: formData.sales === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         <option value='1'>Sachin Patil</option>
@@ -603,7 +608,9 @@ function ViewLeads() {
             <Form.Select name='status'
                          className={styles.add_form_input}
                          value={formData.status}
-                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.status === "" ? "13px" : "16px",
+                            fontWeight: formData.status === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
@@ -626,7 +633,7 @@ function ViewLeads() {
             {/* Add New Lead */}
             <div>
                 <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-lead')}>
-                 <FaPlus/> Add
+                 + Add
                 </button>
             </div>
             </div>

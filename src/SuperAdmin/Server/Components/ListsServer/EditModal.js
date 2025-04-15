@@ -277,7 +277,9 @@ function EditModal(props) {
          <Form.Select name='server_type'
                       className={styles.add_form_input}
                       value={formData.server_type}
-                      style={{ color: formData.server_type === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.server_type === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.server_type === "" ? "13px" : "16px",
+                        fontWeight: formData.server_type === "" ? "300px" : "400",  }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.server_type}>
                      <option value='' disabled>Select</option>
@@ -295,7 +297,9 @@ function EditModal(props) {
          <Form.Select name='space'
                       className={styles.add_form_input}
                       value={formData.space}
-                      style={{ color: formData.space === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.space === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.space === "" ? "13px" : "16px",
+                        fontWeight: formData.space === "" ? "300px" : "400", }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.space}>
                      <option value='' disabled>Select</option>
@@ -319,7 +323,9 @@ function EditModal(props) {
          <Form.Select name='bandwidth'
                       className={styles.add_form_input}
                       value={formData.bandwidth}
-                      style={{ color: formData.bandwidth === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.bandwidth === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.bandwidth === "" ? "13px" : "16px",
+                        fontWeight: formData.bandwidth === "" ? "300px" : "400",  }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.bandwidth}>
                      <option value='' disabled>Select</option>
@@ -343,7 +349,9 @@ function EditModal(props) {
                       name='renewal_date'
                       className={styles.add_form_input}
                       value={formData.renewal_date}
-                      style={{ color: formData.renewal_date === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.renewal_date === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.renewal_date === "" ? "13px" : "16px",
+                        fontWeight: formData.renewal_date === "" ? "300px" : "400", }}
                       onChange={(e)=> handleChange(e)}
                       isInvalid={!!errors.renewal_date}/>
          <Form.Control.Feedback type='invalid'>

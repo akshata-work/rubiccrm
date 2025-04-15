@@ -530,28 +530,6 @@
     gap: 10px;
 }
 
-.dept_serv_action_div
-{
-    width: 30px;
-    height: 30px;
-    font-size: 14px;
-    border-radius: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #2a2a3c38;
-    background-color: #F4F4F4;
-    color: #9B9B9B;
-    cursor: pointer;
-    transition: 1s;
-}
-
-.dept_serv_action_div:hover
-{
-    color: #FFFFFF;
-    background-color: #9B9B9B;
-    border-color: #9B9B9B;
-}
 /* End of Department,Services */
 
 /* Print to hide and show */

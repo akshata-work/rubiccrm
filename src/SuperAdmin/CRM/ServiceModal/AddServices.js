@@ -476,7 +476,9 @@ function AddServices(props) {
                           <Form.Select name='pay_cycle'
                                        className={styles.add_form_input}
                                        value={val_ser.pay_cycle}
-                                       style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#000000" }}
+                                       style={{ color: val_ser.pay_cycle === "" ? "#CBCBCB" : "#000000",
+                                        fontSize: val_ser.pay_cycle === "" ? "13px" : "16px",
+                                        fontWeight: val_ser.pay_cycle === "" ? "300px" : "400", }}
                                        onChange={(e)=> handleChange_multiForms(e,ser_index)}
                                       isInvalid={!!errors.service_info[ser_index].pay_cycle}
                                         >
@@ -503,7 +505,9 @@ function AddServices(props) {
                                         name='starting_date'
                                         className={styles.add_form_input}
                                         value={val_ser.starting_date}
-                                        style={{ color: val_ser.starting_date === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                                        style={{ color: val_ser.starting_date === "" ? "#CBCBCB" : "#000000",
+                                          fontSize: val_ser.starting_date === "" ? "13px" : "16px",
+                                          fontWeight: val_ser.starting_date === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
                                         onChange={(e)=> handleChange_multiForms(e,ser_index)}
                                        isInvalid={!!errors.service_info[ser_index].starting_date}/>
                               <Form.Control.Feedback type='invalid'>

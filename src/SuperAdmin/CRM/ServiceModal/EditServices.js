@@ -224,7 +224,9 @@ function EditServices(props) {
                                 <Form.Select name='pay_cycle'
                                              className={styles.add_form_input}
                                              value={localData.pay_cycle}
-                                             style={{ color: localData.pay_cycle === "" ? "#CBCBCB" : "#000000" }}
+                                             style={{ color: localData.pay_cycle === "" ? "#CBCBCB" : "#000000",
+                                              fontSize: localData.pay_cycle === "" ? "13px" : "16px",
+                                              fontWeight: localData.pay_cycle === "" ? "300px" : "400", }}
                                              onChange={(e)=> handleChange(e)}
                                             isInvalid={!!errors.pay_cycle}
                                               >
@@ -251,7 +253,9 @@ function EditServices(props) {
                                               name='starting_date'
                                               className={styles.add_form_input}
                                               value={localData.starting_date}
-                                              style={{ color: localData.starting_date === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                                              style={{ color: localData.starting_date === "" ? "#CBCBCB" : "#000000",
+                                                fontSize: localData.starting_date === "" ? "13px" : "16px",
+                                                fontWeight: localData.starting_date === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
                                               onChange={(e)=> handleChange(e)}
                                              isInvalid={!!errors.starting_date}/>
                                     <Form.Control.Feedback type='invalid'>

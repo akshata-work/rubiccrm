@@ -109,7 +109,9 @@ function AddParent(props) {
             <Form.Select name='parent_name'
                          className={styles.add_form_input}
                          value={formData.parent_name}
-                         style={{ color: formData.parent_name === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.parent_name === "" ? "#CBCBCB" : "#000000",
+                           fontSize: formData.parent_name === "" ? "13px" : "16px",
+                           fontWeight: formData.parent_name === "" ? "300px" : "400", }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.parent_name}>
                         <option value='' disabled>Select</option>

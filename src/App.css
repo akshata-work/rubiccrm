@@ -25,8 +25,8 @@ body
 .form-control::placeholder
 {
   color: #CBCBCB!important;
-  /* font-size: 13px!important;
-  font-weight: 300!important; */
+  font-size: 13px!important;
+  font-weight: 300!important;
 }
 
 .form-control:focus
@@ -53,8 +53,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .css-1jqq78o-placeholder
 {
   color: #CBCBCB!important;
-  /* font-size: 13px!important;
-  font-weight: 300!important; */
+  font-size: 13px!important;
+  font-weight: 300!important;
 }
 
 .css-1p3m7a8-multiValue 
@@ -145,7 +145,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-width: 1px;
   background-color: #FFFFFF;
   border: 1px solid #8399AF4D;
-  font-weight: 500;
+  font-weight: 400!important;
   font-size: 16px;
   letter-spacing: -0.6px;
   color: #2A2A3C;
@@ -183,7 +183,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  font-weight: 500;
+  font-weight: 400!important;
   font-size: 16px;
   line-height: 100%;
   letter-spacing: -0.6px;
@@ -211,7 +211,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: 8px!important;
   border-width: 1px!important;
   border: 1px solid #8399AF4D!important;
-  font-weight: 300!important;
+  font-weight: 400!important;
   font-size: 16px!important;
   line-height: 100%!important;
   letter-spacing: -0.6%;
@@ -378,6 +378,31 @@ button
       height: 100px;
   }
   /* End of Form Loader */
+
+  /* View,Edit,Delete icons */
+  .action_view_edit_del_div
+{
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #1992BC;
+    background-color: #FFFFFF;
+    color: #1992BC;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.action_view_edit_del_div:hover
+{
+    color: #FFFFFF;
+    background-color: #1992BC;
+    border-color: #1992BC;
+}
+  /* End of View,Delete,Edit icons */
 
 /* Mobile View */
 @media only screen and (max-width: 500px)

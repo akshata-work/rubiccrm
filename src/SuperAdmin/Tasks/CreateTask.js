@@ -191,7 +191,9 @@ function CreateTask(props) {
                        name='due_date'
                        className={styles.add_form_input}
                        value={formData.due_date}
-                       style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000" }}
+                       style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.due_date === "" ? "13px" : "16px",
+                        fontWeight: formData.due_date === "" ? "300px" : "400",  }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.due_date}/>
          <Form.Control.Feedback type='invalid'>
@@ -229,7 +231,9 @@ function CreateTask(props) {
          <Form.Select name='priority'
                       className={styles.add_form_input}
                       value={formData.priority}
-                      style={{ color: formData.priority === "" ? "#CBCBCB" : "#000000" }} 
+                      style={{ color: formData.priority === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.priority === "" ? "13px" : "16px",
+                        fontWeight: formData.priority === "" ? "300px" : "400", }} 
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
@@ -249,7 +253,9 @@ function CreateTask(props) {
          <Form.Select name='status'
                       className={styles.add_form_input}
                       value={formData.status}
-                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.status === "" ? "13px" : "16px",
+                        fontWeight: formData.status === "" ? "300px" : "400", }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.status}>
                      <option value='' disabled>Select</option>
@@ -271,7 +277,9 @@ function CreateTask(props) {
          <Form.Select name='assigned_to'
                       className={styles.add_form_input}
                       value={formData.assigned_to}
-                      style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.assigned_to === "" ? "13px" : "16px",
+                        fontWeight: formData.assigned_to === "" ? "300px" : "400", }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.assigned_to}>
                      <option value='' disabled>Select</option>
@@ -290,7 +298,9 @@ function CreateTask(props) {
          <Form.Select name='category'
                       className={styles.add_form_input}
                       value={formData.category}
-                      style={{ color: formData.category === "" ? "#CBCBCB" : "#000000" }}
+                      style={{ color: formData.category === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.category === "" ? "13px" : "16px",
+                        fontWeight: formData.category === "" ? "300px" : "400",  }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.category}>
                      <option value='' disabled>Select</option>

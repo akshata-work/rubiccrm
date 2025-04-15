@@ -633,7 +633,10 @@ function AddClient() {
             <Form.Select name='industry_type'
                          className={styles.add_form_input}
                          value={formData.industry_type}
-                         style={{ color: formData.industry_type === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                         style={{ color: formData.industry_type === "" ? "#CBCBCB" : "#000000",
+                                  fontSize: formData.industry_type === "" ? "13px" : "16px",
+                                  fontWeight: formData.industry_type === "" ? "300px" : "400",
+                          }} // Apply red color if placeholder is selected
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry_type}>
                         <option value='' disabled>Select</option>
@@ -790,7 +793,9 @@ function AddClient() {
             <Form.Select name='source'
                          className={styles.add_form_input}
                          value={formData.source}
-                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.source === "" ? "13px" : "16px",
+                          fontWeight: formData.source === "" ? "300px" : "400", }} // Apply red color if placeholder is selected
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
@@ -908,7 +913,9 @@ function AddClient() {
                                   name='dob'
                                   className={styles.add_form_input}
                                   value={val.dob}
-                                  style={{ color: val.dob === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                                  style={{ color: val.dob === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: val.dob === "" ? "13px" : "16px",
+                                    fontWeight: val.dob === "" ? "300px" : "400", }} // Apply red color if placeholder is selected
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].dob}/>
                     <Form.Control.Feedback type='invalid'>
@@ -925,7 +932,9 @@ function AddClient() {
                     <Form.Select name='designation'
                                  className={styles.add_form_input}
                                  value={val.designation}
-                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#000000" }} // Apply red color if placeholder is selected
+                                 style={{ color: val.designation === "" ? "#CBCBCB" : "#000000",
+                                  fontSize: val.designation === "" ? "13px" : "16px",
+                                  fontWeight: val.designation === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
                                   onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
                                    isInvalid={!!errors.coordination_info[index].designation}>
                                 <option value='' disabled>Select</option>
@@ -1024,6 +1033,7 @@ function AddClient() {
         {
            formData.service_info.length !== 0 && service_save &&
            <>
+           <div className={styles.list_service_main_div}>
             <Table className={styles.list_service_table} responsive>
                  <thead>
                            <tr>
@@ -1085,13 +1095,13 @@ function AddClient() {
               <div className={styles.service_action_main_div}>
 
                            {/* Delete */}
-                           <div className={styles.service_action_div}
+                           <div className='action_view_edit_del_div'
                                 onClick={()=>delete_service_info(ser_index)}>
                              <RiDeleteBinLine/>
                           </div>
 
                            {/* Edit */}
-                           <div className={styles.service_action_div}
+                           <div className='action_view_edit_del_div'
                                 onClick={()=>edit_service_info(ser_index)}>
                              <FaRegEdit/>
                           </div>
@@ -1106,6 +1116,7 @@ function AddClient() {
                        </tbody>
                </Table>
         
+        </div>
 
         <p className={styles.add_service_total}>
         Total Business Worth : ₹{get_total_cost()}
@@ -1170,7 +1181,9 @@ function AddClient() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
-                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.state === "" ? "13px" : "16px",
+                          fontWeight: formData.state === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
@@ -1249,7 +1262,9 @@ function AddClient() {
             <Form.Select name='status'
                          className={styles.add_form_input}
                          value={formData.status}
-                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.status === "" ? "13px" : "16px",
+                          fontWeight: formData.status === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>

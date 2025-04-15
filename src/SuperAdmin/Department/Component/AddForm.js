@@ -163,7 +163,9 @@ function AddForm() {
             <Form.Select name='status'
                          className={styles.add_form_input}
                          value={formData.status}
-                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.status === "" ? "13px" : "16px",
+                          fontWeight: formData.status === "" ? "300px" : "400", }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>
@@ -177,7 +179,7 @@ function AddForm() {
 
           <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Add
+           + Add
         </button>
 
         <button className={styles.close_btn} 

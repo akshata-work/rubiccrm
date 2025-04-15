@@ -309,6 +309,19 @@
     margin-bottom: 0px;
 }
 
+.list_service_main_div
+{
+    border: 1px solid #EFF3F5;
+    padding: 10px 10px 0px 10px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.list_service_table
+{
+    border-color: #EFF3F5;
+}
+
 .list_service_table tr th
 {
     font-weight: 400;
@@ -316,10 +329,9 @@
     line-height: 112.00000000000001%;
     letter-spacing: 0px;
     color: #2A2A3C99;
-    border: none;
 }
 
-.list_service_table tbody tr
+.list_service_table tbody tr:last-child
 {
     border-color: transparent;
 }
@@ -332,6 +344,7 @@
     letter-spacing: 0px;
     color: #2A2A3C; 
     vertical-align: middle;
+    height: 60px;
 }
 
 .service_action_main_div
@@ -340,28 +353,6 @@
     gap: 10px;
 }
 
-.service_action_div
-{
-    width: 30px;
-    height: 30px;
-    font-size: 14px;
-    border-radius: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #2a2a3c38;
-    background-color: #F4F4F4;
-    color: #9B9B9B;
-    cursor: pointer;
-    transition: 1s;
-}
-
-.service_action_div:hover
-{
-    color: #FFFFFF;
-    background-color: #9B9B9B;
-    border-color: #9B9B9B;
-}
 /* End of Service Search bar */
 
 /* Add Service Modal */

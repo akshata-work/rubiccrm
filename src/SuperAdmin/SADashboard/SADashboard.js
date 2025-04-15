@@ -470,7 +470,7 @@ const dummy_data = [
       </div>
       </Tab> */}
       <Tab eventKey="top_10_clients" title="Top 10 Clients">
-        <ol>
+        <ol className={styles.dash_top_clients_ol}>
           {/* 1 */}
           <li className={styles.dash_top_clients_main_div}>
           <p className={styles.dash_top_client_name}>

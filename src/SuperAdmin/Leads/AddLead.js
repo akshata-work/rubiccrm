@@ -499,7 +499,9 @@ function AddLead() {
             <Form.Select name='industry'
                          className={styles.add_form_input}
                          value={formData.industry}
-                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.industry === "" ? "13px" : "16px",
+                          fontWeight: formData.industry === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.industry}>
                         <option value='' disabled>Select</option>
@@ -523,7 +525,9 @@ function AddLead() {
             <Form.Select name='reffered_by'
                          className={styles.add_form_input}
                          value={formData.reffered_by}
-                         style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.reffered_by === "" ? "13px" : "16px",
+                          fontWeight: formData.reffered_by === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.reffered_by}>
                         <option value='' disabled>Select</option>
@@ -562,7 +566,9 @@ function AddLead() {
             <Form.Select name='source'
                          className={styles.add_form_input}
                          value={formData.source}
-                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.source === "" ? "13px" : "16px",
+                          fontWeight: formData.source === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
@@ -638,7 +644,9 @@ function AddLead() {
             <Form.Select name='state'
                          className={styles.add_form_input}
                          value={formData.state}
-                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.state === "" ? "13px" : "16px",
+                          fontWeight: formData.state === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
@@ -717,7 +725,9 @@ function AddLead() {
             <Form.Select name='lead_status'
                          className={styles.add_form_input}
                          value={formData.lead_status}
-                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.lead_status === "" ? "13px" : "16px",
+                          fontWeight: formData.lead_status === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.lead_status}>
                         <option value='' disabled>Select</option>
@@ -742,7 +752,9 @@ function AddLead() {
             <Form.Select name='lead_tag'
                          className={styles.add_form_input}
                          value={formData.lead_tag}
-                         style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.lead_tag === "" ? "13px" : "16px",
+                          fontWeight: formData.lead_tag === "" ? "300px" : "400",  }}
                          onChange={(e)=> handleChange(e)}
                          isInvalid={!!errors.lead_tag}>
                         <option value='' disabled>Select</option>

@@ -189,7 +189,9 @@ const meeting_type_arr = AddMeetingType
                               name='meeting_date'
                               className={styles.add_form_input}
                               value={formData.meeting_date}
-                              style={{ color: formData.meeting_date === "" ? "#CBCBCB" : "#000000" }} 
+                              style={{ color: formData.meeting_date === "" ? "#CBCBCB" : "#000000",
+                                 fontSize: formData.meeting_date === "" ? "13px" : "16px",
+                                 fontWeight: formData.meeting_date === "" ? "300px" : "400",  }} 
                               onChange={(e)=> handleChange(e)}
                               isInvalid={!!errors.meeting_date}/>
                 <Form.Control.Feedback type='invalid'>
@@ -240,7 +242,9 @@ const meeting_type_arr = AddMeetingType
             <Form.Select name='meeting_type'
                          className={styles.add_form_input}
                          value={formData.meeting_type}
-                         style={{ color: formData.meeting_type === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.meeting_type === "" ? "#CBCBCB" : "#000000",
+                           fontSize: formData.meeting_type === "" ? "13px" : "16px",
+                           fontWeight: formData.meeting_type === "" ? "300px" : "400", }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.meeting_type}>
                         <option value='' disabled>Select</option>

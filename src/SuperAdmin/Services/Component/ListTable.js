@@ -223,17 +223,17 @@ function ListTable() {
                       <td>
                         <div className={styles.dept_serv_action_main_div}>
                           {/* View */}
-                          <div className={styles.dept_serv_action_div}>
+                          <div className='action_view_edit_del_div'>
                              <IoEyeOutline/>
                           </div>
 
                            {/* Edit */}
-                           <div className={styles.dept_serv_action_div}>
+                           <div className='action_view_edit_del_div'>
                              <FaRegEdit/>
                           </div>
 
                            {/* Delete */}
-                           <div className={styles.dept_serv_action_div}>
+                           <div className='action_view_edit_del_div'>
                              <RiDeleteBinLine/>
                           </div>
                         </div>

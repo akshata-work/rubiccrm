@@ -200,7 +200,9 @@ function Allocate(props) {
                        name='starting_date'
                        className={`${styles.add_form_input} ${styles.crm_add_form_input}`}
                        value={formData.starting_date}
-                       style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000" }}
+                       style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.starting_date === "" ? "13px" : "16px",
+                        fontWeight: formData.starting_date === "" ? "300px" : "400", }}
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.starting_date}/>
          <Form.Control.Feedback type='invalid'>

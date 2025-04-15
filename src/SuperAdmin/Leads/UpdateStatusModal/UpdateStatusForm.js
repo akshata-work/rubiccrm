@@ -140,7 +140,9 @@ function UpdateStatusForm({props}) {
             <Form.Select name='lead_status'
                          className={styles.add_form_input}
                          value={formData.lead_status}
-                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000" }} 
+                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000",
+                           fontSize: formData.lead_status === "" ? "13px" : "16px",
+                           fontWeight: formData.lead_status === "" ? "300px" : "400", }} 
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.lead_status}>
                         <option value='' disabled>Select</option>

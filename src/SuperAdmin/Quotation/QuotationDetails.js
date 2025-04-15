@@ -154,6 +154,8 @@ function QuotationDetails() {
             <Form.Select name='client_id'
                          className={styles.add_form_input}
                          style={{ color: formData.client_id === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.client_id === "" ? "13px" : "16px",
+                          fontWeight: formData.client_id === "" ? "300px" : "400", 
                                   pointerEvents: 'none'
                           }} 
                          value={formData.client_id}
@@ -204,7 +206,10 @@ function QuotationDetails() {
                           name='date'
                           className={styles.add_form_input}
                           value={formData.date}
-                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000",pointerEvents: 'none' }}
+                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.date === "" ? "13px" : "16px",
+                            fontWeight: formData.date === "" ? "300px" : "400",
+                            pointerEvents: 'none' }}
                           readOnly
                         //   onChange={(e)=> handleChange(e)}
                         //    isInvalid={!!errors.date}
@@ -248,7 +253,10 @@ function QuotationDetails() {
                           name='validity_date'
                           className={styles.add_form_input}
                           value={formData.validity_date}
-                          style={{ color: formData.validity_date === "" ? "#CBCBCB" : "#000000",pointerEvents: 'none' }}
+                          style={{ color: formData.validity_date === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.validity_date === "" ? "13px" : "16px",
+                            fontWeight: formData.validity_date === "" ? "300px" : "400",
+                            pointerEvents: 'none' }}
                           readOnly
                         //   onChange={(e)=> handleChange(e)}
                         //    isInvalid={!!errors.validity_date}
@@ -284,6 +292,8 @@ function QuotationDetails() {
             <Form.Select name='service'
                          className={styles.add_form_input}
                          style={{ color: val.service === "" ? "#CBCBCB" : "#000000",
+                          fontSize: val.service === "" ? "13px" : "16px",
+                          fontWeight: val.service === "" ? "300px" : "400", 
                                   pointerEvents: 'none'
                           }} 
                          value={val.service}

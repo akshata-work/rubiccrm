@@ -234,7 +234,9 @@ function AddModal(props) {
             <Form.Select name='server_id'
                          className={styles.add_form_input}
                          value={formData.server_id}
-                         style={{ color: formData.server_id === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.server_id === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.server_id === "" ? "13px" : "16px",
+                          fontWeight: formData.server_id === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.server_id}>
                         <option value='' disabled>Select</option>
@@ -273,7 +275,9 @@ function AddModal(props) {
             <Form.Select name='space_gb'
                          className={styles.add_form_input}
                          value={formData.space_gb}
-                         style={{ color: formData.space_gb === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.space_gb === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.space_gb === "" ? "13px" : "16px",
+                          fontWeight: formData.space_gb === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.space_gb}>
                         <option value='' disabled>Select</option>
@@ -297,7 +301,9 @@ function AddModal(props) {
             <Form.Select name='bandwidth_gb'
                          className={styles.add_form_input}
                          value={formData.bandwidth_gb}
-                         style={{ color: formData.bandwidth_gb === "" ? "#CBCBCB" : "#000000" }}
+                         style={{ color: formData.bandwidth_gb === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.bandwidth_gb === "" ? "13px" : "16px",
+                          fontWeight: formData.bandwidth_gb === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.bandwidth_gb}>
                         <option value='' disabled>Select</option>
