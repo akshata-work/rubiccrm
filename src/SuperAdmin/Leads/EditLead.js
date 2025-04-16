@@ -15,10 +15,10 @@ import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import MessageToast from '../CommonComponent/MessageToast';
 
 
-//Loader image
-import loader from '../../assets/loader.gif'
+
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
+import Loader from '../../CommonComponents/Loader';
 
 function EditLead() {
             
@@ -914,9 +914,7 @@ function EditLead() {
       />
       </>
       :
-      <div className='loader_div'>
-        <img src={loader} alt='loader' className='loader'/>
-      </div>
+      <Loader/>
     }
   </>
   )

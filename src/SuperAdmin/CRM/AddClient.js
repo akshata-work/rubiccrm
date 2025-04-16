@@ -22,6 +22,11 @@ import { AddPayScale } from '../../CommonData/AddPayScale'
 import Scrolltop from '../../CommonComponents/Scrolltop'
 import MessageToast from '../CommonComponent/MessageToast'
 import { CheckFeild } from './CommonFunction/CheckFeild'
+import useGetServices from '../../CustomHooks/useGetServices'
+import useGetServerList from '../../CustomHooks/useGetServerList'
+import useGetSubServices from '../../CustomHooks/useGetSubServices'
+import GetPackageAPI from '../../CommonFunctions/GetPackageAPI'
+import Loader from '../../CommonComponents/Loader'
 
 
 
@@ -57,6 +62,7 @@ function AddClient() {
         ],
         services: '',
         service_info:[],
+        hosting_info:[],
         street: '',
         zip: '',
         city: '',
@@ -334,12 +340,22 @@ function AddClient() {
               current_revenue: get_total_cost(),
               contact_persons: formData.coordination_info,
               services: formData.service_info.map((val)=>({ //Time been pass this way later need to change
-                service_name: 1,//Time beign
-                pay_cycle: val.pay_cycle,
-                starting_date: val.starting_date,
-                timelines: "6 months engagement",
-                cost: val.cost.replace('₹','')
-              })),
+                  service_name: val.service_name,
+                  sub_service_id: val.sub_service_id,
+                  pay_cycle: val.pay_cycle,
+                  starting_date: val.starting_date,
+                  timelines: val.timelines,
+                  cost: val.cost.replace('₹','')
+                })),
+                hostings: formData.hosting_info.map((val)=>({ //Time been pass this way later need to change
+                  service_name: val.service_name,
+                  server_id: val.server_id,
+                  package_id: val.package_id,
+                  pay_cycle: val.pay_cycle,
+                  starting_date: val.starting_date,
+                  timelines: val.timelines,
+                  cost: val.cost.replace('₹','')
+                })),
               //status: formData.status //commented timebeing
           }
           //console.log('res_body:',res_body)
@@ -403,7 +419,7 @@ function AddClient() {
                 dob: info.dob ? '' : 'Date of birth is required',
                 designation: info.designation ? '' : 'Designation is required',
             })),
-            services: formData.services ? '' : 'Please search for the service and add services',
+            services: formData.services ? '' : 'Please add services',
             street: formData.street ? '' : 'Street is required',
             zip: formData.zip === '' ? 'Zip Code is required' : 
                  formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
@@ -430,9 +446,16 @@ function AddClient() {
     //Total Cost
     const get_total_cost = () =>
     {
-        const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
+      
+        const total_service = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
         sum + parseFloat(amt.cost.replace('₹','')) : 
         sum, 0).toFixed(2);
+
+        const total_host = formData.hosting_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
+        sum + parseFloat(amt.cost.replace('₹','')) : 
+        sum, 0).toFixed(2);
+        
+        const total = parseFloat(total_service) + parseFloat(total_host)
         return total
     }
 
@@ -459,83 +482,20 @@ function AddClient() {
      //Status
      const status_arr = AddStatusCRM
 
-     //Search Services
-     const search_service_bar_ref = useRef(null)
-     const search_service_list_ref = useRef(null)
-     const [search_service,setSearch_service] = useState(false)
+     //Services
 
-     const handleChange_search_service = (e) =>
-     {
-        const {name,value} = e.target
-        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-
-          if(urlPattern.test(value))
-          {
-            setFormData({
-              ...formData,
-              [name]: ''
-           })
-          }
-          else
-          { 
-            setFormData({
-              ...formData,
-              [name]: value
-           })
-
-           //Displaying the list
-           if(value !== '')
-           {
-            search_service_list_ref.current.classList.add(styles.service_list_display_div)
-            setSearch_service(!search_service)
-           }
-           else
-           {
-           search_service_list_ref.current.classList.remove(styles.service_list_display_div)
-           setSearch_service(!search_service)
-           }
-        }
- 
-         //Clearing errors
-         if(!!errors[name])
-         {
-             setErrors({
-                 ...errors,
-                 [name]: ''
-             })
-         }
-     }
-
-     //Onclick outside removing the drp
-     const handleClickOutside = (event) =>
-     {
-      if(
-        search_service_bar_ref.current && !search_service_bar_ref.current.contains(event.target) &&
-        search_service_list_ref.current && !search_service_list_ref.current.contains(event.target)
-        )
-        {
-          search_service_list_ref.current.classList.remove(styles.service_list_display_div)
-        }
-     }
-
-     useEffect(()=>{
-      if(search_service)
-      {
-        document.addEventListener('mousedown',handleClickOutside)
-      }
-      else
-      {
-        document.removeEventListener('mousedown',handleClickOutside)
-      }
-     },[search_service])
-     
+     const service_arr = useGetServices()
      const [service_modal,setService_modal] = useState()
      const [service_id,setService_id] = useState()
      const [service_save,setService_save] = useState(false)
      const service_details_fun = (id) =>
      {
       setService_modal(true)
-      setService_id(id)
+      // setService_id(id)
+      setFormData({
+        ...formData,
+        services: id
+      })
      }
     //  End of Search Services
   
@@ -551,28 +511,112 @@ function AddClient() {
     }
 
     //Delete Service
-    const delete_service_info = (id) =>
+    const delete_service_info = (id,service_id) =>
     {
-      const deleted_id_arr = formData.service_info.filter((val,index) => index !== id)
-     // console.log('deleted_id_arr',deleted_id_arr)
-      setFormData((prevData)=>({
-        ...prevData,
-        service_info: deleted_id_arr
-       }))
+      if(service_id === 4)
+      {
+        const deleted_id_arr = formData.hosting_info.filter((val,index) => index !== id)
+        // console.log('deleted_id_arr',deleted_id_arr)
+         setFormData((prevData)=>({
+           ...prevData,
+           hosting_info: deleted_id_arr
+          }))
+      }
+      else
+      {
+        const deleted_id_arr = formData.service_info.filter((val,index) => index !== id)
+       // console.log('deleted_id_arr',deleted_id_arr)
+        setFormData((prevData)=>({
+          ...prevData,
+          service_info: deleted_id_arr
+         }))
+
+      }
     }
 
     //Edit service
     const [edit_modal,setEdit_modal] = useState(false)
     const [edit_id,setEdit_id] = useState()
-    const edit_service_info = (id) =>
+    const [edit_service_id,setEdit_service_id] = useState()
+    const edit_service_info = (id,service_id) =>
     {
-      setEdit_modal(true)
+      setEdit_service_id(service_id)
       setEdit_id(id)
+      setEdit_modal(true)
     }
 
+   //Service
+      const getServiceName = (id) => 
+      {
+          if(service_arr.length !== 0)
+          {
+              const result = service_arr.filter((val)=> val.id === parseInt(id))
+              return result[0].service_name 
+          }
+      }
+    //Server name
+        const server_arr = useGetServerList()
+        const getServer_name = (id) =>
+        {
+           if(server_arr.length !== 0) 
+           {
+            const result = server_arr.filter((val)=> val.id === parseInt(id))
+            return result[0].name
+           }
+        }
 
+    //Sun Services
+     const sub_service = useGetSubServices()
+    const getSubService_name = (id) =>
+    {
+      if(sub_service.length !== 0) 
+        {
+         const result = sub_service.filter((val)=> val.id === parseInt(id))
+         return result[0].service_name
+        }
+    }
+
+    //Package id
+    const [packageData,setPackageData] = useState([])
+    const [loading,setLoading] = useState([])
+    useEffect(()=>{
+      fetchData()
+    },[])
+    const getPackage_name = (id) =>
+    {
+      if(packageData.length !== 0)
+      {
+        const result = packageData.filter((val)=> val.id === parseInt(id))
+        return result[0].package_name
+      }
+    }
+
+    const fetchData = async() =>
+    {
+      try
+      {
+        const res_data = await GetPackageAPI(auth_token,reg_id);
+        if(res_data.status === 1)
+        {
+          setPackageData(res_data.data)
+          setLoading(true)
+        }
+        else
+        {
+          setPackageData([])
+        }
+
+      }
+      catch(error)
+      {
+        console.error('Api error:',error)
+      }
+    }
   return (
     <>
+    {
+      loading ?
+      <>
       <div className={styles.add_lead_main_div}>
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
@@ -978,62 +1022,33 @@ function AddClient() {
         <p className={styles.add_form_subtitle}>
         Service Information
         </p>
-        {/* Service Search bar */}
-        <div className={styles.service_search_main_div}>
-        <Form.Group className={styles.add_form_grp}>
-        <Form.Label className={styles.add_form_label}>
-          Service <span>*</span>
-        </Form.Label>
-        <InputGroup className={styles.search_service_input_group}>
-        <InputGroup.Text style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}>
-        <IoSearch/>
-        </InputGroup.Text>
-          <Form.Control type='text'
-                        name='services'
-                        placeholder='Search our services'
-                        className={styles.add_form_input}
-                        style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}
-                        value={formData.services}
-                        onChange={(e)=> handleChange_search_service(e)}
-                        ref={search_service_bar_ref}
-                        isInvalid={!!errors.services}/>
-        <Form.Control.Feedback type='invalid'>
-          {errors.services}
-        </Form.Control.Feedback>
-      </InputGroup>
-        </Form.Group>
         {/* Service List */}
-        
-        <div className={styles.service_list_div} ref={search_service_list_ref}>
-           {/* Div 1 */}
-           <div className={styles.service_list_content_div}>
-            <p className={styles.service_name}
-               onClick={()=>service_details_fun(1)}>
-              Hosting
-            </p>
-            
-            <p className={styles.service_info}>
-            AWS | Godaddy | Hostingar
-            </p>
-           </div>
-
-            {/* Div 2 */}
-            <div className={styles.service_list_content_div}>
-            <p className={styles.service_name}
-               onClick={()=>service_details_fun(2)}>
-            Digital Marketing
-            </p>
-            
-            <p className={styles.service_info}>
-            SEO | Video | Marketing
-            </p>
-           </div>
+        <p className={styles.add_form_subtitle}>
+        Service List
+        </p>
+        <div className={styles.service_btn_main_div}>
+          {
+            service_arr.length !== 0 &&
+            service_arr.map((val,index)=>{
+              return <button className={styles.service_btn} key={index}
+                             onClick={()=>service_details_fun(val.id)}>
+              {val.service_name}
+              </button>
+            })
+          }
+          
         </div>
-        </div>
+        {
+          ((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save) &&
+          <>
+          
         {
            formData.service_info.length !== 0 && service_save &&
            <>
            <div className={styles.list_service_main_div}>
+           <p className={styles.add_form_subtitle}>
+            Other Services
+           </p>
             <Table className={styles.list_service_table} responsive>
                  <thead>
                            <tr>
@@ -1068,11 +1083,11 @@ function AddClient() {
              formData.service_info.map((val_ser,ser_index)=>{
               return <tr key={ser_index}>
               <td>
-              {val_ser.service_name}
+              {getServiceName(val_ser.service_name)}
               </td>
 
               <td>
-              {val_ser.sub_services}
+              {val_ser.sub_service_id ? getSubService_name(val_ser.sub_service_id) : '-'}
               </td>
 
               <td>
@@ -1084,7 +1099,7 @@ function AddClient() {
               </td>
 
               <td>
-              {val_ser.timelines !== '' ? val_ser.timelines : '-'}
+              {val_ser.timelines}
               </td>
 
               <td>
@@ -1096,13 +1111,115 @@ function AddClient() {
 
                            {/* Delete */}
                            <div className='action_view_edit_del_div'
-                                onClick={()=>delete_service_info(ser_index)}>
+                                onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
                              <RiDeleteBinLine/>
                           </div>
 
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
-                                onClick={()=>edit_service_info(ser_index)}>
+                                onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
+                             <FaRegEdit/>
+                          </div>
+
+                        </div>
+              </td>
+              
+             
+          </tr>
+          })
+           }
+                       </tbody>
+               </Table>
+        
+        </div>
+        </>
+        }
+
+        {
+           formData.hosting_info.length !== 0 && service_save &&
+           <>
+           <div className={styles.list_service_main_div}>
+           <p className={styles.add_form_subtitle}>
+            Hosting
+           </p>
+
+            <Table className={styles.list_service_table} responsive>
+                 <thead>
+                           <tr>
+                               <th>
+                                  Service Name
+                               </th>
+
+                               <th>
+                                  Server
+                               </th>
+
+                               <th>
+                                  Package
+                               </th>
+
+                               <th>
+                                  Pay Cycle
+                               </th>
+
+                               <th>
+                                  Starting Date
+                               </th>
+
+                               <th>
+                                  Timelines
+                               </th>
+
+                               <th>
+                                  Cost
+                               </th>
+                               <th></th>
+                           </tr>
+                       </thead>
+                       <tbody>
+           {
+             formData.hosting_info.map((val_ser,ser_index)=>{
+              return <tr key={ser_index}>
+              <td>
+              {getServiceName(val_ser.service_name)}
+              </td>
+
+              <td>
+              {val_ser.server_id ? getServer_name(val_ser.server_id) : '-'}
+              </td>
+
+              <td>
+              {val_ser.package_id ? getPackage_name(val_ser.package_id) : '-'}
+              </td>
+
+              <td>
+              {getPayCycle(val_ser.pay_cycle)}
+              </td>
+
+              <td>
+              {val_ser.starting_date}
+              </td>
+
+              <td>
+              {val_ser.timelines}
+              </td>
+
+              <td>
+              {val_ser.cost}
+              </td>
+
+              <td>
+              <div className={styles.service_action_main_div}>
+
+                           {/* Delete */}
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
+                             <RiDeleteBinLine/>
+                          </div>
+
+                           {/* Edit */}
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
                              <FaRegEdit/>
                           </div>
 
@@ -1118,6 +1235,9 @@ function AddClient() {
         
         </div>
 
+        </>
+        }
+        
         <p className={styles.add_service_total}>
         Total Business Worth : ₹{get_total_cost()}
         </p>
@@ -1369,6 +1489,7 @@ function AddClient() {
         formData={formData}
         setFormData={setFormData}
         edit_id={edit_id}
+        edit_service_id={edit_service_id}
         />
       }
 
@@ -1379,8 +1500,12 @@ function AddClient() {
                     api_msg={api_err}
               />
       {/* End of Modal */}
-      {/* {console.log('formData:',formData)}
-      {console.log('service_save:',service_save)} */}
+      {console.log('formData:',formData)}
+      {console.log('service_save:',service_save)}
+      </>
+      :
+      <Loader/>
+    }
     </>
   )
 }

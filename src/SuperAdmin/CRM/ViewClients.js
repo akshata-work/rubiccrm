@@ -18,6 +18,9 @@ import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
+import { useReactToPrint } from 'react-to-print';
+import Loader from '../../CommonComponents/Loader';
+import ExportLayout from './ExportLayout/ExportLayout';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
 const Allocate = lazy(()=>import('./Allocate'));
@@ -28,6 +31,7 @@ function ViewClients() {
       const [originalClientData,setOriginalClientData] = useState([])
       const [page_id,setPage_id] = useState(1);
       const [total_pages,setTotal_pages] = useState()
+      const [loading,setLoading] = useState(false)
       
        //Token
         const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -56,6 +60,7 @@ function ViewClients() {
           setClients(data)
           setOriginalClientData(data)
           setTotal_pages(res_data.total_pages)
+          setLoading(true)
         }
         else
         {
@@ -243,8 +248,18 @@ function ViewClients() {
         setClient_id(id)
         setArchive_modal(true)
     }
+
+    //Export
+    const contentRef = useRef(null)
+    const export_client_tbl = useReactToPrint({
+      contentRef: contentRef,
+      documentTitle: 'Client List'
+    })
   return (
     <>
+    {
+      loading ?
+      <>
        {/* Top Bar */}
        <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
@@ -292,7 +307,8 @@ function ViewClients() {
             <div className={`${styles.topbar_filt_add_div} ${styles.crm_topbar_filt_add_div}`}>
             {/* Export */}
             <div>
-                <button className={`${styles.crm_export_btn} tbl_filter_btn`}>
+                <button className={`${styles.crm_export_btn} tbl_filter_btn`}
+                        onClick={()=>export_client_tbl()}>
                         Export
                 </button>
             </div>
@@ -523,6 +539,15 @@ function ViewClients() {
         onHide={()=> setArchive_modal(false)}
         client_id={client_id}/>
       }
+
+      {/* Export */}
+      <div className={styles.print_content} ref={contentRef}>
+       <ExportLayout/>
+      </div>
+      </>
+      :
+      <Loader/>
+    }
     </>
   )
 }

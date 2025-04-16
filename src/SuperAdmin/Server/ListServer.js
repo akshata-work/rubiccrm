@@ -17,24 +17,23 @@ function ListServer() {
   const [listServerData, setListServerData] = useState({})
 
   useEffect(() => {
-    const fetchAllData = async () => {
-      try {
-        const [doughnutRes, progressBarRes, listServerRes] = await Promise.all([
-          getDoughnutData(),
-          getProgressBar(),
-          getListServer()
-        ])
-
-        setDoughnutData(doughnutRes)
-        setProgressBarData(progressBarRes)
-        setListServerData(listServerRes)
-      } catch (err) {
-        console.error('Error fetching data:', err)
-      } 
-    }
-
     fetchAllData()
-  }, [doughnutData,progressBarData,listServerData])
+  },[])
+
+
+  const fetchAllData = async () => {
+    try {
+      const doughnutRes = await getDoughnutData()
+      const progressBarRes = await getProgressBar()
+      const listServerRes = await getListServer()
+
+      setDoughnutData(doughnutRes)
+      setProgressBarData(progressBarRes)
+      setListServerData(listServerRes)
+    } catch (err) {
+      console.error('Error fetching data:', err)
+    } 
+  }
 
   //Section1
   
@@ -122,9 +121,9 @@ function ListServer() {
       :
       <Loader/>
     }
-     {console.log('doughnutData',Object.keys(doughnutData).length)}
+     {/* {console.log('doughnutData',Object.keys(doughnutData).length)}
      {console.log('progressBarData',progressBarData)}
-     {console.log('listServerData',listServerData)}
+     {console.log('listServerData',listServerData)} */}
 
 {/* {console.log('add_modal',add_modal)}
      {console.log('edit_modal',edit_modal)}

@@ -223,8 +223,8 @@
     border: 1px solid #DCE0E4;
 }
 
-/* Service Search bar */
-.search_service_input_group :global(.input-group-text)
+/* Service */
+/* .search_service_input_group :global(.input-group-text)
 {
     border-radius: 8px 0px 0px 8px;
     border-width: 1px 0px 1px 1px;
@@ -307,8 +307,43 @@
     line-height: 24px;
     color: #B1B1B1;
     margin-bottom: 0px;
+} */
+
+.service_btn_main_div
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
+.service_btn
+{
+    width: auto;
+    height: 37px;
+    border-radius: 8px;
+    border-width: 1px;
+    background: #227F9E;
+    border: 1px solid #227F9E;
+    box-shadow: -4px 4px 6px 0px #FFFFFF0F inset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-weight: 400!important;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.6px;
+    color: #FFFFFF;
+    padding: 10px;
+    transition: 1s;
+}
+
+.service_btn:hover
+{
+   background-color: #FFFFFF;
+   color: #227F9E;
+   border: 1px solid #227F9E;
+}
 .list_service_main_div
 {
     border: 1px solid #EFF3F5;
@@ -353,7 +388,7 @@
     gap: 10px;
 }
 
-/* End of Service Search bar */
+/* End of Service */
 
 /* Add Service Modal */
 .service_save_btn
@@ -443,9 +478,22 @@
 
 .service_modal :global(.modal-dialog)
 {
-    max-width: 60%;
+    max-width: 70%;
 }
 
+.hosting_form_div
+{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 11px;
+}
+
+.other_service_form_div
+{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 11px;
+}
 
 .service_add_btn
 {
@@ -513,6 +561,16 @@
     {
         grid-template-columns: repeat(1, 1fr);
     }
+
+    .hosting_form_div
+     {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .other_service_form_div
+    {
+        grid-template-columns: repeat(1, 1fr);
+    }
     /* End of Add Services Modal */
 }
 /* End of Mobile View */
@@ -525,6 +583,27 @@
      {
          grid-template-columns: repeat(1, 1fr);
      }
+     .hosting_form_div
+     {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .other_service_form_div
+    {
+        grid-template-columns: repeat(2, 1fr);
+    }
      /* End of Add Services Modal */
 }
 /* End of Tablet View */
+
+/* Mini Screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+    /* Add service modal*/
+    .service_modal :global(.modal-dialog)
+    {
+    max-width: 90%;
+    }
+    /* End of add service modal */
+}
+/* End of Mini Screen */

@@ -56,12 +56,18 @@ function Section2({getListServer}) {
     const [selectedRows, setSelectedRows] = useState([]);
     const [selectAll, setSelectAll] = useState(false);
     const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(server,setSelectedRows,selectAll)
+        //handleHeaderCheckbox(server,setSelectedRows,selectAll)
+        if (selectAll) {
+            setSelectedRows([]);  // Uncheck all rows
+        } else {
+            setSelectedRows(server.map((val,index) => val.id)); // Check all rows
+        }
         setSelectAll(!selectAll);
     };
 
     const handleRowCheckbox_fun = (id) => {
-        handleRowCheckbox(id,setSelectedRows)
+        //handleRowCheckbox(id,setSelectedRows)
+        setSelectedRows([id]);//adding it to the array
         setSelectAll(false);  // Uncheck header checkbox
     };
 
@@ -256,8 +262,8 @@ function Section2({getListServer}) {
                         <td>
                             <Form.Check
                                 type='checkbox'
-                                checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox_fun(index)}
+                                checked={selectedRows.includes(val.id)}
+                                onChange={() => handleRowCheckbox_fun(val.id)}
                             />
                         </td>
                         <td>
@@ -346,6 +352,8 @@ function Section2({getListServer}) {
         delete_id={delete_id}
         />
       }
+
+      {console.log('selectedRows:',selectedRows)}
       </>
    
   )

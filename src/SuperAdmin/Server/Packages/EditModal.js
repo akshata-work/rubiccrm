@@ -125,7 +125,7 @@ function EditModal(props) {
                   cost: formData.cost.replace('₹',''),
                 }
                 //console.log('res_body:',res_body)
-                const response = await fetch(`${process.env.REACT_APP_BASE_URL}server/package/edit/1?reg_id=${reg_id}`,{
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}server/package/edit/${props.edit_id}?reg_id=${reg_id}`,{
                   method: 'PUT',
                   headers: {
                     'Content-Type' : 'application/json',

@@ -16,6 +16,7 @@ import NoDataFound from '../../CommonComponent/NoDataFound';
 import { format } from 'date-fns';
 import { useSelector } from 'react-redux';
 import Loader from '../../../CommonComponents/Loader';
+import GetPackageAPI from '../../../CommonFunctions/GetPackageAPI';
 
 
 
@@ -44,13 +45,7 @@ function ListPackages()
         {
             try
      {
-      const response = await fetch(`${process.env.REACT_APP_BASE_URL}server/listPackage?reg_id=${reg_id}`,{
-        method: 'GET',
-        headers: {
-          'x-auth-token': auth_token
-        }
-       })
-       const res_data = await response.json()
+       const res_data = await GetPackageAPI(auth_token,reg_id)
        //console.log('res_data:',res_data)
        if(res_data.status === 1)
        {

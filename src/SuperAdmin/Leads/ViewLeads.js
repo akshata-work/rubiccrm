@@ -26,6 +26,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import useGetSources from '../../CustomHooks/useGetSources';
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import Loader from '../../CommonComponents/Loader';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -38,6 +39,7 @@ function ViewLeads() {
 
    const industry_arr = useGetIndustries()
    const [status_update_check,setStatus_update_check] = useState(false)
+   const [loading,setLoading] = useState(false)
 
 
     //Pagination hook
@@ -73,6 +75,7 @@ function ViewLeads() {
                 setLeadsData(res_data.leads)
                 setOriginalDataLeads(res_data.leads) //For search bar
                 setTotal_pages(res_data.total_pages)
+                setLoading(true)
             }
             else
             {
@@ -442,7 +445,9 @@ function ViewLeads() {
   }
   return (
     <>
-
+     {
+        loading ?
+        <>
     {/* Donghnut Chart */}
     <div className={styles.chart_main_div}>
         {/* Lead Industry */}
@@ -806,6 +811,10 @@ function ViewLeads() {
              setStatus_update_check={setStatus_update_check}/>
 
         {/* {console.log('formData:',formData)} */}
+        </>
+        :
+        <Loader/>
+     }
     </>
   )
 }

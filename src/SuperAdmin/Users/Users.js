@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useState } from 'react'
+import React, { lazy, useEffect, useRef, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -19,6 +19,9 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 
 import {format} from 'date-fns'
 import { AddUserRole } from '../../CommonData/AddUserRole';
+import { useReactToPrint } from 'react-to-print';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
+import ExportLayout from './ExportLayout/ExportLayout';
 
 const AddModal =lazy(()=>import('./AddModal')) ;
 const EditModal =lazy(()=>import('./EditModal')) ;
@@ -46,15 +49,8 @@ function Users() {
       {
         try
         {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/list`,{
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-auth-token': auth_token
-                }
-             })
-             const res_data = await response.json()
-             console.log('res_data:',res_data)
+             const res_data = await GetUserList(auth_token)
+             //console.log('res_data:',res_data)
              if(res_data.status === '1')
             {
                 setUsers(res_data.data)
@@ -136,6 +132,13 @@ function Users() {
         setEdit_id(id)
         setEditModal(true)
     }
+
+    //Export
+    const contentRef = useRef(null)
+    const export_user_tbl = useReactToPrint({
+        contentRef: contentRef,
+        documentTitle: 'User List'
+    })
   return (
     <>
     {
@@ -166,7 +169,8 @@ function Users() {
             <div className={styles.topbar_filt_add_div}>
             {/* Filter */}
             <div>
-                <button className={`${styles.crm_export_btn} tbl_filter_btn`}>
+                <button className={`${styles.crm_export_btn} tbl_filter_btn`}
+                        onClick={()=>export_user_tbl()}>
                   Export
                 </button>
             </div>
@@ -329,6 +333,11 @@ function Users() {
          />
      }
       {/* End of Modal */}
+
+      {/* Export */}
+            <div className={styles.print_content} ref={contentRef}>
+             <ExportLayout/>
+            </div>
         </>
         :
         <Loader/>

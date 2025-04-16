@@ -15,11 +15,10 @@ import {format} from 'date-fns'
 import { GetLeadsAPIData } from './GetLeadsAPIData';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 
-//Loader image
-import loader from '../../assets/loader.gif'
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import Loader from '../../CommonComponents/Loader';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -617,9 +616,7 @@ function LeadDetails() {
 
       </>
       :
-      <div className='loader_div'>
-      <img src={loader} alt='loader' className='loader'/>
-      </div>
+      <Loader/>
     }
     </>
   )

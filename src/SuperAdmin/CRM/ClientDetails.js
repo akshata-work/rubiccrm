@@ -15,13 +15,16 @@ import { Col, Form, FormSelect, Row, Table } from 'react-bootstrap';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 import { useSelector } from 'react-redux';
 import { GetClientDetailAPI } from './GetClientDetailAPI';
-//Loader image
-import loader from '../../assets/loader.gif'
+
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
 import { format } from 'date-fns';
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation';
 import { AddPayScale } from '../../CommonData/AddPayScale';
 import useGetServices from '../../CustomHooks/useGetServices';
+import Loader from '../../CommonComponents/Loader';
+import useGetMyServices from './CommonFunction/useGetMyServices';
+import useGetSubServices from '../../CustomHooks/useGetSubServices';
+import useGetHosting from './CommonFunction/useGetHosting';
 
 //Modal
 const Onboarding = lazy(() => import('./Onboarding'));
@@ -54,7 +57,7 @@ function ClientDetails() {
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
-        //console.log('res_data:',res_data)
+        console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           setLoading(true)
@@ -159,11 +162,20 @@ function ClientDetails() {
       }
     }
 
-     //Get total
+     //Get total Service
    const get_total_fun = () =>
     {
-     const total =  clientData.services.reduce((sum, amt) => amt.cost !== '' && amt.cost !== 'undefined' && amt.cost !== null ? 
+     const total =  my_service_arr.reduce((sum, amt) => amt.cost !== '' && amt.cost !== 'undefined' && amt.cost !== null ? 
      sum + parseFloat(amt.cost) : sum, 0).toFixed(2);
+     return total
+    }
+
+    //Get total hosting
+   const get_total_hosting_fun = () =>
+    {
+     const total =  my_hosting_arr.reduce((sum, amt) => amt.serverPackage.cost !== '' && 
+                                                        amt.serverPackage.cost !== 'undefined' && amt.serverPackage.cost !== null ? 
+     sum + parseFloat(amt.serverPackage.cost) : sum, 0).toFixed(2);
      return total
     }
 
@@ -172,6 +184,24 @@ function ClientDetails() {
   const get_state = (id_val) =>
     {
       return 'Goa'
+    }
+
+    //Get Services
+    const my_service_arr = useGetMyServices(clientId)
+    //console.log('my_service_arr:',my_service_arr)
+
+    //Get Hosting
+    const my_hosting_arr = useGetHosting(clientId)
+
+    //Get Sub Service
+    const sub_service_arr = useGetSubServices()
+    const getSubService = (id) =>
+    {
+       if(sub_service_arr.length !== 0)
+       {
+        const result = sub_service_arr.filter((val,index)=> val.id === id)
+        return result[0].service_name
+       }
     }
    return (
     <>
@@ -616,7 +646,7 @@ function ClientDetails() {
 
         {/* Service Information */}
         {
-        clientData.services.length !== 0 &&
+        my_service_arr.length !== 0 &&
        <div className={styles.detail_content_main_div}>
         <p className={styles.detail_content_main_title}>
          Service Information 
@@ -627,6 +657,7 @@ function ClientDetails() {
       <thead>
         <tr>
           <th>Service</th>
+          <th>Sub Service</th>
           <th>Pay Circle </th>
           <th>Starting Date</th>
           <th>Timelines</th>
@@ -637,13 +668,19 @@ function ClientDetails() {
       </thead>
       <tbody>
         {
-            clientData.services.map((val,index)=>{
+            my_service_arr.map((val,index)=>{
                 return  <tr key={index}>
                 
                 <td>
                 {
-              val.service_name !== 'undefined' && val.service_name !== null ?
-              get_service(val.service_name) : ''
+              val.mainService.service_name !== 'undefined' && val.mainService.service_name !== null ?
+              val.mainService.service_name : ''
+            }
+                </td>
+                <td>
+                {
+              val.sub_service_id !== 'undefined' && val.sub_service_id !== null ?
+              getSubService(val.sub_service_id) : ''
             }
                 </td>
                 <td>
@@ -689,7 +726,96 @@ function ClientDetails() {
         </p>
       </div>
        }
-       {/* End of Coordination Point */}
+       {/* End of Service Information */}
+
+       {/* Service Information */}
+       {
+        my_hosting_arr.length !== 0 &&
+       <div className={styles.detail_content_main_div}>
+        <p className={styles.detail_content_main_title}>
+         Hosting Information 
+        </p>
+          
+          <div className={styles.detail_table_main_div}>
+        <Table className={styles.detail_table} responsive>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Server</th>
+          <th>Package</th>
+          <th>Pay Circle </th>
+          <th>Starting Date</th>
+          <th>Timelines</th>
+          {/* <th>Assigned</th> */}
+          <th>Cost</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+            my_hosting_arr.map((val,index)=>{
+                return  <tr key={index}>
+                
+                <td>
+                Hosting
+                </td>
+                <td>
+                {
+              val.server.name !== 'undefined' && val.server.name !== null ?
+              val.server.name : ''
+            }
+                </td>
+
+                <td>
+                {
+              val.serverPackage.package_name !== 'undefined' && val.serverPackage.package_name !== null ?
+              val.serverPackage.package_name : ''
+            }
+                </td>
+                <td>
+                {/* {
+              val.pay_cycle !== 'undefined' && val.pay_cycle !== null ?
+              get_pay_cycle(val.pay_cycle) : ''
+            } */}
+                </td>
+                <td>
+                {/* {
+              val.starting_date !== 'undefined' && val.starting_date !== null ?
+              format(new Date(val.starting_date),'dd MMM, yyyy') : ''
+            } */}
+                </td>
+                <td>
+                {/* {
+              val.timelines !== 'undefined' && val.timelines !== null ?
+              val.timelines : ''
+            } */}
+                </td>
+                {/* <td>{get_two_names(val.assigned)}</td> */}
+                <td>
+                {
+               val.serverPackage.cost !== 'undefined' &&  val.serverPackage.cost !== null ?
+              `₹ ${ val.serverPackage.cost}` : ''
+            }</td>
+            <td>
+              {/* Edit */}
+              <div className='action_view_edit_del_div'>
+                <FaRegEdit/>
+              </div>
+            </td>
+              </tr>
+            })
+        }
+       
+      </tbody>
+        </Table>
+       </div>
+        
+        <p className={styles.detail_service_total}>
+        Total Business Worth : ₹ {get_total_hosting_fun()}
+        </p>
+      </div>
+       }
+       {/* End of Service Information */}
       </Col>
 
       <Col lg={4} className='pe-0'>
@@ -807,11 +933,11 @@ function ClientDetails() {
       />
      }
       {/* End of Modal */}
+
+      {console.log('clientid:',clientId)}
       </>
       :
-      <div className='loader_div'>
-      <img src={loader} alt='loader' className='loader'/>
-      </div>
+      <Loader/>
     }
   </>
   )
