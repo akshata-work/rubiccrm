@@ -658,7 +658,7 @@ function ClientDetails() {
         <tr>
           <th>Service</th>
           <th>Sub Service</th>
-          <th>Pay Circle </th>
+          <th>Pay Cycle </th>
           <th>Starting Date</th>
           <th>Timelines</th>
           {/* <th>Assigned</th> */}
@@ -743,9 +743,8 @@ function ClientDetails() {
           <th>Service</th>
           <th>Server</th>
           <th>Package</th>
-          <th>Pay Circle </th>
-          <th>Starting Date</th>
-          <th>Timelines</th>
+          <th>Purchase Date</th>
+          <th>Expiry Date</th>
           {/* <th>Assigned</th> */}
           <th>Cost</th>
           <th></th>
@@ -773,22 +772,16 @@ function ClientDetails() {
             }
                 </td>
                 <td>
-                {/* {
-              val.pay_cycle !== 'undefined' && val.pay_cycle !== null ?
-              get_pay_cycle(val.pay_cycle) : ''
-            } */}
+                {
+              val.purchase_date !== 'undefined' && val.purchase_date !== null ?
+              format(new Date(val.purchase_date),'dd MMM, yyyy') : ''
+            }
                 </td>
                 <td>
-                {/* {
-              val.starting_date !== 'undefined' && val.starting_date !== null ?
-              format(new Date(val.starting_date),'dd MMM, yyyy') : ''
-            } */}
-                </td>
-                <td>
-                {/* {
-              val.timelines !== 'undefined' && val.timelines !== null ?
-              val.timelines : ''
-            } */}
+                {
+              val.expiry_date !== 'undefined' && val.expiry_date !== null ?
+              format(new Date(val.expiry_date),'dd MMM, yyyy') : ''
+            }
                 </td>
                 {/* <td>{get_two_names(val.assigned)}</td> */}
                 <td>
