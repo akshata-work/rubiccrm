@@ -10,7 +10,6 @@ import { IoSearch } from "react-icons/io5";
 import { Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
@@ -69,17 +68,6 @@ function Users() {
         }
       }
      
-      const [selectedRows, setSelectedRows] = useState([]);
-      const [selectAll, setSelectAll] = useState(false);
-      const handleHeaderCheckbox_fun = () => {
-          handleHeaderCheckbox(users,setSelectedRows,selectAll)
-          setSelectAll(!selectAll);
-      };
-  
-      const handleRowCheckbox_fun = (id) => {
-          handleRowCheckbox(id,setSelectedRows)
-          setSelectAll(false);  // Uncheck header checkbox
-      };
   
       //Sorting
       const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -195,13 +183,7 @@ function Users() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
-                        <Form.Check
-                            type='checkbox'
-                            checked={selectAll}
-                            onChange={handleHeaderCheckbox_fun}
-                        />
-                    </th>
+                    
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                            First Name <div className='d-flex gap-0 flex-column'>
@@ -260,13 +242,7 @@ function Users() {
             <tbody>
                 {users.map((val,index) => (
                     <tr key={index}>
-                        <td>
-                            <Form.Check
-                                type='checkbox'
-                                checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox_fun(index)}
-                            />
-                        </td>
+                        
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={()=>edit_modal_fun(val.id)}>
@@ -301,7 +277,9 @@ function Users() {
                         <td>
                         <Form.Check // prettier-ignore
                          type="switch"
+                         readOnly
                          className={styles.user_switch}
+                         style={{pointerEvents: 'none'}}
                          checked={val.status !== 'undefined' && val.status !== null ? 
                                   val.status === 1 ? true : false : false}
                          />

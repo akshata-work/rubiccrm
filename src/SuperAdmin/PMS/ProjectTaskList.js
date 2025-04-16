@@ -13,7 +13,6 @@ import { Col, Dropdown, FormSelect, Row, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 import AddTask from './AddTask';
 import AddSubTask from './AddSubTask';
@@ -35,17 +34,6 @@ function ProjectTaskList() {
         setOrignalPmsTask(dummy_pms)
     },[])
    
-    const [selectedRows, setSelectedRows] = useState([]);
-    const [selectAll, setSelectAll] = useState(false);
-    const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(pms,setSelectedRows,selectAll)
-        setSelectAll(!selectAll);
-    };
-
-    const handleRowCheckbox_fun = (id) => {
-        handleRowCheckbox(id,setSelectedRows)
-        setSelectAll(false);  // Uncheck header checkbox
-    };
 
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -202,13 +190,7 @@ function ProjectTaskList() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
-                        <Form.Check
-                            type='checkbox'
-                            checked={selectAll}
-                            onChange={handleHeaderCheckbox_fun}
-                        />
-                    </th>
+                    
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             ID <div className='d-flex gap-0 flex-column'>
@@ -279,13 +261,7 @@ function ProjectTaskList() {
             <tbody>
                 {pms.map((val,index) => (
                     <tr key={index}>
-                        <td>
-                            <Form.Check
-                                type='checkbox'
-                                checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox_fun(index)}
-                            />
-                        </td>
+                        
 
                         <td>
                         {val.id !== 'undefined' && val.id !== null ? val.id : ''}

@@ -11,7 +11,6 @@ import {  Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 
 import NoDataFound from '../../../CommonComponent/NoDataFound';
@@ -53,23 +52,6 @@ function Section2({getListServer}) {
             }
     }
    
-    const [selectedRows, setSelectedRows] = useState([]);
-    const [selectAll, setSelectAll] = useState(false);
-    const handleHeaderCheckbox_fun = () => {
-        //handleHeaderCheckbox(server,setSelectedRows,selectAll)
-        if (selectAll) {
-            setSelectedRows([]);  // Uncheck all rows
-        } else {
-            setSelectedRows(server.map((val,index) => val.id)); // Check all rows
-        }
-        setSelectAll(!selectAll);
-    };
-
-    const handleRowCheckbox_fun = (id) => {
-        //handleRowCheckbox(id,setSelectedRows)
-        setSelectedRows([id]);//adding it to the array
-        setSelectAll(false);  // Uncheck header checkbox
-    };
 
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -165,14 +147,6 @@ function Section2({getListServer}) {
                 </button>
             </div>
 
-            {/* Action */}
-            <div>
-                <FormSelect name='action'
-                            className='tbl_common_action'>
-                            <option value='action'>Action</option>
-                            <option value='add'>Add</option>
-                </FormSelect>
-            </div>
 
             {/* Add New Lead */}
             <div>
@@ -194,13 +168,7 @@ function Section2({getListServer}) {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
-                        <Form.Check
-                            type='checkbox'
-                            checked={selectAll}
-                            onChange={handleHeaderCheckbox_fun}
-                        />
-                    </th>
+                   
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Server Name <div className='d-flex gap-0 flex-column'>
@@ -259,13 +227,7 @@ function Section2({getListServer}) {
             <tbody>
                 {server.map((val,index) => (
                     <tr key={index}>
-                        <td>
-                            <Form.Check
-                                type='checkbox'
-                                checked={selectedRows.includes(val.id)}
-                                onChange={() => handleRowCheckbox_fun(val.id)}
-                            />
-                        </td>
+                        
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
                                 
@@ -353,7 +315,6 @@ function Section2({getListServer}) {
         />
       }
 
-      {console.log('selectedRows:',selectedRows)}
       </>
    
   )

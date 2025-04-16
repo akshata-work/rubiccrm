@@ -12,7 +12,7 @@ import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
+//import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 
 import NoDataFound from '../CommonComponent/NoDataFound';
@@ -69,17 +69,17 @@ function ViewClients() {
         
       }
      
-      const [selectedRows, setSelectedRows] = useState([]);
-      const [selectAll, setSelectAll] = useState(false);
-      const handleHeaderCheckbox_fun = () => {
-          handleHeaderCheckbox(clients,setSelectedRows,selectAll)
-          setSelectAll(!selectAll);
-      };
+      // const [selectedRows, setSelectedRows] = useState([]);
+      // const [selectAll, setSelectAll] = useState(false);
+      // const handleHeaderCheckbox_fun = () => {
+      //     handleHeaderCheckbox(clients,setSelectedRows,selectAll)
+      //     setSelectAll(!selectAll);
+      // };
   
-      const handleRowCheckbox_fun = (id) => {
-          handleRowCheckbox(id,setSelectedRows)
-          setSelectAll(false);  // Uncheck header checkbox
-      };
+      // const handleRowCheckbox_fun = (id) => {
+      //     handleRowCheckbox(id,setSelectedRows)
+      //     setSelectAll(false);  // Uncheck header checkbox
+      // };
   
       //Sorting
       const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -391,13 +391,13 @@ function ViewClients() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
+                    {/* <th>
                         <Form.Check
                             type='checkbox'
                             checked={selectAll}
                             onChange={handleHeaderCheckbox_fun}
                         />
-                    </th>
+                    </th> */}
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Client <div className='d-flex gap-0 flex-column'>
@@ -449,13 +449,13 @@ function ViewClients() {
             <tbody>
                 {clients.map((val,index) => (
                     <tr key={index}>
-                        <td>
+                        {/* <td>
                             <Form.Check
                                 type='checkbox'
                                 checked={selectedRows.includes(index)}
                                 onChange={() => handleRowCheckbox_fun(index)}
                             />
-                        </td>
+                        </td> */}
                         <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
                         {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : ''}

@@ -11,7 +11,6 @@ import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
@@ -59,17 +58,6 @@ function ListQuotation() {
        }
     }
    
-    const [selectedRows, setSelectedRows] = useState([]);
-    const [selectAll, setSelectAll] = useState(false);
-    const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(quotation,setSelectedRows,selectAll)
-        setSelectAll(!selectAll);
-    };
-
-    const handleRowCheckbox_fun = (id) => {
-        handleRowCheckbox(id,setSelectedRows)
-        setSelectAll(false);  // Uncheck header checkbox
-    };
 
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -183,14 +171,7 @@ function ListQuotation() {
                 </button>
             </div>
             
-            {/* Action */}
-            <div>
-                <FormSelect name='action'
-                            className='tbl_common_action'>
-                            <option value='action'>Action</option>
-                            <option value='add'>Add</option>
-                </FormSelect>
-            </div>
+           
 
             {/* Create */}
             <div>
@@ -212,13 +193,7 @@ function ListQuotation() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
-                        <Form.Check
-                            type='checkbox'
-                            checked={selectAll}
-                            onChange={handleHeaderCheckbox_fun}
-                        />
-                    </th>
+                    
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Client Name <div className='d-flex gap-0 flex-column'>
@@ -268,13 +243,7 @@ function ListQuotation() {
             <tbody>
                 {quotation.map((val,index) => (
                     <tr key={index}>
-                        <td>
-                            <Form.Check
-                                type='checkbox'
-                                checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox_fun(index)}
-                            />
-                        </td>
+                        
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => detail_fun(val.id)}>

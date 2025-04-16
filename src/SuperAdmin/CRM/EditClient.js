@@ -13,12 +13,7 @@ import { useSelector } from 'react-redux'
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM'
 
 
-//Icons
-import { IoSearch } from "react-icons/io5";
-import { IoEyeOutline } from "react-icons/io5";
-import { FaRegEdit } from "react-icons/fa";
-import { RiDeleteBinLine } from "react-icons/ri";
-import { AddPayScale } from '../../CommonData/AddPayScale'
+
 import Scrolltop from '../../CommonComponents/Scrolltop'
 import { GetClientDetailAPI } from './GetClientDetailAPI'
 import MessageToast from '../CommonComponent/MessageToast'
@@ -28,12 +23,9 @@ import { CheckFeild } from './CommonFunction/CheckFeild'
 
 
 const CloseModal = lazy(()=>import('../../CommonModal/CloseModal')) 
-const AddServices = lazy(()=>import('./ServiceModal/AddServices')) 
-const EditServices = lazy(()=>import('./ServiceModal/EditServices')) 
 
 function EditClient() {
 
-  const desg_data = AddCRMDesignation
 
   //FormData
   const [formData,setFormData] = useState({
@@ -48,16 +40,6 @@ function EditClient() {
       gst_no: '',
       source: '',
       referred_by: '',
-      // coordination_info:[
-      //     {
-      //         full_name: '',
-      //         email: '',
-      //         phone: '',
-      //         dob: '',
-      //         designation: '',
-      //     }
-      // ],
-      services: '',
       service_info:[],
       street: '',
       zip: '',
@@ -88,16 +70,6 @@ function EditClient() {
       gst_no: '',
       source: '',
       referred_by: '',
-      // coordination_info:[
-      //     {
-      //         full_name: '',
-      //         email: '',
-      //         phone: '',
-      //         dob: '',
-      //         designation: '',
-      //     }
-      // ],
-      services: '',
       street: '',
       zip: '',
       city: '',
@@ -149,17 +121,7 @@ function EditClient() {
             gst_no: data.gst_no !== 'undefined' && data.gst_no !== null ? data.gst_no : '',
             source: data.source !== 'undefined' && data.source !== null ? data.source : '',
             referred_by: data.referred_by !== 'undefined' && data.referred_by !== null ? data.referred_by : '',
-           // coordination_info: data.contacts !== 'undefined' && data.contacts !== null ? data.contacts : [],
-            services: '',
-            service_info: data.services !== 'undefined' && data.services !== null ?
-            data.services.map((val)=>({ //Time been pass this way later need to change
-              service_name: val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '',
-              sub_services: val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '',
-              pay_cycle: val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? val.pay_cycle : '',
-              starting_date: val.starting_date !== 'undefined' && val.starting_date !== null ? val.starting_date : '',
-              timelines: "",
-              cost: val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : '',
-            })) : [],
+           
             street: data.street !== 'undefined' && data.street !== null ? data.street : '',
             zip: data.pincode !== 'undefined' && data.pincode !== null ? data.pincode : '',
             city: data.city !== 'undefined' && data.city !== null ? data.city : '',
@@ -182,43 +144,6 @@ function EditClient() {
       setSelectedOptions(serv_final_arr)
 
       setLoading(true)
-
-      // setErrors({
-      //   company_name: '',
-      //   industry_type: '',
-      //   website_url: '',
-      //   mobile_no: '',
-      //   email: '',
-      //   phone_no: '',
-      //   number_employee: '',
-      //   annual_revenue: '',
-      //   gst_no: '',
-      //   source: '',
-      //   referred_by: '',
-      //   coordination_info:data.contacts !== 'undefined' && data.contacts !== null ?
-      //   data.contacts.map((val)=> ({
-      //     full_name: '',
-      //     email: '',
-      //     phone: '',
-      //     dob: '',
-      //     designation: ''
-      //   })) : {
-      //     full_name: '',
-      //     email: '',
-      //     phone: '',
-      //     dob: '',
-      //     designation: ''
-      //   },
-      //   services: '',
-      //   street: '',
-      //   zip: '',
-      //   city: '',
-      //   state: '',
-      //   assigned_to: '',
-      //   status: '',
-      //   meeting_of_minutes: '',
-      //   remarks: '',
-      // })
        }
     }
   //OnChange
@@ -306,111 +231,6 @@ function EditClient() {
        }
   }
 
-//   //Add_forms
-//   const handleChange_multiForms = (e,form_name,id) =>
-//   {
-//      const {name,value} = e.target
-//      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-
-//      if(form_name === 'coordination')
-//      {
-
-//      if(urlPattern.test(value))
-//       {
-//         setFormData((prevData)=>({
-//           ...prevData,
-//           coordination_info: prevData.coordination_info.map((form_val,index)=>
-//               id === index ? {...form_val,[name]: ''} : form_val
-//           )
-//         }))
-//       }
-//       else
-//       {
-//       if(name === 'phone')
-//        {
-//         const val = e.target.value.replace(/[^0-9]/g,'')
-//         setFormData((prevData)=>({
-//           ...prevData,
-//           coordination_info: prevData.coordination_info.map((form_val,index)=>
-//               id === index ? {...form_val,[name]: val} : form_val
-//           )
-//         }))
-//         }
-//        else
-//        {
-//          setFormData((prevData)=>({
-//           ...prevData,
-//           coordination_info: prevData.coordination_info.map((form_val,index)=>
-//               id === index ? {...form_val,[name]: value} : form_val
-//           )
-//           }))
-//        }
-//       }
-//        //Clearing the errors
-//        if (errors.coordination_info && errors.coordination_info[id]?.[name]) {
-//           setErrors((prevData) => ({
-//               ...prevData,
-//               coordination_info: prevData.coordination_info.map((form_val, index) =>
-//                   id === index ? { ...form_val, [name]: '' } : form_val
-//               )
-//           }));
-//       }
-//      }
-    
-//   }
-  
-//   //Add Forms
-//  const add_form_fun = (form_name) =>
-//  {
-//   if(form_name === 'coordination')
-//   {
-//      setFormData((prevData)=>({
-//       ...prevData,
-//       coordination_info: [
-//           ...prevData.coordination_info,
-//           {
-//               full_name: '',
-//               email: '',
-//               phone: '',
-//               dob: '',
-//               designation: '',
-//           }
-//       ]
-//      }))
-
-//      //Because error need to be set for the index also
-//      setErrors((prevErrors) => ({
-//       ...prevErrors,
-//       coordination_info: [
-//           ...prevErrors.coordination_info,
-//           {
-//               full_name: '',
-//               email: '',
-//               phone: '',
-//               dob: '',
-//               designation: '',
-//           }
-//       ]
-//   }));
-//   }
-//  }
-
-//  //Cancel Form
-//  const cancel_form_fun = (form_name,id) =>
-//  {
-//   if(form_name === 'coordination')
-//   {
-//     if(formData.coordination_info.length !== 1)
-//     {
-//       setFormData((prevData)=>({
-//         ...prevData,
-//         coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
-//       }))
-
-//     }
-//   }
-//  }
-//   // End of Add Forms
 
 
   //Submitt
@@ -445,15 +265,6 @@ function EditClient() {
             lead_id: 0,
             minutes_of_meeting: formData.meeting_of_minutes,
             remarks: formData.remarks,
-            current_revenue: get_total_cost(),
-           // contact_persons: formData.coordination_info,
-            services: formData.service_info.map((val)=>({ //Time been pass this way later need to change
-              service_name: 1,//Time beign
-              pay_cycle: val.pay_cycle,
-              starting_date: val.starting_date,
-              timelines: "6 months engagement",
-              cost: val.cost.replace('₹','')
-            })),
             //status: formData.status
         }
         //console.log('res_body:',res_body)
@@ -542,14 +353,6 @@ function EditClient() {
       );
   };
 
-  //Total Cost
-  const get_total_cost = () =>
-  {
-      const total = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
-      sum + parseFloat(amt.cost.replace('₹','')) : 
-      sum, 0).toFixed(2);
-      return total
-  }
 
   //Close Modal
   const [close_modal,setClose_modal] = useState(false)
@@ -575,116 +378,7 @@ function EditClient() {
    //Status
    const status_arr = AddStatusCRM
 
-   //Search Services
-   const search_service_bar_ref = useRef(null)
-   const search_service_list_ref = useRef(null)
-   const [search_service,setSearch_service] = useState(false)
 
-   const handleChange_search_service = (e) =>
-   {
-      const {name,value} = e.target
-      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-
-        if(urlPattern.test(value))
-        {
-          setFormData({
-            ...formData,
-            [name]: ''
-         })
-        }
-        else
-        { 
-          setFormData({
-            ...formData,
-            [name]: value
-         })
-
-         //Displaying the list
-         if(value !== '')
-         {
-          search_service_list_ref.current.classList.add(styles.service_list_display_div)
-          setSearch_service(!search_service)
-         }
-         else
-         {
-         search_service_list_ref.current.classList.remove(styles.service_list_display_div)
-         setSearch_service(!search_service)
-         }
-      }
-
-       //Clearing errors
-       if(!!errors[name])
-       {
-           setErrors({
-               ...errors,
-               [name]: ''
-           })
-       }
-   }
-
-   //Onclick outside removing the drp
-   const handleClickOutside = (event) =>
-   {
-    if(
-      search_service_bar_ref.current && !search_service_bar_ref.current.contains(event.target) &&
-      search_service_list_ref.current && !search_service_list_ref.current.contains(event.target)
-      )
-      {
-        search_service_list_ref.current.classList.remove(styles.service_list_display_div)
-      }
-   }
-
-   useEffect(()=>{
-    if(search_service)
-    {
-      document.addEventListener('mousedown',handleClickOutside)
-    }
-    else
-    {
-      document.removeEventListener('mousedown',handleClickOutside)
-    }
-   },[search_service])
-   
-   const [service_modal,setService_modal] = useState()
-   const [service_id,setService_id] = useState()
-   const [service_save,setService_save] = useState(false)
-   const service_details_fun = (id) =>
-   {
-    setService_modal(true)
-    setService_id(id)
-   }
-  //  End of Search Services
-
-  //Pay Cycle
-  const pay_cycle_arr = AddPayScale
-  const getPayCycle = (name) =>
-  {
-    if(pay_cycle_arr.length !== 0)
-    {
-      const result = pay_cycle_arr.filter((val)=>val.value === name)
-      return result[0].name
-    }
-  }
-
-  //Delete Service
-  const delete_service_info = (id) =>
-  {
-    const deleted_id_arr = formData.service_info.filter((val,index) => index !== id)
-    console.log('deleted_id_arr',deleted_id_arr)
-    setFormData((prevData)=>({
-      ...prevData,
-      service_info: deleted_id_arr
-     }))
-  }
-
-  //Edit service
-  const [edit_modal,setEdit_modal] = useState(false)
-  const [edit_id,setEdit_id] = useState()
-  const edit_service_info = (id) =>
-  {
-    setEdit_modal(true)
-    setEdit_id(id)
-  }
 
   return (
     <>
@@ -952,162 +646,6 @@ function EditClient() {
         </>
         {/* End Client info */}
 
-         {/* Divider */}
-         <div className={styles.add_divider}></div>
-
-         
-
-         {/* Service Information */}
-         <>
-        <p className={styles.add_form_subtitle}>
-        Service Information
-        </p>
-        {/* Service Search bar */}
-        <div className={styles.service_search_main_div}>
-        <Form.Group className={styles.add_form_grp}>
-        <Form.Label className={styles.add_form_label}>
-          Service <span>*</span>
-        </Form.Label>
-        <InputGroup className={styles.search_service_input_group}>
-        <InputGroup.Text style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}>
-        <IoSearch/>
-        </InputGroup.Text>
-          <Form.Control type='text'
-                        name='services'
-                        placeholder='Search our services'
-                        className={styles.add_form_input}
-                        style={{borderColor: errors.services !== ''  ? '#dc3545' : '#DCE0E4'}}
-                        value={formData.services}
-                        onChange={(e)=> handleChange_search_service(e)}
-                        ref={search_service_bar_ref}
-                        isInvalid={!!errors.services}/>
-        <Form.Control.Feedback type='invalid'>
-          {errors.services}
-        </Form.Control.Feedback>
-      </InputGroup>
-        </Form.Group>
-        {/* Service List */}
-        
-        <div className={styles.service_list_div} ref={search_service_list_ref}>
-           {/* Div 1 */}
-           <div className={styles.service_list_content_div}>
-            <p className={styles.service_name}
-               onClick={()=>service_details_fun(1)}>
-              Hosting
-            </p>
-            
-            <p className={styles.service_info}>
-            AWS | Godaddy | Hostingar
-            </p>
-           </div>
-
-            {/* Div 2 */}
-            <div className={styles.service_list_content_div}>
-            <p className={styles.service_name}
-               onClick={()=>service_details_fun(2)}>
-            Digital Marketing
-            </p>
-            
-            <p className={styles.service_info}>
-            SEO | Video | Marketing
-            </p>
-           </div>
-        </div>
-        </div>
-        {
-           formData.service_info.length !== 0 &&
-           <>
-           <div className={styles.list_service_main_div}>
-            <Table className={styles.list_service_table} responsive>
-                 <thead>
-                           <tr>
-                               <th>
-                                  Service Name
-                               </th>
-
-                               <th>
-                                  Sub Service
-                               </th>
-
-                               <th>
-                                  Pay Cycle
-                               </th>
-
-                               <th>
-                                  Starting Date
-                               </th>
-
-                               <th>
-                                  Timelines
-                               </th>
-
-                               <th>
-                                  Cost
-                               </th>
-                               <th></th>
-                           </tr>
-                       </thead>
-                       <tbody>
-           {
-             formData.service_info.map((val_ser,ser_index)=>{
-              return <tr key={ser_index}>
-              <td>
-              {val_ser.service_name}
-              </td>
-
-              <td>
-              {val_ser.sub_services}
-              </td>
-
-              <td>
-              {getPayCycle(val_ser.pay_cycle)}
-              </td>
-
-              <td>
-              {val_ser.starting_date}
-              </td>
-
-              <td>
-              {val_ser.timelines !== '' ? val_ser.timelines : '-'}
-              </td>
-
-              <td>
-              {val_ser.cost}
-              </td>
-
-              <td>
-              <div className={styles.service_action_main_div}>
-
-                           {/* Delete */}
-                           <div className='action_view_edit_del_div'
-                                onClick={()=>delete_service_info(ser_index)}>
-                             <RiDeleteBinLine/>
-                          </div>
-
-                           {/* Edit */}
-                           <div className='action_view_edit_del_div'
-                                onClick={()=>edit_service_info(ser_index)}>
-                             <FaRegEdit/>
-                          </div>
-
-                        </div>
-              </td>
-              
-             
-          </tr>
-          })
-           }
-                       </tbody>
-               </Table>
-        </div>
-
-        <p className={styles.add_service_total}>
-        Total Business Worth : ₹{get_total_cost()}
-        </p>
-        </>
-        }
-        </>
-        {/* End Service Information */}
 
         {/* Divider */}
         <div className={styles.add_divider}></div>
@@ -1330,29 +868,6 @@ function EditClient() {
          onHide={()=>setClose_modal(false)}
          path="/view-clients"
          />
-      }
-
-      {
-        service_modal &&
-        <AddServices
-        show={service_modal}
-        onHide={()=>setService_modal(false)}
-        formData={formData}
-        setFormData={setFormData}
-        service_id={service_id}
-        setService_save={setService_save}
-        />
-      }
-
-      {
-        edit_modal &&
-        <EditServices
-        show={edit_modal}
-        onHide={()=>setEdit_modal(false)}
-        formData={formData}
-        setFormData={setFormData}
-        edit_id={edit_id}
-        />
       }
 
       {/* Toast */}

@@ -11,7 +11,6 @@ import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../../CommonFunctions/GetCheckBoxChecked';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 
 //Icons
@@ -34,17 +33,6 @@ function ListTable() {
             setOrignalDept(dummy_depts)
           },[])
          
-          const [selectedRows, setSelectedRows] = useState([]);
-          const [selectAll, setSelectAll] = useState(false);
-          const handleHeaderCheckbox_fun = () => {
-              handleHeaderCheckbox(deptData,setSelectedRows,selectAll)
-              setSelectAll(!selectAll);
-          };
-      
-          const handleRowCheckbox_fun = (id) => {
-              handleRowCheckbox(id,setSelectedRows)
-              setSelectAll(false);  // Uncheck header checkbox
-          };
       
           //Sorting
           const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -106,13 +94,7 @@ function ListTable() {
     <Table className={styles.list_main_table} responsive>
     <thead>
               <tr>
-                  <th>
-                      <Form.Check
-                          type='checkbox'
-                          checked={selectAll}
-                          onChange={handleHeaderCheckbox_fun}
-                      />
-                  </th>
+                  
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Department Code <div className='d-flex gap-0 flex-column'>
@@ -144,13 +126,7 @@ function ListTable() {
           <tbody>
               {deptData.map((val,index) => (
                   <tr key={index}>
-                      <td>
-                          <Form.Check
-                              type='checkbox'
-                              checked={selectedRows.includes(index)}
-                              onChange={() => handleRowCheckbox_fun(index)}
-                          />
-                      </td>
+                      
                       <td>
                           <div className={styles.list_info_img_div}>
                              

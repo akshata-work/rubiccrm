@@ -12,7 +12,6 @@ import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../CommonComponent/NoDataFound';
 
@@ -30,17 +29,6 @@ function RenewalBilling() {
         setOrignalBills(dummy_quotation)
     },[])
    
-    const [selectedRows, setSelectedRows] = useState([]);
-    const [selectAll, setSelectAll] = useState(false);
-    const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(bills,setSelectedRows,selectAll)
-        setSelectAll(!selectAll);
-    };
-
-    const handleRowCheckbox_fun = (id) => {
-        handleRowCheckbox(id,setSelectedRows)
-        setSelectAll(false);  // Uncheck header checkbox
-    };
 
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -131,14 +119,6 @@ function RenewalBilling() {
               </button>
           </div>
           
-          {/* Action */}
-          <div>
-              <FormSelect name='action'
-                          className='tbl_common_action'>
-                          <option value='action'>Action</option>
-                          <option value='add'>Add</option>
-              </FormSelect>
-          </div>
 
           </div>
 
@@ -154,13 +134,7 @@ function RenewalBilling() {
     <Table className={styles.list_main_table} responsive>
     <thead>
               <tr>
-                  <th>
-                      <Form.Check
-                          type='checkbox'
-                          checked={selectAll}
-                          onChange={handleHeaderCheckbox_fun}
-                      />
-                  </th>
+                  
 
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
@@ -221,13 +195,7 @@ function RenewalBilling() {
           <tbody>
               {bills.map((val,index) => (
                   <tr key={index}>
-                      <td>
-                          <Form.Check
-                              type='checkbox'
-                              checked={selectedRows.includes(index)}
-                              onChange={() => handleRowCheckbox_fun(index)}
-                          />
-                      </td>
+                      
                       <td>
                       {
                       val.due_date !== 'undefined' && val.due_date !== null ? 

@@ -200,7 +200,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 /* End of Add Button */
 
 /* Common Action Select */
-.tbl_common_action
+/* .tbl_common_action
 {
   width: 112px!important;
   height: 37px!important;
@@ -217,7 +217,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   letter-spacing: -0.6%;
   color: #2A2A3C!important;
 
-}
+} */
 /* End of Common ACtion Select */
 
 /* Form Error Msg */

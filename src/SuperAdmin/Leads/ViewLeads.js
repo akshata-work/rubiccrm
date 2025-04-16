@@ -11,7 +11,6 @@ import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 import { useNavigate } from 'react-router-dom';
 
 //Icons
@@ -83,17 +82,6 @@ function ViewLeads() {
             }
         }
    
-    const [selectedRows, setSelectedRows] = useState([]);
-    const [selectAll, setSelectAll] = useState(false);
-    const handleHeaderCheckbox_fun = () => {
-        handleHeaderCheckbox(leadsData,setSelectedRows,selectAll)
-        setSelectAll(!selectAll);
-    };
-
-    const handleRowCheckbox_fun = (id) => {
-        handleRowCheckbox(id,setSelectedRows)
-        setSelectAll(false);  // Uncheck header checkbox
-    };
 
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -643,14 +631,6 @@ function ViewLeads() {
             </div>
             </div>
 
-            {/* Action */}
-            <div>
-                <FormSelect name='action'
-                            className='tbl_common_action'>
-                            <option value='action'>Action</option>
-                            <option value='add'>Add</option>
-                </FormSelect>
-            </div>
          </div>
 
       </div>
@@ -663,13 +643,7 @@ function ViewLeads() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
-                        <Form.Check
-                            type='checkbox'
-                            checked={selectAll}
-                            onChange={handleHeaderCheckbox_fun}
-                        />
-                    </th>
+                    
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
@@ -722,13 +696,7 @@ function ViewLeads() {
             <tbody>
                 {leadsData.map((lead,index) => (
                     <tr key={index}>
-                        <td>
-                            <Form.Check
-                                type='checkbox'
-                                checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox_fun(index)}
-                            />
-                        </td>
+                        
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => lead_detail_fun(lead.lead_id)}>

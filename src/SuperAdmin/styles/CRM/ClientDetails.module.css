@@ -398,6 +398,11 @@
     {
         padding-left: 37%;
     }
+
+    .detail_content_info
+    {
+        word-wrap: break-word;
+    }
 }
 /* End of Mobile Screen */
 

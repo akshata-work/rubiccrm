@@ -4,8 +4,6 @@ import React, { useEffect, useState } from 'react'
 import styles from '../styles/Tasks/ListTask.module.css'
 import { Col, Form, Row, Table } from 'react-bootstrap'
 
-//Checkbox
-import { handleHeaderCheckbox, handleRowCheckbox } from '../../CommonFunctions/GetCheckBoxChecked';
 
 //Icons
 import { FaCalendarAlt } from "react-icons/fa";
@@ -26,17 +24,6 @@ function ListTasks() {
             setTask(dummy_task)
         },[])
        
-        const [selectedRows, setSelectedRows] = useState([]);
-        const [selectAll, setSelectAll] = useState(false);
-        const handleHeaderCheckbox_fun = () => {
-            handleHeaderCheckbox(task,setSelectedRows,selectAll)
-            setSelectAll(!selectAll);
-        };
-    
-        const handleRowCheckbox_fun = (id) => {
-            handleRowCheckbox(id,setSelectedRows)
-            setSelectAll(false);  // Uncheck header checkbox
-        };
 
     //Attachment Task
     const [attachment_task,setAttachment_task] = useState(false)
@@ -79,13 +66,7 @@ function ListTasks() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    <th>
-                        <Form.Check
-                            type='checkbox'
-                            checked={selectAll}
-                            onChange={handleHeaderCheckbox_fun}
-                        />
-                    </th>
+                   
                     <th>
                             Task Title
                     </th>
@@ -110,13 +91,7 @@ function ListTasks() {
             <tbody>
                 {task.map((val,index) => (
                     <tr key={index}>
-                        <td>
-                            <Form.Check
-                                type='checkbox'
-                                checked={selectedRows.includes(index)}
-                                onChange={() => handleRowCheckbox_fun(index)}
-                            />
-                        </td>
+                        
                         <td style={{cursor: 'pointer'}} onClick={()=>setDetail_task(true)}>
                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}   
                         </td>

@@ -26,8 +26,12 @@ import useGetMyServices from './CommonFunction/useGetMyServices';
 import useGetSubServices from '../../CustomHooks/useGetSubServices';
 import useGetHosting from './CommonFunction/useGetHosting';
 
+
 //Modal
 const Onboarding = lazy(() => import('./Onboarding'));
+const EditServiceModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditServiceModal')) ;
+const EditHostingModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditHostingModal')) ;
+const EditContactModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditContactModal')) ;
 
 function ClientDetails() {
     const navigate = useNavigate()
@@ -57,7 +61,7 @@ function ClientDetails() {
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           setLoading(true)
@@ -202,6 +206,35 @@ function ClientDetails() {
         const result = sub_service_arr.filter((val,index)=> val.id === id)
         return result[0].service_name
        }
+    }
+
+    //Edit service,coordination,hosting
+    const [edit_service_id,setEdit_service_id] = useState()
+    const [service_modal,setService_modal] = useState(false)
+
+    const [edit_hosting_id,setEdit_hosting_id] = useState()
+    const [hosting_modal,setHosting_modal] = useState(false)
+
+    const [edit_contact_id,setEdit_contact_id] = useState()
+    const [contact_modal,setContact_modal] = useState(false)
+
+    const edit_cor_service_host_fun = (id,name) =>
+    {
+      if(name === 'service')
+      {
+        setEdit_service_id(id);
+        setService_modal(true)
+      }
+      else if(name === 'hosting')
+      {
+        setEdit_hosting_id(id);
+        setHosting_modal(true)
+      }
+      else if(name === 'contacts')
+      {
+        setEdit_contact_id(id);
+        setContact_modal(true)
+      }
     }
    return (
     <>
@@ -627,7 +660,8 @@ function ClientDetails() {
 
             <td>
               {/* Edit */}
-              <div className='action_view_edit_del_div'>
+              <div className='action_view_edit_del_div'
+                   onClick={()=>edit_cor_service_host_fun(val.id,'contacts')}>
                 <FaRegEdit/>
               </div>
             </td>
@@ -709,7 +743,9 @@ function ClientDetails() {
             }</td>
             <td>
               {/* Edit */}
-              <div className='action_view_edit_del_div'>
+              <div className='action_view_edit_del_div'
+                   onClick={()=>edit_cor_service_host_fun(val.id,'service')}
+                   >
                 <FaRegEdit/>
               </div>
             </td>
@@ -791,7 +827,8 @@ function ClientDetails() {
             }</td>
             <td>
               {/* Edit */}
-              <div className='action_view_edit_del_div'>
+              <div className='action_view_edit_del_div'
+                   onClick={()=>edit_cor_service_host_fun(val.id,'hosting')}>
                 <FaRegEdit/>
               </div>
             </td>
@@ -925,9 +962,39 @@ function ClientDetails() {
       onHide={()=>setOnboarding(false)}
       />
      }
+
+     {
+      service_modal &&
+      <EditServiceModal
+      show={service_modal}
+      onHide={()=>setService_modal(false)}
+      edit_id={edit_service_id}
+      my_service={my_service_arr}
+      />
+     }
+
+     {
+      hosting_modal &&
+      <EditHostingModal
+      show={hosting_modal}
+      onHide={()=>setHosting_modal(false)}
+      edit_id={edit_hosting_id}
+      hosting_data={my_hosting_arr}
+      />
+     }
+
+     {
+      contact_modal &&
+      <EditContactModal
+      show={contact_modal}
+      onHide={()=>setContact_modal(false)}
+      edit_id={edit_contact_id}
+      contact_data={clientData}
+      />
+     }
       {/* End of Modal */}
 
-      {console.log('clientid:',clientId)}
+      {/* {console.log('clientid:',clientId)} */}
       </>
       :
       <Loader/>

@@ -17,6 +17,8 @@ function useGetMyServices(id) {
                  })
    
                  const res_data = await response.json()
+                //  console.log(`${process.env.REACT_APP_BASE_URL}client/services/${id}`)
+                //  console.log('res_data_my_ser:',res_data)
                  if(res_data.status === '1')
                  {
                     setService(res_data.data)
