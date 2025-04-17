@@ -778,6 +778,7 @@ function ClientDetails() {
         <tr>
           <th>Service</th>
           <th>Server</th>
+          <th>Server Type</th>
           <th>Package</th>
           <th>Purchase Date</th>
           <th>Expiry Date</th>
@@ -798,6 +799,13 @@ function ClientDetails() {
                 {
               val.server.name !== 'undefined' && val.server.name !== null ?
               val.server.name : ''
+            }
+                </td>
+
+                <td>
+                {
+              val.server.type !== 'undefined' && val.server.type !== null ?
+              val.server.type : ''
             }
                 </td>
 

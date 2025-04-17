@@ -17,10 +17,9 @@ import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 
 import { Col, Form, InputGroup, Row, Table } from 'react-bootstrap';
-import { FaAngleDown, FaAngleLeft, FaAngleRight, FaAngleUp, FaCalendarAlt } from 'react-icons/fa';
+import { FaCalendarAlt } from 'react-icons/fa';
 
 
-import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import WeekTeamPerformance from './Graphs/WeekTeamPerformance';
 import MonthlyPerformance from './Graphs/MonthlyPerformance';
 import YearPerformance from './Graphs/YearPerformance';
@@ -33,6 +32,8 @@ import YearComparisonLineGraph from './Graphs/YearComparisonLineGraph';
 import DoughnutGraph from './Graphs/DoughnutGraph';
 import RevenueDeptVertBarGraph from './Graphs/RevenueDeptVertBarGraph';
 import FunnelGraph from './Graphs/FunnelGraph';
+import Client from './ClientRenewalTerminationTab/Client';
+import Renewal from './ClientRenewalTerminationTab/Renewal';
 
 
 
@@ -53,25 +54,7 @@ function SADashboard() {
     // );
   };
 
-// Table
-const dummy_data = [
-        { id: 1, client: 'Neeraj Shah', industry: 'Hotel', service: 'Social Media', mobile: '94829 29389',referred_by: 'Sachin Patil' },
-        { id: 2, client: 'John Doe',  industry: 'IT', service: 'Hosting', mobile: '64829 29389',referred_by: 'Preeti Savant'  },
-    ];
 
-    const [clients_data,setClients_data] = useState([])
-
-    useEffect(()=>{
-        setClients_data(dummy_data)
-    },[])
-  
-    //Sorting
-    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-
-    const handleSort = (column) => {
-    const sortedLeads = GetTableSortColumn(clients_data,column,sortConfig, setSortConfig)
-    setClients_data(sortedLeads);
-    };
 
     //Team Tab
     const [team_cat,setTeam_cat] = useState('week')
@@ -240,97 +223,10 @@ const dummy_data = [
       className={styles.dash_tab}
     >
       <Tab eventKey="new_clients" title="New Clients">
-      {
-            clients_data.length !== 0 &&
-      <Table className={styles.list_main_table} responsive>
-      <thead>
-                <tr>
-                    <th>
-                        <div className='d-flex gap-2 align-items-center'>
-                            Client <div className='d-flex gap-0 flex-column'>
-                                 {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Industry <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Service <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Mobile <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Referred By <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('referred_by')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('referred_by')}/>
-                                </div>
-                        </div>
-                    </th>
-                   
-                </tr>
-            </thead>
-            <tbody>
-                {clients_data.map((val,index) => (
-                    <tr key={index}>
-                       
-                        <td>
-                        {val.client !== 'undefined' && val.client !== null ? val.client : ''}
-                            
-                        </td>
-                        <td>
-                        {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}  
-                        </td>
-                        <td>
-                          
-                        {val.service !== 'undefined' && val.service !== null ? 
-                        <div className={styles.dash_tbl_service_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
-                        {val.service}
-                        </div>
-                        : ''}
-                        
-                        </td>
-                        
-                        <td>
-                        {val.mobile !== 'undefined' && val.mobile !== null ? val.mobile : ''}
-                        </td>
-
-                        <td>
-                        {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : ''}
-                            
-                        </td>
-                        
-                       
-                    </tr>
-                ))}
-            </tbody>
-    </Table>
-        }
+      <Client/>
       </Tab>
-      <Tab eventKey="renewals" title="Renewals">
-        <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div>
+      <Tab eventKey="server_renewals" title="Server Renewals">
+       <Renewal/>
         
       </Tab>
       <Tab eventKey="terminations" title="Terminations">

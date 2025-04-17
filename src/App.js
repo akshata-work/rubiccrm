@@ -33,11 +33,15 @@ import CreateQuotation from './SuperAdmin/Quotation/CreateQuotation';
 import ListTasks from './SuperAdmin/Tasks/ListTasks';
 import ListPMS from './SuperAdmin/PMS/ListPMS';
 import ProjectTaskList from './SuperAdmin/PMS/ProjectTaskList';
-import TaskDetail from './SuperAdmin/PMS/TaskDetail';
+import PMSTaskDetail from './SuperAdmin/PMS/TaskDetail';
 import Department from './SuperAdmin/Department/Department';
 import Services from './SuperAdmin/Services/Services';
 import QuotationDetails from './SuperAdmin/Quotation/QuotationDetails';
 import ListPackages from './SuperAdmin/Server/Packages/ListPackages';
+import TaskDetail from './SuperAdmin/Tasks/TaskDetail';
+import ListProforma from './SuperAdmin/Proforma/ListProforma';
+import CreateProforma from './SuperAdmin/Proforma/CreateProforma';
+import ProformaDetails from './SuperAdmin/Proforma/ProformaDetails';
 
 function App() {
   //Redux
@@ -109,12 +113,19 @@ function App() {
           <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>
           <Route path= 'create-quotation' element={<CreateQuotation/>}/>
           <Route path= 'quotation-details' element={<QuotationDetails/>}/>
+
+          {/* Proforma */}
+          <Route path='view-proforma' element={<ListProforma/>}/>
+          <Route path='create-proforma' element={<CreateProforma/>}/>
+          <Route path='proforma-details' element={<ProformaDetails/>}/>
+
           {/* Tasks */}
           <Route path='tasks' element={<ListTasks/>}/>
+          <Route path='task-details' element={<TaskDetail/>}/>
           {/* PMS */}
           <Route path='pms' element={<ListPMS/>}/>
           <Route path='project-task-list' element={<ProjectTaskList/>}/>
-          <Route path='task-details' element={<TaskDetail/>}/>
+          <Route path='pms-task-details' element={<PMSTaskDetail/>}/>
           {/* Departments */}
           <Route path='departments' element={<Department/>}/>
           {/* Services */}

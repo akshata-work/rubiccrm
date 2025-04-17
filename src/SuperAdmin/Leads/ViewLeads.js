@@ -643,7 +643,7 @@ function ViewLeads() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    
+                    <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
@@ -696,7 +696,7 @@ function ViewLeads() {
             <tbody>
                 {leadsData.map((lead,index) => (
                     <tr key={index}>
-                        
+                         <td>{index+1}</td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => lead_detail_fun(lead.lead_id)}>

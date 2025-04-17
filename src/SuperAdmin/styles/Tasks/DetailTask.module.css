@@ -1,24 +1,41 @@
-.task_detail_modal :global(.modal-lg)
+/* .task_detail_modal :global(.modal-lg)
 {
     --bs-modal-width: 80%;
-}
+} */
 
-.task_detail_header
+.task_detail_div
 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 40px;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    padding: 10px 20px;
 }
+
+.top_bar_arrow
+{
+    color: #000000;
+    font-size: 17px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
 
 .task_modal_title
 {
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 18px;
-    letter-spacing: -2%;
-    color: #7B849E;    
+    font-weight: 600;
+    font-size: 24px;
+    color: #227F9E;   
     margin-bottom: 0px;
+}
+
+.task_content_div
+{
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    padding: 20px 35px;
+    margin-top: 20px;
 }
 
 .task_detail_view_div
@@ -93,12 +110,12 @@
     margin-bottom: 0px;
 }
 
-.timeline_modal_icon
+/* .timeline_modal_icon
 {
     font-size: 15px;
     color: #7B849E;
     cursor: pointer;
-}
+} */
 
 .task_detail_info_col
 {
@@ -113,8 +130,8 @@
 
 .task_detail_title
 {
-    font-weight: 700;
-    font-size: 32px;
+    font-weight: 500;
+    font-size: 18px;
     line-height: 48px;
     letter-spacing: -3%;
     margin-bottom: 5px;
@@ -124,7 +141,7 @@
 .task_detail_info
 {
     font-weight: 500;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 21px;
     letter-spacing: -2%;
     color: #7B849E;
@@ -192,6 +209,7 @@
 .dash_tab
 {
     padding: 0px 20px 0px 20px !important;
+    margin-top: 40px;
 }
 
 .tbl_graph_div :global(.tab-content)
@@ -217,7 +235,7 @@
 .task_detail_tab_icon
 {
     color: #7B849E;
-    font-size: 10px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -383,8 +401,8 @@
 
 .task_detail_progress_title
 {
-    font-weight: 700;
-    font-size: 16px;
+    font-weight: 500;
+    font-size: 18px;
     line-height: 18px;
     letter-spacing: -3%;
     color: #0B0D1E;

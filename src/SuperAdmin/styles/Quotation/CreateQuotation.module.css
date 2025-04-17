@@ -180,17 +180,25 @@
     margin-top: 40px;
 }
 
+.create_radio_gst_main_div
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
 .create_radio_div
 {
     display: flex;
     gap: 30px;
-    margin-bottom: 20px;
 }
 
 .create_total_main_div
 {
     display: flex;
     justify-content: end;
+    margin-bottom: 10px;
 }
 
 .create_total_amt_div
@@ -204,6 +212,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.create_gst_div
+{
+    width: 237px;
+    height: 47px;
+    border-radius: 5px;
+    border-width: 1px;
+    border: 1px solid #DCE0E4;
 }
 
 .create_total_amt_title

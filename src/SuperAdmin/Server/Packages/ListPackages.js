@@ -164,7 +164,7 @@ function ListPackages()
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    
+                    <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Server Name <div className='d-flex gap-0 flex-column'>
@@ -215,7 +215,7 @@ function ListPackages()
             <tbody>
                 {server_package.map((val,index) => (
                     <tr key={index}>
-                        
+                         <td>{index+1}</td>
                         <td>
                             <div className={styles.list_info_img_div}>
                                 

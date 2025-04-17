@@ -135,7 +135,7 @@ function RenewalBilling() {
     <thead>
               <tr>
                   
-
+                <th></th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Due Date <div className='d-flex gap-0 flex-column'>
@@ -195,7 +195,7 @@ function RenewalBilling() {
           <tbody>
               {bills.map((val,index) => (
                   <tr key={index}>
-                      
+                       <td>{index+1}</td>
                       <td>
                       {
                       val.due_date !== 'undefined' && val.due_date !== null ? 

@@ -111,7 +111,7 @@ function ListTable() {
     <Table className={styles.list_main_table} responsive>
     <thead>
               <tr>
-                 
+                 <th></th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                   Name <div className='d-flex gap-0 flex-column'>
@@ -167,7 +167,7 @@ function ListTable() {
           <tbody>
               {serviceData.map((val,index) => (
                   <tr key={index}>
-                     
+                      <td>{index+1}</td>
                       <td>
                           <div className={styles.list_info_img_div}>
                              

@@ -50,7 +50,7 @@ function EditHostingModal(props) {
             //Add service
             const [localData,setLocaldata] = useState({
                 service_name: '',
-                server_id: '',
+                server_id: '', //Doubt about server type
                 package_id: '',
                 purchase_date: '',
                 expiry_date: '',

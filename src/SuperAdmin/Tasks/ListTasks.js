@@ -9,8 +9,8 @@ import { Col, Form, Row, Table } from 'react-bootstrap'
 import { FaCalendarAlt } from "react-icons/fa";
 import { GrAttachment } from "react-icons/gr";
 import AttachmentModal from './AttachmentModal';
-import DetailModal from './DetailModal';
 import CreateTask from './CreateTask';
+import { useNavigate } from 'react-router-dom';
 
 function ListTasks() {
     const dummy_task = [
@@ -28,11 +28,20 @@ function ListTasks() {
     //Attachment Task
     const [attachment_task,setAttachment_task] = useState(false)
 
-    //Details
-    const [detail_task,setDetail_task] = useState(false)
 
     //Add Task
     const [addTask,setAddTask] = useState(false)
+    
+    //Detail page
+    const navigate = useNavigate()
+    const detail_task_fun = (id) =>
+    {
+        navigate('/task-details',{
+            state: {
+                task_id: id
+            }
+        })
+    }
   return (
     <>
     {/* Top Bar */}
@@ -66,7 +75,7 @@ function ListTasks() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                   
+                   <th></th>
                     <th>
                             Task Title
                     </th>
@@ -91,8 +100,8 @@ function ListTasks() {
             <tbody>
                 {task.map((val,index) => (
                     <tr key={index}>
-                        
-                        <td style={{cursor: 'pointer'}} onClick={()=>setDetail_task(true)}>
+                         <td>{index+1}</td>
+                        <td style={{cursor: 'pointer'}} onClick={()=>detail_task_fun(val.id)}>
                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}   
                         </td>
 
@@ -228,11 +237,6 @@ function ListTasks() {
     <AttachmentModal
      show={attachment_task}
      onHide={()=>setAttachment_task(false)}
-     />
-
-     <DetailModal
-     show={detail_task}
-     onHide={()=>setDetail_task(false)}
      />
 
      <CreateTask

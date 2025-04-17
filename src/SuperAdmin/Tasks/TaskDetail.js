@@ -1,21 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 //Css
-import styles from '../styles/Tasks/DetailTaskModal.module.css'
-import Modal from 'react-bootstrap/Modal';
+import styles from '../styles/Tasks/DetailTask.module.css'
 
 //Icons
-import { IoClose } from "react-icons/io5";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { HiDotsHorizontal } from "react-icons/hi";
-import { GoDotFill } from "react-icons/go";
 import { IoTriangleSharp } from "react-icons/io5";
 import { MdOutlineModeEdit } from "react-icons/md";
 import { MdOutlineDelete } from "react-icons/md";
 import { RxDragHandleDots2 } from "react-icons/rx";
 
 
-import { Col, Form, ProgressBar, Row } from 'react-bootstrap';
+import { Col, Form, Row } from 'react-bootstrap';
 
 //Tabs
 import Tab from 'react-bootstrap/Tab';
@@ -25,8 +22,25 @@ import EditTask from './EditTask';
 import AddSubTask from './AddSubTask';
 import EditSubTask from './EditSubTask';
 import NoDataFound from '../CommonComponent/NoDataFound';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-function DetailModal(props) {
+//Icons
+import { FaArrowLeftLong } from "react-icons/fa6";
+
+function TaskDetail() {
+  
+  const location = useLocation()
+  const navigate = useNavigate()
+  useEffect(()=>{
+   if(location.state !== null)
+   {
+    const {task_id} = location.state
+   }
+   else
+   {
+    navigate('/tasks')
+   }
+  },[])
 
     //Option ref
     const option_dot_main_ref =useRef(null)
@@ -96,34 +110,26 @@ function DetailModal(props) {
    //Edit
    const edit_fun = () =>
    {
-    props.onHide();
     setEdit_modal(true)
    }
 
    //Add Sub Task
    const add_sub_task_fun = () =>
    {
-    props.onHide();
     setAddSubTask(true)
    }
 
    //Edit Sub Task
    const edit_sub_task_fun = () =>
     {
-     props.onHide();
      setEditSubTask(true)
     }
   return (
     <>
-       <Modal
-      {...props}
-      size="lg"
-      aria-labelledby="contained-modal-title-vcenter"
-      centered
-      className={styles.task_detail_modal}>
-      <Modal.Header className={styles.task_detail_header}>
+       
+      <div className={styles.task_detail_div}>
        <p className={styles.task_modal_title}>
-           Task Details
+       <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/> Task Details
         </p>
         
         <div className='d-flex gap-3 align-items-center'>
@@ -151,12 +157,10 @@ function DetailModal(props) {
               </ul>
             </div>
         </div>
-
-        <IoClose className={styles.timeline_modal_icon} onClick={props.onHide}/>
         </div>
           
-      </Modal.Header>
-      <Modal.Body className='p-0'>
+      </div>
+      <div className={styles.task_content_div}>
         <Row className='m-0'>
             <Col lg={7} className={styles.task_detail_info_col}>
                <div className={styles.task_detail_info_main_div}>
@@ -548,9 +552,8 @@ function DetailModal(props) {
             </Col>
         </Row>
         
-      </Modal.Body>
+      </div>
       
-    </Modal>
 
     {/* Modal */}
     <EditTask 
@@ -571,4 +574,4 @@ function DetailModal(props) {
   )
 }
 
-export default DetailModal
+export default TaskDetail

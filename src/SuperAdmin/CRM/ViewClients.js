@@ -24,6 +24,7 @@ import ExportLayout from './ExportLayout/ExportLayout';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
 const Allocate = lazy(()=>import('./Allocate'));
+const AssignServerModal = lazy(()=>import('./AssignServerModal'));
 
 function ViewClients() {
   
@@ -255,6 +256,17 @@ function ViewClients() {
       contentRef: contentRef,
       documentTitle: 'Client List'
     })
+
+    //Assign Server
+    const [assign_modal,setAssign_modal] = useState()
+    const [assign_client_id,setAssign_client_id] = useState()
+    const assign_server = (id) =>
+    {
+      setAssign_client_id(id)
+      setAssign_modal(true)
+    }
+
+
   return (
     <>
     {
@@ -398,6 +410,7 @@ function ViewClients() {
                             onChange={handleHeaderCheckbox_fun}
                         />
                     </th> */}
+                    <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             Client <div className='d-flex gap-0 flex-column'>
@@ -456,6 +469,7 @@ function ViewClients() {
                                 onChange={() => handleRowCheckbox_fun(index)}
                             />
                         </td> */}
+                        <td>{index+1}</td>
                         <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
                         {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : ''}
@@ -501,6 +515,7 @@ function ViewClients() {
         <Dropdown.Item onClick={()=>setAllocate(true)}>Allocate</Dropdown.Item>
         <Dropdown.Item>Status</Dropdown.Item>
         <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
+        <Dropdown.Item onClick={()=>assign_server(val.id)}>Add Server</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -538,6 +553,14 @@ function ViewClients() {
         show={archive_modal}
         onHide={()=> setArchive_modal(false)}
         client_id={client_id}/>
+      }
+
+      {
+        assign_modal &&
+        <AssignServerModal
+        show={assign_modal}
+        onHide={()=> setAssign_modal(false)}
+        assign_client_id={assign_client_id}/>
       }
 
       {/* Export */}

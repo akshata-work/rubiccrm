@@ -48,7 +48,7 @@ function ProjectTaskList() {
     // Detail page
     const lead_detail_fun = (id) =>
     {
-       navigate('/task-details')
+       navigate('/pms-task-details')
     }
 
    //Add btn option
@@ -190,7 +190,7 @@ function ProjectTaskList() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
-                    
+                    <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                             ID <div className='d-flex gap-0 flex-column'>
@@ -262,7 +262,7 @@ function ProjectTaskList() {
                 {pms.map((val,index) => (
                     <tr key={index}>
                         
-
+                        <td>{index+1}</td>
                         <td>
                         {val.id !== 'undefined' && val.id !== null ? val.id : ''}
                         </td>

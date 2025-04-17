@@ -18,6 +18,7 @@ import useGetClients from '../../CustomHooks/useGetClients';
 import { useSelector } from 'react-redux';
 import MessageToast from '../CommonComponent/MessageToast';
 import Scrolltop from '../../CommonComponents/Scrolltop';
+import { AddGST } from '../../CommonData/AddGST';
 
 function CreateQuotation() {
     //FormData
@@ -37,6 +38,7 @@ function CreateQuotation() {
             }
         ],
         estimate: '',
+        gst_percentage: 18,
         note: '',
         term_condition: '',
     })
@@ -58,6 +60,7 @@ function CreateQuotation() {
             }
         ],
         estimate: '',
+        gst_percentage: '',
         note: '',
         term_condition: '',
     })
@@ -221,11 +224,27 @@ function CreateQuotation() {
     }
 
     //Get Total  Amount
-    const get_total_amt = () =>
+    const get_sub_total_amt = () =>
     {
       const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
       return total
     }
+
+    const get_total_amt = () =>
+      {
+        if(formData.estimate === 'yes')
+          { 
+            const amount = get_sub_total_amt()
+            const gst = (amount * formData.gst_percentage) / 100;
+            const total = parseFloat(amount) + parseFloat(gst);
+            return total.toFixed(2);
+          }
+        else
+        {
+          const amount = get_sub_total_amt()
+          return amount
+        }
+      }
 
     //Save Form
     const navigate = useNavigate()
@@ -244,8 +263,12 @@ function CreateQuotation() {
          quotation_date: formData.date,
          validity_date: formData.validity_date,
          includes_gst: formData.estimate === 'yes' ? true : false,
+        //  ...(formData.estimate === 'yes' && {
+        //   gst_percentage: formData.gst_percentage
+        //  }),  //once added in api uncomment
          note: formData.note,
          terms: formData.term_condition,
+        // subtotal: get_sub_total_amt(), //once added in api uncomment
          total: get_total_amt(),
          items: formData.item.map((val,index)=>({
            service_id: val.service,
@@ -266,7 +289,7 @@ function CreateQuotation() {
          body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           navigate('/view-quotations')
@@ -341,6 +364,9 @@ function CreateQuotation() {
     //Get Client
     const client_details_arr = useGetClients()
     //console.log('client_details:',client_details)
+
+    //GST
+    const gst_arr = AddGST
   return (
     <>
       <div className={styles.create_main_div}>
@@ -609,7 +635,8 @@ function CreateQuotation() {
          <p className={styles.create_radio_text}>
          Does your Estimate include GST?
          </p>
-
+         
+         <div className={styles.create_radio_gst_main_div}>
          <div className={styles.create_radio_div}>
          <Form.Check 
             type='radio'
@@ -631,12 +658,58 @@ function CreateQuotation() {
          </div>
          
          {
+          formData.estimate === 'yes' &&
+          <>
+         {/* Gst percentage */}
+         <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            GST <span>*</span>
+            </Form.Label>
+            <Form.Select name='gst_percentage'
+                         className={styles.create_gst_div}
+                         style={{ color: formData.gst_percentage === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.gst_percentage === "" ? "13px" : "16px",
+                          fontWeight: formData.gst_percentage === "" ? "300px" : "400", }} 
+                         value={formData.gst_percentage}
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.gst_percentage}>
+                        <option value='' disabled>Select</option>
+                        {
+                          gst_arr.length !== 0 &&
+                          gst_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.gst_percentage}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </>
+         }
+         </div>
+         
+         {
             errors.estimate !== '' &&
             <p className='error_form_msg'>
               {errors.estimate}
             </p>
          }
          </>
+         
+         {/* Sub Total */}
+         <div className={styles.create_total_main_div}>
+            <div className={styles.create_total_amt_div}>
+                <p className={styles.create_total_amt_title}>
+                Sub Total : ₹
+                </p>
+
+                <p className={styles.create_total_amt_title}
+                   style={{ color: get_sub_total_amt() === '0.00' ? "#CBCBCB" : "#000000" }}>
+                 {get_sub_total_amt()}
+                </p>
+            </div>
+         </div>
 
          {/* Total */}
          <div className={styles.create_total_main_div}>

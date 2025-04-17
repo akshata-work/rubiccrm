@@ -2,6 +2,7 @@ import { LuLayoutDashboard } from "react-icons/lu";
 import { FiUsers } from "react-icons/fi";
 import { AiOutlineShop } from "react-icons/ai";
 import { TbGraph } from "react-icons/tb";
+import { LiaFileInvoiceSolid } from "react-icons/lia";
 import { FiPieChart } from "react-icons/fi";
 import { CgNotes } from "react-icons/cg";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
@@ -78,6 +79,13 @@ export const SAMainMenuList = [
                 menu_path: '/renewal-and-billings',
             },
         ]
+    },
+    {
+        id: 5,
+        name: 'Proforma',
+        path: '/view-proforma',
+        submenu: false,
+        icon_val: LiaFileInvoiceSolid,
     },
     {
         id: 5,

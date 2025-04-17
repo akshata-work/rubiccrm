@@ -20,6 +20,7 @@ import MessageToast from '../CommonComponent/MessageToast';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import GetQuotationAPI from './GetQuotationAPI';
 import Loader from '../../CommonComponents/Loader';
+import { AddGST } from '../../CommonData/AddGST';
 
 function QuotationDetails() {
     //FormData
@@ -39,6 +40,7 @@ function QuotationDetails() {
                 }
             ],
             estimate: '',
+            gst_percentage: 18,
             note: '',
             term_condition: '',
         })
@@ -50,10 +52,26 @@ function QuotationDetails() {
         const client_details_arr = useGetClients()
 
     //Get Total  Amount
-    const get_total_amt = () =>
+    const get_sub_total_amt = () =>
+      {
+        const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
+        return total
+      }
+  
+      const get_total_amt = () =>
         {
-          const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
-          return total
+          if(formData.estimate === 'yes')
+            { 
+              const amount = get_sub_total_amt()
+              const gst = (amount * formData.gst_percentage) / 100;
+              const total = parseFloat(amount) + parseFloat(gst);
+              return total.toFixed(2);
+            }
+          else
+          {
+            const amount = get_sub_total_amt()
+            return amount
+          }
         }
       
         //Calling the details api
@@ -65,7 +83,7 @@ function QuotationDetails() {
               const {quotation_id} = location.state;
               if(quotation_id !== '')
               {
-                get_qutation_fun(quotation_id)
+                get_quotation_fun(quotation_id)
               }
             }
             else
@@ -77,7 +95,7 @@ function QuotationDetails() {
         //Token
            const auth_token = useSelector((state) => state.crm_authData.token)
            const [loading,setLoading] = useState(false)
-        const get_qutation_fun = async (id) =>
+        const get_quotation_fun = async (id) =>
         {
            const res_data = await GetQuotationAPI(id,auth_token)
            //console.log('res_data:',res_data)
@@ -103,6 +121,8 @@ function QuotationDetails() {
                 estimate: data_quotation.includes_gst !== 'undefined' && data_quotation.includes_gst !== null ? 
                           data_quotation.includes_gst ? 'yes' : 'no' 
                           : '',
+                //gst_percentage: data_quotation.includes_gst === 'yes' ? data_quotation.gst_percentage : 18, //once addded in api uncomment
+                gst_percentage: 18, //added in api remove this
                 note: data_quotation.note !== 'undefined' && data_quotation.note !== null ? data_quotation.note : '',
                 term_condition: data_quotation.terms !== 'undefined' && data_quotation.terms !== null ? data_quotation.terms : '',
             })
@@ -113,6 +133,8 @@ function QuotationDetails() {
             navigate('/view-quotations')
            }
         }
+  //GST
+  const gst_arr = AddGST
   return (
     <>
     {
@@ -415,30 +437,66 @@ function QuotationDetails() {
          <p className={styles.create_radio_text}>
          Does your Estimate include GST?
          </p>
-
-         <div className={styles.create_radio_div}>
-         <Form.Check 
-            type='radio'
-            name='estimate'
-            value='yes'
-            label='Yes'
-            checked={formData.estimate === 'yes'}
-            readOnly
-            style={{pointerEvents: 'none'}}
-            // onChange={(e)=>handleChange(e)}
-            />
-
-          <Form.Check 
-            type='radio'
-            name='estimate'
-            value='no'
-            label='No'
-            checked={formData.estimate === 'no'}
-            readOnly
-            style={{pointerEvents: 'none'}}
-            //onChange={(e)=>handleChange(e)}
-          />
-         </div>
+         
+         <div className={styles.create_radio_gst_main_div}>
+                  <div className={styles.create_radio_div}>
+                  <Form.Check 
+                     type='radio'
+                     name='estimate'
+                     value='yes'
+                     label='Yes'
+                     checked={formData.estimate === 'yes'}
+                     readOnly
+                     style={{pointerEvents: 'none'}}
+                     //onChange={(e)=>handleChange(e)}
+                     />
+         
+                   <Form.Check 
+                     type='radio'
+                     name='estimate'
+                     value='no'
+                     label='No'
+                     readOnly
+                     style={{pointerEvents: 'none'}}
+                     checked={formData.estimate === 'no'}
+                     //onChange={(e)=>handleChange(e)}
+                   />
+                  </div>
+                  
+                  {
+                   formData.estimate === 'yes' &&
+                   <>
+                  {/* Gst percentage */}
+                  <Form.Group className={styles.add_form_grp}>
+                     <Form.Label className={styles.add_form_label}>
+                     GST <span>*</span>
+                     </Form.Label>
+                     <Form.Select name='gst_percentage'
+                                  className={styles.create_gst_div}
+                                  style={{ color: formData.gst_percentage === "" ? "#CBCBCB" : "#000000",
+                                   fontSize: formData.gst_percentage === "" ? "13px" : "16px",
+                                   fontWeight: formData.gst_percentage === "" ? "300px" : "400",
+                                   pointerEvents: 'none' }} 
+                                  value={formData.gst_percentage}
+                                  // onChange={(e)=> handleChange(e)}
+                                  // isInvalid={!!errors.gst_percentage}
+                                  >
+                                 <option value='' disabled>Select</option>
+                                 {
+                                   gst_arr.length !== 0 &&
+                                   gst_arr.map((val,index)=>{
+                                     return <option value={val.value} key={index}>{val.name}</option>
+                                   })
+                                 }
+                     </Form.Select>
+                     {/* <Form.Control.Feedback type='invalid'>
+                         {errors.gst_percentage}
+                     </Form.Control.Feedback> */}
+                   </Form.Group>
+                   </>
+                  }
+                  </div>
+                  
          
          {/* {
             errors.estimate !== '' &&
@@ -447,6 +505,20 @@ function QuotationDetails() {
             </p>
          } */}
          </>
+
+         {/* Sub Total */}
+         <div className={styles.create_total_main_div}>
+            <div className={styles.create_total_amt_div}>
+                <p className={styles.create_total_amt_title}>
+                Sub Total : ₹
+                </p>
+
+                <p className={styles.create_total_amt_title}
+                   style={{ color: get_sub_total_amt() === '0.00' ? "#CBCBCB" : "#000000" }}>
+                 {get_sub_total_amt()}
+                </p>
+            </div>
+         </div>
 
          {/* Total */}
          <div className={styles.create_total_main_div}>

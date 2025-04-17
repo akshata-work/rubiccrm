@@ -83,17 +83,15 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
          <div className={styles.nav_notif_prof_main_div}>
            <RiNotification2Fill className={styles.nav_notif_icon}/>
 
-           {/* Divider */}
-           <div className={styles.nav_divider}></div>
+           {/* <div className={styles.nav_divider}></div>
 
-           {/* Profile */}
            <div className={styles.nav_prof_main_div}>
             <div className={styles.nav_prof_div}>
                M
             </div>
 
             <FaAngleDown />
-           </div>
+           </div> */}
          </div>
       </div>
     </>
