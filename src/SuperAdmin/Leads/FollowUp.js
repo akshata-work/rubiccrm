@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -13,20 +13,53 @@ import { FaPlus } from "react-icons/fa6";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../CommonComponent/NoDataFound';
+import { useSelector } from 'react-redux';
+import Loader from '../../CommonComponents/Loader';
+import useGetSources from '../../CustomHooks/useGetSources';
+import useGetIndustries from '../../CustomHooks/useGetIndustries';
 
 function FollowUp() {
-     const dummy_leads = [
-            { id: 1, name: 'Neeraj Shah', status: 'Closed', industry: 'Hotel', owner: 'Sachin Patil', remark: 'Sachin Patil' },
-            { id: 2, name: 'John Doe', status: 'Open', industry: 'IT', owner: 'Jane Smith', remark: 'Jane Smith' },
-        ];
     
         const [leads,setLeads] = useState([])
         const [orignalLeads,setOrignalLeads] = useState([])
+        const [page_id,setPage_id] = useState(1)
     
         useEffect(()=>{
-            setLeads(dummy_leads)
-            setOrignalLeads(dummy_leads)
-        },[])
+            //API
+            getData()
+        },[page_id])
+         
+        const auth_token = useSelector((state)=>state.crm_authData.token)
+        const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+         const [loading,setLoading] = useState(false)
+         const [total_pages,setTotal_pages] = useState()
+        const getData = async() =>
+        {
+            //console.log('page_id:',page_id)
+            //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&status=4&page_id=${page_id}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token' : auth_token
+                }
+            })
+
+            const res_data = await response.json()
+            //console.log('res_data:',res_data)
+            if(res_data.status === '1')
+            {
+                console.log(res_data)
+                setLeads(res_data.leads)
+                setOrignalLeads(res_data.leads) //For search bar
+                setTotal_pages(res_data.total_pages)
+                setLoading(true)
+            }
+            else
+            {
+                setLeads([])
+            }
+        }
        
     
         //Sorting
@@ -36,32 +69,156 @@ function FollowUp() {
         const sortedLeads = GetTableSortColumn(leads,column,sortConfig, setSortConfig)
         setLeads(sortedLeads);
         };
-         //Search bar
-            const [search_val,setSearch_val] = useState('')
-        
-            const onHandle_fun = (e) =>
-            {
-                setSearch_val(e.target.value)
-
-                if(e.target.value !== '')
+         //Filter
+             //Filter Option
+             const filter_option_ref = useRef(null)
+             const filter_btn_div_ref = useRef(null)
+             const [filter_drp,setFilter_drp] = useState(false);
+          
+             const show_filter_option = () =>
+             { 
+              filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
+              setFilter_drp(!filter_drp)
+             }
+             
+             //Closing the filter drp when clicked outside the div
+             const handleClickOutside = (event) => 
+              {
+                  if(filter_option_ref.current && !filter_option_ref.current.contains(event.target) &&
+                  filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
+                     {
+                      filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+                     }
+              }
+            
+              useEffect(()=>{
+                if(filter_drp)
                 {
-                    const filteredData = orignalLeads.filter((val)=>
-                    val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.industry?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.remark?.toLowerCase().includes(e.target.value.toLowerCase()) 
-                    )
-                    setLeads(filteredData)
+                  document.addEventListener('mousedown',handleClickOutside)
                 }
                 else
                 {
-                    setLeads(orignalLeads)
+                  document.removeEventListener('mousedown',handleClickOutside)
                 }
+              },[filter_drp])
+             //End of Closing the filter drp when clicked outside the div
+         
+             const [formData,setFormData] = useState({
+                 source_id: '',
+                 industry_id: '',
+                 sales: '',
+                 status: ''
+             })
+             const [filters, setFilters] = useState({});
+            const handle_change = async (e) =>
+            {
+              const {name,value} = e.target
+              let updatedFilters = { ...filters };
+         
+              updatedFilters[name] = value;
+              setFormData(updatedFilters)
+         
+             //console.log("updatedFilters:", updatedFilters);
+             setFilters(updatedFilters);
+         
+             // Convert object to query string, ensuring multiple values for the same key
+             const queryString = new URLSearchParams(updatedFilters).toString();
+              //console.log('queryString:',queryString)
+              //API should be called if there is there data in queryString
+              if(queryString)
+              {
+                 const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&status=4&${queryString}`;
+                 //console.log(url); // This will update dynamically based on checkboxes
                 
+                 const response = await fetch(url,{
+                     method: 'GET',
+                     headers: {
+                         'Content-Type': 'application/json',
+                         'x-auth-token': auth_token
+                     }
+                 })
+                 const res_data = await response.json()
+                 //console.log('res_data_filter:',res_data)
+                 if(res_data.status === '1')
+                 {
+                     setLeads(res_data.leads)
+                     setOrignalLeads(res_data.leads) //For search bar
+                     //setTotal_pages(res_data.total_pages) //Set the total pages
+         
+                     //Hide the box
+                     filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+                 }
+                 else
+                 {
+                     setLeads([])
+                     setOrignalLeads([])
+                     //Hide the box
+                     filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+                 }
+         
+              }
+             
             }
+         
+            //No filter
+            const no_filter_fun = () =>
+            {
+             //Call get_lead function and the page_id is set to 1
+             setPage_id(1)
+             getData()
+             //Clearing the filters
+             setFormData({
+                 source_id: '',
+                 industry_id: '',
+                 sales: '',
+             })
+             
+              //Hide the box
+              filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+            }
+         
+             //Search bar
+                const [search_val,setSearch_val] = useState('')
+            
+                const onHandle_fun = (e) =>
+                {
+                    setSearch_val(e.target.value)
+                    
+                    if(e.target.value !== '')
+                    {
+                     //Filtering
+                     const filtered_data = orignalLeads.filter((val)=>
+                      val.lead_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.source?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
+                      val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase())
+                     )
+                      
+                     //console.log('filtered_data:',filtered_data)
+                     setLeads(filtered_data) //updating the leads data
+                    }
+                    else //When searchbar is empty
+                    {
+                     setLeads(orignalLeads) //updating the leads data
+                    }
+                }
+//Pagination
+  const handle_pagination_change = (e) =>
+  {
+    setPage_id(e.target.value)
+  }
+
+
+  const source_arr = useGetSources()
+  
+  const industry_arr = useGetIndustries()
+
   return (
     <>
+    {
+        loading ? 
+        <>
     {/* Top Bar */}
     <div className={styles.top_bar_main_div}>
        {/* Seacrh bar & List */}
@@ -80,35 +237,116 @@ function FollowUp() {
     </InputGroup>
 
 
-      {/* Pagination */}
-      <div className='d-flex gap-2 align-items-center'>
-       <Form.Group className='d-flex align-items-center gap-2'>
-          <Form.Label className={styles.top_pag_drp_label}>
-              Showing
-          </Form.Label>
-          <FormSelect name='page_num'
-                      className={styles.top_pag_drp}>
-                      <option value='1'>1</option>
-                      <option value='20'>20</option>
-          </FormSelect>
-       </Form.Group>
+       {/* Pagination */}
+       <div className='d-flex gap-2 align-items-center'>
+         <Form.Group className='d-flex align-items-center gap-2'>
+            <Form.Label className={styles.top_pag_drp_label}>
+                Showing
+            </Form.Label>
+            <FormSelect name='page_num'
+                        className={styles.top_pag_drp}
+                        onChange={(e)=>handle_pagination_change(e)}>
+                            {
+                                total_pages > 0 &&
+                                Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                  return <option value={val} key={index}>{val}</option>
+                                })
+                            }
+            </FormSelect>
+         </Form.Group>
 
-       <p className={styles.top_pag_remain_val}>
-          of <span>60</span> result
-       </p>
-      </div>
+         <p className={styles.top_pag_remain_val}>
+            of <span>{total_pages}</span> result
+         </p>
+        </div>
        </div>
 
        {/* Filter,Add,Action */}
-       <div className='d-flex gap-2'>
-          {/* Filter */}
-          <div>
-              <button className='tbl_filter_btn'>
-                       <PiSlidersHorizontal/> Filter
-              </button>
-          </div>
+       <div className={`${styles.topbar_filt_add_action_div} ${styles.lead_topbar_filt_add_action_div}`}>
+            <div className={`${styles.topbar_filt_add_div} ${styles.lead_topbar_filt_add_div}`}>
+            {/* Filter */}
+            <div className='tbl_filter_btn_main_div'>
+                <button className='tbl_filter_btn'
+                        onClick={()=> show_filter_option()}
+                        ref={filter_btn_div_ref}>
+                         <PiSlidersHorizontal/> Filter
+                </button>
+            {/* Filter_drp_content */}
+        <div className={styles.tbl_filter_content} ref={filter_option_ref}>
+          {/* Source */}
+           <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Source
+            </Form.Label>
+            <Form.Select name='source_id'
+                         className={styles.add_form_input}
+                         value={formData.source_id}
+                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.source_id === "" ? "13px" : "16px",
+                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        {
+                            source_arr.length !== 0 &&
+                            source_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.source_name}</option>
+                            })
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
 
-       </div>
+          {/* Industry */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Industry
+            </Form.Label>
+            <Form.Select name='industry_id'
+                         className={styles.add_form_input}
+                         value={formData.industry_id}
+                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.industry_id === "" ? "13px" : "16px",
+                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        {
+                            industry_arr.length !== 0 &&
+                            industry_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.industry_name}</option>
+                            })
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Handled By */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Handled By
+            </Form.Label>
+            <Form.Select name='sales'
+                         className={styles.add_form_input}
+                         value={formData.sales}
+                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.sales === "" ? "13px" : "16px",
+                            fontWeight: formData.sales === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select</option>
+                        <option value='1'>Sachin Patil</option>
+                        
+            </Form.Select>
+          </Form.Group>
+
+
+          {/* Clear */}
+          <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
+            Clear
+          </button>
+        </div>
+            </div>
+            </div>
+
+         </div>
 
     </div>
     {/* End of Top Bar */}
@@ -118,87 +356,89 @@ function FollowUp() {
       {
           leads.length !== 0 ?
     <Table className={styles.list_main_table} responsive>
-    <thead>
-              <tr>
-                  <th></th>
-                  <th>
-                      <div className='d-flex gap-2 align-items-center'>
-                          Lead Name <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Stage <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Industry <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Lead Owner <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Remark <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('remark')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('remark')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th></th>
-              </tr>
-          </thead>
+   <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Lead Name <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('lead_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Company Name <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Lead Source <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Handled By <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} 
+                                onClick={() => handleSort('sales_representative')}
+                                />
+                                <FaAngleDown className={styles.list_angle} 
+                                onClick={() => handleSort('sales_representative')}
+                                />
+                                </div>
+                        </div>
+                    </th>
+                    
+                    <th></th>
+                </tr>
+            </thead>
           <tbody>
               {leads.map((lead,index) => (
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                          <div className={styles.list_info_img_div}>
-                             
-                          {lead.name !== 'undefined' && lead.name !== null ? lead.name : ''}
-                          </div>
+                      {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
+                          
+                      </td>
+                      <td>
+                      {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
                           
                       </td>
                       <td>
                       {
-                      lead.status !== 'undefined' && lead.status !== null ? 
-                      <div
-                      className={styles.list_status_div}
-                      style={{ backgroundColor: '#AEE5AE54' }}
-                  >
-                      {lead.status}
-                  </div> 
-                  : ''}
-                          
-                      </td>
-                      <td>
-                      {lead.industry !== 'undefined' && lead.industry !== null ? lead.industry : ''}
+                        lead.source !== 'undefined' && lead.source !== null ? 
+                        <div
+                        className={styles.list_status_div}
+                        style={{ backgroundColor: 'transparent' }}
+                    >
+                        {lead.source}
+                    </div> 
+                    : ''}
                       </td>
 
+                      <td style={{color: lead.color_code
+                        }}>
+                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : ''}
+                        </td>
+
                       <td>
-                          <div className={styles.list_info_img_div}>
-                          {lead.owner !== 'undefined' && lead.owner !== null ? lead.owner : ''}
-                          </div>
-                          
-                      </td>
-                      <td>
-                      {lead.remark !== 'undefined' && lead.remark !== null ? lead.remark : ''}
+                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
                       </td>
                       <td>
                       <Dropdown align="end">
@@ -222,6 +462,10 @@ function FollowUp() {
       }
     </div>
     {/* End of List */}
+        </>
+        :
+        <Loader/>
+    }
   </>
   )
 }

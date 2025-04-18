@@ -157,7 +157,7 @@ function Users() {
             <div className={styles.topbar_filt_add_div}>
             {/* Filter */}
             <div>
-                <button className={`${styles.crm_export_btn} tbl_filter_btn`}
+                <button className='tbl_filter_btn'
                         onClick={()=>export_user_tbl()}>
                   Export
                 </button>

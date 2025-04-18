@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 //Css
 import styles from '../styles/DeptService/DeptService.module.css'
@@ -6,6 +6,7 @@ import { Col, Row } from 'react-bootstrap'
 import AddForm from './Component/AddForm'
 import ListTable from './Component/ListTable'
 function Services() {
+  const [add_check,setAdd_check] = useState(false)
   return (
     <>
       <p className={styles.title}>
@@ -18,7 +19,7 @@ function Services() {
         <p className={styles.sub_title}>
           Add Services
         </p>
-        <AddForm/>
+        <AddForm setAdd_check={setAdd_check}/>
         </div>
         </Col>
 
@@ -27,7 +28,7 @@ function Services() {
         <p className={styles.sub_title}>
         Services List
         </p>
-        <ListTable/>
+        <ListTable add_check={add_check} setAdd_check={setAdd_check}/>
         </div>
         </Col>
       </Row>

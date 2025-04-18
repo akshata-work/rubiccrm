@@ -121,7 +121,6 @@ function ViewClients() {
             const filteredData = originalClientData.filter((val) => 
                 val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.industry_type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                //val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.mobile_no?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.current_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
             )
@@ -319,7 +318,7 @@ function ViewClients() {
             <div className={`${styles.topbar_filt_add_div} ${styles.crm_topbar_filt_add_div}`}>
             {/* Export */}
             <div>
-                <button className={`${styles.crm_export_btn} tbl_filter_btn`}
+                <button className='tbl_filter_btn'
                         onClick={()=>export_client_tbl()}>
                         Export
                 </button>
@@ -430,18 +429,6 @@ function ViewClients() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    Service <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} 
-                                //onClick={() => handleSort('service_name')}
-                                />
-                                <FaAngleDown className={styles.list_angle} 
-                                //onClick={() => handleSort('service_name')}
-                                />
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
                             Mobile No. <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile_no')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile_no')}/>
@@ -480,19 +467,6 @@ function ViewClients() {
                         <td>
                         {val.industry_type !== 'undefined' && val.industry_type !== null ? val.industry_type : ''}
                         </td>
-
-                        <td>
-                        {/* {
-                        val.service_name !== 'undefined' && val.service_name !== null ? 
-                        <div
-                        className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
-                    >
-                        {val.service_name}
-                    </div> 
-                    : ''} */}
-                            
-                        </td>
                        
 
                         <td>
@@ -511,11 +485,11 @@ function ViewClients() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
+        <Dropdown.Item>Status</Dropdown.Item>
         <Dropdown.Item onClick={()=>setOnboarding(true)}>Onboarding</Dropdown.Item>
         <Dropdown.Item onClick={()=>setAllocate(true)}>Allocate</Dropdown.Item>
-        <Dropdown.Item>Status</Dropdown.Item>
-        <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
         <Dropdown.Item onClick={()=>assign_server(val.id)}>Add Server</Dropdown.Item>
+        <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>

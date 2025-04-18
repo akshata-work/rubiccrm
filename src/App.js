@@ -42,6 +42,8 @@ import TaskDetail from './SuperAdmin/Tasks/TaskDetail';
 import ListProforma from './SuperAdmin/Proforma/ListProforma';
 import CreateProforma from './SuperAdmin/Proforma/CreateProforma';
 import ProformaDetails from './SuperAdmin/Proforma/ProformaDetails';
+import UpcomingTermination from './SuperAdmin/CRM/UpcomingTermination';
+import TerminatedServices from './SuperAdmin/CRM/TerminatedServices';
 
 function App() {
   //Redux
@@ -101,6 +103,9 @@ function App() {
           <Route path='add-client' element={<AddClient/>}/>
           <Route path='cilent-details' element={<ClientDetails/>}/>
           <Route path='edit-client' element={<EditClient/>}/>
+          <Route path='services' element={<Services/>}/>
+          <Route path='upcoming-terminations' element={<UpcomingTermination/>}/>
+          <Route path='terminated-services' element={<TerminatedServices/>}/>
           {/* Users */}
           <Route path='users' element={<Users/>}/>
           {/* Servers */}
@@ -128,8 +133,7 @@ function App() {
           <Route path='pms-task-details' element={<PMSTaskDetail/>}/>
           {/* Departments */}
           <Route path='departments' element={<Department/>}/>
-          {/* Services */}
-          <Route path='services' element={<Services/>}/>
+         
           </Route>
         }
 

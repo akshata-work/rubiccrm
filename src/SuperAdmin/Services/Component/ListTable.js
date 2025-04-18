@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -7,45 +7,66 @@ import styles from "../../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { Dropdown, FormSelect, Table } from 'react-bootstrap';
-import { PiSlidersHorizontal } from "react-icons/pi";
+import { Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 
 //Icons
-import { IoEyeOutline } from "react-icons/io5";
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
+import { useSelector } from 'react-redux';
+import { AddPayScale } from '../../../CommonData/AddPayScale';
 
-function ListTable() {
-  const dummy_depts = [
-              { id: 1, 
-                service_name: 'Marketing', 
-                service_code: 'Service123',
-                category: 'SEO',
-                price_rate: '500', 
-                department: 'Marketing',
-                status: 'Active'
-            },
-            { id: 2, 
-                service_name: 'Development', 
-                service_code: 'Service12555',
-                category: 'Ads', 
-                price_rate: '600', 
-                department: 'Social Media',
-                status: 'InActive'
-            }
-          ];
+import { RiIndeterminateCircleLine } from "react-icons/ri";
+import { GetServiceList } from '../GetServiceList';
+import { useNavigate } from 'react-router-dom';
+
+
+
+const EditModal = lazy(() => import('../Modals/EditModal'));
+const TerminationModal = lazy(() => import('../Modals/TerminationModal'));
+const DeleteModal = lazy(() => import('../Modals/DeleteModal')) ;
+const MessageToast = lazy(() => import('../../CommonComponent/MessageToast'));
+
+function ListTable({add_check,setAdd_check}) {
       
           const [serviceData,setServicedata] = useState([])
           const [orignalService,setOrignalService] = useState([])
+          const [edit_modal,setEdit_modal] = useState(false);
+          const [termination_modal,setTermination_modal] = useState(false);
+          const [del_modal,setDel_modal] = useState(false);
       
           useEffect(()=>{
+            setAdd_check(false)
             //Status will be coming as 1 or 0 from the api need to convert it to Actve and InActive
-            setServicedata(dummy_depts)
-            setOrignalService(dummy_depts)
-          },[])
+            getData()
+            
+          },[edit_modal,termination_modal,del_modal,add_check])
+          
+          const auth_token = useSelector((state)=>state.crm_authData.token)
+          const getData = async() =>
+          {
+            try
+            {
+              const res_data = await GetServiceList(auth_token)
+              //console.log('res_data_list:',res_data)
+              if(res_data.status === '1')
+              {
+                setServicedata(res_data.data)
+                setOrignalService(res_data.data)
+              }
+              else
+              {
+                setServicedata([])
+                setOrignalService([])
+              }
+            }
+            catch(error)
+            {
+                console.error('Application errors:',error)
+            }
+          }
          
       
           //Sorting
@@ -65,12 +86,11 @@ function ListTable() {
                   if(e.target.value !== '')
                   {
                       const filteredData = orignalService.filter((val)=>
+                      val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.service_code?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.category?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.price_rate?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.department?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.status?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                      val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.starting_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.pay_cycle?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
                       setServicedata(filteredData)
                   }
@@ -80,6 +100,55 @@ function ListTable() {
                   }
                   
               }
+
+    //Paycycle
+    const pay_cycle_arr = AddPayScale
+    
+    const getPayCycle = (id) =>
+    {
+      if(pay_cycle_arr.length !== 0)
+      {
+        const result = pay_cycle_arr.filter((val)=>val.value === id)
+        return result[0].name
+      }
+    }
+   
+    //Common service id
+    const [service_id,setService_id] = useState()
+    //Edit
+    const edit_fun = (id) =>
+    {
+      setService_id(id)
+      setEdit_modal(true);
+    }
+
+    //Termination
+    //Toast
+    const [toast_show,setToast_show] = useState(false)
+    const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+    const termination_fun = (id) =>
+    {
+      setService_id(id);
+      setTermination_modal(true)
+    }
+
+    //Delete
+    const del_fun = (id) => 
+    {
+      setService_id(id);
+      setDel_modal(true)
+    }
+
+     //Detail Page
+     const navigate = useNavigate()
+     const detail_fun = (id) =>
+     {
+         navigate('/cilent-details',{
+             state:{
+                 client_id: id
+             }
+          })
+     }
   return (
     <>
        {/* Top Bar */}
@@ -115,6 +184,14 @@ function ListTable() {
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                   Name <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('client_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client_name')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Service <div className='d-flex gap-0 flex-column'>
                               <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service_name')}/>
                               <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_name')}/>
                               </div>
@@ -122,41 +199,25 @@ function ListTable() {
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                  Code <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service_code')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_code')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                  Category <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('category')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('category')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
                   Cost <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('price_rate')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('price_rate')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('cost')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('cost')}/>
                               </div>
                       </div>
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                  Department <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('department')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('department')}/>
+                  Starting Date <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('starting_date')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('starting_date')}/>
                               </div>
                       </div>
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                  Status <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                  Pay Cycle <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('pay_cycle')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('pay_cycle')}/>
                               </div>
                       </div>
                   </th>
@@ -169,47 +230,48 @@ function ListTable() {
                   <tr key={index}>
                       <td>{index+1}</td>
                       <td>
-                          <div className={styles.list_info_img_div}>
-                             
-                          {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}
-                          </div>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                            onClick={() => detail_fun(val.client_id)}>
+                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
+                        </div>
+                                                   
+                        </td>
+                      <td>
+                      {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}
                           
                       </td>
+
                       <td>
-                      {val.service_code !== 'undefined' && val.service_code !== null ? val.service_code : ''}
-                          
-                      </td>
-                      <td>
-                      {val.category !== 'undefined' && val.category !== null ? val.category : ''}
+                      {val.cost !== 'undefined' && val.cost !== null ? `₹ ${val.cost}` : ''}
                       </td>
 
                       <td>
-                      {val.price_rate !== 'undefined' && val.price_rate !== null ? `₹ ${val.price_rate}` : ''}
+                      {val.starting_date !== 'undefined' && val.starting_date !== null ? val.starting_date : ''}
                       </td>
 
                       <td>
-                      {val.department !== 'undefined' && val.department !== null ? val.department : ''}
-                      </td>
-
-                      <td>
-                      {val.status !== 'undefined' && val.status !== null ? val.status : ''}
+                      {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : ''}
                       </td>
 
                       
                       <td>
                         <div className={styles.dept_serv_action_main_div}>
-                          {/* View */}
-                          <div className='action_view_edit_del_div'>
-                             <IoEyeOutline/>
-                          </div>
 
                            {/* Edit */}
-                           <div className='action_view_edit_del_div'>
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>edit_fun(val.id)}>
                              <FaRegEdit/>
                           </div>
 
+                          {/* Termination */}
+                          <div className='action_view_edit_del_div' 
+                               onClick={()=>termination_fun(val.id)}>
+                             <RiIndeterminateCircleLine />
+                          </div>
+
                            {/* Delete */}
-                           <div className='action_view_edit_del_div'>
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>del_fun(val.id)}>
                              <RiDeleteBinLine/>
                           </div>
                         </div>
@@ -223,6 +285,46 @@ function ListTable() {
       }
     </div>
     {/* End of List */}
+
+    {/* Modal */}
+    {
+      edit_modal &&
+      <EditModal
+      show={edit_modal}
+      onHide={() => setEdit_modal(false)}
+      service_id={service_id}
+      />
+    }
+
+    {
+      termination_modal &&
+      <TerminationModal
+      show={termination_modal}
+      onHide={() => setTermination_modal(false)}
+      service_id={service_id}
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}/>
+    }
+
+    {
+      del_modal &&
+      <DeleteModal
+      show={del_modal}
+      onHide={() => setDel_modal(false)}
+      service_id={service_id}
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}/>
+    }
+
+    {/* Toast */}
+    {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    />
+    }
     </>
   )
 }

@@ -10,65 +10,87 @@ import { Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
+import { AddPayScale } from '../../../CommonData/AddPayScale';
+import { useNavigate } from 'react-router-dom';
 
-function Renewal() {
-      // Table
-        const dummy_data = [
-                { id: 1, client: 'Neeraj Shah', industry: 'Hotel', service: 'Social Media', mobile: '94829 29389',referred_by: 'Sachin Patil' },
-                { id: 2, client: 'John Doe',  industry: 'IT', service: 'Hosting', mobile: '64829 29389',referred_by: 'Preeti Savant'  },
-            ];
+function Renewal({from_date,to_date}) {
+
+                const [data,setData] = useState([])
             
-        
-            const [data,setData] = useState([])
-        
-            useEffect(()=>{
-                getRenewal()
-            },[])
-            
-            const auth_token = useSelector((state)=>state.crm_authData.token)
-            const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-            const today = new Date()
-            const getRenewal = async() =>
-            {
-                try
+                useEffect(()=>{
+                    getRenewal()
+                },[from_date,to_date])
+                
+                const auth_token = useSelector((state)=>state.crm_authData.token)
+                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+                const getRenewal = async() =>
                 {
-                    const response = await fetch(`${process.env.REACT_APP_BASE_URL}server/renewals?reg_id=${reg_id}`,{
-                        method: 'GET',
-                        headers: {
-                            'x-auth-token' : auth_token
+                    let apiUrl = `${process.env.REACT_APP_BASE_URL}clientService/renewals?reg_id=${reg_id}`;
+
+                    if (from_date && to_date) //This handles empty,undefined aand null
+                      {
+                      apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
+                    }
+                    try
+                    {
+                        const response = await fetch(apiUrl,{
+                            method: 'GET',
+                            headers: {
+                                'x-auth-token' : auth_token
+                            }
+                        })
+    
+                        const res_data = await response.json()
+                        //console.log('res_data:',res_data)
+                        if(res_data.status === '1')
+                        {
+                            const data_changed = res_data.data.map((val)=>({
+                                ...val,
+                                service_name: val.serviceDetail.service_name
+                            }))
+                              setData(data_changed)
                         }
-                    })
-
-                    const res_data = await response.json()
-                    //console.log('res_data:',res_data)
-                    if(res_data.status === 1)
-                    {
-                        const sorted = res_data.data.sort((a, b) => {
-                            const diffA = Math.abs(new Date(a.renewal_date) - today);
-                            const diffB = Math.abs(new Date(b.renewal_date) - today);
-                            return diffA - diffB;
-                          });
-
-                          setData(sorted)
+                        else
+                        {
+                            setData([])
+                        }
                     }
-                    else
+                    catch(error)
                     {
-                        setData([])
+                        console.error('Api error:'.error)
                     }
                 }
-                catch(error)
-                {
-                    console.error('Api error:'.error)
-                }
+              
+                //Sorting
+                const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+            
+                const handleSort = (column) => {
+                const sortedData = GetTableSortColumn(data,column,sortConfig, setSortConfig)
+                setData(sortedData);
+                };
+    
+      //Pay Cycle
+     const pay_cycle_arr = AddPayScale
+
+    const getPayCycle = (id) =>
+    {
+        if(pay_cycle_arr.length !== 0)
+            {
+                const result = pay_cycle_arr.filter((val)=>val.value === id)
+                return result[0].name
             }
-          
-            //Sorting
-            const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-        
-            const handleSort = (column) => {
-            const sortedData = GetTableSortColumn(data,column,sortConfig, setSortConfig)
-            setData(sortedData);
-            };
+    }
+
+     //Detail Page
+                const navigate = useNavigate()
+                const detail_fun = (id) =>
+                {
+                    navigate('/cilent-details',{
+                        state:{
+                            client_id: id
+                        }
+                     })
+                }
   return (
     <>
        {
@@ -79,34 +101,26 @@ function Renewal() {
                     <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
-                            Name <div className='d-flex gap-0 flex-column'>
+                            Client <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client_name')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Space <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Bandwidth <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
+                            Service <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_name')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Cost <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_cost')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_cost')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('cost')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('cost')}/>
                                 </div>
                         </div>
                     </th>
@@ -118,12 +132,11 @@ function Renewal() {
                                 </div>
                         </div>
                     </th>
-
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    Description <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('description')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('description')}/>
+                            Pay Cycle <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('pay_cycle')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('pay_cycle')}/>
                                 </div>
                         </div>
                     </th>
@@ -134,20 +147,19 @@ function Renewal() {
                 {data.map((val,index) => (
                     <tr key={index}>
                        <td>{index+1}</td>
-                        <td>
-                        {val.name !== 'undefined' && val.name !== null ? val.name : ''}
-                            
+                       <td>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                            onClick={() => detail_fun(val.client_id)}>
+                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
+                        </div>
+                                                   
                         </td>
                         <td>
-                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : ''}  
+                        {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}  
                         </td>
 
                         <td>
-                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : ''}  
-                        </td>
-
-                        <td>
-                        {val.renewal_cost !== 'undefined' && val.renewal_cost !== null ? val.renewal_cost : ''}  
+                        {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : ''}  
                         </td>
 
                         <td>
@@ -162,7 +174,7 @@ function Renewal() {
                         </td>
                         
                         <td>
-                        {val.description !== 'undefined' && val.description !== null ? val.description : ''}
+                        {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : ''}
                         </td>
 
                         
@@ -174,6 +186,7 @@ function Renewal() {
     :
     <NoDataFound/>
         }
+        {console.log('renewal:',data)}
     </>
   )
 }

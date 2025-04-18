@@ -13,6 +13,7 @@ import useGetDepartments from '../../CustomHooks/useGetDepartments';
 import { AddUserRole } from '../../CommonData/AddUserRole';
 import { useSelector } from 'react-redux';
 import { GetUserDetails } from './GetUserDetails';
+import {format} from 'date-fns'
 
 function EditModal(props) {
     //FormData
@@ -26,7 +27,6 @@ function EditModal(props) {
       dob: '',
       joining_date: '',
       addr: '',
-      password: ''
    })
 
    const [errors,setErrors] = useState({})
@@ -48,11 +48,10 @@ function EditModal(props) {
         email: data.email !== 'undefined' && data.email !== null ? data.email : '',
         mobile: data.mobile_number !== 'undefined' && data.mobile_number !== null ? data.mobile_number : '',
         role: data.user_role !== 'undefined' && data.user_role !== null ? data.user_role : '',
-        dept: data.department ? data.department !== 'undefined' && data.department !== null ? data.department : '' : '',
-        dob: data.dob ? data.dob !== 'undefined' && data.dob !== null ? data.dob : '' : '',
+        dept: data.department !== 'undefined' && data.department !== null ? data.department : '',
+        dob: data.dob !== 'undefined' && data.dob !== null ? format(new Date(data.dob),'yyyy-MM-dd'): '',
         joining_date: data.joining_date !== 'undefined' && data.joining_date !== null ? data.joining_date : '',
-        addr: data.address ? data.address !== 'undefined' && data.address !== null ? data.address : '' : '',
-        password: data.password_hash !== 'undefined' && data.password_hash !== null ? data.password_hash : '',
+        addr: data.address !== 'undefined' && data.address !== null ? data.address : '',
        })
     }
    }
@@ -115,49 +114,39 @@ function EditModal(props) {
            dob: formData.dob,
            joining_date: formData.joining_date,
            address: formData.addr,
-           password_hash: formData.password
         }
         //console.log('res_body:',res_body)
-        props.onHide() //remove later on api integration
-        // const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/add`,{
-        //   method: 'POST',
-        //   headers: {
-        //     'Content-Type' : 'application/json',
-        //     'x-auth-token' : auth_token
-        //   },
-        //   body: JSON.stringify(res_body)
-        // })
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/edit/${props.edit_id}`,{
+          method: 'PUT',
+          headers: {
+            'Content-Type' : 'application/json',
+            'x-auth-token' : auth_token
+          },
+          body: JSON.stringify(res_body)
+        })
 
-        // const res_data = await response.json()
-        // //console.log('res_data:',res_data)
-        // if(res_data.status === '1')
-        // {
-        //   if(res_data.data.status === '1')
-        //   {
-        //     setFormData({
-        //       fname: '',
-        //       lname: '',
-        //       email: '',
-        //       mobile: '',
-        //       role: '',
-        //       dept: '',
-        //       dob: '',
-        //       joining_date: '',
-        //       addr: '',
-        //       password: ''
-        //    })
- 
-        // props.onHide()
-        //   }
-        //   else
-        //   {
-        //     setApi_msg(res_data.data.message)
-        //   }
-        // }
-        // else
-        // {
-        //   setApi_msg('Something went wrong!!')
-        // }
+        const res_data = await response.json()
+        //console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+          setFormData({
+            fname: '',
+            lname: '',
+            email: '',
+            mobile: '',
+            role: '',
+            dept: '',
+            dob: '',
+            joining_date: '',
+            addr: '',
+         })
+
+      props.onHide()
+        }
+        else
+        {
+          setApi_msg('Something went wrong!!')
+        }
       }
       catch(error)
       {
@@ -181,7 +170,6 @@ function EditModal(props) {
           dob,
           joining_date,
           addr,
-          password
        } = {...formData}
 
        const newErrors = {}
@@ -211,7 +199,6 @@ function EditModal(props) {
 
        if(addr === '') {newErrors.addr = 'Please enter the address'}
 
-       if(password === '') {newErrors.password = 'Please enter the password'}
 
        return newErrors
 
@@ -230,7 +217,6 @@ function EditModal(props) {
           dob: '',
           joining_date: '',
           addr: '',
-          password: ''
        })
 
        setErrors({
@@ -243,7 +229,6 @@ function EditModal(props) {
           dob: '',
           joining_date: '',
           addr: '',
-          password: ''
        })
        props.onHide()
    }
@@ -453,23 +438,6 @@ const user_role_arr = AddUserRole
                        isInvalid={!!errors.addr}/>
          <Form.Control.Feedback type='invalid'>
              {errors.addr}
-         </Form.Control.Feedback>
-       </Form.Group>
-
-       {/* password */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Password <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='password'
-                       placeholder='Enter password'
-                       className={styles.add_form_input}
-                       value={formData.password}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.password}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.password}
          </Form.Control.Feedback>
        </Form.Group>
 

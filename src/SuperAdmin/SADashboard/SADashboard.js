@@ -33,6 +33,9 @@ import DoughnutGraph from './Graphs/DoughnutGraph';
 import RevenueDeptVertBarGraph from './Graphs/RevenueDeptVertBarGraph';
 import FunnelGraph from './Graphs/FunnelGraph';
 import Client from './ClientRenewalTerminationTab/Client';
+import ServerRenewal from './ClientRenewalTerminationTab/ServerRenewal';
+import UpcomingTerminated from './ClientRenewalTerminationTab/UpcomingTerminated';
+import TerminatedServices from './ClientRenewalTerminationTab/TerminatedServices';
 import Renewal from './ClientRenewalTerminationTab/Renewal';
 
 
@@ -40,7 +43,8 @@ import Renewal from './ClientRenewalTerminationTab/Renewal';
 function SADashboard() {
 
   //Date Range
-  const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
+  // const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
+  const [dateRange, setDateRange] = useState({ start: '', end: '' });
 
   // Function to handle date selection
   const handleEvent = (event, picker) => {
@@ -91,10 +95,17 @@ function SADashboard() {
           
           
           <DateRangePicker onApply={handleEvent} 
-                           initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+                           //initialSettings={{ startDate: new Date(), endDate: new Date() }}
+                           >
           <div className='dash_date_range_main_div'>
-           <Form.Control type="text" className='dash_date'
-                          value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
+           <Form.Control type="text" 
+                        className='dash_date'
+                        placeholder='Select the Date Range'
+                          value={
+                            (dateRange.start !== '' && dateRange.end !== '') ?
+                            `${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`
+                            : ''
+                          }
                          />
           <FaCalendarAlt className='dash_cal_icon'/>
 
@@ -226,13 +237,24 @@ function SADashboard() {
       <Client/>
       </Tab>
       <Tab eventKey="server_renewals" title="Server Renewals">
-       <Renewal/>
+       <ServerRenewal/>
         
       </Tab>
-      <Tab eventKey="terminations" title="Terminations">
-      <div className={styles.tbl_no_data_found}>
-          No Data found
-        </div>
+      <Tab eventKey="renewals" title="Renewals">
+      <Renewal from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+                          />
+        
+      </Tab>
+      <Tab eventKey="upcoming_terminations" title="Upcoming Terminations">
+      <UpcomingTerminated from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+                          />
+      </Tab>
+      <Tab eventKey="terminated_services" title="Terminated Services">
+      <TerminatedServices from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+                          />
       </Tab>
     </Tabs>
       </div>

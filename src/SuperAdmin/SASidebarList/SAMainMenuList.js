@@ -6,7 +6,6 @@ import { LiaFileInvoiceSolid } from "react-icons/lia";
 import { FiPieChart } from "react-icons/fi";
 import { CgNotes } from "react-icons/cg";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
-import { RiSettingsLine } from "react-icons/ri";
 import { RiDatabase2Line } from "react-icons/ri";
 import { LuUsers } from "react-icons/lu";
 
@@ -34,6 +33,21 @@ export const SAMainMenuList = [
             id: 2,
             menu_name: 'Add Client',
             menu_path: '/add-client',
+        },
+        {
+            id: 3,
+            menu_name: 'Services',
+            menu_path: '/services',
+        },
+        {
+            id: 4,
+            menu_name: 'Upcoming Terminations',
+            menu_path: '/upcoming-terminations',
+        },
+        {
+            id: 5,
+            menu_name: 'Terminated Services',
+            menu_path: '/terminated-services',
         }
         ]
     },
@@ -110,13 +124,6 @@ export const SAMainMenuList = [
     },
     {
         id: 8,
-        name: 'Services',
-        path: '/services',
-        submenu: false,
-        icon_val: RiSettingsLine,
-    },
-    {
-        id: 9,
         name: 'Servers',
         path: '',
         submenu: true,
@@ -135,7 +142,7 @@ export const SAMainMenuList = [
         ]
     },
     {
-        id: 10,
+        id: 9,
         name: 'Users',
         path: '/users',
         submenu: false,

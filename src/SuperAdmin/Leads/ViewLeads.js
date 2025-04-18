@@ -51,12 +51,12 @@ function ViewLeads() {
     useEffect(()=>{
        setStatus_update_check(false) //Change so that it could hit api again
         get_leads()
-    },[source_arr,industry_arr,status_update_check,page_id])
+    },[status_update_check,page_id])
 
 
     const get_leads = async () =>
         {
-            console.log('page_id:',page_id)
+            //console.log('page_id:',page_id)
             //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
                 method: 'GET',
@@ -741,7 +741,7 @@ function ViewLeads() {
                        
                         <td>
                         <Dropdown align="end">
-      <Dropdown.Toggle className={styles.list_drp}>
+      <Dropdown.Toggle className={`${styles.list_drp} ${styles.leads_list_drp}`}>
       Update Status
       </Dropdown.Toggle>
 
