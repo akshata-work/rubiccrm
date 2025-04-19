@@ -101,7 +101,7 @@ function ListTasks() {
                 {task.map((val,index) => (
                     <tr key={index}>
                          <td>{index+1}</td>
-                        <td style={{cursor: 'pointer'}} onClick={()=>detail_task_fun(val.id)}>
+                        <td className={styles.list_task_cursor_td} onClick={()=>detail_task_fun(val.id)}>
                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}   
                         </td>
 

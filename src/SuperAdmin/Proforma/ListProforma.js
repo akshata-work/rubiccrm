@@ -20,23 +20,6 @@ import Loader from '../../CommonComponents/Loader';
 function ListProforma() {
      const [data,setData] = useState([])
         const [originalData,setOriginalData] = useState([])
-
-        const dummy_data = [
-            {
-                id: 4,
-                client_id: 6,
-                client_name: "Development",
-                address: "Mala,Panjim,Goa",
-                quotation_date: "2025-04-19",
-                validity_date: "2025-04-24",
-                includes_gst: false,
-                note: "Testingg",
-                terms: "Termss",
-                total: "690.00",
-                payment_status: "pending",
-                created_at: "2025-04-11T19:51:40.000Z"
-            },
-        ]
     
         useEffect(()=>{
             //API
@@ -45,14 +28,33 @@ function ListProforma() {
         },[])
         
         //Token
-        const auth_token = useSelector((state)=>state.crm_authData.token) 
-        const [loading,setLoading] = useState(false)
-        const getQuotation_list = async () =>
-        {
-            setData(dummy_data)
-            setOriginalData(dummy_data)
-            setLoading(true)
-        }
+         //Token
+            const auth_token = useSelector((state)=>state.crm_authData.token) 
+            const [loading,setLoading] = useState(false)
+            const getQuotation_list = async () =>
+            {
+               const response = await fetch(`${process.env.REACT_APP_BASE_URL}proforma/list`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token' : auth_token
+                }
+               })
+        
+               const res_data = await response.json()
+               //console.log('res_data:',res_data)
+               if(res_data.status === '1')
+               {
+                setData(res_data.data)
+                setOriginalData(res_data.data)
+                setLoading(true)
+               }
+               else
+               {
+                setData([])
+                setOriginalData([])
+               }
+            }
        
     
         //Sorting
@@ -68,11 +70,11 @@ function ListProforma() {
         // Detail page
         const detail_fun = (id) =>
         {
-          navigate('/proforma-details',{
-            state: {
-                proforma_id: id
-            }
-          })
+        //   navigate('/proforma-details',{
+        //     state: {
+        //         proforma_id: id
+        //     }
+        //   })
         }
     
          //Search bar
@@ -86,9 +88,8 @@ function ListProforma() {
                 {
                     const filtered_data = originalData.filter((val)=>
                      val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.quotation_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.validity_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.payment_status?.toLowerCase().includes(e.target.value.toLowerCase())
                     )
                     setData(filtered_data)
@@ -186,9 +187,9 @@ function ListProforma() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Quotation Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('quotation_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('quotation_date')}/>
+                    Validity Date <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
                                 </div>
                         </div>
                     </th>
@@ -201,14 +202,7 @@ function ListProforma() {
                         </div>
                     </th>
 
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Validity Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
-                                </div>
-                        </div>
-                    </th>
+                   
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Payment Status <div className='d-flex gap-0 flex-column'>
@@ -234,21 +228,6 @@ function ListProforma() {
                         </td>
 
                         <td>
-                        {val.quotation_date !== 'undefined' && val.quotation_date !== null ? 
-                          <div
-                          className={styles.list_status_div}
-                          style={{ backgroundColor: '#AEE5AE54' }}
-                      >
-                          {val.quotation_date}
-                      </div> 
-                          : ''}
-                            
-                        </td>
-
-                        <td>
-                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : ''}
-                        </td>
-                        <td>
                         {
                         val.validity_date !== 'undefined' && val.validity_date !== null ? 
                         <div
@@ -260,6 +239,11 @@ function ListProforma() {
                     : ''}
                             
                         </td>
+
+                        <td>
+                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : ''}
+                        </td>
+                        
                         <td>
                         {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : ''}
                             

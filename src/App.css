@@ -153,7 +153,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  transition: 1s;
 }
 
 .tbl_filter_btn:hover
@@ -188,7 +187,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   line-height: 100%;
   letter-spacing: -0.6px;
   color: #FFFFFF;
-  transition: 1s;
 }
 
 .tbl_add_btn:hover
@@ -393,7 +391,6 @@ button
     background-color: #FFFFFF;
     color: #1992BC;
     cursor: pointer;
-    transition: 1s;
 }
 
 .action_view_edit_del_div:hover

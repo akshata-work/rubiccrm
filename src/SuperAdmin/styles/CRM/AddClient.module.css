@@ -20,7 +20,7 @@
     font-size: 18px;
     line-height: 100%;
     letter-spacing: 0px;
-    color: #858789;
+    color: #227F9E;
     margin-bottom: 0px;
 }
 
@@ -68,7 +68,7 @@
     font-size: 16px;
     line-height: 100%;
     letter-spacing: 0px;
-    color: #A6A9AC;
+    color: #227F9E;
     margin-bottom: 25px;
 }
 
@@ -128,7 +128,6 @@
     justify-content: center;
     align-items: center;
     margin-top: 4px;
-    transition: 1s;
 }
 
 .cross_btn:hover
@@ -335,7 +334,6 @@
     letter-spacing: -0.6px;
     color: #FFFFFF;
     padding: 10px;
-    transition: 1s;
 }
 
 .service_btn:hover
@@ -418,7 +416,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: 1s;
 }
 
 .service_close_btn:hover
@@ -511,7 +508,6 @@
     letter-spacing: 1%;
     color: #44474C;
     background-color: transparent;
-    transition: 1s;
 }
 
 .service_add_btn:hover

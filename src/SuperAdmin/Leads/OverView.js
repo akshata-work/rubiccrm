@@ -73,7 +73,7 @@ function OverView() {
 
 
     //Date Range
-       const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
+       const [dateRange, setDateRange] = useState({ start: '', end: '' });
       
         // Function to handle date selection
         const handleEvent = (event, picker) => {
@@ -91,7 +91,7 @@ function OverView() {
     //API
     useEffect(()=>{
       getStats_fun()
-  },[])
+  },[dateRange.start,dateRange.end])
  
   //Reg id
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -100,7 +100,15 @@ function OverView() {
 
   const getStats_fun = async() =>
   {
-      const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/dashboard/summary/${reg_id}`,{
+   const from_date = dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : '' 
+    const to_date = dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''
+    let apiUrl = `${process.env.REACT_APP_BASE_URL}leads/dashboard/summary/${reg_id}`;
+
+    if (from_date && to_date) //This handles empty,undefined aand null
+    {
+      apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
+    }
+      const response = await fetch(apiUrl,{
           method: 'GET',
           headers: {
               'Content-Type': 'application/json',
@@ -109,7 +117,8 @@ function OverView() {
       })
 
       const res_data = await response.json()
-      //console.log('res_data:',res_data)
+      // console.log('url_stats:',apiUrl)
+      // console.log('res_data_stats:',res_data)
       if(res_data.status === '1')
       {
           setCard_data(res_data.data)
@@ -124,11 +133,19 @@ function OverView() {
   const [sec2_data,setSec2_data] = useState([])
   useEffect(()=>{
     getOverviewData()
-  },[])
+  },[dateRange.start,dateRange.end])
 
   const getOverviewData = async () =>
   {
-    const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/dashboard/table/${reg_id}`,{
+    const from_date = dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : '' 
+    const to_date = dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''
+    let apiUrl = `${process.env.REACT_APP_BASE_URL}leads/dashboard/table/${reg_id}`;
+
+    if (from_date && to_date) //This handles empty,undefined aand null
+    {
+      apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
+    }
+    const response = await fetch(apiUrl,{
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',
@@ -136,7 +153,8 @@ function OverView() {
       }
   })
   const res_data = await response.json()
-      //console.log('res_data:',res_data)
+  // console.log('url_overview:',apiUrl)
+  //     console.log('res_data_overview:',res_data)
       if(res_data.status === '1')
       {
         setSec2_data(res_data.data)
@@ -166,7 +184,11 @@ function OverView() {
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
           <div className='dash_date_range_main_div'>
            <Form.Control type="text" className='dash_date'
-                          value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
+                         placeholder='Selecct Date Range'
+                          value={(dateRange.start !== '' && dateRange.end !== '') ?
+                            `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
+                            : ''
+                          }
                          />
           <FaCalendarAlt className='dash_cal_icon'/>
 
@@ -220,7 +242,8 @@ function OverView() {
      <Section1 card_data={card_data}/>
 
       {/* Information */}
-      <Section2 arr={arr} sec2_data={sec2_data}/>
+      <Section2 arr={arr} 
+                sec2_data={sec2_data}/>
       {/* End of Information */}
       </>
       :

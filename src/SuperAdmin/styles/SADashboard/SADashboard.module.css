@@ -385,7 +385,6 @@
     text-align: center;
     /* color: #64626C;     */
     color: #000000;
-    transition: 1s;
 }
 
 .active
@@ -424,7 +423,6 @@
     border-radius: 50px;
     color: #131313;
     font-size: 8px;
-    transition: 1s;
 }
 
 .meeting_cal_main_div button:hover

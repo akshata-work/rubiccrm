@@ -316,6 +316,9 @@ function AddClient() {
     {
         if (validateForm()) //If returning true than submits
         {
+          if((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save)
+          {
+            
           const res_body = {
               reg_id: parseInt(reg_id),
               company_name: formData.company_name,
@@ -385,7 +388,7 @@ function AddClient() {
           {
             console.error('Application error:',error)
           }
-                //navigate('/view-clients')
+        }
         } 
     }
 
@@ -1039,6 +1042,13 @@ function AddClient() {
           
         </div>
         {
+          ((formData.service_info.length === 0 || formData.hosting_info.length === 0) 
+            && errors.services !== '' && !service_save) &&
+          <p className='error_form_msg'>
+            Please select services
+          </p>
+        }
+        {
           ((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save) &&
           <>
           
@@ -1500,8 +1510,8 @@ function AddClient() {
                     api_msg={api_err}
               />
       {/* End of Modal */}
-      {console.log('formData:',formData)}
-      {console.log('service_save:',service_save)}
+      {/* {console.log('formData:',formData)}
+      {console.log('service_save:',service_save)} */}
       </>
       :
       <Loader/>

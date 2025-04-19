@@ -25,6 +25,7 @@ function CreateProforma() {
      //FormData
      const [formData,setFormData] = useState({
         client_id: '',
+        client_name: '',
         date: '',
         addr: '',
         validity_date: '',
@@ -46,6 +47,7 @@ function CreateProforma() {
     //Errors
     const [errors,setErrors] = useState({
         client_id: '',
+        client_name: '',
         date: '',
         addr: '',
         validity_date: '',
@@ -248,6 +250,7 @@ function CreateProforma() {
     //Save Form
     const navigate = useNavigate()
     const auth_token = useSelector((state)=>state.crm_authData.token)
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const [api_err,setApi_err] = useState('')
     //Toast
     const [toast_show,setToast_show] = useState(false)
@@ -257,16 +260,18 @@ function CreateProforma() {
       {
         const res_body = {  
          client_id: formData.client_id,
+         reg_id: reg_id,
+         client_name: formData.client_name,
          address: formData.addr,
          quotation_date: formData.date,
          validity_date: formData.validity_date,
          includes_gst: formData.estimate === 'yes' ? true : false,
-        //  ...(formData.estimate === 'yes' && {
-        //   gst_percentage: formData.gst_percentage
-        //  }),  //once added in api uncomment
+         ...(formData.estimate === 'yes' && {
+          gst_percentage: formData.gst_percentage
+         }),  
          note: formData.note,
          terms: formData.term_condition,
-        // subtotal: get_sub_total_amt(), //once added in api uncomment
+         sub_total: get_sub_total_amt(), 
          total: get_total_amt(),
          items: formData.item.map((val,index)=>({
            service_id: val.service,
@@ -278,25 +283,25 @@ function CreateProforma() {
          }))
         }
         console.log('res_body:',res_body)
-        // const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/add`,{
-        //  method: 'POST',
-        //  headers: {
-        //   'Content-Type' : 'application/json',
-        //   'x-auth-token' : auth_token
-        //  },
-        //  body: JSON.stringify(res_body)
-        // })
-        // const res_data = await response.json()
-        // //console.log('res_data:',res_data)
-        // if(res_data.status === '1')
-        // {
-        //   navigate('/view-proforma')
-        // }
-        // else
-        // {
-        //   setToast_show(true);
-        //   setApi_err(res_data.message)
-        // }
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}proforma/add`,{
+         method: 'POST',
+         headers: {
+          'Content-Type' : 'application/json',
+          'x-auth-token' : auth_token
+         },
+         body: JSON.stringify(res_body)
+        })
+        const res_data = await response.json()
+        console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+          navigate('/view-proforma')
+        }
+        else
+        {
+          setToast_show(true);
+          setApi_err(res_data.message)
+        }
       }
     }
     
@@ -305,6 +310,7 @@ function CreateProforma() {
     {
         const newErrors = {
             client_id: formData.client_id ? '' : 'Select the company name',
+            client_name: formData.client_name ? '' : 'Enter the client name',
             date: formData.date ? '' : 'Select the date',
             addr: formData.addr ? '' : 'Enter the address',
             validity_date: formData.validity_date ? '' : 'Select the validity date',
@@ -394,7 +400,7 @@ function CreateProforma() {
       <>
       {/* Client Name & Date */}
       <Row>
-      <Col md={6}>
+      <Col md={4}>
         <Form.Group className={styles.add_form_grp}>
           <Form.Label className={styles.add_form_label}>
           Company <span>*</span>
@@ -420,8 +426,26 @@ function CreateProforma() {
           </Form.Control.Feedback>
         </Form.Group>
       </Col>
+      
+      <Col md={4}>
+                <Form.Group className={styles.add_form_grp}>
+                  <Form.Label className={styles.add_form_label}>
+                  Client Name <span>*</span>
+                  </Form.Label>
+                  <Form.Control type='text'
+                                name='client_name'
+                                placeholder='Enter Client Name'
+                                className={styles.add_form_input}
+                                value={formData.client_name}
+                                onChange={(e)=> handleChange(e)}
+                                 isInvalid={!!errors.client_name}/>
+                  <Form.Control.Feedback type='invalid'>
+                      {errors.client_name}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </Col>
 
-      <Col md={6}>
+      <Col md={4}>
         <Form.Group className={styles.add_form_grp}>
           <Form.Label className={styles.add_form_label}>
           Date <span>*</span>
@@ -514,11 +538,19 @@ function CreateProforma() {
                         isInvalid={!!errors.item[index].service}>
                       <option value='' disabled>Select</option>
                       {
-                        service_arr.length !== 0 &&
-                        service_arr.map((val,index)=>{
-                          return <option value={val.id} key={index}>{val.service_name}</option>
-                        })
-                      }
+                          service_arr.length !== 0 &&
+                          service_arr.map((val,index)=>{
+                            const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
+                                                            .map(item => parseInt(item.service));//getting service name
+                                                  
+                                                          const isDisabled = selectedIds.includes(val.id);
+                            return <option value={val.id} key={index}
+                             disabled={isDisabled}
+                            style={{color: isDisabled ? '#CBCBCB' : '#000000'}}>
+                                      {val.service_name}
+                                    </option>
+                          })
+                        }
           </Form.Select>
           <Form.Control.Feedback type='invalid'>
           {errors.item[index].service}

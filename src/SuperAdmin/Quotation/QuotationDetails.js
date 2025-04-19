@@ -1,301 +1,242 @@
 import React, { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router-dom';
+import GetQuotationAPI from './GetQuotationAPI';
 
 //Css
-import styles from '../styles/Quotation/CreateQuotation.module.css'
-import { Col, Form, Row, Table } from 'react-bootstrap'
-
-import { IoMdCloseCircleOutline } from "react-icons/io";
-import { useLocation, useNavigate } from 'react-router-dom';
-import CloseModal from '../../CommonModal/CloseModal';
-
-//Icons
-import { MdCurrencyRupee } from "react-icons/md";
-
-//Image
-import logo_img from '../../assets/logo.png'
-import useGetServices from '../../CustomHooks/useGetServices';
-import useGetClients from '../../CustomHooks/useGetClients';
-import { useSelector } from 'react-redux';
-import MessageToast from '../CommonComponent/MessageToast';
-import Scrolltop from '../../CommonComponents/Scrolltop';
-import GetQuotationAPI from './GetQuotationAPI';
+import styles from '../styles/Quotation/DetailsQuotation.module.css'
 import Loader from '../../CommonComponents/Loader';
-import { AddGST } from '../../CommonData/AddGST';
+import { Col, Row, Table } from 'react-bootstrap';
+import { FaArrowLeftLong } from 'react-icons/fa6';
+import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
+import useGetServices from '../../CustomHooks/useGetServices';
 
 function QuotationDetails() {
-    //FormData
-        const [formData,setFormData] = useState({
-            client_id: '',
-            client_name: '',
-            date: '',
-            addr: '',
-            validity_date: '',
-            item:[
+    //Calling the details api
+    const location = useLocation()
+    const navigate = useNavigate()
+    const [quotationId,setQuotationId] = useState()
+    useEffect(()=>{
+                if(location.state !== null)
                 {
-                    service: '',
-                    quantity: '',
-                    unit: '',
-                    rate: '',
-                    amount:''
+                  const {quotation_id} = location.state;
+                  if(quotation_id !== '')
+                  {
+                    setQuotationId(quotation_id)
+                    get_quotation_fun(quotation_id)
+                  }
                 }
-            ],
-            estimate: '',
-            gst_percentage: 18,
-            note: '',
-            term_condition: '',
-        })
-        
-    //Services
-        const service_arr = useGetServices()
+                else
+                {
+                  navigate('/view-quotations')
+                }
+               },[location])
+     //Token
+               const auth_token = useSelector((state) => state.crm_authData.token)
+               const [quotationData,setQuotationData] = useState([])
+               const [quotationItem,setQuotationItem] = useState([])
+               const [loading,setLoading] = useState(false)
+            const get_quotation_fun = async (id) =>
+            {
+               const res_data = await GetQuotationAPI(id,auth_token)
+               //console.log('res_data_quotation:',res_data)
+               if(res_data.status === '1')
+               {
+                const data_quotation = res_data.data.quotation
+                const data_items = res_data.data.items
+                setQuotationData(data_quotation)
+                setQuotationItem(data_items)
+
+                setLoading(true)
+               }
+               else
+               {
+                navigate('/view-quotations')
+               }
+            }
     
-        //Get Client
-        const client_details_arr = useGetClients()
-
-    //Get Total  Amount
-    const get_sub_total_amt = () =>
-      {
-        const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
-        return total
-      }
-  
-      const get_total_amt = () =>
-        {
-          if(formData.estimate === 'yes')
-            { 
-              const amount = get_sub_total_amt()
-              const gst = (amount * formData.gst_percentage) / 100;
-              const total = parseFloat(amount) + parseFloat(gst);
-              return total.toFixed(2);
-            }
-          else
-          {
-            const amount = get_sub_total_amt()
-            return amount
-          }
-        }
-      
-        //Calling the details api
-        const location = useLocation()
-        const navigate = useNavigate()
-        useEffect(()=>{
-            if(location.state !== null)
-            {
-              const {quotation_id} = location.state;
-              if(quotation_id !== '')
-              {
-                get_quotation_fun(quotation_id)
-              }
-            }
-            else
-            {
-              navigate('/view-quotations')
-            }
-           },[location])
-        
-        //Token
-           const auth_token = useSelector((state) => state.crm_authData.token)
-           const [loading,setLoading] = useState(false)
-        const get_quotation_fun = async (id) =>
-        {
-           const res_data = await GetQuotationAPI(id,auth_token)
-           //console.log('res_data:',res_data)
-           if(res_data.status === '1')
-           {
-            const data_quotation = res_data.data.quotation
-            const data_items = res_data.data.items
-            setFormData({
-                client_id: data_quotation.client_id !== 'undefined' && data_quotation.client_id !== null ? data_quotation.client_id : '',
-                client_name: data_quotation.client_name !== 'undefined' && data_quotation.client_name !== null ? data_quotation.client_name : '',
-                date: data_quotation.quotation_date !== 'undefined' && data_quotation.quotation_date !== null ? data_quotation.quotation_date : '',
-                addr: data_quotation.address !== 'undefined' && data_quotation.address !== null ? data_quotation.address : '',
-                validity_date: data_quotation.validity_date !== 'undefined' && data_quotation.validity_date !== null ? data_quotation.validity_date : '',
-                item: data_items !== 'undefined' && data_items !== null ? 
-                      data_items.map((val)=>({
-                        service: val.service_id !== 'undefined' && val.service_id !== null ? val.service_id : '',
-                        quantity: val.quantity !== 'undefined' && val.quantity !== null ? val.quantity : '',
-                        unit: val.unit !== 'undefined' && val.unit !== null ? val.unit : '',
-                        rate: val.rate !== 'undefined' && val.rate !== null ? val.rate : '',
-                        amount: val.amount !== 'undefined' && val.amount !== null ? val.amount : '',
-                     })) 
-                     : [],
-                estimate: data_quotation.includes_gst !== 'undefined' && data_quotation.includes_gst !== null ? 
-                          data_quotation.includes_gst ? 'yes' : 'no' 
-                          : '',
-                //gst_percentage: data_quotation.includes_gst === 'yes' ? data_quotation.gst_percentage : 18, //once addded in api uncomment
-                gst_percentage: 18, //added in api remove this
-                note: data_quotation.note !== 'undefined' && data_quotation.note !== null ? data_quotation.note : '',
-                term_condition: data_quotation.terms !== 'undefined' && data_quotation.terms !== null ? data_quotation.terms : '',
-            })
-            setLoading(true)
-           }
-           else
-           {
-            navigate('/view-quotations')
-           }
-        }
-  //GST
-  const gst_arr = AddGST
-  return (
-    <>
+    //Get Service
+    const service_arr = useGetServices()
+    const get_service = (id) =>
     {
-        loading ?
-        <>
-      <div className={styles.create_main_div}>
-         {/* Top Bar */}
-         <div className={styles.add_top_bar_main_div}>
-        <p className={styles.create_title}>
-        Estimate/Quotation Details
-        </p>
+        if(service_arr.length !== 0)
+        {
+            const result = service_arr.filter((val)=>val.id === id)
+            return result[0].service_name
+        }
+    }
+   
+    //Edit
+    const edit_fun = () =>
+    {
+        navigate('/edit-quotation',{
+            state: {
+              edit_id_val: quotationId
+            }
+          })
+    }
+  return (
+     <>
+    {
+      loading ?
+      <>
+    {/* Top Bar */}
+    <div className={styles.top_bar_main_div}>
+      {/* User Info */}
+      <div className='d-flex gap-3 align-items-center'>
+        <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
-        {/* <div className='d-flex gap-2'>
-            
-            <button className={`${styles.add_cancel_save_new_btn} tbl_filter_btn`}
-                    onClick={()=>close_fun()}>
-                Cancel
-            </button>
+        <div className='d-flex gap-2 align-items-center'>
+          <div className={styles.dummy_name_div}>
+          {
+            quotationData.quotation_number !== 'undefined' && quotationData.quotation_number !== null ?
+          GetFirstLetters(quotationData.quotation_number) :''
+          }
+          </div>
 
-            
-            <button className={`${styles.add_save_btn} tbl_add_btn`}
-                    onClick={()=>save_fun()}>
-                Save
-            </button>
-        </div> */}
+          <div>
+              <p className={styles.top_bar_lead_name}>
+              <span>
+                {
+                   quotationData.quotation_number !== 'undefined' && quotationData.quotation_number !== null ?
+                   quotationData.quotation_number : ''
+                }
+              </span>
+              </p>
+          </div>
         </div>
-        {/* End of Top Bar */}
+      </div>
 
-        {/* Form */}
-        {/* Client Info */}
-        <>
-        {/* Client Name & Date */}
-        <Row>
-        <Col md={4}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Company <span>*</span>
-            </Form.Label>
-            <Form.Select name='client_id'
-                         className={styles.add_form_input}
-                         style={{ color: formData.client_id === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.client_id === "" ? "13px" : "16px",
-                          fontWeight: formData.client_id === "" ? "300px" : "400", 
-                                  pointerEvents: 'none'
-                          }} 
-                         value={formData.client_id}
-                        //  onChange={(e)=> handleChange(e)}
-                        //  isInvalid={!!errors.client_id}
-                         >
-                        <option value='' disabled>Select</option>
-                        {
-                          client_details_arr.length !== 0 &&
-                          client_details_arr.map((val,index)=>{
-                            return <option value={val.id} key={index}>{val.company_name}</option>
-                          })
-                        }
-            </Form.Select>
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.client_id}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-        </Col>
+      {/* Edit Action button */}
+      <div className='d-flex gap-2'>
+       
+          {/* Edit */}
+         <button className={styles.top_bar_edit_btn}
+                 onClick={()=>edit_fun()}>
+          Edit
+         </button>
 
-        <Col md={4}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Client Name <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='client_name'
-                          placeholder='Enter Client Name'
-                          className={styles.add_form_input}
-                          value={formData.client_name}
-                          style={{pointerEvents: 'none'}}
-                          readOnly
-                        //   onChange={(e)=> handleChange(e)}
-                        //    isInvalid={!!errors.client_name}
-                           />
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.client_name}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-        </Col>
-        
-        <Col md={4}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Date <span>*</span>
-            </Form.Label>
-            <Form.Control type='date'
-                          name='date'
-                          className={styles.add_form_input}
-                          value={formData.date}
-                          style={{ color: formData.date === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.date === "" ? "13px" : "16px",
-                            fontWeight: formData.date === "" ? "300px" : "400",
-                            pointerEvents: 'none' }}
-                          readOnly
-                        //   onChange={(e)=> handleChange(e)}
-                        //    isInvalid={!!errors.date}
-                           />
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.date}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-        </Col>
-        </Row>
+      </div>
+    </div>
+    {/* End of Top Bar */}
 
-         {/* Address & Validty Date */}
-         <Row>
-         <Col md={6}>
-        <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Address <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='addr'
-                          placeholder='Enter Address'
-                          className={styles.add_form_input}
-                          value={formData.addr}
-                          style={{pointerEvents: 'none'}}
-                          readOnly
-                        //   onChange={(e)=> handleChange(e)}
-                        //    isInvalid={!!errors.addr}
-                           />
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.addr}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-        </Col>
+    {/* Content */}
+      {/* Client Information */}
+      <div className={styles.detail_content_main_div}>
+          <p className={styles.detail_content_main_title}>
+          Quotation Information
+          </p>
+          <Row>
+              <Col md={6}>
+          <Row>
+              <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Client name
+           </p>
+           </Col>
+           
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              quotationData.client_name !== 'undefined' && quotationData.client_name !== null ?
+              quotationData.client_name : ''
+            }
+           </p>
+           </Col>
+          </Row>
+
+          <Row>
+          <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Quotation Date
+           </p>
+           </Col>
+            
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+               quotationData.quotation_date !== 'undefined' && quotationData.quotation_date !== null ?
+              quotationData.quotation_date : ''
+            }
+           </p>
+           </Col>
+          </Row>
+
+          <Row>
+          <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Validity Date
+           </p>
+           </Col>
+           
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              
+              quotationData.validity_date !== 'undefined' && quotationData.validity_date !== null ?
+              quotationData.validity_date : ''
+            }
+           </p>
+           </Col>
+          </Row>
+
+          <Row>
+          <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Status
+           </p>
+           </Col>
+
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              quotationData.payment_status !== 'undefined' && quotationData.payment_status !== null ?
+              CapitalizeFirstLetter(quotationData.payment_status) : ''
+            }
+           </p>
+           </Col>
+          </Row>
+
+          <Row>
+          <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Address
+           </p>
+           </Col>
+           
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              quotationData.address !== 'undefined' && quotationData.address !== null ?
+              quotationData.address : ''
+            }
+           </p>
+           </Col>
+          </Row>
+          
+              </Col>
          
-        <Col md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Validity Date <span>*</span>
-            </Form.Label>
-            <Form.Control type='date'
-                          name='validity_date'
-                          className={styles.add_form_input}
-                          value={formData.validity_date}
-                          style={{ color: formData.validity_date === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.validity_date === "" ? "13px" : "16px",
-                            fontWeight: formData.validity_date === "" ? "300px" : "400",
-                            pointerEvents: 'none' }}
-                          readOnly
-                        //   onChange={(e)=> handleChange(e)}
-                        //    isInvalid={!!errors.validity_date}
-                           />
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.validity_date}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-        </Col>
-        </Row>
+          </Row>
+        
+      </div>
 
-        {/* Multiple Form */}
-         <Table responsive className={styles.create_tbl}>
-         <thead>
+
+       {/* Coordination Point */}
+       {
+        quotationItem.length !== 0 &&
+       <div className={styles.detail_content_main_div}>
+        <p className={styles.detail_content_main_title}>
+         Item Information
+        </p>
+          
+          <div className={styles.detail_table_main_div}>
+        <Table className={styles.detail_table} responsive>
+      <thead>
         <tr>
-          <th>S.N</th>
-          <th>Item</th>
+            <th></th>
+          <th>Name</th>
+          <th>Service</th>
           <th>Quantity</th>
           <th>Unit</th>
           <th>Rate</th>
@@ -304,309 +245,94 @@ function QuotationDetails() {
       </thead>
       <tbody>
         {
-            formData.item.map((val,index)=>{
+            quotationItem.map((val,index)=>{
                 return  <tr key={index}>
+                <td>{index+1}</td>
                 <td>
-                  {index + 1}
+                {
+              val.item_name !== 'undefined' && val.item_name !== null ?
+              val.item_name : ''
+            }
                 </td>
                 <td>
-                <Form.Group className={styles.item_tbl_form_grp}>
-            <Form.Select name='service'
-                         className={styles.add_form_input}
-                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000",
-                          fontSize: val.service === "" ? "13px" : "16px",
-                          fontWeight: val.service === "" ? "300px" : "400", 
-                                  pointerEvents: 'none'
-                          }} 
-                         value={val.service}
-                         readOnly
-                        //  onChange={(e)=> handleChange_multiForms(e,index)}
-                        //   isInvalid={!!errors.item[index].service}
-                          >
-                        <option value='' disabled>Select</option>
-                        {
-                          service_arr.length !== 0 &&
-                          service_arr.map((val,index)=>{
-                            return <option value={val.id} key={index}>{val.service_name}</option>
-                          })
-                        }
-            </Form.Select>
-            {/* <Form.Control.Feedback type='invalid'>
-            {errors.item[index].service}
-            </Form.Control.Feedback> */}
-                </Form.Group>
+                {
+              val.service_id !== 'undefined' && val.service_id !== null ?
+              get_service(val.service_id) : ''
+            }
                 </td>
+                <td>
+                {
+              val.quantity !== 'undefined' && val.quantity !== null ?
+              val.quantity : ''
+            }
+                </td>
+                <td>
+                {
+              val.unit !== 'undefined' && val.unit !== null ?
+              val.unit : ''
+            }
+                </td>
+                <td>
+                {
+                  val.rate !== 'undefined' && val.rate !== null ?
+                  val.rate : ''
+                }
+            </td>
 
-                <td>
-                <Form.Group>
-                  <Form.Control type='text'
-                                name='quantity'
-                                placeholder='0'
-                                className={styles.add_form_input}
-                                value={val.quantity}
-                                style={{pointerEvents: 'none'}}
-                                readOnly
-                                // onChange={(e)=> handleChange_multiForms(e,index)}
-                                //  isInvalid={!!errors.item[index].quantity}
-                                 />
-                  {/* <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].quantity}
-                  </Form.Control.Feedback> */}
-                </Form.Group>
-                </td>
-
-                <td>
-                <Form.Group>
-                  <Form.Control type='text'
-                                name='unit'
-                                placeholder='Enter unit'
-                                className={styles.add_form_input}
-                                value={val.unit}
-                                style={{pointerEvents: 'none'}}
-                                readOnly
-                                // onChange={(e)=> handleChange_multiForms(e,index)}
-                                //  isInvalid={!!errors.item[index].unit}
-                                 />
-                  {/* <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].unit}
-                  </Form.Control.Feedback> */}
-                </Form.Group>
-                </td>
-
-                <td>
-                <Form.Group className={styles.create_item_rate_amt_grp}>
-                  <Form.Control type='text'
-                                name='rate'
-                                placeholder='0.00'
-                                className={`${styles.add_form_input} text-end`}
-                                value={val.rate}
-                                style={{pointerEvents: 'none'}}
-                                readOnly
-                                // onChange={(e)=> handleChange_multiForms(e,index)}
-                                //  isInvalid={!!errors.item[index].rate}
-                                 />
-                  {/* <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].rate}
-                  </Form.Control.Feedback> */}
-                  <MdCurrencyRupee className={styles.create_item_rupee}/>
-                </Form.Group>
-                </td>
-
-                <td>
-                    <div className='d-flex gap-3 align-items-center'>
-                <Form.Group  className={styles.create_item_rate_amt_grp}>
-                  <Form.Control type='text'
-                                name='amount'
-                                placeholder='0.00'
-                                className={`${styles.add_form_input} text-end`}
-                                value={val.amount}
-                                style={{pointerEvents: 'none'}}
-                                readOnly
-                                // onChange={(e)=> handleChange_multiForms(e,index)}
-                                //  isInvalid={!!errors.item[index].amount}
-                                 />
-                  {/* <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].amount}
-                  </Form.Control.Feedback> */}
-                  <MdCurrencyRupee className={styles.create_item_rupee}/>
-                </Form.Group>
-
-                {/* Close Icon */}
-                {/* <IoMdCloseCircleOutline className={styles.delete_multiform} 
-                                        onClick={()=>delete_form(index)}/> */}
-                </div>
-                </td>
+            <td>
+            {
+                  val.amount !== 'undefined' && val.amount !== null ?
+                  `₹${val.amount}` : ''
+                }
+            </td>
 
               </tr>
             })
         }
        
-       
       </tbody>
-         </Table>
-
-         {/* Add Button */}
-         {/* <button className={styles.create_add_btn} onClick={()=>add_form_fun()}>
-         + Add Item
-         </button> */}
-
-         {/* End of MultiForm */}
-
-         {/* Rdaio Button */}
-         <>
-         <p className={styles.create_radio_text}>
-         Does your Estimate include GST?
-         </p>
-         
-         <div className={styles.create_radio_gst_main_div}>
-                  <div className={styles.create_radio_div}>
-                  <Form.Check 
-                     type='radio'
-                     name='estimate'
-                     value='yes'
-                     label='Yes'
-                     checked={formData.estimate === 'yes'}
-                     readOnly
-                     style={{pointerEvents: 'none'}}
-                     //onChange={(e)=>handleChange(e)}
-                     />
-         
-                   <Form.Check 
-                     type='radio'
-                     name='estimate'
-                     value='no'
-                     label='No'
-                     readOnly
-                     style={{pointerEvents: 'none'}}
-                     checked={formData.estimate === 'no'}
-                     //onChange={(e)=>handleChange(e)}
-                   />
-                  </div>
-                  
-                  {
-                   formData.estimate === 'yes' &&
-                   <>
-                  {/* Gst percentage */}
-                  <Form.Group className={styles.add_form_grp}>
-                     <Form.Label className={styles.add_form_label}>
-                     GST <span>*</span>
-                     </Form.Label>
-                     <Form.Select name='gst_percentage'
-                                  className={styles.create_gst_div}
-                                  style={{ color: formData.gst_percentage === "" ? "#CBCBCB" : "#000000",
-                                   fontSize: formData.gst_percentage === "" ? "13px" : "16px",
-                                   fontWeight: formData.gst_percentage === "" ? "300px" : "400",
-                                   pointerEvents: 'none' }} 
-                                  value={formData.gst_percentage}
-                                  // onChange={(e)=> handleChange(e)}
-                                  // isInvalid={!!errors.gst_percentage}
-                                  >
-                                 <option value='' disabled>Select</option>
-                                 {
-                                   gst_arr.length !== 0 &&
-                                   gst_arr.map((val,index)=>{
-                                     return <option value={val.value} key={index}>{val.name}</option>
-                                   })
-                                 }
-                     </Form.Select>
-                     {/* <Form.Control.Feedback type='invalid'>
-                         {errors.gst_percentage}
-                     </Form.Control.Feedback> */}
-                   </Form.Group>
-                   </>
-                  }
-                  </div>
-                  
-         
-         {/* {
-            errors.estimate !== '' &&
-            <p className='error_form_msg'>
-              {errors.estimate}
-            </p>
-         } */}
-         </>
-
-         {/* Sub Total */}
-         <div className={styles.create_total_main_div}>
-            <div className={styles.create_total_amt_div}>
-                <p className={styles.create_total_amt_title}>
-                Sub Total : ₹
-                </p>
-
-                <p className={styles.create_total_amt_title}
-                   style={{ color: get_sub_total_amt() === '0.00' ? "#CBCBCB" : "#000000" }}>
-                 {get_sub_total_amt()}
-                </p>
-            </div>
-         </div>
+        </Table>
+       </div>
+       
+       {/* Sub total */}
+        <p className={styles.detail_service_total}>
+        Subtotal : {
+               quotationData.sub_total !== 'undefined' && quotationData.sub_total !== null ?
+              `₹${quotationData.sub_total}` : ''
+            }
+        </p>
+       {/* Gst Percent */}
+        <p className={styles.detail_service_total}>
+         GST Percentage : {
+               quotationData.gst_percentage !== 'undefined' && quotationData.gst_percentage !== null ?
+              `${quotationData.gst_percentage}%` : ''
+            }
+        </p>
 
          {/* Total */}
-         <div className={styles.create_total_main_div}>
-            <div className={styles.create_total_amt_div}>
-                <p className={styles.create_total_amt_title}>
-                Total : ₹
-                </p>
-
-                <p className={styles.create_total_amt_title}
-                   style={{ color: get_total_amt() === '0.00' ? "#CBCBCB" : "#000000" }}>
-                 {get_total_amt()}
-                </p>
-            </div>
-         </div>
-
-         {/* Note */}
-         <div className='mt-3'>
-         <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Note <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='note'
-                          placeholder='Enter Note'
-                          className={styles.add_form_input}
-                          value={formData.note}
-                          style={{pointerEvents: 'none'}}
-                          readOnly
-                        //   onChange={(e)=> handleChange(e)}
-                        //    isInvalid={!!errors.note}
-                           />
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.note}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Term & Condition <span>*</span>
-            </Form.Label>
-            <Form.Control type='text'
-                          name='term_condition'
-                          placeholder='Enter Term & Condition'
-                          className={styles.add_form_input}
-                          value={formData.term_condition}
-                          style={{pointerEvents: 'none'}}
-                          readOnly
-                        //   onChange={(e)=> handleChange(e)}
-                        //    isInvalid={!!errors.term_condition}
-                           />
-            {/* <Form.Control.Feedback type='invalid'>
-                {errors.term_condition}
-            </Form.Control.Feedback> */}
-          </Form.Group>
-         </div>
-         
-        </>
-
-        <div className={styles.create_power_logo_main_div}>
-          <p>
-          Powered by 
-          </p>
-          <img src={logo_img} alt='rubiq' className={styles.create_powered_logo_img}/>
-        </div>
+         <p className={styles.detail_service_total}>
+        Total : {
+               quotationData.total !== 'undefined' && quotationData.total !== null ?
+              `₹${quotationData.total}` : ''
+            }
+        </p>
+        
       </div>
+       }
+       {/* End of Item */}
 
-      {/* footer */}
-      <Scrolltop/>
-     
-     {/* Modal */}
-     {/* <CloseModal 
-     show={close_modal}
-     onHide={()=>setClose_modal(false)}
-     path='/view-quotations'
-     /> */}
+      
 
-      {/* Toast */}
-             {/* <MessageToast
-                   show={toast_show}
-                   setShow={setToast_show}
-                   api_msg={api_err}
-             /> */}
-      {/* {console.log('formData:',formData)} */}
-        </>
-        :
-        <Loader/>
+
+    {/* End of Content */}
+
+
+      {/* {console.log('clientid:',clientId)} */}
+      </>
+      :
+      <Loader/>
     }
-    </>
+  </>
   )
 }
 

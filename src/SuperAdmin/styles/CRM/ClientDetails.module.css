@@ -40,7 +40,7 @@
     line-height: 100%;
     /* letter-spacing: -2.5px; */
     color: #A5A5A5;
-    margin-bottom: 5px;
+    margin-bottom: 0px;
 }
 
 .top_bar_lead_name span
@@ -73,7 +73,6 @@
     line-height: 100%;
     letter-spacing: -0.6px;
     color: #2A2A3C;
-    transition: 1s;
 }
 
 .top_bar_edit_btn:hover
@@ -101,7 +100,7 @@
 
 .detail_content_title
 {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
@@ -110,7 +109,7 @@
 
 .detail_content_info
 {
-    font-weight: 500;
+    font-weight: 400;
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
@@ -139,6 +138,7 @@
     line-height: 100%;
     letter-spacing: 0px;
     color: #227F9E;
+    margin-bottom: 30px;
 }
 
 .detail_table_main_div

@@ -57,7 +57,7 @@
     font-size: 18px;
     line-height: 24px;
     letter-spacing: 1%;
-    color: #000;
+    color: #227F9E;
     border-color: transparent;
     width: 500px;
     height: 40px;
@@ -228,7 +228,6 @@
     letter-spacing: -4%;
     vertical-align: middle;
     color: #0B0D1E;
-    transition: 1s;
 }
 
 .task_detail_tab_content_add_btn:hover
@@ -274,7 +273,6 @@
     align-items: center;
     border-radius: 8px;
     padding: 8px;
-    transition: 0.5s;
 }
 
 .task_tab_subtask_check_div:hover

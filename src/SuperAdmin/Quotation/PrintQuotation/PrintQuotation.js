@@ -25,7 +25,7 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
     const getDetails = async() =>
     {
        const res_data = await GetQuotationAPI(download_id,auth_token)
-       console.log('res_data_print:',res_data)
+       //console.log('res_data_print:',res_data)
        if(res_data.status === '1')
        {
          setDetail(res_data.data)
@@ -42,34 +42,6 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
         }
       }, [detail]);
 
-    //Get total
-    const get_total_fun = () =>
-    {
-        if(detail.items.length !== 0)
-        {
-            const total = detail.items.reduce((sum, amt) => amt.amount !== 'undefined' && amt.amount !== null ? 
-            sum + parseFloat(amt.amount) : 
-            sum, 0).toFixed(2);
-            return total
-        }
-    }
-
-    const get_gst_fun = () =>
-    {
-        if(detail.items.length !== 0)
-        { 
-            const total = get_total_fun()
-            const base = total / 1.18;
-            const gst = total - base;
-            return gst.toFixed(2)
-        }
-    }
-
-    const get_grand_total = () =>
-    {
-        const total = parseFloat(get_total_fun()) + parseFloat(get_gst_fun())
-        return total
-    }
 
   return (
     <>
@@ -182,15 +154,27 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
         
         <div className={styles.print_total_amt_main_div}>
         <p className={styles.print_total_amt}>
-        SUBTOTAL :<span>{get_total_fun()}</span>
+        SUBTOTAL :{
+                    detail.quotation.sub_total !== 'undefined' && 
+                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : ''
+                  }
         </p>
-
-        <p className={styles.print_total_amt}>
-        GST @ 18% :<span>{get_gst_fun()}</span>
-        </p>
+        
+        {
+                detail.quotation.includes_gst === true &&
+                <p className={styles.print_total_amt}>
+                GST :{
+                             detail.quotation.gst_percentage !== 'undefined' && 
+                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : ''
+                            }
+                </p>
+        }
 
         <p className={styles.print_grand_total_amt}>
-        GRAND TOTAL (Rs) :<span>{get_grand_total()}</span>
+        GRAND TOTAL (Rs) :{
+                    detail.quotation.sub_total !== 'undefined' && 
+                    detail.quotation.sub_total !== null ? `₹${detail.quotation.total}` : ''
+                  }
         </p>
         </div>
       </>

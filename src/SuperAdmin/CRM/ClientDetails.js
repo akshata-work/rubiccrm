@@ -615,6 +615,7 @@ function ClientDetails() {
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
+          <th></th>
           <th>Name</th>
           <th>Designation</th>
           <th>Email</th>
@@ -627,7 +628,7 @@ function ClientDetails() {
         {
             clientData.contacts.map((val,index)=>{
                 return  <tr key={index}>
-                
+                <td>{index+1}</td>
                 <td>
                 {
               val.full_name !== 'undefined' && val.full_name !== null ?
@@ -690,6 +691,7 @@ function ClientDetails() {
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
+          <th></th>
           <th>Service</th>
           <th>Sub Service</th>
           <th>Pay Cycle </th>
@@ -704,7 +706,7 @@ function ClientDetails() {
         {
             my_service_arr.map((val,index)=>{
                 return  <tr key={index}>
-                
+                <td>{index+1}</td>
                 <td>
                 {
               val.mainService.service_name !== 'undefined' && val.mainService.service_name !== null ?
@@ -776,6 +778,7 @@ function ClientDetails() {
         <Table className={styles.detail_table} responsive>
       <thead>
         <tr>
+          <th></th>
           <th>Service</th>
           <th>Server</th>
           <th>Server Type</th>
@@ -791,7 +794,7 @@ function ClientDetails() {
         {
             my_hosting_arr.map((val,index)=>{
                 return  <tr key={index}>
-                
+                <td>{index+1}</td>
                 <td>
                 Hosting
                 </td>

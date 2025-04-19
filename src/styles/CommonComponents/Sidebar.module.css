@@ -11,7 +11,6 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: 0.3s;
 }
 
 /* Custom Scrollbar */
@@ -81,7 +80,6 @@
     color: #000000;
     text-decoration: none;
     border-radius: var(--border-radius);
-    transition: 0.3s;
 }
 
 .sidebar_active_link
@@ -137,7 +135,6 @@
     border-radius: var(--border-radius);
     /* padding-right: 10px; */
     padding: 0px 12px;
-    transition: 0.3s;
 }
 
 .sidebar_drp_main_div:hover
@@ -178,7 +175,6 @@
     color: #000000;
     text-decoration: none;
     border-radius: var(--border-radius);
-    transition: 0.3s;
 }
 
 .siberbar_drp_link_sub_div

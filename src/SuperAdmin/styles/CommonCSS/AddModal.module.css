@@ -5,7 +5,7 @@
     line-height: 24px;
     letter-spacing: 1%;
     text-align: center;
-    color: #2D2E2E;
+    color: #227F9E;
     margin-bottom: 0px;
 }
 
@@ -43,7 +43,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: 1s;
 }
 
 .close_btn:hover

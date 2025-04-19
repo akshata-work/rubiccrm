@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import useGetServices from '../../../CustomHooks/useGetServices';
 import { AddPayScale } from '../../../CommonData/AddPayScale';
 
@@ -25,11 +25,10 @@ function OtherServices({props}) {
             ]
         })
     
-        const [add_exist_err,setAdd_exist_err] = useState(false)
         const [localServiceInfo, setLocalServiceInfo] = useState({
             service_info: [
                 {
-                    service_name: "",
+                    service_name: props.formData.services,
                     sub_service_id: '',
                     pay_cycle: "",
                     starting_date: "",
@@ -38,13 +37,15 @@ function OtherServices({props}) {
                 }
             ]
         });
-        const add_fun = (service_name) =>
+        const add_fun = () =>
         {
-           setAdd_exist_err(false)
-           const exist_name = localServiceInfo.service_info.length !== 0 ? 
-                              localServiceInfo.service_info.some((item)=>item.service_name === service_name) : false
-            if(!exist_name)
-            {
+        // // Get all service_name values from arr
+        //  const selectedIds = localServiceInfo.service_info.map(item => item.service_name);
+
+        //  // Filter service_arr to remove items with id in selectedIds
+        //   const filteredServices = service_arr.filter(service => !selectedIds.includes(service.id));
+        //   setService_arr(filteredServices)
+            
                 setLocalServiceInfo((prevData)=>({
                     ...prevData,
                     service_info: [
@@ -74,11 +75,7 @@ function OtherServices({props}) {
                 }
             ]
         }));
-            }
-            else
-            {
-                setAdd_exist_err(true)
-            }
+           
     
            
         }
@@ -233,6 +230,10 @@ function OtherServices({props}) {
         const cancel_fun = () =>
         {
             props.onHide()
+            props.setFormData((prevData) => ({
+                ...prevData,
+                services: ''
+              }));
             setLocalServiceInfo({
               service_info: []
             })
@@ -243,7 +244,11 @@ function OtherServices({props}) {
     
     
         //Service
-        const service_arr = useGetServices()
+        const service_arr_data = useGetServices()
+        const [service_arr,setService_arr] = useState([])
+        useEffect(()=>{
+            setService_arr(service_arr_data)
+        },[service_arr_data])
 
         //Sub Services
         const sub_service = useGetSubServices()
@@ -275,8 +280,18 @@ function OtherServices({props}) {
                                                       <option value='' disabled>Select</option>
                                                       {
                                                           service_arr.length !== 0 &&
-                                                          service_arr.map((val,index)=>{
-                                                            return <option value={val.id} key={index}>{val.service_name}</option>
+                                                          service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
+                                                            const selectedIds = localServiceInfo.service_info
+                                                            .filter((_, idx) => idx !== ser_index) //excluding the current row
+                                                            .map(item => parseInt(item.service_name));//getting service name
+                                                  
+                                                          const isDisabled = selectedIds.includes(val.id);//disabling the option if val.id of service_arr is there in selectedIds
+                                                           
+                                                          return <option value={val.id} key={index}
+                                                                            disabled={isDisabled}
+                                                                            style={{color: isDisabled ? '#CBCBCB' : '#000000'}}>
+                                                                                {val.service_name}
+                                                                    </option>
                                                           })
                                                       }
                                                         
@@ -432,6 +447,8 @@ function OtherServices({props}) {
                  Close
               </button>
               </div>
+
+              {/* {console.log('localServiceInfo.service_info',localServiceInfo.service_info)} */}
     </>
   )
 }

@@ -37,6 +37,7 @@ import ServerRenewal from './ClientRenewalTerminationTab/ServerRenewal';
 import UpcomingTerminated from './ClientRenewalTerminationTab/UpcomingTerminated';
 import TerminatedServices from './ClientRenewalTerminationTab/TerminatedServices';
 import Renewal from './ClientRenewalTerminationTab/Renewal';
+import { useSelector } from 'react-redux';
 
 
 
@@ -85,12 +86,16 @@ function SADashboard() {
   {
     meet_ref.current[id].classList.toggle(styles.meet_active)
   }
+
+  //First Name,Last Name
+  const fname = useSelector((state)=>state.crm_authData.fname)
+  const lname = useSelector((state)=>state.crm_authData.lname)
   return (
     <>
       {/* Top Bar */}
       <div className={styles.dash_top_bar_main_div}>
           <p>
-          Welcome Back, Vikash Kumar
+          Welcome Back, {fname} {lname}
           </p>
           
           

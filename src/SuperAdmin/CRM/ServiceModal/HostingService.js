@@ -30,7 +30,7 @@ function HostingService({props}) {
         try
              {
                const res_data = await GetPackageAPI(auth_token,reg_id)
-               //console.log('res_data:',res_data)
+               //console.log('res_data_pckage:',res_data)
                if(res_data.status === 1)
                {
                 setPackageData(res_data.data)
@@ -64,8 +64,13 @@ function HostingService({props}) {
     {
         //console.log(server_id)
        setAdd_exist_err('')
+       //console.log('package_id',package_id)
+       //Filtering the package id
+       const package_filtered_arr = packageData.filter((val)=>val.id === package_id)
+       //console.log('package_filtered_arr',package_filtered_arr)
+       const data = package_filtered_arr[0]
        const exist_name = localServiceInfo.hosting_info.length !== 0 ? 
-                          localServiceInfo.hosting_info.some((item)=>item.package_id === package_id) : false
+                          localServiceInfo.hosting_info.some((item)=>item.package_id === data.id) ? true : false : false
         if(!exist_name)
         {
             setLocalServiceInfo((prevData)=>({
@@ -74,12 +79,12 @@ function HostingService({props}) {
                     ...prevData.hosting_info,
                     {
                         service_name: props.formData.services,
-                        server_id: '',
-                        package_id: '',
+                        server_id: data.server_id,
+                        package_id: data.id,
                         pay_cycle: '',
                         starting_date: '',
                         timelines: '',
-                        cost: ''
+                        cost: data.cost ? `₹${data.cost}` : ''
                     }
                 ]
                }))
@@ -109,6 +114,7 @@ function HostingService({props}) {
     //OnChange
     const handleChange_multiForms = (e,id) =>
         {
+          setAdd_exist_err(false)
            const {name,value} = e.target
            const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
     
@@ -260,6 +266,10 @@ function HostingService({props}) {
     const cancel_fun = () =>
     {
         props.onHide()
+        props.setFormData((prevData) => ({
+          ...prevData,
+          services: ''
+        }));
         setLocalServiceInfo({
           hosting_info: []
         })

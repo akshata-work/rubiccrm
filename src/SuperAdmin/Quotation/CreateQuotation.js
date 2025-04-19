@@ -249,6 +249,7 @@ function CreateQuotation() {
     //Save Form
     const navigate = useNavigate()
     const auth_token = useSelector((state)=>state.crm_authData.token)
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const [api_err,setApi_err] = useState('')
     //Toast
     const [toast_show,setToast_show] = useState(false)
@@ -258,17 +259,18 @@ function CreateQuotation() {
       {
         const res_body = {  
          client_id: formData.client_id,
+         reg_id: reg_id,
          client_name: formData.client_name,
          address: formData.addr,
          quotation_date: formData.date,
          validity_date: formData.validity_date,
          includes_gst: formData.estimate === 'yes' ? true : false,
-        //  ...(formData.estimate === 'yes' && {
-        //   gst_percentage: formData.gst_percentage
-        //  }),  //once added in api uncomment
+         ...(formData.estimate === 'yes' && {
+          gst_percentage: formData.gst_percentage
+         }),  
          note: formData.note,
          terms: formData.term_condition,
-        // subtotal: get_sub_total_amt(), //once added in api uncomment
+         sub_total: get_sub_total_amt(), 
          total: get_total_amt(),
          items: formData.item.map((val,index)=>({
            service_id: val.service,
@@ -527,7 +529,7 @@ function CreateQuotation() {
                 <Form.Group className={styles.item_tbl_form_grp}>
             <Form.Select name='service'
                          className={styles.add_form_input}
-                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000",
+                         style={{ color: val.c === "" ? "#CBCBCB" : "#000000",
                           fontSize: val.service === "" ? "13px" : "16px",
                           fontWeight: val.service === "" ? "300px" : "400",  }} 
                          value={val.service}
@@ -537,7 +539,15 @@ function CreateQuotation() {
                         {
                           service_arr.length !== 0 &&
                           service_arr.map((val,index)=>{
-                            return <option value={val.id} key={index}>{val.service_name}</option>
+                            const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
+                                                            .map(item => parseInt(item.service));//getting service name
+                                                  
+                                                          const isDisabled = selectedIds.includes(val.id);
+                            return <option value={val.id} key={index}
+                             disabled={isDisabled}
+                            style={{color: isDisabled ? '#CBCBCB' : '#000000'}}>
+                                      {val.service_name}
+                                    </option>
                           })
                         }
             </Form.Select>

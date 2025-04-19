@@ -103,6 +103,16 @@
     line-height: 100%;
     letter-spacing: 0px; 
 }
+
+.list_task_cursor_td
+{
+    cursor: pointer;
+}
+
+.list_task_cursor_td:hover
+{
+    color: #227F9E;
+}
 /* End of Table */
 
 /* Latest Activity */

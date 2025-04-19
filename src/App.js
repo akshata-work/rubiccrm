@@ -44,6 +44,8 @@ import CreateProforma from './SuperAdmin/Proforma/CreateProforma';
 import ProformaDetails from './SuperAdmin/Proforma/ProformaDetails';
 import UpcomingTermination from './SuperAdmin/CRM/UpcomingTermination';
 import TerminatedServices from './SuperAdmin/CRM/TerminatedServices';
+import EditQuotation from './SuperAdmin/Quotation/EditQuotation';
+import ProformaEdit from './SuperAdmin/Proforma/ProformaEdit';
 
 function App() {
   //Redux
@@ -117,12 +119,15 @@ function App() {
           <Route path='view-quotations' element={<ListQuotation/>}/>
           <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>
           <Route path= 'create-quotation' element={<CreateQuotation/>}/>
+          <Route path= 'edit-quotation' element={<EditQuotation/>}/>
           <Route path= 'quotation-details' element={<QuotationDetails/>}/>
 
           {/* Proforma */}
           <Route path='view-proforma' element={<ListProforma/>}/>
           <Route path='create-proforma' element={<CreateProforma/>}/>
           <Route path='proforma-details' element={<ProformaDetails/>}/>
+          <Route path='proforma-details' element={<ProformaDetails/>}/>
+          <Route path='edit-proforma' element={<ProformaEdit/>}/>
 
           {/* Tasks */}
           <Route path='tasks' element={<ListTasks/>}/>

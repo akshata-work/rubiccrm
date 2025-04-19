@@ -26,6 +26,9 @@ import useGetSources from '../../CustomHooks/useGetSources';
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Loader from '../../CommonComponents/Loader';
+import useGetDoughnutService from './useGetDoughnutService';
+import useGetDoughnutStatus from './useGetDoughnutStatus';
+import useGetDoughnutSource from './useGetDoughnutSource';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -105,17 +108,6 @@ function ViewLeads() {
 
     // Doughnut Chart
 
-    const baseDataConfig = {
-        labels: ['Hotel', 'Organic', 'PM', 'SEO', 'LinkedIn'],
-        datasets: [
-            {
-                backgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373'],
-                hoverBackgroundColor: ['#BEA8FF', '#FF9D2B', '#E3E72D', '#31CBED', '#21D373']
-            }
-        ]
-    };
-
-   
     const options = {
         responsive: true,
         interaction: {
@@ -225,7 +217,6 @@ function ViewLeads() {
             
            // Correct way to access custom text
         const mainText = chart.config.options.customText?.main || 'Default Main';
-        const subText = chart.config.options.customText?.sub || 'Default Sub';
 
             ctx.save();
             ctx.font = '500 18px "Inter", sans-serif';
@@ -234,44 +225,142 @@ function ViewLeads() {
             ctx.textBaseline = 'middle';
     
             // Display "2,300" and "Industry" on two separate lines
-            ctx.fillText(mainText, centerX, centerY - 10); // First line
-            ctx.font = '500 12px "Inter", sans-serif'; // Smaller font for second line
-            ctx.fillText(subText, centerX, centerY + 15);  // Second line
-            // ctx.fillText("2,300", centerX, centerY - 10); // First line
-            // ctx.font = '500 12px "Inter", sans-serif';              // Smaller font for second line
-            // ctx.fillText("Industry", centerX, centerY + 15); // Second line
+            ctx.fillText(mainText, centerX, centerY); // First line
         }
     };
     
     //The different Data for all the three doughnut
-    const chart1Data = { ...baseDataConfig, 
-                         datasets: [{ ...baseDataConfig.datasets[0], data: [453, 359, 20, 53,45] }],
-                         customText: { main: '2,300', sub: 'Industry' }
-                        };
+    const [graph_loading,setGraph_loading] = useState({
+      service: false,
+      status: false,
+      source: false
+    })
+    //API data
+    const service_doughnut_arr = useGetDoughnutService()
+    const [service_doughnut,setService_doughnut] = useState([])
+    //console.log('service_doughnut:',service_doughnut)
+    useEffect(()=>{
+      if(service_doughnut_arr.status === '1')
+        {
+          setService_doughnut(service_doughnut_arr.breakdown)
+          setGraph_loading({
+            ...graph_loading,
+            service: true
+          })
+        }
+        else
+        {
+          setService_doughnut([])
+          setGraph_loading({
+            ...graph_loading,
+            service: true
+          })
+        }
+    },[service_doughnut_arr])
+    
+    //Service
+    const baseDataConfigService = {
+      labels: service_doughnut.map((val)=>val.label),
+      datasets: [
+          {
+              backgroundColor:  service_doughnut.map((val)=>val.color),
+              hoverBackgroundColor:  service_doughnut.map((val)=>val.color)
+          }
+      ]
+  };
 
-    const chart2Data = { ...baseDataConfig, 
-                         datasets: [{ ...baseDataConfig.datasets[0], data: [120, 240, 60, 80,85] }],
-                         customText: { main: '2,300', sub: 'Source' }
+    const chart1Data = { ...baseDataConfigService, 
+                         datasets: [{ ...baseDataConfigService.datasets[0], 
+                                        data:  service_doughnut.map((val)=>val.value) 
+                                      }],
+                         customText: { main: 'Service' }
                         };
-
-    const chart3Data = { ...baseDataConfig, 
-                         datasets: [{ ...baseDataConfig.datasets[0], data: [300, 400, 150, 200,100] }],
-                         customText: { main: '2,300', sub: 'Leads' }
-                        };
-
+    
     const options1 = {
               ...options,
-           customText: { main: '2,300', sub: 'Industry' }
+           customText: { main: 'Service' }
    };
 
-   const options2 = {
+  //Status
+  //API data
+  const status_doughnut_arr = useGetDoughnutStatus()
+  //console.log('status_doughnut:',status_doughnut)
+  const [status_doughnut,setStatus_doughnut] = useState([])
+  useEffect(()=>{
+    if(status_doughnut_arr.status === '1')
+      {
+        setStatus_doughnut(status_doughnut_arr.breakdown)
+        setGraph_loading({
+          ...graph_loading,
+          status: true
+        })
+      }
+      else
+      {
+        setStatus_doughnut([])
+        setGraph_loading({
+          ...graph_loading,
+          status: true
+        })
+      }
+  },[status_doughnut_arr])
+  const baseDataConfigStatus = {
+    labels: status_doughnut.map((val)=>val.label),
+    datasets: [
+        {
+            backgroundColor: status_doughnut.map((val)=>val.color),
+            hoverBackgroundColor: status_doughnut.map((val)=>val.color)
+        }
+    ]
+};
+    const chart2Data = { ...baseDataConfigStatus, 
+                         datasets: [{ ...baseDataConfigStatus.datasets[0], data: status_doughnut.map((val)=>val.value) }],
+                         customText: { main: 'Status'}
+                        };
+  const options2 = {
     ...options,
-    customText: { main: '2,300', sub: 'Source' }
+    customText: { main: 'Status' }
     };
 
-   const options3 = {
+//Source
+const source_doughnut_arr = useGetDoughnutSource()
+//console.log('source_doughnut:',source_doughnut)
+const [source_doughnut,setSource_doughnut] = useState([])
+  useEffect(()=>{
+    if(source_doughnut_arr.status === '1')
+      {
+        setSource_doughnut(source_doughnut_arr.breakdown)
+        setGraph_loading({
+          ...graph_loading,
+          source: true
+        })
+      }
+      else
+      {
+        setSource_doughnut([])
+        setGraph_loading({
+          ...graph_loading,
+          source: true
+        })
+      }
+  },[source_doughnut_arr])
+const baseDataConfigSource = {
+  labels: source_doughnut.map((val)=>val.label),
+  datasets: [
+      {
+          backgroundColor: source_doughnut.map((val)=>val.color),
+          hoverBackgroundColor: source_doughnut.map((val)=>val.color)
+      }
+  ]
+};
+    const chart3Data = { ...baseDataConfigSource, 
+                         datasets: [{ ...baseDataConfigSource.datasets[0], data: source_doughnut.map((val)=>val.value) }],
+                         customText: { main: 'Source' }
+                        };
+
+const options3 = {
     ...options,
-    customText: { main: '2,300', sub: 'Leads' }
+    customText: {  main: 'Source'  }
    };
 
 
@@ -434,47 +523,67 @@ function ViewLeads() {
   return (
     <>
      {
-        loading ?
+        (loading && graph_loading.service 
+          && graph_loading.status &&
+          graph_loading.source ) ?
         <>
     {/* Donghnut Chart */}
     <div className={styles.chart_main_div}>
-        {/* Lead Industry */}
+        {/* Service */}
         <div>
+          {
+            service_doughnut.length !== 0 ?
+            
     <Doughnut data={chart1Data} options={options1} plugins={[
                     doughnutLabel
                    ]}
                     className={styles.view_lead_chart} />
+                    :
+                    <NoDataFound/>
+                  }
     
     <p className={styles.view_lead_chart_title}>
-    Lead Industry    
+    Service    
     </p>
     </div>
 
-    {/* Lead Source */}
+    {/* Status */}
     <div>
+      {
+        status_doughnut.length !== 0 ?
     <Doughnut data={chart2Data} options={options2} plugins={[
                     doughnutLabel
                    ]}
                     className={styles.view_lead_chart} />
+                    :
+                    <NoDataFound/>
+                  }
     
     <p className={styles.view_lead_chart_title}>
-    Lead Source    
+    Status    
     </p>
     </div>
 
-     {/* Lead Services */}
+     {/* Source */}
      <div>
-    <Doughnut data={chart3Data} options={options3} plugins={[
-                    doughnutLabel
-                   ]}
-                    className={styles.view_lead_chart} />
+      {
+        source_doughnut.length !== 0 ?
+        <Doughnut data={chart3Data} options={options3} plugins={[
+                        doughnutLabel
+                       ]}
+                        className={styles.view_lead_chart} />
+        :
+        <NoDataFound/>
+
+      }
     
     <p className={styles.view_lead_chart_title}>
-    Lead Services    
+    Source    
     </p>
     </div>
     </div>
     {/* End of Donghnut */}
+
       {/* Top Bar */}
       <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
