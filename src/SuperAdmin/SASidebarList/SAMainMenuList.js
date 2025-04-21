@@ -8,6 +8,8 @@ import { CgNotes } from "react-icons/cg";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
 import { RiDatabase2Line } from "react-icons/ri";
 import { LuUsers } from "react-icons/lu";
+import { TbNotes } from "react-icons/tb";
+import { LiaIndustrySolid } from "react-icons/lia";
 
 export const SAMainMenuList = [
     {
@@ -102,25 +104,18 @@ export const SAMainMenuList = [
         icon_val: LiaFileInvoiceSolid,
     },
     {
-        id: 5,
+        id: 6,
         name: 'PMS',
         path: '/pms',
         submenu: false,
         icon_val: FiPieChart,
     },
     {
-        id: 6,
+        id: 7,
         name: 'Tasks',
         path: '/tasks',
         submenu: false,
         icon_val: CgNotes,
-    },
-    {
-        id: 7,
-        name: 'Departments',
-        path: '/departments',
-        submenu: false,
-        icon_val: MdOutlineDashboardCustomize,
     },
     {
         id: 8,
@@ -148,4 +143,25 @@ export const SAMainMenuList = [
         submenu: false,
         icon_val: LuUsers,
     },
+    {
+        id: 10,
+        name: 'Departments',
+        path: '/master-departments',
+        submenu: false,
+        icon_val: MdOutlineDashboardCustomize,
+    },
+    {
+        id: 11,
+        name: 'Services',
+        path: '/master-services',
+        submenu: false,
+        icon_val: TbNotes,
+    },
+    {
+        id: 12,
+        name: 'Industries',
+        path: '/master-industries',
+        submenu: false,
+        icon_val: LiaIndustrySolid,
+    }
 ]

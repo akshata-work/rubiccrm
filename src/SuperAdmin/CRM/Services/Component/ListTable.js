@@ -3,20 +3,20 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
 //Css
-import styles from "../../styles/CommonCSS/TableTopBar.module.css"
+import styles from "../../../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
 import { Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
-import { GetTableSortColumn } from '../../../CommonFunctions/GetTableSortColumn';
-import NoDataFound from '../../CommonComponent/NoDataFound';
+import { GetTableSortColumn } from '../../../../CommonFunctions/GetTableSortColumn';
+import NoDataFound from '../../../CommonComponent/NoDataFound';
 
 //Icons
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
 import { useSelector } from 'react-redux';
-import { AddPayScale } from '../../../CommonData/AddPayScale';
+import { AddPayScale } from '../../../../CommonData/AddPayScale';
 
 import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { GetServiceList } from '../GetServiceList';
@@ -27,7 +27,7 @@ import { useNavigate } from 'react-router-dom';
 const EditModal = lazy(() => import('../Modals/EditModal'));
 const TerminationModal = lazy(() => import('../Modals/TerminationModal'));
 const DeleteModal = lazy(() => import('../Modals/DeleteModal')) ;
-const MessageToast = lazy(() => import('../../CommonComponent/MessageToast'));
+const MessageToast = lazy(() => import('../../../CommonComponent/MessageToast'));
 
 function ListTable({add_check,setAdd_check}) {
       

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 
 //Css
-import styles from '../../styles/CommonCSS/AddModal.module.css'
+import styles from '../../../styles/CommonCSS/AddModal.module.css'
 import Modal from 'react-bootstrap/Modal';
 
 
@@ -9,11 +9,11 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
-import useGetClients from '../../../CustomHooks/useGetClients';
+import useGetClients from '../../../../CustomHooks/useGetClients';
 import { useSelector } from 'react-redux';
-import useGetServices from '../../../CustomHooks/useGetServices';
-import useGetSubServices from '../../../CustomHooks/useGetSubServices';
-import { AddPayScale } from '../../../CommonData/AddPayScale';
+import useGetServices from '../../../../CustomHooks/useGetServices';
+import useGetSubServices from '../../../../CustomHooks/useGetSubServices';
+import { AddPayScale } from '../../../../CommonData/AddPayScale';
 import { GetServiceList } from '../GetServiceList';
 
 function EditModal(props) {

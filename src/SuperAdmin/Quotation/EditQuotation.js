@@ -506,6 +506,7 @@ function EditQuotation() {
                          isInvalid={!!errors.client_id}
                          >
                         <option value='' disabled>Select</option>
+                        <option value='0'>NA</option>
                         {
                           client_details_arr.length !== 0 &&
                           client_details_arr.map((val,index)=>{

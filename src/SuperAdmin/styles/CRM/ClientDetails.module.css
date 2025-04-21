@@ -382,6 +382,13 @@
 {
     padding-left: 40px;
 }
+
+
+.client_serv_action_main_div
+{
+    display: flex;
+    gap: 10px;
+}
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {

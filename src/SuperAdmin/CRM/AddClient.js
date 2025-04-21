@@ -1033,8 +1033,13 @@ function AddClient() {
           {
             service_arr.length !== 0 &&
             service_arr.map((val,index)=>{
+              const selectedIds = formData.service_info.map(item => parseInt(item.service_name));//getting service name
+                                                  
+              const isDisabled = selectedIds.includes(val.id);//disabling the option if val.id of service_arr is there in selectedIds
+
               return <button className={styles.service_btn} key={index}
-                             onClick={()=>service_details_fun(val.id)}>
+                             onClick={()=>service_details_fun(val.id)}
+                             style={{pointerEvents: isDisabled ? 'none' : 'auto'}}>
               {val.service_name}
               </button>
             })
@@ -1510,8 +1515,8 @@ function AddClient() {
                     api_msg={api_err}
               />
       {/* End of Modal */}
-      {/* {console.log('formData:',formData)}
-      {console.log('service_save:',service_save)} */}
+      {console.log('formData:',formData)}
+      {console.log('service_save:',service_save)}
       </>
       :
       <Loader/>

@@ -34,18 +34,20 @@ import ListTasks from './SuperAdmin/Tasks/ListTasks';
 import ListPMS from './SuperAdmin/PMS/ListPMS';
 import ProjectTaskList from './SuperAdmin/PMS/ProjectTaskList';
 import PMSTaskDetail from './SuperAdmin/PMS/TaskDetail';
-import Department from './SuperAdmin/Department/Department';
-import Services from './SuperAdmin/Services/Services';
+import Department from './SuperAdmin/Master/Department/Department';
 import QuotationDetails from './SuperAdmin/Quotation/QuotationDetails';
 import ListPackages from './SuperAdmin/Server/Packages/ListPackages';
 import TaskDetail from './SuperAdmin/Tasks/TaskDetail';
 import ListProforma from './SuperAdmin/Proforma/ListProforma';
 import CreateProforma from './SuperAdmin/Proforma/CreateProforma';
 import ProformaDetails from './SuperAdmin/Proforma/ProformaDetails';
+import CRMServices from './SuperAdmin/CRM/Services/Services';
 import UpcomingTermination from './SuperAdmin/CRM/UpcomingTermination';
 import TerminatedServices from './SuperAdmin/CRM/TerminatedServices';
 import EditQuotation from './SuperAdmin/Quotation/EditQuotation';
 import ProformaEdit from './SuperAdmin/Proforma/ProformaEdit';
+import Services from './SuperAdmin/Master/Services/Services';
+import Industries from './SuperAdmin/Master/Industries/Industries';
 
 function App() {
   //Redux
@@ -105,7 +107,7 @@ function App() {
           <Route path='add-client' element={<AddClient/>}/>
           <Route path='cilent-details' element={<ClientDetails/>}/>
           <Route path='edit-client' element={<EditClient/>}/>
-          <Route path='services' element={<Services/>}/>
+          <Route path='services' element={<CRMServices/>}/>
           <Route path='upcoming-terminations' element={<UpcomingTermination/>}/>
           <Route path='terminated-services' element={<TerminatedServices/>}/>
           {/* Users */}
@@ -136,8 +138,14 @@ function App() {
           <Route path='pms' element={<ListPMS/>}/>
           <Route path='project-task-list' element={<ProjectTaskList/>}/>
           <Route path='pms-task-details' element={<PMSTaskDetail/>}/>
+
+          {/* Master */}
           {/* Departments */}
-          <Route path='departments' element={<Department/>}/>
+          <Route path='master-departments' element={<Department/>}/>
+          {/* service */}
+          <Route path='master-services' element={<Services/>}/>
+          {/* Industry */}
+          <Route path='master-industries' element={<Industries/>}/>
          
           </Route>
         }

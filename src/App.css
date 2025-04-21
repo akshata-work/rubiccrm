@@ -320,9 +320,10 @@ button
 /* Toast */
 .message_toast .toast-container
 {
+  position: fixed;
   top: 20px !important;
   right: 10px !important;
-  z-index: 11;
+  z-index: 20;
 }
 
 .message_toast .toast

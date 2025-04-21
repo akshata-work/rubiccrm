@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal';
 
 //Css
-import styles from '../../../styles/CloseModal.module.css'
+import styles from '../../../../styles/CloseModal.module.css'
 import { useSelector } from 'react-redux';
 
 function DeleteModal(props) {

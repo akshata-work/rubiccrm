@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
 //Css
-import styles from '../styles/DeptService/DeptService.module.css'
+import styles from '../../styles/DeptService/DeptService.module.css'
 import { Col, Row } from 'react-bootstrap'
 import AddForm from './Component/AddForm'
 import ListTable from './Component/ListTable'

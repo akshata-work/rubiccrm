@@ -26,17 +26,28 @@ import useGetMyServices from './CommonFunction/useGetMyServices';
 import useGetSubServices from '../../CustomHooks/useGetSubServices';
 import useGetHosting from './CommonFunction/useGetHosting';
 
+//Icons
+import { RiIndeterminateCircleLine } from "react-icons/ri";
+
+
+
+
 
 //Modal
 const Onboarding = lazy(() => import('./Onboarding'));
-const EditServiceModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditServiceModal')) ;
+const EditModal = lazy(() => import('./Services/Modals/EditModal'));
 const EditHostingModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditHostingModal')) ;
 const EditContactModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditContactModal')) ;
+const TerminationModal = lazy(() => import('./Services/Modals/TerminationModal')) ;
+const MessageToast = lazy(() => import('../CommonComponent/MessageToast')) ;
 
 function ClientDetails() {
     const navigate = useNavigate()
     const location = useLocation()
     const [clientId,setClientId] = useState()
+
+    const [service_modal,setService_modal] = useState(false)
+    const [termination_modal,setTermination_modal] = useState(false);
 
     useEffect(()=>{
       if(location.state !== null)
@@ -52,7 +63,7 @@ function ClientDetails() {
       {
         navigate('/view-clients')
       }
-    },[location])
+    },[location,termination_modal,service_modal])
    
     //Token
     const auth_token = useSelector((state) => state.crm_authData.token)
@@ -61,7 +72,7 @@ function ClientDetails() {
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
-        //console.log('res_data:',res_data)
+        //console.log('res_data_detail:',res_data)
         if(res_data.status === '1')
         {
           setLoading(true)
@@ -210,7 +221,6 @@ function ClientDetails() {
 
     //Edit service,coordination,hosting
     const [edit_service_id,setEdit_service_id] = useState()
-    const [service_modal,setService_modal] = useState(false)
 
     const [edit_hosting_id,setEdit_hosting_id] = useState()
     const [hosting_modal,setHosting_modal] = useState(false)
@@ -236,6 +246,18 @@ function ClientDetails() {
         setContact_modal(true)
       }
     }
+
+      //Termination
+         //Toast
+         const [toast_show,setToast_show] = useState(false)
+         const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+         const [service_id,setService_id] = useState()
+         const termination_fun = (id) =>
+         {
+           setService_id(id);
+           setTermination_modal(true)
+         }
+
    return (
     <>
     {
@@ -744,11 +766,19 @@ function ClientDetails() {
               `₹ ${val.cost}` : ''
             }</td>
             <td>
+              <div className={styles.client_serv_action_main_div}>
               {/* Edit */}
               <div className='action_view_edit_del_div'
                    onClick={()=>edit_cor_service_host_fun(val.id,'service')}
                    >
                 <FaRegEdit/>
+              </div>
+
+              {/* Termination */}
+              <div className='action_view_edit_del_div' 
+                   onClick={()=>termination_fun(val.id)}>
+                  <RiIndeterminateCircleLine />
+              </div>
               </div>
             </td>
               </tr>
@@ -973,16 +1003,16 @@ function ClientDetails() {
       onHide={()=>setOnboarding(false)}
       />
      }
-
-     {
+    
+    {
       service_modal &&
-      <EditServiceModal
+      <EditModal
       show={service_modal}
-      onHide={()=>setService_modal(false)}
-      edit_id={edit_service_id}
-      my_service={my_service_arr}
+      onHide={() => setService_modal(false)}
+      service_id={edit_service_id}
       />
-     }
+    }
+    
 
      {
       hosting_modal &&
@@ -1003,6 +1033,26 @@ function ClientDetails() {
       contact_data={clientData}
       />
      }
+
+     {
+      termination_modal &&
+      <TerminationModal
+      show={termination_modal}
+      onHide={() => setTermination_modal(false)}
+      service_id={service_id}
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}/>
+    }
+
+     {/* Toast */}
+     {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    />
+    }
       {/* End of Modal */}
 
       {/* {console.log('clientid:',clientId)} */}

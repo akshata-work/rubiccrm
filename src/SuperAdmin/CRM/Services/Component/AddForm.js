@@ -1,13 +1,13 @@
 import React, { lazy, useState } from 'react'
 
 //Css
-import styles from '../../styles/CommonCSS/AddModal.module.css'
+import styles from '../../../styles/CommonCSS/AddModal.module.css'
 import { Form } from 'react-bootstrap'
 import { useSelector } from 'react-redux'
-import useGetClients from '../../../CustomHooks/useGetClients'
-import useGetServices from '../../../CustomHooks/useGetServices'
-import useGetSubServices from '../../../CustomHooks/useGetSubServices'
-import { AddPayScale } from '../../../CommonData/AddPayScale'
+import useGetClients from '../../../../CustomHooks/useGetClients'
+import useGetServices from '../../../../CustomHooks/useGetServices'
+import useGetSubServices from '../../../../CustomHooks/useGetSubServices'
+import { AddPayScale } from '../../../../CommonData/AddPayScale'
 
 function AddForm({setAdd_check}) {
   //FormData
