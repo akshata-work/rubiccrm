@@ -63,7 +63,12 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
 
         <div>
             <p className={styles.print_data_title}>
-            Quotation No.: <span>QT5317</span>
+            Quotation No.: <span>
+            {
+                detail.quotation.quotation_number !== 'undefined' && 
+                detail.quotation.quotation_number !== null ? detail.quotation.quotation_number : ''
+            }
+            </span>
             </p>
 
             <p className={styles.print_data_title}>
@@ -172,8 +177,8 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
 
         <p className={styles.print_grand_total_amt}>
         GRAND TOTAL (Rs) :{
-                    detail.quotation.sub_total !== 'undefined' && 
-                    detail.quotation.sub_total !== null ? `₹${detail.quotation.total}` : ''
+                    detail.quotation.total !== 'undefined' && 
+                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : ''
                   }
         </p>
         </div>

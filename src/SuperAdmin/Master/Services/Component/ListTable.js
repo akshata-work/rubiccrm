@@ -17,6 +17,7 @@ import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
 import { useSelector } from 'react-redux';
 import { GetServiceList } from '../GetServiceList';
+import GetTwoWordAndDot from '../../../../CommonFunctions/GetTwoWordAndDot';
 
 
 
@@ -40,17 +41,23 @@ function ListTable({add_check,setAdd_check}) {
           },[add_check,editModal,deleteModal])
           
           const auth_token = useSelector((state)=>state.crm_authData.token)
+          const reg_id = useSelector((state)=>state.crm_authData.reg_id)
           const getFetchData = async() =>
           {
             try
                         {
-                          const res_data = await GetServiceList(auth_token)
-                          //console.log('res_data_dept_list:',res_data)
+                          const res_data = await GetServiceList(auth_token,reg_id)
+                          console.log('res_data_serv_list:',res_data)
                           if(res_data.status === '1')
                           {
                             const data = res_data.data.map((val)=>({
                               ...val,
-                              status_name: val.status === 1 ? 'Active' : 'InActive'
+                              department_names_str: val.department_names !== 'undefined' && val.department_names !== null ?
+                                                    val.department_names.toString() : '',//converting array to string
+                              sub_service_name_defined: val.is_parent !== 'undefined' && val.is_parent !== null ?
+                                                        val.is_parent === 0 ? 
+                                                        val.parent_service_name ? val.parent_service_name : '' : 
+                                                        val.service_name ? val.service_name : '' : ''
                             }))
                             setDeptdata(data)
                             setOrignalDept(data)
@@ -85,9 +92,10 @@ function ListTable({add_check,setAdd_check}) {
                   if(e.target.value !== '')
                   {
                       const filteredData = orignalDept.filter((val)=>
-                      val.department_code?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.department_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.status_name?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                      val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.sub_service_name_defined?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.service_code?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.department_names_str?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
                       setDeptdata(filteredData)
                   }
@@ -131,7 +139,7 @@ function ListTable({add_check,setAdd_check}) {
        value={search_val}
        onChange={(e)=>onHandle_fun(e)}
        style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
-        placeholder="Search Departments"
+        placeholder="Search Services"
         />
     </InputGroup>
        </div>
@@ -150,25 +158,34 @@ function ListTable({add_check,setAdd_check}) {
                   <th></th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                          Department Code <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('department_code')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('department_code')}/>
+                          Servcies Name <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_name')}/>
                               </div>
                       </div>
                   </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Sub Servcies <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('sub_service_name_defined')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('sub_service_name_defined')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Service Code <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service_code')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_code')}/>
+                              </div>
+                      </div>
+                  </th>
+
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Department Name <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('department_name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('department_name')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Status <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_name')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('department_names_str')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('department_names_str')}/>
                               </div>
                       </div>
                   </th>
@@ -183,16 +200,23 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.department_code !== 'undefined' && val.department_code !== null ? val.department_code : ''}
+                          {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}
                           </div>
                           
                       </td>
                       <td>
-                      {val.department_name !== 'undefined' && val.department_name !== null ? val.department_name : ''}
+                      {val.sub_service_name_defined !== 'undefined' && val.sub_service_name_defined !== null ? val.sub_service_name_defined : ''}
                           
                       </td>
+
                       <td>
-                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
+                      {val.service_code !== 'undefined' && val.service_code !== null ? val.service_code : ''}
+                          
+                      </td>
+
+                      <td>
+                      {val.department_names_str !== 'undefined' && val.department_names_str !== null ? 
+                       GetTwoWordAndDot(val.department_names_str) : ''}
                       </td>
 
                       

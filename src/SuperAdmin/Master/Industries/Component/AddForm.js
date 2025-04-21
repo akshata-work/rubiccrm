@@ -6,12 +6,11 @@ import { Form } from 'react-bootstrap'
 import { AddStatusCRM } from '../../../../CommonData/AddStatusCRM'
 import { useSelector } from 'react-redux'
 
-function AddForm({setDept_check}) {
+function AddForm({setAdd_check}) {
   //FormData
            const [formData,setFormData] = useState({
-            dept_name: '',
-            dept_code: '',
-            description: '',
+            industry_name: '',
+            industry_code: '',
             status: ''
            })
        
@@ -62,13 +61,12 @@ function AddForm({setDept_check}) {
                   
                 const res_body = {
                   reg_id: reg_id,
-                  department_name:formData.dept_name,
-                  department_code: formData.dept_code,
-                  department_desc: formData.description,
+                  industry_name:formData.industry_name,
+                  industry_code: formData.industry_code,
                   status: formData.status,
                 }
-                //console.log('res_body:',res_body)
-                const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/add`,{
+                //console.log('res_body_add:',res_body)
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}industries/add`,{
                   method: 'POST',
                   headers: {
                     'Content-Type' : 'application/json',
@@ -78,13 +76,12 @@ function AddForm({setDept_check}) {
                 })
           
                 const res_data = await response.json()
-                //console.log('res_data:',res_data)
+                //console.log('res_data_add:',res_data)
                 if(res_data.status === '1')
                 {
                   setFormData({
-                    dept_name: '',
-                    dept_code: '',
-                    description: '',
+                    industry_name: '',
+                    industry_code: '',
                     status: ''
                    })
                    
@@ -95,7 +92,7 @@ function AddForm({setDept_check}) {
                     setApi_msg('')
                     setApi_msg_status(""); // Clear the message after 2 seconds
                   }, 2000);
-                  setDept_check(true)
+                  setAdd_check(true)
                 }
                 else
                 {
@@ -116,19 +113,16 @@ function AddForm({setDept_check}) {
            const validate = () =>
            {
                const {
-                dept_name,
-                dept_code,
-                description,
+                industry_name,
+                industry_code,
                 status
                } = {...formData}
        
                const newErrors = {}
        
-               if(dept_name === '') {newErrors.dept_name = 'Please enter the department name'}
+               if(industry_name === '') {newErrors.industry_name = 'Please enter the industry name'}
       
-               if(dept_code === '') {newErrors.dept_code = 'Please enter the department code'}
-      
-               if(description === '') {newErrors.description = 'Please enter description'}
+               if(industry_code === '') {newErrors.industry_code = 'Please enter the industry code'}
       
                if(status === '') {newErrors.status = 'Please select the status'}
 
@@ -142,16 +136,14 @@ function AddForm({setDept_check}) {
             setApi_msg('')
             setClear_check(true)
                setFormData({
-                dept_name: '',
-                dept_code: '',
-                description: '',
+                industry_name: '',
+                industry_code: '',
                 status: ''
                })
        
                setErrors({
-                dept_name: '',
-                dept_code: '',
-                description: '',
+                industry_name: '',
+                industry_code: '',
                 status: ''
                })
            }
@@ -159,55 +151,37 @@ function AddForm({setDept_check}) {
   const status_arr = AddStatusCRM
   return (
     <>
-       {/* Department Name */}
+       {/* Industry Name */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Department Name <span>*</span>
+            Industry Name <span>*</span>
             </Form.Label>
             <Form.Control type='text'
-                          name='dept_name'
-                          placeholder='Enter Department Name'
+                          name='industry_name'
+                          placeholder='Enter Industry Name'
                           className={styles.add_form_input}
-                          value={formData.dept_name}
+                          value={formData.industry_name}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.dept_name}/>
+                          isInvalid={!!errors.industry_name}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.dept_name}
+                {errors.industry_name}
             </Form.Control.Feedback>
           </Form.Group>
 
-           {/* Department Code	 */}
+           {/* Industry Code	 */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Department Code	 <span>*</span>
+            Industry Code	 <span>*</span>
             </Form.Label>
             <Form.Control type='text'
-                          name='dept_code'
-                          placeholder='Enter Department Code'
+                          name='industry_code'
+                          placeholder='Enter Industry Code'
                           className={styles.add_form_input}
-                          value={formData.dept_code}
+                          value={formData.industry_code}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.dept_code}/>
+                          isInvalid={!!errors.industry_code}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.dept_code}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-        {/* Description	 */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Description	 <span>*</span>
-            </Form.Label>
-            <Form.Control as='textarea'
-                          rows={5}
-                          name='description'
-                          placeholder='Enter Description'
-                          className={`${styles.add_form_input} h-auto`}
-                          value={formData.description}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.description}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.description}
+                {errors.industry_code}
             </Form.Control.Feedback>
           </Form.Group>
 

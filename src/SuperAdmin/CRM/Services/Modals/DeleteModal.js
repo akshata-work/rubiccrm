@@ -28,6 +28,10 @@ function DeleteModal(props) {
                     //console.log('res_data:',res_data)
                     if(res_data.status === '1')
                     {
+                      //added recently
+                      props.setApi_del_ter_msg(res_data.message)
+                      props.setToast_show(true)
+                      
                         props.onHide()
                     }
                     else

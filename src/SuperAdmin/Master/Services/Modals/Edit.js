@@ -92,48 +92,49 @@ function Edit(props) {
                   }
                   else
                   {
-                    try
-                    {
+                    props.onHide()
+                    // try
+                    // {
                       
-                    const res_body = {
-                      reg_id: reg_id,
-                      department_name:formData.dept_name,
-                      department_code: formData.dept_code,
-                      department_desc: formData.description,
-                      status: formData.status,
-                    }
-                    //console.log('res_body_edit:',res_body)
-                    const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/update/${props.dept_id}`,{
-                        method: 'PUT',
-                        headers: {
-                          'Content-Type' : 'application/json',
-                          'x-auth-token' : auth_token
-                        },
-                        body: JSON.stringify(res_body)
-                      })
+                    // const res_body = {
+                    //   reg_id: reg_id,
+                    //   department_name:formData.dept_name,
+                    //   department_code: formData.dept_code,
+                    //   department_desc: formData.description,
+                    //   status: formData.status,
+                    // }
+                    // //console.log('res_body_edit:',res_body)
+                    // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/update/${props.dept_id}`,{
+                    //     method: 'PUT',
+                    //     headers: {
+                    //       'Content-Type' : 'application/json',
+                    //       'x-auth-token' : auth_token
+                    //     },
+                    //     body: JSON.stringify(res_body)
+                    //   })
         
-                      const res_data = await response.json()
-                      //console.log('res_data_edit:',res_data)
-                      if(res_data.status === '1')
-                      {
-                        setFormData({
-                            dept_name: '',
-                            dept_code: '',
-                            description: '',
-                            status: ''
-                         })
+                    //   const res_data = await response.json()
+                    //   //console.log('res_data_edit:',res_data)
+                    //   if(res_data.status === '1')
+                    //   {
+                    //     setFormData({
+                    //         dept_name: '',
+                    //         dept_code: '',
+                    //         description: '',
+                    //         status: ''
+                    //      })
                
-                      props.onHide()
-                      }
-                      else
-                      {
-                        setApi_msg('Something went wrong!!')
-                      }
-                    }
-                    catch(error)
-                    {
-                      console.error('API error:',error)
-                    }
+                    //   props.onHide()
+                    //   }
+                    //   else
+                    //   {
+                    //     setApi_msg('Something went wrong!!')
+                    //   }
+                    // }
+                    // catch(error)
+                    // {
+                    //   console.error('API error:',error)
+                    // }
                   }
                    
            
@@ -152,9 +153,9 @@ function Edit(props) {
            
                    const newErrors = {}
            
-                   if(dept_name === '') {newErrors.dept_name = 'Please enter the department name'}
+                   if(dept_name === '') {newErrors.dept_name = 'Please enter the service name'}
           
-                   if(dept_code === '') {newErrors.dept_code = 'Please enter the department code'}
+                   if(dept_code === '') {newErrors.dept_code = 'Please enter the service code'}
           
                    if(description === '') {newErrors.description = 'Please enter description'}
           
@@ -203,14 +204,14 @@ function Edit(props) {
               
           </Modal.Header>
           <Modal.Body>
-    {/* Department Name */}
+    {/* Service Name */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
-         Department Name <span>*</span>
+         Service Name <span>*</span>
          </Form.Label>
          <Form.Control type='text'
                        name='dept_name'
-                       placeholder='Enter Department Name'
+                       placeholder='Enter Service Name'
                        className={styles.add_form_input}
                        value={formData.dept_name}
                        onChange={(e)=> handleChange(e)}
@@ -220,14 +221,14 @@ function Edit(props) {
          </Form.Control.Feedback>
        </Form.Group>
 
-        {/* Department Code	 */}
+        {/* Service Code	 */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
-         Department Code	 <span>*</span>
+         Service Code	 <span>*</span>
          </Form.Label>
          <Form.Control type='text'
                        name='dept_code'
-                       placeholder='Enter Department Code'
+                       placeholder='Enter Service Code'
                        className={styles.add_form_input}
                        value={formData.dept_code}
                        onChange={(e)=> handleChange(e)}

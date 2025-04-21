@@ -45,15 +45,11 @@ function ListTable({add_check,setAdd_check}) {
             try
                         {
                           const res_data = await GetIndustryList(auth_token)
-                          //console.log('res_data_dept_list:',res_data)
+                          console.log('res_data_indus_list:',res_data)
                           if(res_data.status === '1')
                           {
-                            const data = res_data.data.map((val)=>({
-                              ...val,
-                              status_name: val.status === 1 ? 'Active' : 'InActive'
-                            }))
-                            setDeptdata(data)
-                            setOrignalDept(data)
+                            setDeptdata(res_data.data)
+                            setOrignalDept(res_data.data)
                           }
                           else
                           {
@@ -85,9 +81,8 @@ function ListTable({add_check,setAdd_check}) {
                   if(e.target.value !== '')
                   {
                       const filteredData = orignalDept.filter((val)=>
-                      val.department_code?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.department_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.status_name?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                      val.industry_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.industry_code?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
                       setDeptdata(filteredData)
                   }
@@ -131,7 +126,7 @@ function ListTable({add_check,setAdd_check}) {
        value={search_val}
        onChange={(e)=>onHandle_fun(e)}
        style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
-        placeholder="Search Departments"
+        placeholder="Search Industry"
         />
     </InputGroup>
        </div>
@@ -150,25 +145,17 @@ function ListTable({add_check,setAdd_check}) {
                   <th></th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                          Department Code <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('department_code')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('department_code')}/>
+                          Industry Name <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_name')}/>
                               </div>
                       </div>
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                          Department Name <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('department_name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('department_name')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Status <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_name')}/>
+                          Industry Code <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_code')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_code')}/>
                               </div>
                       </div>
                   </th>
@@ -183,19 +170,15 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.department_code !== 'undefined' && val.department_code !== null ? val.department_code : ''}
+                          {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : ''}
                           </div>
                           
                       </td>
                       <td>
-                      {val.department_name !== 'undefined' && val.department_name !== null ? val.department_name : ''}
+                      {val.industry_code !== 'undefined' && val.industry_code !== null ? val.industry_code : ''}
                           
                       </td>
-                      <td>
-                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
-                      </td>
 
-                      
                       <td>
                         <div className={styles.dept_serv_action_main_div}>
 

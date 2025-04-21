@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { Form, Modal } from 'react-bootstrap'
 
 //Css
-import styles from '../../styles/CRM/AddClient.module.css'
+import styles from '../../styles/CommonCSS/AddModal.module.css'
 import { AddCRMDesignation } from '../../../CommonData/AddCRMDesignation'
+import { useSelector } from 'react-redux'
 
 function EditContactModal(props) {
    // console.log('contact_data:',props.contact_data)
@@ -38,7 +39,7 @@ function EditContactModal(props) {
     
         //OnChange
         const handleChange = (e) =>
-            {
+            {setApi_msg('')
                 const {name,value} = e.target
                 const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
          
@@ -80,7 +81,16 @@ function EditContactModal(props) {
         
         //Cancel Form
        const cancel_fun = () =>
-        {
+        {setApi_msg('')
+
+            setLocaldata({
+                full_name: "",
+                email: '',
+                phone: "",
+                dob: "",
+                designation: "",
+             })
+
              setErrors({
                 full_name: "",
                 email: '',
@@ -93,7 +103,9 @@ function EditContactModal(props) {
         // End of Form
     
         // Save
-        const save_fun = () =>
+        const auth_token = useSelector((state)=>state.crm_authData.token)
+        const [api_msg,setApi_msg] = useState('')
+        const save_fun = async() =>
         {
             const formErrors = validateForm()
         if (Object.keys(formErrors).length > 0) //If returning true than submits
@@ -102,8 +114,50 @@ function EditContactModal(props) {
         }
         else
         {
+            try
+                  {
+                    
+                  const res_body = {
+                    full_name:localData.full_name,
+                    email: localData.email,
+                    phone: localData.phone,
+                    dob: localData.dob,
+                    designation: localData.designation,
+                    company_id: props.clientId,
+                  }
+                  //console.log('res_body:',res_body)
+                  const response = await fetch(`${process.env.REACT_APP_BASE_URL}contact/edit/${props.edit_id}`,{
+                    method: 'PUT',
+                    headers: {
+                      'Content-Type' : 'application/json',
+                      'x-auth-token' : auth_token
+                    },
+                    body: JSON.stringify(res_body)
+                  })
+    
+                  const res_data = await response.json()
+                  console.log('res_data:',res_data)
+                  if(res_data.status === '1')
+                  {
+                    setLocaldata({
+                        full_name: "",
+                        email: '',
+                        phone: "",
+                        dob: "",
+                        designation: "",
+                     })
            
-            props.onHide()
+                  props.onHide()
+                  }
+                  else
+                  {
+                    setApi_msg('Something went wrong!!')
+                  }
+                }
+                catch(error)
+                {
+                  console.error('API error:',error)
+                }
         } 
             } 
         
@@ -153,7 +207,7 @@ function EditContactModal(props) {
             
             if(designation === '')
             {
-             newErrors.timelines = 'Please select designation'
+             newErrors.designation = 'Please select designation'
             }
      
             return newErrors
@@ -165,13 +219,12 @@ function EditContactModal(props) {
     <>
     <Modal
          {...props}
-         size="lg"
+         size="md"
          aria-labelledby="contained-modal-title-vcenter"
          centered
-         className={styles.service_modal}>
+         className={styles.timeline_modal}>
         
          <Modal.Body>
-         <div className={styles.other_service_form_div}>
                                <div>
                                <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
@@ -275,20 +328,23 @@ function EditContactModal(props) {
                   </Form.Group>
                                      </div>
          
-                               </div>
-         <div className={styles.service_add_btn_main_div}>
-                       <button className={`${styles.service_save_btn} tbl_add_btn`} 
-                               onClick={(e)=>save_fun(e)}
-                               >
-                          Edit
-                       </button>
-               
-                       <button className={styles.service_close_btn} 
-                               onClick={()=>cancel_fun()}
-                               >
-                          Close
-                       </button>
-                       </div>
+
+                               {
+          api_msg !== '' &&
+          <p className='error_form_msg'>
+           {api_msg}
+          </p>
+        }
+
+         <div className={styles.add_btn_main_div}>
+                <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>save_fun(e)}>
+                   Save
+                </button>
+        
+                <button className={styles.close_btn} onClick={()=>cancel_fun()}>
+                   Cancel
+                </button>
+                </div>
          </Modal.Body>
          
        </Modal>

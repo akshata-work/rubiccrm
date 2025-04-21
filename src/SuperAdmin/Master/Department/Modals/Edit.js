@@ -44,9 +44,8 @@ function Edit(props) {
                               setFormData({
                                 dept_name: data.department_name !== 'undefined' && data.department_name !== null ? data.department_name : '',
                                 dept_code: data.department_code !== 'undefined' && data.department_code !== null ? data.department_code : '',
-                                //Once added in api remove it
-                                //description: data.department_desc !== 'undefined' && data.department_desc !== null ? data.department_desc : '',
-                                description: '',
+                                description: data.department_desc ? 
+                                             data.department_desc !== 'undefined' && data.department_desc !== null ? data.department_desc : '' : '',
                                 status: data.status !== 'undefined' && data.status !== null ? data.status : ''
                               })
                             }

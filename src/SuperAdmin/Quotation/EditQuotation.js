@@ -345,7 +345,18 @@ function EditQuotation() {
             return amount
           }
         }
-  
+     
+           //Get item name
+  const get_item_name = (id) =>
+    {
+      
+      if(service_arr.length !== 0)
+      {
+        const result = service_arr.filter((val)=>val.id === parseInt(id))
+        return result[0].service_name
+      }
+    }
+
       //Save Form
       const [api_err,setApi_err] = useState('')
       //Toast
@@ -372,7 +383,7 @@ function EditQuotation() {
            total: get_total_amt(),
            items: formData.item.map((val,index)=>({
              service_id: val.service,
-             item_name: 'Marketing',//Remove later once it is removed from backend
+             item_name: get_item_name(val.service),
              quantity: val.quantity,
              unit: val.unit,
              rate: val.rate,

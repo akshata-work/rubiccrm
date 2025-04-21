@@ -28,6 +28,7 @@ import useGetHosting from './CommonFunction/useGetHosting';
 
 //Icons
 import { RiIndeterminateCircleLine } from "react-icons/ri";
+import { RiDeleteBin5Line } from "react-icons/ri";
 
 
 
@@ -37,7 +38,11 @@ import { RiIndeterminateCircleLine } from "react-icons/ri";
 const Onboarding = lazy(() => import('./Onboarding'));
 const EditModal = lazy(() => import('./Services/Modals/EditModal'));
 const EditHostingModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditHostingModal')) ;
+//Contact
 const EditContactModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditContactModal')) ;
+const AddContactModal = lazy(() => import('./DetailsCorrdServiceHostingModal/AddContactModal'));
+const DeleteContactModal = lazy(() => import('./DetailsCorrdServiceHostingModal/DeleteContactModal')) ;
+//End of Contact
 const TerminationModal = lazy(() => import('./Services/Modals/TerminationModal')) ;
 const MessageToast = lazy(() => import('../CommonComponent/MessageToast')) ;
 
@@ -48,6 +53,10 @@ function ClientDetails() {
 
     const [service_modal,setService_modal] = useState(false)
     const [termination_modal,setTermination_modal] = useState(false);
+
+    const [contact_modal,setContact_modal] = useState(false)
+    const [contact_add_modal,setContact_add_modal] = useState(false)
+    const [contact_del_modal,setContact_del_modal] = useState(false)
 
     useEffect(()=>{
       if(location.state !== null)
@@ -63,7 +72,7 @@ function ClientDetails() {
       {
         navigate('/view-clients')
       }
-    },[location,termination_modal,service_modal])
+    },[location,termination_modal,service_modal,contact_modal,contact_add_modal,contact_del_modal])
    
     //Token
     const auth_token = useSelector((state) => state.crm_authData.token)
@@ -72,7 +81,7 @@ function ClientDetails() {
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
-        //console.log('res_data_detail:',res_data)
+        console.log('res_data_detail:',res_data)
         if(res_data.status === '1')
         {
           setLoading(true)
@@ -202,7 +211,7 @@ function ClientDetails() {
     }
 
     //Get Services
-    const my_service_arr = useGetMyServices(clientId)
+    const my_service_arr = useGetMyServices(clientId,service_modal)
     //console.log('my_service_arr:',my_service_arr)
 
     //Get Hosting
@@ -226,7 +235,6 @@ function ClientDetails() {
     const [hosting_modal,setHosting_modal] = useState(false)
 
     const [edit_contact_id,setEdit_contact_id] = useState()
-    const [contact_modal,setContact_modal] = useState(false)
 
     const edit_cor_service_host_fun = (id,name) =>
     {
@@ -257,7 +265,19 @@ function ClientDetails() {
            setService_id(id);
            setTermination_modal(true)
          }
+  
+   //Contact Add
+   const add_contact = () =>
+   {
+    setContact_add_modal(true)
+   }
 
+   //Delete Add
+   const delete_fun = (id) =>
+    {
+     setEdit_contact_id(id);
+     setContact_del_modal(true)
+    }
    return (
     <>
     {
@@ -293,9 +313,9 @@ function ClientDetails() {
       {/* Edit Action button */}
       <div className='d-flex gap-2'>
         {/* OnBoarding */}
-        <button className={`${styles.onboarding_btn} tbl_add_btn`} onClick={()=>setOnboarding(true)}>
+        {/* <button className={`${styles.onboarding_btn} tbl_add_btn`} onClick={()=>setOnboarding(true)}>
           Onboarding
-        </button>
+        </button> */}
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
@@ -629,9 +649,16 @@ function ClientDetails() {
        {
         clientData.contacts.length !== 0 &&
        <div className={styles.detail_content_main_div}>
-        <p className={styles.detail_content_main_title}>
+        <div className={styles.client_detail_title_add_btn_main_div}>
+        <p className={`${styles.detail_content_main_title} mb-0`}>
          Coordination Point
         </p>
+
+        <button className={styles.client_detail_add_btn}
+                onClick={()=>add_contact()}>
+          + Add
+        </button>
+        </div>
           
           <div className={styles.detail_table_main_div}>
         <Table className={styles.detail_table} responsive>
@@ -682,10 +709,19 @@ function ClientDetails() {
             }</td>
 
             <td>
+            <div className={styles.client_serv_action_main_div}>
+
               {/* Edit */}
               <div className='action_view_edit_del_div'
                    onClick={()=>edit_cor_service_host_fun(val.id,'contacts')}>
                 <FaRegEdit/>
+              </div>
+
+              {/* Delete */}
+              <div className='action_view_edit_del_div'
+                   onClick={()=>delete_fun(val.id)}>
+                <RiDeleteBin5Line/>
+              </div>
               </div>
             </td>
 
@@ -1023,7 +1059,8 @@ function ClientDetails() {
       hosting_data={my_hosting_arr}
       />
      }
-
+     
+     {/* Contact */}
      {
       contact_modal &&
       <EditContactModal
@@ -1031,8 +1068,31 @@ function ClientDetails() {
       onHide={()=>setContact_modal(false)}
       edit_id={edit_contact_id}
       contact_data={clientData}
+      clientId={clientId}//This is company id passed in edit
       />
      }
+
+     {
+      contact_add_modal &&
+      <AddContactModal
+      show={contact_add_modal}
+      onHide={()=>setContact_add_modal(false)}
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}
+      />
+     }
+
+     {
+      contact_del_modal &&
+      <DeleteContactModal
+      show={contact_del_modal}
+      onHide={()=>setContact_del_modal(false)}
+      edit_id={edit_contact_id}
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}
+      />
+     }
+     {/* End of Contact */}
 
      {
       termination_modal &&

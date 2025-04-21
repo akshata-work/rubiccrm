@@ -246,6 +246,17 @@ function CreateProforma() {
           return amount
         }
       }
+    
+      //Get item name
+  const get_item_name = (id) =>
+    {
+      
+      if(service_arr.length !== 0)
+      {
+        const result = service_arr.filter((val)=>val.id === parseInt(id))
+        return result[0].service_name
+      }
+    }
 
     //Save Form
     const navigate = useNavigate()
@@ -275,14 +286,14 @@ function CreateProforma() {
          total: get_total_amt(),
          items: formData.item.map((val,index)=>({
            service_id: val.service,
-           item_name: 'Marketing',//Remove later once it is removed from backend
+           item_name: get_item_name(val.service),
            quantity: val.quantity,
            unit: val.unit,
            rate: val.rate,
            amount: val.amount
          }))
         }
-        console.log('res_body:',res_body)
+        //console.log('res_body:',res_body)
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}proforma/add`,{
          method: 'POST',
          headers: {
@@ -292,7 +303,7 @@ function CreateProforma() {
          body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           navigate('/view-proforma')

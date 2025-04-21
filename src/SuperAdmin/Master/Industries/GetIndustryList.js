@@ -2,7 +2,7 @@ import React from 'react'
 
 export const GetIndustryList = async(auth_token) => 
 {
-    const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/list`,{
+    const response = await fetch(`${process.env.REACT_APP_BASE_URL}industries/list`,{
         method: 'GET',
         headers: {
             'x-auth-token': auth_token

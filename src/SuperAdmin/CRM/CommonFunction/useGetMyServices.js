@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
-function useGetMyServices(id) {
+function useGetMyServices(id,service_modal) {
     const [service,setService] = useState([])
     const auth_token = useSelector((state)=>state.crm_authData.token)
        useEffect(()=>{
@@ -35,7 +35,7 @@ function useGetMyServices(id) {
    
            }
         get_service_fun()
-       },[id])
+       },[id,service_modal])
      return service
 }
 

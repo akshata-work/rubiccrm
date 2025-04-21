@@ -39,7 +39,7 @@ function ProformaDetails() {
                 const get_quotation_fun = async (id) =>
                 {
                    const res_data = await GetProformaDetailAPI(id,auth_token)
-                   console.log('res_data_proforma:',res_data)
+                   //console.log('res_data_proforma_detail_id:',res_data)
                    if(res_data.status === '1')
                    {
                     const data_quotation = res_data.data.quotation
@@ -69,6 +69,7 @@ function ProformaDetails() {
         //Edit
         const edit_fun = () =>
         {
+          //console.log('detail_id:',proformaId)
             navigate('/edit-proforma',{
                 state: {
                   edit_id_val: proformaId
@@ -89,8 +90,8 @@ function ProformaDetails() {
         <div className='d-flex gap-2 align-items-center'>
           <div className={styles.dummy_name_div}>
           {
-            quotationData.quotation_number !== 'undefined' && quotationData.quotation_number !== null ?
-          GetFirstLetters(quotationData.quotation_number) :''
+            quotationData.invoice_number !== 'undefined' && quotationData.invoice_number !== null ?
+          GetFirstLetters(quotationData.invoice_number) :''
           }
           </div>
 
@@ -98,8 +99,8 @@ function ProformaDetails() {
               <p className={styles.top_bar_lead_name}>
               <span>
                 {
-                   quotationData.quotation_number !== 'undefined' && quotationData.quotation_number !== null ?
-                   quotationData.quotation_number : ''
+                   quotationData.invoice_number !== 'undefined' && quotationData.invoice_number !== null ?
+                   quotationData.invoice_number : ''
                 }
               </span>
               </p>
@@ -148,15 +149,15 @@ function ProformaDetails() {
           <Row>
           <Col md={5} xs={6}>
            <p className={styles.detail_content_title}>
-           Quotation Date
+           Invoice Date
            </p>
            </Col>
             
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-               quotationData.quotation_date !== 'undefined' && quotationData.quotation_date !== null ?
-              quotationData.quotation_date : ''
+               quotationData.invoice_date !== 'undefined' && quotationData.invoice_date !== null ?
+              quotationData.invoice_date : ''
             }
            </p>
            </Col>
@@ -234,8 +235,7 @@ function ProformaDetails() {
       <thead>
         <tr>
             <th></th>
-          <th>Name</th>
-          <th>Service</th>
+          <th>Item Name</th>
           <th>Quantity</th>
           <th>Unit</th>
           <th>Rate</th>
@@ -253,12 +253,7 @@ function ProformaDetails() {
               val.item_name : ''
             }
                 </td>
-                <td>
-                {
-              val.service_id !== 'undefined' && val.service_id !== null ?
-              get_service(val.service_id) : ''
-            }
-                </td>
+
                 <td>
                 {
               val.quantity !== 'undefined' && val.quantity !== null ?
@@ -301,12 +296,15 @@ function ProformaDetails() {
             }
         </p>
        {/* Gst Percent */}
+       {
+        quotationData.includes_gst === true &&
         <p className={styles.detail_service_total}>
          GST Percentage : {
                quotationData.gst_percentage !== 'undefined' && quotationData.gst_percentage !== null ?
               `${quotationData.gst_percentage}%` : ''
             }
         </p>
+       }
 
          {/* Total */}
          <p className={styles.detail_service_total}>

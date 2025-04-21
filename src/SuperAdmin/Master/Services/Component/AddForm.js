@@ -6,7 +6,7 @@ import { Form } from 'react-bootstrap'
 import { AddStatusCRM } from '../../../../CommonData/AddStatusCRM'
 import { useSelector } from 'react-redux'
 
-function AddForm({setDept_check}) {
+function AddForm({setAdd_check}) {
   //FormData
            const [formData,setFormData] = useState({
             dept_name: '',
@@ -57,56 +57,56 @@ function AddForm({setDept_check}) {
               }
               else
               {
-                try
-                {
+              //   try
+              //   {
                   
-                const res_body = {
-                  reg_id: reg_id,
-                  department_name:formData.dept_name,
-                  department_code: formData.dept_code,
-                  department_desc: formData.description,
-                  status: formData.status,
-                }
-                //console.log('res_body:',res_body)
-                const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/add`,{
-                  method: 'POST',
-                  headers: {
-                    'Content-Type' : 'application/json',
-                    'x-auth-token' : auth_token
-                  },
-                  body: JSON.stringify(res_body)
-                })
+              //   const res_body = {
+              //     reg_id: reg_id,
+              //     department_name:formData.dept_name,
+              //     department_code: formData.dept_code,
+              //     department_desc: formData.description,
+              //     status: formData.status,
+              //   }
+              //   //console.log('res_body:',res_body)
+              //   const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/add`,{
+              //     method: 'POST',
+              //     headers: {
+              //       'Content-Type' : 'application/json',
+              //       'x-auth-token' : auth_token
+              //     },
+              //     body: JSON.stringify(res_body)
+              //   })
           
-                const res_data = await response.json()
-                //console.log('res_data:',res_data)
-                if(res_data.status === '1')
-                {
-                  setFormData({
-                    dept_name: '',
-                    dept_code: '',
-                    description: '',
-                    status: ''
-                   })
+              //   const res_data = await response.json()
+              //   //console.log('res_data:',res_data)
+              //   if(res_data.status === '1')
+              //   {
+              //     setFormData({
+              //       dept_name: '',
+              //       dept_code: '',
+              //       description: '',
+              //       status: ''
+              //      })
                    
-                   setApi_msg(res_data.message)
-                   setApi_msg_status(res_data.status)
-                   //Clear the message in 2second
-                   setTimeout(() => {
-                    setApi_msg('')
-                    setApi_msg_status(""); // Clear the message after 2 seconds
-                  }, 2000);
-                  setDept_check(true)
-                }
-                else
-                {
-                  setApi_msg('Something went wrong!!')
-                  setApi_msg_status(res_data.status)
-                }
-              }
-              catch(error)
-              {
-                console.error('API error:',error)
-              }
+              //      setApi_msg(res_data.message)
+              //      setApi_msg_status(res_data.status)
+              //      //Clear the message in 2second
+              //      setTimeout(() => {
+              //       setApi_msg('')
+              //       setApi_msg_status(""); // Clear the message after 2 seconds
+              //     }, 2000);
+              //     setAdd_check(true)
+              //   }
+              //   else
+              //   {
+              //     setApi_msg('Something went wrong!!')
+              //     setApi_msg_status(res_data.status)
+              //   }
+              // }
+              // catch(error)
+              // {
+              //   console.error('API error:',error)
+              // }
                
        
               }
@@ -124,9 +124,9 @@ function AddForm({setDept_check}) {
        
                const newErrors = {}
        
-               if(dept_name === '') {newErrors.dept_name = 'Please enter the department name'}
+               if(dept_name === '') {newErrors.dept_name = 'Please enter the service name'}
       
-               if(dept_code === '') {newErrors.dept_code = 'Please enter the department code'}
+               if(dept_code === '') {newErrors.dept_code = 'Please enter the service code'}
       
                if(description === '') {newErrors.description = 'Please enter description'}
       
@@ -159,14 +159,14 @@ function AddForm({setDept_check}) {
   const status_arr = AddStatusCRM
   return (
     <>
-       {/* Department Name */}
+       {/* Service Name */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Department Name <span>*</span>
+            Service Name <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='dept_name'
-                          placeholder='Enter Department Name'
+                          placeholder='Enter Service Name'
                           className={styles.add_form_input}
                           value={formData.dept_name}
                           onChange={(e)=> handleChange(e)}
@@ -176,14 +176,14 @@ function AddForm({setDept_check}) {
             </Form.Control.Feedback>
           </Form.Group>
 
-           {/* Department Code	 */}
+           {/* Service Code	 */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Department Code	 <span>*</span>
+            Service Code	 <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                           name='dept_code'
-                          placeholder='Enter Department Code'
+                          placeholder='Enter Service Code'
                           className={styles.add_form_input}
                           value={formData.dept_code}
                           onChange={(e)=> handleChange(e)}

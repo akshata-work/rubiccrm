@@ -5,11 +5,8 @@ import { TbGraph } from "react-icons/tb";
 import { LiaFileInvoiceSolid } from "react-icons/lia";
 import { FiPieChart } from "react-icons/fi";
 import { CgNotes } from "react-icons/cg";
-import { MdOutlineDashboardCustomize } from "react-icons/md";
 import { RiDatabase2Line } from "react-icons/ri";
 import { LuUsers } from "react-icons/lu";
-import { TbNotes } from "react-icons/tb";
-import { LiaIndustrySolid } from "react-icons/lia";
 
 export const SAMainMenuList = [
     {
@@ -145,23 +142,26 @@ export const SAMainMenuList = [
     },
     {
         id: 10,
-        name: 'Departments',
-        path: '/master-departments',
-        submenu: false,
-        icon_val: MdOutlineDashboardCustomize,
+        name: 'General',
+        path: '',
+        submenu: true,
+        icon_val: FiUsers,
+        sub_menu_arr: [
+        {
+            id: 1,
+            menu_name: 'Departments',
+            menu_path: '/master-departments',
+        },
+        {
+            id: 2,
+            menu_name: 'Services',
+            menu_path: '/master-services',
+        },
+        {
+            id: 3,
+            menu_name: 'Industries',
+            menu_path: '/master-industries',
+        }
+        ]
     },
-    {
-        id: 11,
-        name: 'Services',
-        path: '/master-services',
-        submenu: false,
-        icon_val: TbNotes,
-    },
-    {
-        id: 12,
-        name: 'Industries',
-        path: '/master-industries',
-        submenu: false,
-        icon_val: LiaIndustrySolid,
-    }
 ]

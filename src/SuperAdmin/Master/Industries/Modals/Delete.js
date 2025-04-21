@@ -14,7 +14,7 @@ function Delete(props) {
                     {
                         //console.log('id_val:',id)
                         //API
-                        const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/delete/${props.dept_id}`,{
+                        const response = await fetch(`${process.env.REACT_APP_BASE_URL}industries/delete/${props.dept_id}`,{
                             method: 'PUT',
                             headers: {
                                 'Content-Type' : 'application/json',
@@ -55,7 +55,7 @@ function Delete(props) {
    </Modal.Header>
    <Modal.Body>
      <p>
-       Do you want to delete department?
+       Do you want to delete industry?
      </p>
 
      {

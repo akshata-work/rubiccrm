@@ -16,6 +16,8 @@ import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import Loader from '../../CommonComponents/Loader';
+import { useReactToPrint } from 'react-to-print';
+import PrintProforma from './PrintProforma/PrintProforma';
 
 function ListProforma() {
      const [data,setData] = useState([])
@@ -42,7 +44,7 @@ function ListProforma() {
                })
         
                const res_data = await response.json()
-               //console.log('res_data:',res_data)
+               //console.log('res_data_list:',res_data)
                if(res_data.status === '1')
                {
                 setData(res_data.data)
@@ -70,11 +72,11 @@ function ListProforma() {
         // Detail page
         const detail_fun = (id) =>
         {
-        //   navigate('/proforma-details',{
-        //     state: {
-        //         proforma_id: id
-        //     }
-        //   })
+          navigate('/proforma-details',{
+            state: {
+                proforma_id: id
+            }
+          })
         }
     
          //Search bar
@@ -101,6 +103,21 @@ function ListProforma() {
     
             }
     
+ //Download PDF
+   const [download_id,setDownLoad_id] = useState()
+   const [shouldPrint, setShouldPrint] = useState(false);
+   const [download_trigger, setDownload_trigger] = useState(0); // a counter
+   const contentRef = useRef(null)
+   const print_pdf = useReactToPrint({
+    contentRef: contentRef,
+    documentTitle: 'Proforma Details'
+   })
+   const download_pdf = (id) =>
+   {
+    setDownLoad_id(id);
+    setDownload_trigger(prev => prev + 1);  // this always changes so that getDetails in Print is getting hit and the print opens for same id
+    setShouldPrint(true); // trigger print once data is ready
+   }
   return (
     <>
     {
@@ -257,7 +274,7 @@ function ListProforma() {
 
       <Dropdown.Menu className={styles.list_drp_menu}>
         <Dropdown.Item>Update Payment Status</Dropdown.Item>
-        <Dropdown.Item >Download</Dropdown.Item>
+        <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -271,7 +288,21 @@ function ListProforma() {
       </div>
       {/* End of List */}
 
-      
+      {/* Print */}
+      {
+        download_id &&
+        <div className={styles.print_content} ref={contentRef}>
+          <PrintProforma download_id={download_id}
+                          trigger={download_trigger}
+                          onReadyToPrint={() => {
+                            if (shouldPrint) {
+                              setShouldPrint(false); // reset
+                              print_pdf(); // now safe to print
+                            }
+                          }}
+                          />
+        </div>
+      }
         </>
         :
         <Loader/>

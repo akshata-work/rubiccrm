@@ -82,15 +82,15 @@ const gst_arr = AddGST
   //Calling the details api
   const location = useLocation()
   const navigate = useNavigate()
-  const [quotationId,setQuotationId] = useState()
+  const [proformaId,setProformaId] = useState()
   useEffect(()=>{
       if(location.state !== null)
       {
         const {edit_id_val} = location.state;
         if(edit_id_val !== '')
         {
-          get_quotation_fun(edit_id_val)
-          setQuotationId(edit_id_val)
+          get_proforma_fun(edit_id_val)
+          setProformaId(edit_id_val)
         }
       }
       else
@@ -102,19 +102,19 @@ const gst_arr = AddGST
   //Token
      const auth_token = useSelector((state) => state.crm_authData.token)
      const [loading,setLoading] = useState(false)
-  const get_quotation_fun = async (id) =>
+  const get_proforma_fun = async (id) =>
   {
      const res_data = await GetProformaDetailAPI(id,auth_token)
-     console.log('res_data_proforma:',res_data)
+     //console.log('res_data_proforma:',res_data)
      if(res_data.status === '1')
      {
       const data_quotation = res_data.data.quotation
       const data_items = res_data.data.items
-      console.log('data_items:',data_items)
+      //console.log('data_items:',data_items)
       setFormData({
           client_id: data_quotation.client_id !== 'undefined' && data_quotation.client_id !== null ? data_quotation.client_id : '',
           client_name: data_quotation.client_name !== 'undefined' && data_quotation.client_name !== null ? data_quotation.client_name : '',
-          date: data_quotation.quotation_date !== 'undefined' && data_quotation.quotation_date !== null ? data_quotation.quotation_date : '',
+          date: data_quotation.invoice_date !== 'undefined' && data_quotation.invoice_date !== null ? data_quotation.invoice_date : '',
           addr: data_quotation.address !== 'undefined' && data_quotation.address !== null ? data_quotation.address : '',
           validity_date: data_quotation.validity_date !== 'undefined' && data_quotation.validity_date !== null ? data_quotation.validity_date : '',
           item: data_items !== 'undefined' && data_items !== null ? 
@@ -346,6 +346,15 @@ const get_total_amt = () =>
     }
   }
 
+  //Get item name
+  const get_item_name = (id) =>
+  {
+    if(service_arr.length !== 0)
+    {
+      const result = service_arr.filter((val)=>val.id === id)
+      return result[0].service_name
+    }
+  }
 //Save Form
 const [api_err,setApi_err] = useState('')
 //Toast
@@ -372,15 +381,15 @@ const save_fun = async () =>
      total: get_total_amt(),
      items: formData.item.map((val,index)=>({
        service_id: val.service,
-       item_name: 'Marketing',//Remove later once it is removed from backend
+       item_name: get_item_name(val.service),
        quantity: val.quantity,
        unit: val.unit,
        rate: val.rate,
        amount: val.amount
      }))
     }
-    console.log('res_body:',res_body)
-    const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/edit/${quotationId}`,{
+    //console.log('res_body_proforma:',res_body)
+    const response = await fetch(`${process.env.REACT_APP_BASE_URL}proforma/edit/${proformaId}`,{
      method: 'PUT',
      headers: {
       'Content-Type' : 'application/json',
@@ -389,7 +398,7 @@ const save_fun = async () =>
      body: JSON.stringify(res_body)
     })
     const res_data = await response.json()
-    console.log('res_data_proforma:',res_data)
+    //console.log('res_data_proforma:',res_data)
     if(res_data.status === '1')
     {
       navigate('/view-proforma')
@@ -904,6 +913,8 @@ else
      
 {/* {console.log('formData:',formData)}
 {console.log('errors:',errors)} */}
+
+{/* {console.log('id:',proformaId)} */}
         </>
         :
         <Loader/>
