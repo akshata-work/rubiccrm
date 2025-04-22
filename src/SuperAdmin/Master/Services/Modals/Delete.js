@@ -13,28 +13,28 @@ function Delete(props) {
                  const delete_lead = async () =>
                     {
                       props.onHide()
-                        //console.log('id_val:',id)
+                        //console.log('id_val:',props.dept_id)
                         //API
-                        // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/delete/${props.dept_id}`,{
-                        //     method: 'PUT',
-                        //     headers: {
-                        //         'Content-Type' : 'application/json',
-                        //         'x-auth-token' : auth_token
-                        //     }
-                        // })
+                        const response = await fetch(`${process.env.REACT_APP_BASE_URL}services/delete/${props.dept_id}`,{
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type' : 'application/json',
+                                'x-auth-token' : auth_token
+                            }
+                        })
                 
-                        // const res_data = await response.json();
-                        // //console.log('res_data_delete:',res_data) //when the department delete is added on the status changes the department does'nt get deleted
-                        // if(res_data.status === '1')
-                        // {
-                        //     props.onHide()
-                        //     props.setApi_del_msg(res_data.message)
-                        //     props.setToast_show(true)
-                        // }
-                        // else
-                        // {   
-                        //     setApi_local_msg('Something went wrong') //This is when api error: 'Message' comes
-                        // }
+                        const res_data = await response.json();
+                        //console.log('res_data_delete:',res_data) //when the department delete is added on the status changes the department does'nt get deleted
+                        if(res_data.status === '1')
+                        {
+                            props.onHide()
+                            props.setApi_del_msg(res_data.message)
+                            props.setToast_show(true)
+                        }
+                        else
+                        {   
+                            setApi_local_msg('Something went wrong') //This is when api error: 'Message' comes
+                        }
                     }
                     const no_fun = () =>
                       {

@@ -1,0 +1,296 @@
+import React from 'react'
+
+//Css
+import styles from '../../../SuperAdmin/styles/CommonCSS/AddModal.module.css'
+import Modal from 'react-bootstrap/Modal';
+
+
+//Icons
+import { IoClose } from "react-icons/io5";
+import { Form } from 'react-bootstrap';
+import { useState } from 'react';
+import { FunUpdateAPI } from './FunUpdateAPI';
+import { useSelector } from 'react-redux';
+import { AddMeetingType } from '../../../CommonData/AddMeetingType';
+
+function FollowUpMeeting({props}) {
+      //FormData
+             const [formData,setFormData] = useState({
+                meeting_date: "", 
+                meeting_time: "", 
+                meeting_title:"", 
+                notes: '',
+                meeting_type: ''
+             })
+         
+             const [errors,setErrors] = useState({})
+         
+         
+             // OnChange
+             const handleChange = (e) =>
+             {
+                const {name,value} = e.target
+                const newData = {...formData}
+                const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+                const regex = /^[0-9:\-\s]*$/; //Allow only time
+                if(urlPattern.test(value))
+                  {
+                    newData[name] = '';
+                  setFormData(newData)
+                  }
+                  else
+                  {
+                     if(name === 'meeting_time')
+                     {
+                        if (regex.test(value)) 
+                        {
+                           newData[name] = value;
+                           setFormData(newData) 
+                        }
+                        else
+                        {
+                           newData[name] = '';
+                           setFormData(newData) 
+                        }
+                     }
+                     else
+                     {
+                        newData[name] = value;
+                        setFormData(newData) 
+                     }
+                    
+                  }
+         
+                 //Clearing errors
+                 if(!!errors[name])
+                 {
+                     setErrors({
+                         ...errors,
+                         [name]: null
+                     })
+                 }
+             }
+             // End of OnChange
+         
+             //On Submit
+             //Token
+             const auth_token = useSelector((state)=>state.crm_authData.token)
+             const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+             const [api_err,setApi_err] = useState('')
+             const handleSubmit = async (e) =>
+             {
+                e.preventDefault()
+                const formerrors = validate()
+                if(Object.keys(formerrors).length > 0)
+                {
+                 setErrors(formerrors)
+                }
+                else
+                {
+                      //Call the API common one
+                     const res_body ={
+                     reg_id:reg_id,
+                     lead_id: props.lead_id,
+                     lead_status: 4, 
+                     meeting_date: formData.meeting_date, 
+                     meeting_time: formData.meeting_time, 
+                      meeting_title:formData.meeting_title, 
+                     notes:formData.notes, 
+                     meeting_type: formData.meeting_type
+                     }
+                     console.log('res_body_update:',res_body)
+                     const res_data = await FunUpdateAPI(res_body,auth_token) //pass body
+                     console.log('res_data:',res_data)
+                     if(res_data.status === '1')
+                     {
+                        props.setStatus_update_check(true)
+                       setFormData({
+                        meeting_date: "", 
+                        meeting_time: "", 
+                        meeting_title:"", 
+                        notes: '',
+                        meeting_type: ''
+                     })
+                        props.onHide()
+                     }
+                     else
+                     {
+                        setApi_err('Something went wrong')
+                    }
+                }
+             }
+         
+             //Validate
+             const validate = () =>
+             {
+                 const {
+                  meeting_date, 
+                  meeting_time, 
+                  meeting_title, 
+                  notes,
+                  meeting_type
+                 } = {...formData}
+         
+                 const newErrors = {}
+         
+                 if(meeting_date === '') {newErrors.meeting_date = 'Please select the meeting date'}
+        
+                 if(meeting_time === '') {newErrors.meeting_time = 'Please enter the meeting time'}
+
+                 if(meeting_title === '') {newErrors.meeting_title = 'Please enter the meeting title'}
+
+                 if(notes === '') {newErrors.notes = 'Please enter the notes'}
+
+                 if(meeting_type === '') {newErrors.meeting_type = 'Please select the meeting type'}
+        
+                 return newErrors
+         
+             }
+         
+             //Close
+             const close_fun = () => 
+             {
+                 setFormData({
+                  meeting_date: "", 
+                  meeting_time: "", 
+                  meeting_title:"", 
+                  notes: '',
+                  meeting_type: ''
+                 })
+         
+                 setErrors({
+                  meeting_date: "", 
+                  meeting_time: "", 
+                  meeting_title:"", 
+                  notes: '',
+                  meeting_type: ''
+                 })
+                 props.onHide()
+             }
+//Meeting Type
+const meeting_type_arr = AddMeetingType
+  return (
+    <>
+       <Modal.Header className='d-flex justify-content-between align-items-center'>
+           <p className={styles.timeline_modal_title}>
+               Update Status
+                </p>
+    
+                <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
+              
+          </Modal.Header>
+          <Modal.Body>
+              {/* Meeting Date */}
+           <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Meeting Date <span>*</span>
+                </Form.Label>
+                <Form.Control type='date'
+                              name='meeting_date'
+                              className={styles.add_form_input}
+                              value={formData.meeting_date}
+                              style={{ color: formData.meeting_date === "" ? "#CBCBCB" : "#000000",
+                                 fontSize: formData.meeting_date === "" ? "13px" : "16px",
+                                 fontWeight: formData.meeting_date === "" ? "300px" : "400",  }} 
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.meeting_date}/>
+                <Form.Control.Feedback type='invalid'>
+                    {errors.meeting_date}
+                </Form.Control.Feedback>
+              </Form.Group>
+
+            {/* Meeting Time */}
+          <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Meeting Time <span>*</span>
+                </Form.Label>
+                <Form.Control type='text'
+                              name='meeting_time'
+                              placeholder='Enter meeting time'
+                              className={styles.add_form_input}
+                              value={formData.meeting_time}
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.meeting_time}/>
+                <Form.Control.Feedback type='invalid'>
+                    {errors.meeting_time}
+                </Form.Control.Feedback>
+              </Form.Group>
+
+               {/* Meeting Title */}
+          <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Meeting Title <span>*</span>
+                </Form.Label>
+                <Form.Control type='text'
+                              name='meeting_title'
+                              placeholder='Enter meeting title'
+                              className={styles.add_form_input}
+                              value={formData.meeting_title}
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.meeting_title}/>
+                <Form.Control.Feedback type='invalid'>
+                    {errors.meeting_title}
+                </Form.Control.Feedback>
+              </Form.Group>
+              
+    
+              {/* Meeting Type */}
+         <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+           Meeting Type <span>*</span>
+            </Form.Label>
+            <Form.Select name='meeting_type'
+                         className={styles.add_form_input}
+                         value={formData.meeting_type}
+                         style={{ color: formData.meeting_type === "" ? "#CBCBCB" : "#000000",
+                           fontSize: formData.meeting_type === "" ? "13px" : "16px",
+                           fontWeight: formData.meeting_type === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.meeting_type}>
+                        <option value='' disabled>Select</option>
+                        {
+                           meeting_type_arr.length !== 0 &&
+                           meeting_type_arr.map((val,index)=>{
+                              return <option value={val.value}>{val.name}</option>
+                           })
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.meeting_type}
+            </Form.Control.Feedback>
+          </Form.Group>
+    
+           {/* Notes */}
+          <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Notes <span>*</span>
+                </Form.Label>
+                <Form.Control as='textarea'
+                              rows={3}
+                              name='notes'
+                              placeholder='Enter notes'
+                              className={`${styles.add_form_input} h-auto`}
+                              value={formData.notes}
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.notes}/>
+                              <Form.Control.Feedback type='invalid'>
+                                  {errors.notes}
+                              </Form.Control.Feedback>
+              </Form.Group>
+
+            <div className={styles.add_btn_main_div}>
+            <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
+               Save
+            </button>
+    
+            <button className={styles.close_btn} onClick={()=>close_fun()}>
+               Cancel
+            </button>
+            </div>
+          </Modal.Body>
+    </>
+  )
+}
+
+export default FollowUpMeeting

@@ -43,6 +43,8 @@ function ViewClients() {
 
       const get_clent_list = async() =>
       {
+        try
+        {
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/list?page_id=${page_id}`,{
          method: 'GET',
          headers: {
@@ -67,6 +69,11 @@ function ViewClients() {
         {
             setClients([])
         }
+      }
+      catch(error)
+      {
+        console.error('API error:',error)
+      }
         
       }
      

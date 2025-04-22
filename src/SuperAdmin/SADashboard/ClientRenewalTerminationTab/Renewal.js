@@ -186,7 +186,7 @@ function Renewal({from_date,to_date}) {
     :
     <NoDataFound/>
         }
-        {console.log('renewal:',data)}
+        {/* {console.log('renewal:',data)} */}
     </>
   )
 }

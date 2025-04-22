@@ -11,8 +11,14 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { FaAngleDown } from 'react-icons/fa6';
 import { GoDotFill } from "react-icons/go";
 
-import { IoSettingsOutline } from "react-icons/io5";
+import { BiLogOutCircle } from "react-icons/bi";
 import { AiOutlineCloseCircle } from "react-icons/ai";
+
+//Redux
+import { fname_val,lname_val,reg_id_val,role_val,token_val,resetState } from '../authSlice'
+import { useDispatch, useSelector } from 'react-redux';
+import { GetFirstLetters } from '../CommonFunctions/GetFirstLetters';
+import CapitalizeFirstLetter from '../CommonFunctions/CapitalizeFirstLetter';
 
 function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOpenDropdown}) {
 
@@ -82,6 +88,24 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
     //Toggling sidebar
     sidebar_ref.current.classList.toggle(styles.mob_sidebar_main_div)
   }
+
+  //LogOut
+  const dispatch = useDispatch()
+  const logout_fun = () =>
+  {
+     //Clearing all the values from the redux state
+      dispatch(resetState())//clears old state
+      dispatch(fname_val(''))
+      dispatch(lname_val(''))
+      dispatch(reg_id_val(''))
+      dispatch(role_val(''))
+      dispatch(token_val(''))
+  }
+  
+  //Redux Data
+  const user_role = useSelector((state)=> state.crm_authData.role)
+  const fname = useSelector((state)=>state.crm_authData.fname)
+  const lname = useSelector((state)=>state.crm_authData.lname)
   return (
     <>
       <div className={styles.sidebar_main_div} ref={sidebar_ref}>
@@ -171,7 +195,7 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
        <div className={styles.sidebar_mark_info_div}>
         <div className='d-flex gap-3'>
            <p className={styles.sidebar_mark_info}>
-            M
+            {GetFirstLetters(`${fname} ${lname}`)}
            </p>
 
            <div>
@@ -180,12 +204,13 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
             </p>
 
             <p className={styles.sidebar_mark_title}>
-            Marketing
+            {CapitalizeFirstLetter(user_role)}
             </p>
            </div>
         </div>
 
-        <IoSettingsOutline className={styles.sidebar_mark_icon}/>
+        <BiLogOutCircle className={styles.sidebar_mark_icon} 
+                        onClick={()=>logout_fun()}/>
        </div>
       </div>
       </div>

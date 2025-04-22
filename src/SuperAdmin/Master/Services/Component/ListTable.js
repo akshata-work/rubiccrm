@@ -47,7 +47,7 @@ function ListTable({add_check,setAdd_check}) {
             try
                         {
                           const res_data = await GetServiceList(auth_token,reg_id)
-                          console.log('res_data_serv_list:',res_data)
+                          //console.log('res_data_serv_list:',res_data)
                           if(res_data.status === '1')
                           {
                             const data = res_data.data.map((val)=>({

@@ -105,9 +105,9 @@ function ListServer() {
   return (
     <>
     {
-      (Object.keys(doughnutData).length !== 0 && 
-      Object.keys(progressBarData).length !== 0 &&
-      Object.keys(listServerData).length !== 0) ?
+      (Object.keys(doughnutData || {}).length !== 0 &&
+      Object.keys(progressBarData || {}).length !== 0 &&
+      Object.keys(listServerData || {}).length !== 0) ?
       <>
       <ServerListContext.Provider 
         value={{add_modal,setAdd_modal,edit_modal,setEdit_modal,delete_modal,setDelete_modal}}>
@@ -121,6 +121,7 @@ function ListServer() {
       :
       <Loader/>
     }
+    
      {/* {console.log('doughnutData',Object.keys(doughnutData).length)}
      {console.log('progressBarData',progressBarData)}
      {console.log('listServerData',listServerData)} */}

@@ -10,13 +10,18 @@ import Modal from 'react-bootstrap/Modal';
 //Icons
 import { IoClose } from "react-icons/io5";
 import GetServiceList from '../GetServiceList'
+import useGetDepartments from '../../../../CustomHooks/useGetDepartments'
+import useGetServices from '../../../../CustomHooks/useGetServices'
 
 function Edit(props) {
     //FormData
                const [formData,setFormData] = useState({
-                dept_name: '',
-                dept_code: '',
-                description: '',
+                department_ids: '',
+                service_name: '',
+                service_code: '',
+                service_color: '',
+                is_parent: '',
+                parent_service_id: '',
                 status: ''
                })
            
@@ -34,7 +39,7 @@ function Edit(props) {
                               try
                           {
                             
-                            const res_data = await GetServiceList(auth_token)
+                            const res_data = await GetServiceList(auth_token,reg_id)
               
                             if(res_data.status === '1')
                             {
@@ -42,11 +47,15 @@ function Edit(props) {
                               //console.log('dept_id_data:',data_arr)
                               const data = data_arr[0]
                               setFormData({
-                                dept_name: data.department_name !== 'undefined' && data.department_name !== null ? data.department_name : '',
-                                dept_code: data.department_code !== 'undefined' && data.department_code !== null ? data.department_code : '',
-                                //Once added in api remove it
-                                //description: data.department_desc !== 'undefined' && data.department_desc !== null ? data.department_desc : '',
-                                description: '',
+                                department_ids: data.department_ids !== 'undefined' && data.department_ids !== null ? 
+                                                data.department_ids : '',//For now no multi select
+                                service_name: data.service_name !== 'undefined' && data.service_name !== null ? data.service_name : '',
+                                service_code: data.service_code !== 'undefined' && data.service_code !== null ? data.service_code : '',
+                                service_color: data.service_color !== 'undefined' && data.service_color !== null ? data.service_color : '',
+                                is_parent: data.is_parent !== 'undefined' && data.is_parent !== null ? 
+                                           data.is_parent === 1 ? 'yes' : 'no' : '',
+                                parent_service_id: data.parent_service_id !== 'undefined' && data.parent_service_id !== null ? 
+                                data.is_parent === 1 ? '' : data.parent_service_id : '',
                                 status: data.status !== 'undefined' && data.status !== null ? data.status : ''
                               })
                             }
@@ -64,9 +73,42 @@ function Edit(props) {
                 setApi_msg('')
                   const {name,value} = e.target
                   const newData = {...formData}
+                  const regex = /^[#a-zA-Z0-9]*$/; //color regex
                   
-                  newData[name] = value;
-                  setFormData(newData) 
+                  if(name === 'service_color')
+                    {
+                      if(regex.test(value))
+                      {
+                        newData[name] = value;
+                        setFormData(newData) 
+                      }
+                      else
+                      {
+                        newData[name] = '';
+                        setFormData(newData)
+                      }
+                    }
+                    else if(name === 'is_parent')
+                    {
+                      if(value === 'yes')
+                      {
+                      setFormData({
+                        ...formData,
+                        is_parent: value,
+                        parent_service_id: ''
+                      })
+                      }
+                      else
+                      {
+                        newData[name] = value;
+                        setFormData(newData)
+                      }
+                    }
+                    else
+                    {
+                      newData[name] = value;
+                      setFormData(newData)
+                    }
            
                    //Clearing errors
                    if(!!errors[name])
@@ -92,101 +134,131 @@ function Edit(props) {
                   }
                   else
                   {
-                    props.onHide()
-                    // try
-                    // {
+                    
+                    try
+                    {
                       
-                    // const res_body = {
-                    //   reg_id: reg_id,
-                    //   department_name:formData.dept_name,
-                    //   department_code: formData.dept_code,
-                    //   department_desc: formData.description,
-                    //   status: formData.status,
-                    // }
-                    // //console.log('res_body_edit:',res_body)
-                    // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/update/${props.dept_id}`,{
-                    //     method: 'PUT',
-                    //     headers: {
-                    //       'Content-Type' : 'application/json',
-                    //       'x-auth-token' : auth_token
-                    //     },
-                    //     body: JSON.stringify(res_body)
-                    //   })
+                    const res_body = {
+                      reg_id: reg_id,
+                      department_ids: formData.department_ids,
+                      service_name: formData.service_name,
+                      service_code: formData.service_code,
+                      service_color: formData.service_color,
+                      is_parent: formData.is_parent === 'yes' ? 1 : 0,
+                      parent_service_id: formData.is_parent === 'yes' ? 
+                                         0 : formData.parent_service_id, //Doubt what to pass when is_parent is yes
+                      is_top: 0,
+                      status: formData.status
+                    }
+                    console.log('res_body_edit:',res_body)
+                    const response = await fetch(`${process.env.REACT_APP_BASE_URL}services/edit/${props.dept_id}`,{
+                        method: 'PUT',
+                        headers: {
+                          'Content-Type' : 'application/json',
+                          'x-auth-token' : auth_token
+                        },
+                        body: JSON.stringify(res_body)
+                      })
         
-                    //   const res_data = await response.json()
-                    //   //console.log('res_data_edit:',res_data)
-                    //   if(res_data.status === '1')
-                    //   {
-                    //     setFormData({
-                    //         dept_name: '',
-                    //         dept_code: '',
-                    //         description: '',
-                    //         status: ''
-                    //      })
+                      const res_data = await response.json()
+                      console.log('res_data_edit:',res_data)
+                      if(res_data.status === '1')
+                      {
+                        setFormData({
+                          department_ids: '',
+                          service_name: '',
+                          service_code: '',
+                          service_color: '',
+                          is_parent: '',
+                          parent_service_id: '',
+                          status: ''
+                         })
                
-                    //   props.onHide()
-                    //   }
-                    //   else
-                    //   {
-                    //     setApi_msg('Something went wrong!!')
-                    //   }
-                    // }
-                    // catch(error)
-                    // {
-                    //   console.error('API error:',error)
-                    // }
+                      props.onHide()
+                      }
+                      else
+                      {
+                        setApi_msg('Something went wrong!!')
+                      }
+                    }
+                    catch(error)
+                    {
+                      console.error('API error:',error)
+                    }
                   }
                    
            
                }
                
            
-               //Validate
-               const validate = () =>
-               {
-                   const {
-                    dept_name,
-                    dept_code,
-                    description,
-                    status
-                   } = {...formData}
-           
-                   const newErrors = {}
-           
-                   if(dept_name === '') {newErrors.dept_name = 'Please enter the service name'}
-          
-                   if(dept_code === '') {newErrors.dept_code = 'Please enter the service code'}
-          
-                   if(description === '') {newErrors.description = 'Please enter description'}
-          
-                   if(status === '') {newErrors.status = 'Please select the status'}
-    
-                   return newErrors
-           
-               }
+              //Validate
+           const validate = () =>
+            {
+                const {
+                 department_ids,
+                 service_name,
+                 service_code,
+                 service_color,
+                 is_parent,
+                 parent_service_id,
+                 status
+                } = {...formData}
+        
+                const newErrors = {}
+        
+                if(department_ids === '') {newErrors.department_ids = 'Please select the department name'}
+       
+                if(service_name === '') {newErrors.service_name = 'Please enter the service name'}
+       
+                if(service_code === '') {newErrors.service_code = 'Please enter service code'}
+ 
+                if(service_color === '') {newErrors.service_color = 'Please enter service color'}
+ 
+                if(is_parent === '') {newErrors.is_parent = 'Please select above option'}
+ 
+                if(is_parent === 'no' && parent_service_id === '') 
+                 {newErrors.parent_service_id = 'Please select sub service'}
+       
+                if(status === '') {newErrors.status = 'Please select the status'}
+ 
+                return newErrors
+        
+            }
            
                //Close
                const close_fun = () => 
                {
                 setApi_msg('')
-                   setFormData({
-                    dept_name: '',
-                    dept_code: '',
-                    description: '',
-                    status: ''
-                   })
-           
-                   setErrors({
-                    dept_name: '',
-                    dept_code: '',
-                    description: '',
-                    status: ''
-                   })
+                setFormData({
+                  department_ids: '',
+                  service_name: '',
+                  service_code: '',
+                  service_color: '',
+                  is_parent: '',
+                  parent_service_id: '',
+                  status: ''
+                 })
+         
+                 setErrors({
+                  department_ids: '',
+                  service_name: '',
+                  service_code: '',
+                  service_color: '',
+                  is_parent: '',
+                  parent_service_id: '',
+                  status: ''
+                 })
 
                    props.onHide()
                }
       //Status
       const status_arr = AddStatusCRM
+
+      //Department
+        const dept_arr = useGetDepartments()
+      
+        //Service
+        const service_arr = useGetServices()
   return (
     <>
            <Modal
@@ -204,83 +276,167 @@ function Edit(props) {
               
           </Modal.Header>
           <Modal.Body>
-    {/* Service Name */}
+    {/* Department */}
     <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Service Name <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='dept_name'
-                       placeholder='Enter Service Name'
-                       className={styles.add_form_input}
-                       value={formData.dept_name}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.dept_name}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.dept_name}
-         </Form.Control.Feedback>
-       </Form.Group>
+            <Form.Label className={styles.add_form_label}>
+            Department <span>*</span>
+            </Form.Label>
+            <Form.Select name='department_ids'
+                         className={styles.add_form_input}
+                         value={formData.department_ids}
+                         style={{ color: formData.department_ids === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.department_ids === "" ? "13px" : "16px",
+                          fontWeight: formData.department_ids === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.department_ids}>
+                        <option value='' disabled>Select</option>
+                        {
+                          dept_arr.length !== 0 &&
+                          dept_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.department_name}</option>
+                          })
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.department_ids}
+            </Form.Control.Feedback>
+          </Form.Group>
 
-        {/* Service Code	 */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Service Code	 <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='dept_code'
-                       placeholder='Enter Service Code'
-                       className={styles.add_form_input}
-                       value={formData.dept_code}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.dept_code}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.dept_code}
-         </Form.Control.Feedback>
-       </Form.Group>
-
-     {/* Description	 */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Description	 <span>*</span>
-         </Form.Label>
-         <Form.Control as='textarea'
-                       rows={5}
-                       name='description'
-                       placeholder='Enter Description'
-                       className={`${styles.add_form_input} h-auto`}
-                       value={formData.description}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.description}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.description}
-         </Form.Control.Feedback>
-       </Form.Group>
-
-        {/* Status */}
+       {/* Service Name */}
        <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Status <span>*</span>
-         </Form.Label>
-         <Form.Select name='status'
-                      className={styles.add_form_input}
-                      value={formData.status}
-                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
-                       fontSize: formData.status === "" ? "13px" : "16px",
-                       fontWeight: formData.status === "" ? "300px" : "400", }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.status}>
-                     <option value='' disabled>Select</option>
-                     {
-                       status_arr.length !== 0 &&
-                       status_arr.map((val,index)=>{
-                         return <option value={val.value} key={index}>{val.name}</option>
-                       })
-                     }
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.status}
-         </Form.Control.Feedback>
-       </Form.Group>
+            <Form.Label className={styles.add_form_label}>
+            Service <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='service_name'
+                          placeholder='Enter Service Name'
+                          className={styles.add_form_input}
+                          value={formData.service_name}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.service_name}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.service_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+           {/* Service Code	 */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Service Code	 <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='service_code'
+                          placeholder='Enter Service Code'
+                          className={styles.add_form_input}
+                          value={formData.service_code}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.service_code}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.service_code}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+        {/* Service Color	 */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Service Color	 <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='service_color'
+                          placeholder='Enter Service Color'
+                          className={styles.add_form_input}
+                          value={formData.service_color}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.service_color}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.service_color}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* Is Parent */}
+          <p className={`${styles.add_form_label} mb-1`}>
+           Is this service a parent service?
+          </p>
+
+            <div className='d-lg-flex gap-2 mb-1'>
+            <Form.Check 
+                     type='radio'
+                     name='is_parent'
+                     value='yes'
+                     label='Yes'
+                     checked={formData.is_parent === 'yes'}
+                     onChange={(e)=>handleChange(e)}
+            />
+           
+            <Form.Check 
+                     type='radio'
+                     name='is_parent'
+                     value='no'
+                     label='No'
+                     checked={formData.is_parent === 'no'}
+                     onChange={(e)=>handleChange(e)}
+            />
+            </div>
+            {
+          errors.is_parent !== '' &&
+          <p className='error_form_msg'>
+            {errors.is_parent}
+          </p>
+       } 
+
+            {
+              formData.is_parent === 'no' &&
+              <Form.Group className={styles.add_form_grp}>
+              <Form.Label className={styles.add_form_label}>
+              Sub Service <span>*</span>
+              </Form.Label>
+              <Form.Select name='parent_service_id'
+                           className={styles.add_form_input}
+                           value={formData.parent_service_id}
+                           style={{ color: formData.parent_service_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.parent_service_id === "" ? "13px" : "16px",
+                            fontWeight: formData.parent_service_id === "" ? "300px" : "400", }} 
+                            onChange={(e)=> handleChange(e)}
+                            isInvalid={!!errors.parent_service_id}>
+                          <option value='' disabled>Select</option>
+                          {
+                            service_arr.length !== 0 &&
+                            service_arr.map((val,index)=>{
+                              return <option value={val.id} key={index}>{val.service_name}</option>
+                            })
+                          }
+              </Form.Select>
+              <Form.Control.Feedback type='invalid'>
+                  {errors.parent_service_id}
+              </Form.Control.Feedback>
+            </Form.Group>
+            }
+
+           {/* Status */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Status <span>*</span>
+            </Form.Label>
+            <Form.Select name='status'
+                         className={styles.add_form_input}
+                         value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.status === "" ? "13px" : "16px",
+                          fontWeight: formData.status === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.status}>
+                        <option value='' disabled>Select</option>
+                        {
+                          status_arr.length !== 0 &&
+                          status_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.status}
+            </Form.Control.Feedback>
+          </Form.Group>
       
        {
        api_msg !== '' &&
