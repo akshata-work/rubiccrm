@@ -35,6 +35,8 @@ function FollowUp() {
          const [total_pages,setTotal_pages] = useState()
         const getData = async() =>
         {
+          try
+          {
             //console.log('page_id:',page_id)
             //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&status=4&page_id=${page_id}`,{
@@ -59,6 +61,11 @@ function FollowUp() {
             {
                 setLeads([])
             }
+          }
+          catch(error)
+                {
+                  console.error('API error:',error)
+                }
         }
        
     
@@ -129,7 +136,8 @@ function FollowUp() {
               {
                  const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&status=4&${queryString}`;
                  //console.log(url); // This will update dynamically based on checkboxes
-                
+                try
+                {
                  const response = await fetch(url,{
                      method: 'GET',
                      headers: {
@@ -155,6 +163,11 @@ function FollowUp() {
                      //Hide the box
                      filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
                  }
+                }
+                catch(error)
+                {
+                  console.error('API error:',error)
+                }
          
               }
              

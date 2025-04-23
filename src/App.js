@@ -127,6 +127,11 @@ import CoordinatorCreateQuotation from './Coordinator/Quotation/CreateQuotation'
 import CoordinatorQuotationDetails from './Coordinator/Quotation/QuotationDetails';
 import CoordinatorEditQuotation from './Coordinator/Quotation/EditQuotation';
 
+//OnBoarding
+import { OnBoardingSidebar } from './OnBoarding/SideBarList/OnBoardingSidebar';
+import ListNotOnBoarded from './OnBoarding/ListNotOnBoarded/ListNotOnBoarded';
+import ListOnBoarding from './OnBoarding/ListOnBoarding/ListOnBoarding';
+
 function App() {
   //Redux
   const user_role = useSelector((state)=> state.crm_authData.role)
@@ -393,6 +398,41 @@ function App() {
           <Route path= 'create-quotation' element={<CoordinatorCreateQuotation/>}/>
           <Route path= 'edit-quotation' element={<CoordinatorEditQuotation/>}/>
           <Route path= 'quotation-details' element={<CoordinatorQuotationDetails/>}/>
+
+          </Route>
+        }
+
+        {/* OnBoarding */}
+        {
+          user_role === 'onboarding' && user_token !== '' &&
+          <Route path='/*'
+                 element={
+                  <ProtectedRoute>
+                    <div className='dashboard'>
+                      <Sidebar main_list={OnBoardingSidebar}
+                               sidebar_ref={sidebar_ref}
+                               drp_ref={drp_ref}
+                               drp_title_ref={drp_title_ref}
+                               openDropdown={openDropdown}
+                               setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_main_content_div' ref={main_content_div_ref}>
+                         <Navbar main_content_div_ref={main_content_div_ref}
+                                 sidebar_ref={sidebar_ref}
+                                 drp_ref={drp_ref}
+                                 openDropdown={openDropdown}
+                                 setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_content_div'>
+                        <Outlet/>
+                      </div>
+                      </div>
+                    </div>
+                  </ProtectedRoute>
+                 }>
+          {/* Not Onboarded */}
+          <Route path='new-client-onboardings' element={<ListNotOnBoarded/>}/>
+
+          {/* OnBoarded */}
+          <Route path='onboarded-clients' element={<ListOnBoarding/>}/>
 
           </Route>
         }

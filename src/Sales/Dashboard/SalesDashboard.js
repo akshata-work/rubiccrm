@@ -1,10 +1,8 @@
 import React from 'react'
 
-//Card css
-import cardstyles from '../../SuperAdmin/styles/Leads/OverView.module.css'
+//Css
+import styles from '../styles/Dashboard/Dashboard.module.css'
 
-//Tab Table
-import styles from '../../SuperAdmin/styles/SADashboard/SADashboard.module.css'
 import { Tab, Tabs } from 'react-bootstrap'
 
 import NewLead from './ClientRenewalTerminationTab/NewLead';
@@ -16,15 +14,15 @@ function SalesDashboard() {
       <>
 
 {/* Card */}
-<div className={cardstyles.card_main_div}>
+<div className={styles.card_main_div}>
 {/* Leads */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-  <p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+  <p className={styles.card_title}>
   New Leads
   </p> 
 
-  <p className={cardstyles.card_amt}>
+  <p className={styles.card_amt}>
   10
   </p> 
   </div>
@@ -33,13 +31,13 @@ function SalesDashboard() {
 </div>
 
 {/* Follow Up */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-  <p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+  <p className={styles.card_title}>
   Follow Up
   </p> 
 
-  <p className={cardstyles.card_amt}>
+  <p className={styles.card_amt}>
   20
   </p> 
   </div>
@@ -47,26 +45,26 @@ function SalesDashboard() {
 </div>
 
 {/* Lost */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-  <p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+  <p className={styles.card_title}>
   Lost Lead
   </p> 
 
-  <p className={cardstyles.card_amt}>
+  <p className={styles.card_amt}>
   30
   </p> 
   </div>
 </div>
 
 {/* Closed */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-  <p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+  <p className={styles.card_title}>
   Lost Lead
   </p> 
 
-  <p className={cardstyles.card_amt}>
+  <p className={styles.card_amt}>
   30
   </p> 
   </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 //CSS
-import styles from '../../../SuperAdmin/styles/SADashboard/SADashboard.module.css'
+import styles from '../../styles/Dashboard/Dashboard.module.css'
 
 import { GetTableSortColumn } from '../../../CommonFunctions/GetTableSortColumn';
 

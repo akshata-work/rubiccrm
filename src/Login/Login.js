@@ -105,7 +105,13 @@ function Login() {
            dispatch(role_val(res_data.user_role))
            //dispatch(role_val('manager'))
            dispatch(token_val(res_data.token))
-           navigate('/dashboard')
+           navigate(
+            res_data.user_role === 'onboarding' 
+            ?
+            '/new-client-onboardings' //Only for onBoarding since it does'nt have dashboard
+            :
+            '/dashboard'
+          )
         }
         else if(res_data.status === '0')
         {

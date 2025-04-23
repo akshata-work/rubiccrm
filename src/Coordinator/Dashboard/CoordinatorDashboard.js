@@ -1,10 +1,8 @@
 import React from 'react'
 
-//Card css
-import cardstyles from '../../SuperAdmin/styles/Leads/OverView.module.css'
 
-//Tab Table
-import styles from '../../SuperAdmin/styles/SADashboard/SADashboard.module.css'
+//Css
+import styles from '../styles/Dashboard/Dashboard.module.css'
 import { Col, Row, Tab, Tabs } from 'react-bootstrap'
 
 import Lead from './ClientRenewalTerminationTab/Lead';
@@ -20,15 +18,15 @@ function CoordinatorDashboard() {
     <>
 
 {/* Card */}
-<div className={cardstyles.card_main_div}>
+<div className={styles.card_main_div}>
 {/* Today Lead */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-<p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+<p className={styles.card_title}>
 Today Lead
 </p> 
 
-<p className={cardstyles.card_amt}>
+<p className={styles.card_amt}>
 10
 </p> 
 </div>
@@ -37,13 +35,13 @@ Today Lead
 </div>
 
 {/* Assigned Lead */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-<p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+<p className={styles.card_title}>
 Assigned Lead
 </p> 
 
-<p className={cardstyles.card_amt}>
+<p className={styles.card_amt}>
 20
 </p> 
 </div>
@@ -51,26 +49,26 @@ Assigned Lead
 </div>
 
 {/* Pending Task */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-<p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+<p className={styles.card_title}>
 Pending Task
 </p> 
 
-<p className={cardstyles.card_amt}>
+<p className={styles.card_amt}>
 30
 </p> 
 </div>
 </div>
 
 {/* Closed Project */}
-<div className={cardstyles.card_div}>
-<div className={cardstyles.card_title_amt_div}>
-<p className={cardstyles.card_title}>
+<div className={styles.card_div}>
+<div className={styles.card_title_amt_div}>
+<p className={styles.card_title}>
 Closed Project
 </p> 
 
-<p className={cardstyles.card_amt}>
+<p className={styles.card_amt}>
 30
 </p> 
 </div>

@@ -37,6 +37,8 @@ function FollowUp() {
         {
             //console.log('page_id:',page_id)
             //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
+            try
+            {
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&status=4&page_id=${page_id}`,{
                 method: 'GET',
                 headers: {
@@ -59,6 +61,11 @@ function FollowUp() {
             {
                 setLeads([])
             }
+          }
+          catch(error)
+                {
+                  console.error('API error:',error)
+                }
         }
        
     

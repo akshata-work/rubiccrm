@@ -1,0 +1,250 @@
+/* Card */
+.card_main_div
+{
+    display: flex;
+    justify-content: space-between;
+    margin: 27px 0px 20px 0px;
+    gap: 20px;
+}
+
+.card_div
+{
+    /* width: 343px; */
+    width: 100%;
+    border-radius: 24px;
+    border-width: 1px;
+    background: #FFFFFFAB;
+    border: 1px solid #DFE4EA;
+    backdrop-filter: blur(100px);
+    display: flex;
+    flex-direction: column;
+    /* gap: 30px; */
+}
+
+.card_title_amt_div
+{
+   padding: 15px 15px 0px 15px;
+}
+
+.card_title
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    color: #131313;
+    margin-bottom: 10px;
+}
+
+.card_amt
+{
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 32px;
+    letter-spacing: 0px;
+    color: #131313;
+    text-align: right;
+}
+
+.card_total_amt
+{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    color: #131313B2;
+    display: flex;
+    align-items: center;
+    padding: 0px 15px;
+    border-radius: 0px 0px 10px 10px;
+    height: 38px;
+    margin-bottom: 0px;
+    
+}
+/* End of Card */
+
+/* Tab and graph */
+
+.dash_line_graph_left_col
+{
+    padding-right: 0px!important;
+}
+
+.tbl_graph_div
+{
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    /* border: 1px solid #EFF3F5; */
+}
+
+/* Tab */
+.dash_tab
+{
+    padding: 10px 20px 0px 20px !important;
+}
+
+.tbl_graph_div :global(.tab-content)
+{
+    height: 400px;
+    padding: 15px;
+}
+
+.tbl_graph_div :global(.tab-pane)
+{
+    height: 100%;
+}
+
+.tbl_no_data_found
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #BDBDBD;
+    font-size: 14px;
+    font-weight: 500;
+}
+/* Custom Scrollbar */
+/* width */
+.tbl_graph_div :global(.tab-content)::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  /* Track */
+   
+  /* Handle */
+  .tbl_graph_div :global(.tab-content)::-webkit-scrollbar-thumb {
+    background: #EDF1F5; 
+    border-radius: var(--border-radius);
+  }
+
+/* End of Custom Scroll bar */
+
+.list_main_table
+{
+    border-color: #EFF3F5;
+}
+
+.list_main_table tr th
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C99;
+    padding: 10px 10px 10px 20px;
+}
+
+.list_main_table tbody tr:last-child
+{
+    border-color: transparent;
+}
+
+.list_main_table td
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C!important; 
+    vertical-align: middle;
+    padding: 10px 10px 10px 20px!important;
+}
+
+.dash_tbl_service_div
+{
+    width: fit-content;
+    /* height: 25px; */
+    padding-top: 6px;
+    padding-right: 12px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+    border-radius: 4px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C;
+}
+
+.list_angle
+{
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* Graph */
+.dash_bar_title
+{
+    font-weight: 300;
+    font-size: 11px;
+    line-height: 100%;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin-top: 20px;
+    /* color: #898989; */
+    color: #0000009e;
+    margin-bottom: 0px;
+}
+
+.dash_line_graph_main_div
+{
+    border-radius: 24px;
+    border-width: 1px;
+    background-color: #FFFFFFAB;
+    border: 1px solid #EEEEEE;
+    backdrop-filter: blur(200px);
+    padding: 45px 35px 30px 35px;
+}
+
+
+/* Mobile view */
+@media only screen and (max-width: 500px)
+{   
+    /* Card */
+    .card_main_div
+    {
+        flex-direction: column;
+    }
+    
+    /* Tab and graph */
+    .dash_line_graph_left_col
+    {
+        padding-right: 12px!important;
+    }
+
+     /* Tab */
+     .dash_tab
+     {
+         padding: 0px 10px !important;
+     }
+ 
+     .dash_tab :global(.nav-link)
+     {
+        padding: 10px 5px;
+     }
+
+
+     .dash_line_graph_main_div
+     {
+        margin-top: 20px;
+     }
+
+}
+
+/* Tablet View */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+   
+    /* Line graph */
+    .dash_line_graph_left_col
+    {
+        padding-right: 12px!important;
+    }
+    
+    .dash_line_graph_main_div
+    {
+       margin-top: 20px;
+    }
+    /* End of Line Graph */
+}

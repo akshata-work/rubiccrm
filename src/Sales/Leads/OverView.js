@@ -108,6 +108,9 @@ function OverView() {
     {
       apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
     }
+
+    try
+    {
       const response = await fetch(apiUrl,{
           method: 'GET',
           headers: {
@@ -127,6 +130,11 @@ function OverView() {
       {
           setCard_data({})
       }
+    }
+    catch(error)
+                {
+                  console.error('API error:',error)
+                }
   }
 
   //Section 2
@@ -145,6 +153,9 @@ function OverView() {
     {
       apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
     }
+
+    try
+    {
     const response = await fetch(apiUrl,{
       method: 'GET',
       headers: {
@@ -163,6 +174,11 @@ function OverView() {
       {
         setSec2_data([])
       }
+    }
+    catch(error)
+                {
+                  console.error('API error:',error)
+                }
   }
   return (
     <div className={styles.overview_content_main_div}>

@@ -61,6 +61,8 @@ function ViewLeads() {
         {
             //console.log('page_id:',page_id)
             //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
+            try
+            {
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
                 method: 'GET',
                 headers: {
@@ -83,6 +85,11 @@ function ViewLeads() {
             {
                 setLeadsData([])
             }
+          }
+          catch(error)
+                {
+                  console.error('API error:',error)
+                }
         }
    
 
