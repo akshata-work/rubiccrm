@@ -102,8 +102,8 @@ function Login() {
            dispatch(fname_val(res_data.first_name))
            dispatch(lname_val(res_data.last_name))
            dispatch(reg_id_val(res_data.reg_id))
-           //dispatch(role_val(res_data.user_role))
-           dispatch(role_val('manager'))
+           dispatch(role_val(res_data.user_role))
+           //dispatch(role_val('manager'))
            dispatch(token_val(res_data.token))
            navigate('/dashboard')
         }
