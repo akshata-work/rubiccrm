@@ -8,7 +8,7 @@ import sidebar_styles from '../styles/CommonComponents/Sidebar.module.css'
 //Icon
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { RiNotification2Fill } from "react-icons/ri";
-import { FaAngleDown } from "react-icons/fa6";
+import { FaUser } from "react-icons/fa";
 import { HiOutlineMenuAlt2 } from "react-icons/hi";
 
 const ChangePassword =lazy(()=>import('./ChangePassword')) ;
@@ -90,7 +90,7 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
 
            <button className={styles.nav_change_pass_btn} 
                    onClick={()=>setChangePassword(true)}>
-             Change Password
+             <FaUser/>
            </button>
 
            {/* <div className={styles.nav_prof_main_div}>

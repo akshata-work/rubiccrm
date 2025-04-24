@@ -91,9 +91,8 @@
 {
     background-color: transparent;
     border: none;
-    font-size: 14px;
-    font-weight: 300!important;
-    color: #1992BC;
+    color: #A6A9AC;
+    font-size: 19px;
 }
 
 .nav_change_pass_btn:hover
