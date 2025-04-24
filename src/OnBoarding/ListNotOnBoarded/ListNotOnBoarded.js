@@ -89,7 +89,15 @@ function ListNotOnBoarded() {
                 if(res_data_user.data.length !== 0)
                   {
                     const result = res_data_user.data.filter((val)=>val.id === parseInt(id))
-                    return `${result[0].first_name} ${result[0].last_name}`
+                    if(result.length !== 0)
+                      {
+                          return `${result[0].first_name} ${result[0].last_name}`
+                      }
+                      else
+                      {
+                          return ''
+                      } 
+                    
                   }
             }
             else

@@ -52,12 +52,12 @@ function ListOnBoarding() {
                      client_name_str: val.client !== 'undefined' && val.client !== null && Object.keys(val.client).length > 0 ?
                                       val.client.company_name : '',
                      onboarding_date_format: val.onboarding_date !== 'undefined' && val.onboarding_date !== null ?
-                                              format(new Date(val.onboarding_date),'MM-dd-yyyy'): '', 
+                                              format(new Date(val.onboarding_date),'dd-MM-yyyy'): '', 
                       status_str: val.status !== 'undefined' && val.status !== null ?
                                   val.status === 1 ? 'Active' : 'InActive': '', 
                    }))
    
-                   console.log('data:',data)
+                   //console.log('data:',data)
                    setLeads(data)
                    setOrignalLeads(data) //For search bar
                    setLoading(true)

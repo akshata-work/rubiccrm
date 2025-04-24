@@ -21,6 +21,7 @@ import { AddPayScale } from '../../../../CommonData/AddPayScale';
 import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { GetServiceList } from '../GetServiceList';
 import { useNavigate } from 'react-router-dom';
+import { format } from 'date-fns';
 
 
 
@@ -109,7 +110,14 @@ function ListTable({add_check,setAdd_check}) {
       if(pay_cycle_arr.length !== 0)
       {
         const result = pay_cycle_arr.filter((val)=>val.value === id)
-        return result[0].name
+        if(result.length !== 0)
+          {
+              return result[0].name
+          }
+          else
+          {
+              return ''
+          } 
       }
     }
    
@@ -246,7 +254,9 @@ function ListTable({add_check,setAdd_check}) {
                       </td>
 
                       <td>
-                      {val.starting_date !== 'undefined' && val.starting_date !== null ? val.starting_date : ''}
+                      {val.starting_date !== 'undefined' && val.starting_date !== null ? 
+                       format(new Date(val.starting_date),'dd-MM-yyyy')
+                       : ''}
                       </td>
 
                       <td>

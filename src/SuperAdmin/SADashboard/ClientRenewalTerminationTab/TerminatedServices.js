@@ -12,6 +12,8 @@ import NoDataFound from '../../CommonComponent/NoDataFound';
 
 import useTerminatedServices from '../../../CustomHooks/useTerminatedServices';
 import { useNavigate } from 'react-router-dom';
+import { format } from 'date-fns';
+import { GetDate7or15DaysDiff } from '../../../CommonFunctions/GetDate7or15DaysDiff';
 
 function TerminatedServices({from_date,to_date}) {
      //Data
@@ -115,8 +117,8 @@ function TerminatedServices({from_date,to_date}) {
                         <td>
                         {val.termination_date !== 'undefined' && val.termination_date !== null ? 
                         <div className={styles.dash_tbl_service_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
-                        {val.termination_date}
+                             style={GetDate7or15DaysDiff(val.termination_date)}>
+                       {format(new Date(val.termination_date),'dd-MM-yyyy')}
                         </div>
                         : ''}  
                         </td>

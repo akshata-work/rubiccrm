@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 //CSS
 import styles from '../../styles/SADashboard/SADashboard.module.css'
@@ -6,16 +6,58 @@ import styles from '../../styles/SADashboard/SADashboard.module.css'
 //Funnel Chart
 import D3Funnel from 'd3-funnel';
 import { Col, Row } from 'react-bootstrap';
+import { useSelector } from 'react-redux';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
-function FunnelGraph() {
+function FunnelGraph({from_date,to_date}) {
+  const [data,setData] = useState([])
+  useEffect(()=>{
+    getGraphData()
+  },[from_date,to_date])
+
+  const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const getGraphData = async() =>
+    {
+        let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/funnel-graph/${reg_id}`;
+
+        if (from_date && to_date) //This handles empty,undefined aand null
+          {
+          apiUrl += `?from_date=${from_date}&to_date=${to_date}`;
+        }
+        try
+        {
+            const response = await fetch(apiUrl,{
+                method: 'GET',
+                headers: {
+                    'x-auth-token' : auth_token
+                }
+            })
+
+            const res_data = await response.json()
+            console.log('res_data_funnel:',res_data)
+            if(res_data.status === '1')
+            {
+              setData(res_data.data)
+            }
+            else
+            {
+                setData([])
+            }
+        }
+        catch(error)
+        {
+            console.error('Api error:'.error)
+        }
+    }
+
      //Funnel chart
       useEffect(() => {
+        if(data.length !== 0)
+        {
+          
         const chart = new D3Funnel('#funnel');
-        chart.draw([
-          ['Lead', 80],
-          ['Pitched', 20],
-          ['Converted', 10],
-        ], {
+        chart.draw(data, {
           chart: {
             curve: { 
               enabled: true, 
@@ -40,7 +82,8 @@ function FunnelGraph() {
             enabled: false  // Hides the text inside the funnel
           }
         });
-      }, []);
+      }
+      }, [data]);
 
      //New
     
@@ -52,6 +95,8 @@ function FunnelGraph() {
        <p className={styles.tbl_graph_tiltle}>
        Lead Funnel
        </p>
+       {
+        data.length !== 0 ?
       <div className={styles.funnel_info_graph_main_div}>
         <div>
         <div id="funnel" className={styles.funnel_graph_main_div}/>
@@ -60,56 +105,34 @@ function FunnelGraph() {
         <div className={styles.funnel_data_info_div}>
         <div className={styles.funnel_progress_bar_main_div}>
         {/* Total Lead */}
-        <div className={styles.funnel_val_div}>
-        <div className='d-flex align-items-center gap-2'>
-          <div className={styles.funnel_color_div} 
-               style={{backgroundColor: "#2DCFF5"}}></div>
-          <p>
-          Lead :
-          </p>
-          </div>
-          <p>
-          84%
-          </p>
+        {
+          data.map((val,index)=>{
+            return <div className={styles.funnel_val_div} key={index}>
+            <div className='d-flex align-items-center gap-2'>
+              <div className={styles.funnel_color_div} 
+                   style={{backgroundColor: val.label === 'Lead' ? "#2DCFF5" :
+                                            val.label === 'Pitched' ? "#1888AF" :
+                                            "#135E78"
 
-        </div>
-
-         {/* Total Pitched */}
-         <div className={styles.funnel_val_div}>
-          <div className='d-flex align-items-center gap-2'>
-          <div className={styles.funnel_color_div} 
-               style={{backgroundColor: "#1888AF"}}></div>
-          
-          <p>
-          Pitched :
-          </p>
-          </div>
-          <p>
-          20%
-          </p>
-          
-
-        </div>
-
-         {/* Converted */}
-         <div className={styles.funnel_val_div}>
-         <div className='d-flex align-items-center gap-2'>
-          <div className={styles.funnel_color_div} 
-               style={{backgroundColor: "#135E78"}}></div>
-         
-          <p>
-          Converted :
-          </p>
-          </div>
-          <p>
-          10%
-          </p>
-
-        </div>
+                   }}></div>
+              <p>
+              {val.label ? val.label : ''} :
+              </p>
+              </div>
+              <p>
+              {val.amt !== 'undefined' && val.amt !== null ? `₹${val.amt}` : ''}
+              </p>
+    
+            </div>
+          })
+        }
 
         </div>
         </div>
       </div>
+      :
+      <NoDataFound/>
+       }
       
     
       </div>

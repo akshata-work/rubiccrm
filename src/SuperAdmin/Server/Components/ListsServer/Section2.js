@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../../../CommonComponent/NoDataFound';
 import { format } from 'date-fns';
 import { ServerListContext } from '../../ListServer';
+import { GetDate7or15DaysDiff } from '../../../../CommonFunctions/GetDate7or15DaysDiff';
 
 
 
@@ -250,9 +251,9 @@ function Section2({getListServer}) {
                         val.renewal_date !== 'undefined' && val.renewal_date !== null ? 
                         <div
                         className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
+                        style={GetDate7or15DaysDiff(val.renewal_date)}
                     >
-                        {format(new Date(val.renewal_date),'yyyy-MM-dd')}
+                        {format(new Date(val.renewal_date),'dd-MM-yyyy')}
                     </div> 
                     : ''}
                             

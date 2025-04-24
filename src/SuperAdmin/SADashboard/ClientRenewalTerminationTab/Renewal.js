@@ -12,6 +12,8 @@ import NoDataFound from '../../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import { AddPayScale } from '../../../CommonData/AddPayScale';
 import { useNavigate } from 'react-router-dom';
+import { GetDate7or15DaysDiff } from '../../../CommonFunctions/GetDate7or15DaysDiff';
+import { format } from 'date-fns';
 
 function Renewal({from_date,to_date}) {
 
@@ -77,7 +79,14 @@ function Renewal({from_date,to_date}) {
         if(pay_cycle_arr.length !== 0)
             {
                 const result = pay_cycle_arr.filter((val)=>val.value === id)
-                return result[0].name
+                if(result.length !== 0)
+                    {
+                        return result[0].name
+                    }
+                    else
+                    {
+                        return ''
+                    } 
             }
     }
 
@@ -166,8 +175,8 @@ function Renewal({from_date,to_date}) {
                           
                         {val.renewal_date !== 'undefined' && val.renewal_date !== null ? 
                         <div className={styles.dash_tbl_service_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
-                        {val.renewal_date}
+                             style={GetDate7or15DaysDiff(val.renewal_date)}>
+                        {format(new Date(val.renewal_date),'dd-MM-yyyy')}
                         </div>
                         : ''}
                         

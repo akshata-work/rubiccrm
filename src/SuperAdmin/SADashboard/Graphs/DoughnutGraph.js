@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 //CSS
 import styles from '../../styles/SADashboard/SADashboard.module.css'
@@ -17,6 +17,8 @@ import {
 //Doughnut
 import { ArcElement, plugins } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { useSelector } from 'react-redux';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
 ChartJS.register(
     LineElement,
@@ -30,6 +32,42 @@ ChartJS.register(
 );
 
 function DoughnutGraph() {
+   //API
+    useEffect(()=>{
+      getGraphData()
+    },[])
+    
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+    const [data_arr,setData_arr] = useState({})
+    const getGraphData = async() =>
+    {
+      try
+      {
+         const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/revenue-by-department/${reg_id}`,{
+          method: 'GET',
+          headers: {
+              'x-auth-token' : auth_token
+          }
+      })
+  
+      const res_data = await response.json()
+      //console.log('res_data_comparison:',res_data)
+      if(res_data.status === '1')
+        {
+          setData_arr(res_data.data)
+        }
+        else
+        {
+          setData_arr({})
+        }
+      }
+      catch(error)
+      {
+        console.error('Api error:',error)
+      }
+    }
+    
     //Doughnut Chart
     const doughnut_options = {
       responsive: true,
@@ -145,20 +183,21 @@ function DoughnutGraph() {
          ctx.fillStyle = '#000000';
          ctx.textAlign = 'center';
          ctx.textBaseline = 'middle'//To get the chart value at the center
-         ctx.fillText('₹4,09,911',centerX,centerY)
+         ctx.fillText(data_arr ? `₹${data_arr.total}` : '₹0.00',centerX,centerY)
          //If we want to print data instead of text
          //ctx.fillText(`$ ${data.datasets[0].data[0]}`,centerX,centerY)
       }
     }
     
+    
     const doughnut_data = {
-      labels: ['Staah', 'D&H', 'W&M', 'DM'],
+      labels: data_arr.breakdown ? data_arr.breakdown.map((val)=>val.label) : [],
       datasets: [
         {
           label: 'Department',
-          data: [15, 15, 15, 53],
-          backgroundColor: ['#713FFF', '#E3E72D', '#21D373', '#31CBED'],
-          hoverBackgroundColor: ['#713FFF', '#E3E72D', '#21D373', '#31CBED'],
+          data:  data_arr.breakdown ? data_arr.breakdown.map((val)=>val.value) : [],
+          backgroundColor: data_arr.breakdown ? data_arr.breakdown.map((val)=>val.color) : [],
+          hoverBackgroundColor: data_arr.breakdown ? data_arr.breakdown.map((val)=>val.color) : [],
           hoverBorderWidth: 0 // Removes the border on hover
         }
       ]
@@ -167,10 +206,16 @@ function DoughnutGraph() {
   return (
     <>
        <div className={styles.doughnut_main_div}>
-              <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
-                          doughnutLabel
-                         ]}
-                          className={styles.dash_doughnut_chart} />
+        {
+          Object.keys(data_arr || {}).length !== 0 ?
+          <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
+            doughnutLabel
+           ]}
+            className={styles.dash_doughnut_chart} />
+          :
+          <NoDataFound/>
+        }
+             
               </div>
     </>
   )

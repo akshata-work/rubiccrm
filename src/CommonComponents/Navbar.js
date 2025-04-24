@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { lazy, useState } from 'react'
 
 //Css
 import styles from '../styles/CommonComponents/Navbar.module.css'
@@ -10,6 +10,8 @@ import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { RiNotification2Fill } from "react-icons/ri";
 import { FaAngleDown } from "react-icons/fa6";
 import { HiOutlineMenuAlt2 } from "react-icons/hi";
+
+const ChangePassword =lazy(()=>import('./ChangePassword')) ;
 
 function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDropdown}) {
   //Reduce sidebar
@@ -55,7 +57,8 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
      //Toggling sidebar
      sidebar_ref.current.classList.toggle(sidebar_styles.mob_sidebar_main_div)
   }
-
+ //Change Password
+  const [changePassword,setChangePassword] = useState(false)
   return (
     <>
       <div className={styles.nav_main_div}>
@@ -83,9 +86,14 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
          <div className={styles.nav_notif_prof_main_div}>
            <RiNotification2Fill className={styles.nav_notif_icon}/>
 
-           {/* <div className={styles.nav_divider}></div>
+           <div className={styles.nav_divider}></div>
 
-           <div className={styles.nav_prof_main_div}>
+           <button className={styles.nav_change_pass_btn} 
+                   onClick={()=>setChangePassword(true)}>
+             Change Password
+           </button>
+
+           {/* <div className={styles.nav_prof_main_div}>
             <div className={styles.nav_prof_div}>
                M
             </div>
@@ -94,6 +102,14 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
            </div> */}
          </div>
       </div>
+      {/* Modals */}
+      {
+        changePassword &&
+        <ChangePassword
+        show={changePassword}
+        onHide={()=>setChangePassword(false)}
+        />
+     }
     </>
   )
 }

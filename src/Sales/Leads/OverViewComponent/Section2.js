@@ -49,7 +49,14 @@ function Section2({arr,sec2_data}) {
         if(over_table_name.length !== 0)
         {
             const result = over_table_name.filter((val)=>val.id === parseInt(id))
-            return result[0].name
+            if(result.length !== 0)
+                {
+                    return result[0].name
+                }
+                else
+                {
+                    return ''
+                }  
         }
     }
      

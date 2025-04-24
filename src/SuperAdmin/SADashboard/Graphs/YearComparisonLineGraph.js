@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 //CSS
 import styles from '../../styles/SADashboard/SADashboard.module.css'
@@ -16,6 +16,8 @@ import {
     Legend,
     CategoryScale
 } from 'chart.js';
+import { useSelector } from 'react-redux';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
 ChartJS.register(
     LineElement,
@@ -30,33 +32,56 @@ ChartJS.register(
 
 
 function YearComparisonLineGraph() {
+    
+  //API
+  useEffect(()=>{
+    getGraphData()
+  },[])
+  
+  const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const [data_arr,setData_arr] = useState({})
+  const getGraphData = async() =>
+  {
+    try
+    {
+       const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/year-comparison/${reg_id}`,{
+        method: 'GET',
+        headers: {
+            'x-auth-token' : auth_token
+        }
+    })
 
+    const res_data = await response.json()
+    //console.log('res_data_comparison:',res_data)
+    if(res_data.status === '1')
+      {
+        setData_arr(res_data.data)
+      }
+      else
+      {
+        setData_arr({})
+      }
+    }
+    catch(error)
+    {
+      console.error('Api error:',error)
+    }
+  }
       //Line chart
-    const data = {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-      datasets: [
-          {
-              label: '2025',
-              data: [5, 10, 15, 12, 20, 30, 25, 28, 26, 27, 22, 18],
-              borderColor: '#1992BC',
-              backgroundColor: '#1992BC',
-              tension: 0.4, // Curved Line
-              pointRadius: 0, // Hide points initially
-              pointHoverRadius: 4,//Remove the point on line
-              pointHitRadius: 10, // Increase hit area for better hover effect
-          },
-          {
-              label: '2024',
-              data: [4, 8, 12, 11, 18, 20, 19, 21, 20, 22, 19, 17],
-              borderColor: '#000000',
-              backgroundColor: '#000000)',
-              tension: 0.4, // Curved Line
-              pointRadius: 0, // Hide points initially
-              pointHoverRadius: 4,//Remove the point on line
-              pointHitRadius: 10, // Increase hit area for better hover effect
-          }
-      ]
-    };
+    // const data = {
+    //   labels: data_arr.labels,
+    //   datasets: data_arr.datasets.map((val)=>({
+    //     label: val.label !== 'undefined' && val.label !== null ? val.label : '',
+    //     data: val.data !== 'undefined' && val.data !== null ? val.data : [],
+    //     borderColor: val.borderColor !== 'undefined' && val.borderColor !== null ? val.borderColor : 'transperent',
+    //     backgroundColor: val.backgroundColor !== 'undefined' && val.backgroundColor !== null ? val.backgroundColor : 'transperent',
+    //     tension: 0.4, // Curved Line
+    //     pointRadius: 0, // Hide points initially
+    //     pointHoverRadius: 4,//Remove the point on line
+    //     pointHitRadius: 10, // Increase hit area for better hover effect
+    //   }))
+    // };
     
     const options = {
       responsive: true,
@@ -107,7 +132,7 @@ function YearComparisonLineGraph() {
                   <span style="width: 12px; height: 12px; background: ${dataset.borderColor}; border-radius: 4px; display: inline-block;"></span>
                   <span style="font-size: 14px; color: #131313">${dataset.label}</span>
                 </div>
-                  <span style="font-size: 14px; color: #131313; font-weight: 600">₹${raw.toLocaleString()}</span>
+                  <span style="font-size: 14px; color: #131313; font-weight: 600">${raw.toLocaleString()}</span>
                 </div>
               `;
             });
@@ -188,7 +213,25 @@ function YearComparisonLineGraph() {
               <p className={styles.dash_line_title}>
               Year-over-Year Comparison
               </p>
-            <Line data={data} options={options} />
+              {
+                Object.keys(data_arr || {}).length !== 0 && Array.isArray(data_arr.datasets) && data_arr.datasets.length > 0  ?
+                <Line  data={{
+                  labels: data_arr.labels,
+                  datasets: data_arr.datasets.map((val) => ({
+                    label: val.label ?? '',
+                    data: val.data ?? [],
+                    borderColor: val.borderColor ?? 'transparent',
+                    backgroundColor: val.backgroundColor ?? 'transparent',
+                    tension: 0.4,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    pointHitRadius: 10,
+                  })),
+                }}
+                options={options} />
+                :
+                <NoDataFound/>
+              } 
             
             </div>
     </>

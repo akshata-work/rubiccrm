@@ -18,6 +18,8 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import { useReactToPrint } from 'react-to-print';
 import Loader from '../../CommonComponents/Loader';
 import PrintQuotation from './PrintQuotation/PrintQuotation';
+import { format } from 'date-fns';
+import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 
 function ListQuotation() {
 
@@ -256,9 +258,9 @@ function ListQuotation() {
                         {val.quotation_date !== 'undefined' && val.quotation_date !== null ? 
                           <div
                           className={styles.list_status_div}
-                          style={{ backgroundColor: '#AEE5AE54' }}
+                          style={{ backgroundColor: '#EDF1F5' }}
                       >
-                          {val.quotation_date}
+                           {format(new Date(val.quotation_date),'dd-MM-yyyy')}
                       </div> 
                           : ''}
                             
@@ -272,9 +274,9 @@ function ListQuotation() {
                         val.validity_date !== 'undefined' && val.validity_date !== null ? 
                         <div
                         className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
+                        style={GetDate7or15DaysDiff(val.validity_date)}
                     >
-                        {val.validity_date}
+                         {format(new Date(val.validity_date),'dd-MM-yyyy')}
                     </div> 
                     : ''}
                             

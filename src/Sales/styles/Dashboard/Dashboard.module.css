@@ -85,7 +85,6 @@
 
 .tbl_graph_div :global(.tab-content)
 {
-    height: 400px;
     padding: 15px;
 }
 
@@ -171,6 +170,21 @@
 {
     font-size: 10px;
     cursor: pointer;
+}
+
+.list_info_img_cursor_div
+{
+    cursor: pointer;
+}
+
+.list_info_img_cursor_div:hover
+{
+    color: #227F9E;
+}
+
+.list_info_img_cursor_div p:hover
+{
+    color: #227F9E;
 }
 
 

@@ -18,6 +18,8 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import Loader from '../../CommonComponents/Loader';
 import { useReactToPrint } from 'react-to-print';
 import PrintProforma from './PrintProforma/PrintProforma';
+import { format } from 'date-fns';
+import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 
 function ListProforma() {
      const [data,setData] = useState([])
@@ -249,9 +251,9 @@ function ListProforma() {
                         val.validity_date !== 'undefined' && val.validity_date !== null ? 
                         <div
                         className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
+                        style={GetDate7or15DaysDiff(val.validity_date)}
                     >
-                        {val.validity_date}
+                         {format(new Date(val.validity_date),'dd-MM-yyyy')}
                     </div> 
                     : ''}
                             

@@ -158,7 +158,14 @@ function ClientDetails() {
       if(desgn_arr.length !== 0)
       {
         const result = desgn_arr.filter((val) => val.value === parseInt(id))
-        return result[0].name
+        if(result.length !== 0)
+          {
+              return result[0].name
+          }
+          else
+          {
+              return ''
+          } 
       }
     }
 
@@ -170,7 +177,14 @@ function ClientDetails() {
       if(service_arr.length !== 0)
       {
         const result = service_arr.filter((val) => val.id === parseInt(id_val))
-        return result[0].service_name
+        if(result.length !== 0)
+          {
+              return result[0].service_name
+          }
+          else
+          {
+              return ''
+          } 
       }
     }
 
@@ -182,7 +196,14 @@ function ClientDetails() {
       if(pay_arr.length !== 0)
       {
         const result = pay_arr.filter((val) => val.value === id_val)
-        return result[0].name
+        if(result.length !== 0)
+          {
+              return result[0].name
+          }
+          else
+          {
+              return ''
+          } 
       }
     }
 
@@ -224,7 +245,14 @@ function ClientDetails() {
        if(sub_service_arr.length !== 0)
        {
         const result = sub_service_arr.filter((val,index)=> val.id === id)
-        return result[0].service_name
+        if(result.length !== 0)
+          {
+              return result[0].service_name
+          }
+          else
+          {
+              return ''
+          } 
        }
     }
 

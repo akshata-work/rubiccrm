@@ -96,7 +96,14 @@ function LeadDetails() {
     if(lead_tag.length !== 0)
       {
         const result = lead_tag.filter((val)=>val.value === id_val)
-        return result[0].name
+        if(result.length !== 0)
+          {
+              return result[0].name
+          }
+          else
+          {
+              return ''
+          }  
       }
   }
 
@@ -107,7 +114,14 @@ function LeadDetails() {
      if(lead_status.length !== 0)
      {
       const result = lead_status.filter((val)=>val.id === parseInt(id_val))
-      return result[0].status_name
+      if(result.length !== 0)
+        {
+            return result[0].status_name
+        }
+        else
+        {
+            return ''
+        }  
      }
   }
 

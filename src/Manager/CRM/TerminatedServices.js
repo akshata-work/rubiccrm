@@ -13,6 +13,8 @@ import Loader from '../../CommonComponents/Loader';
 import { IoSearch } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
 import useTerminatedServices from '../../CustomHooks/useTerminatedServices';
+import { format } from 'date-fns';
+import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 
 function TerminatedServices() {
    //Data
@@ -181,8 +183,8 @@ function TerminatedServices() {
                         <td>
                         {val.termination_date !== 'undefined' && val.termination_date !== null ? 
                         <div className={styles.list_status_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
-                        {val.termination_date}
+                              style={GetDate7or15DaysDiff(val.termination_date)}>
+                            {format(new Date(val.termination_date),'dd-MM-yyyy')}
                         </div>
                         : ''}  
                         </td>

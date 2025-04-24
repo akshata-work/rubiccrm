@@ -86,6 +86,7 @@ function FollowUp() {
              { 
               filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
               setFilter_drp(!filter_drp)
+              filter_btn_div_ref.current.classList.toggle('btn-active'); // bg on cick
              }
              
              //Closing the filter drp when clicked outside the div
@@ -95,6 +96,7 @@ function FollowUp() {
                   filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
                      {
                       filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+                      filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
                      }
               }
             
@@ -155,6 +157,7 @@ function FollowUp() {
          
                      //Hide the box
                      filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+                     filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
                  }
                  else
                  {
@@ -162,6 +165,7 @@ function FollowUp() {
                      setOrignalLeads([])
                      //Hide the box
                      filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+                     filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
                  }
                 }
                 catch(error)

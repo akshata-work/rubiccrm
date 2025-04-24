@@ -266,6 +266,19 @@
 }
 /* End of PMS */
 
+/* Master Service */
+.master_serv_main_div
+{
+    display: flex;
+    gap: 10px;
+}
+
+.master_serv_sub_serv_grp
+{
+    margin-top: -12px;
+}
+/* End of Master Service */
+
 /* Mobile screen */
 @media only screen and (max-width: 500px)
 {

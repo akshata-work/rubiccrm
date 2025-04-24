@@ -226,7 +226,8 @@ function SADashboard() {
      </Row>
 
      {/* Bar Graph */}
-     <RevenueDeptVertBarGraph/>
+     <RevenueDeptVertBarGraph from_year={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy') : ''} 
+                          to_year={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy') : ''}/>
     
 
     {/* Table and Funnel */}
@@ -271,7 +272,7 @@ function SADashboard() {
         Team Performance 
         </p>
 
-        <div className={styles.team_tab_main_div}>
+        {/* <div className={styles.team_tab_main_div}>
           <button className={team_cat === 'week' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
                   onClick={()=>setTeam_cat('week')}>
             Week
@@ -286,7 +287,7 @@ function SADashboard() {
                   onClick={()=>setTeam_cat('year')}>
             Year
           </button>
-        </div>
+        </div> */}
       </div>
 
       <div className='mt-3'>
@@ -295,7 +296,7 @@ function SADashboard() {
           <WeekTeamPerformance/>
         }
 
-        {
+        {/* {
           team_cat === 'month' &&
           <MonthlyPerformance/> 
         }
@@ -303,7 +304,7 @@ function SADashboard() {
         {
           team_cat === 'year' &&
           <YearPerformance/>
-        }
+        } */}
         
       </div>
       
@@ -312,7 +313,8 @@ function SADashboard() {
 
       <Col lg={4} className={styles.funnel_col}>
       {/* Funnel */}
-      <FunnelGraph/>
+      <FunnelGraph from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}/>
 
       {/* Meetings */}
       <div className={styles.meeting_tab_div}>

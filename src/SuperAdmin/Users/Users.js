@@ -14,13 +14,13 @@ import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import Loader from '../../CommonComponents/Loader';
-import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 
 import {format} from 'date-fns'
 import { AddUserRole } from '../../CommonData/AddUserRole';
 import { useReactToPrint } from 'react-to-print';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import ExportLayout from './ExportLayout/ExportLayout';
+
 
 const AddModal =lazy(()=>import('./AddModal')) ;
 const EditModal =lazy(()=>import('./EditModal')) ;
@@ -109,7 +109,14 @@ function Users() {
        if(user_role_arr.length !== 0)
        {
         const result = user_role_arr.filter((val)=> val.value === rol_name)
-        return result[0].name
+        if(result.length !== 0)
+        {
+            return result[0].name
+        }
+        else
+        {
+            return ''
+        }
        }
     }
 
@@ -127,6 +134,7 @@ function Users() {
         contentRef: contentRef,
         documentTitle: 'User List'
     })
+
   return (
     <>
     {
@@ -162,6 +170,7 @@ function Users() {
                   Export
                 </button>
             </div>
+        
 
             {/* Add New Lead */}
             <div>
@@ -270,7 +279,7 @@ function Users() {
 
                         <td>
                         {val.joining_date !== 'undefined' && val.joining_date !== null ?
-                                format(new Date(val.joining_date),'MM-dd-yyyy') : ''}
+                                format(new Date(val.joining_date),'dd-MM-yyyy') : ''}
                             
                         </td>
                         
@@ -310,6 +319,8 @@ function Users() {
          edit_id={edit_id}
          />
      }
+
+    
       {/* End of Modal */}
 
       {/* Export */}

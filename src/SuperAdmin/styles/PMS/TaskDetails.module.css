@@ -167,10 +167,10 @@
 }
 
 
-.tbl_graph_div :global(.tab-content)
+/* .tbl_graph_div :global(.tab-content)
 {
     height: 400px;
-}
+} */
 
 .tbl_graph_div :global(.tab-pane)
 {

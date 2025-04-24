@@ -13,6 +13,8 @@ import NoDataFound from '../../CommonComponent/NoDataFound';
 import useUpcomingTerminatedServices from '../../../CustomHooks/useUpcomingTerminatedServices'
 import { AddPayScale } from '../../../CommonData/AddPayScale';
 import { useNavigate } from 'react-router-dom';
+import { format } from 'date-fns';
+import { GetDate7or15DaysDiff } from '../../../CommonFunctions/GetDate7or15DaysDiff';
 
 function UpcomingTerminated({from_date,to_date}) {
     
@@ -39,7 +41,14 @@ function UpcomingTerminated({from_date,to_date}) {
         if(pay_cycle_arr.length !== 0)
         {
             const result = pay_cycle_arr.filter((val)=>val.value === id)
-            return result[0].name
+            if(result.length !== 0)
+                {
+                    return result[0].name
+                }
+                else
+                {
+                    return ''
+                } 
         }
     }
 
@@ -136,8 +145,8 @@ function UpcomingTerminated({from_date,to_date}) {
                         <td>
                         {val.termination_date !== 'undefined' && val.termination_date !== null ? 
                         <div className={styles.dash_tbl_service_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
-                        {val.termination_date}
+                             style={GetDate7or15DaysDiff(val.termination_date)}>
+                        {format(new Date(val.termination_date),'dd-MM-yyyy')}
                         </div>
                         : ''}  
                         </td>

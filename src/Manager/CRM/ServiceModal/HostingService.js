@@ -285,7 +285,14 @@ function HostingService({props}) {
        if(server_arr.length !== 0) 
        {
         const result = server_arr.filter((val)=> val.id === parseInt(id))
-        return result[0].name
+        if(result.length !== 0)
+          {
+              return result[0].name
+          }
+          else
+          {
+              return ''
+          }
        }
     }
 
@@ -296,7 +303,14 @@ function HostingService({props}) {
         if(service_arr.length !== 0)
         {
             const result = service_arr.filter((val)=> val.id === parseInt(id))
-            return result[0].service_name 
+            if(result.length !== 0)
+              {
+                  return result[0].service_name
+              }
+              else
+              {
+                  return ''
+              } 
         }
     }
 

@@ -23,5 +23,10 @@ export const AddUserRole = [
         id: 5,
         name: 'Team',
         value: 'team'
+    },
+    {
+        id: 6,
+        name: 'Onboarding',
+        value: 'onboarding'
     }
 ]

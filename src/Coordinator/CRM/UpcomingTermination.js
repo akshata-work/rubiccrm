@@ -53,7 +53,14 @@ function UpcomingTermination() {
             if(pay_cycle_arr.length !== 0)
             {
                 const result = pay_cycle_arr.filter((val)=>val.value === id)
-                return result[0].name
+                if(result.length !== 0)
+                    {
+                        return result[0].name
+                    }
+                    else
+                    {
+                        return ''
+                    }
             }
         }
 

@@ -27,6 +27,7 @@ import useGetServerList from '../../CustomHooks/useGetServerList'
 import useGetSubServices from '../../CustomHooks/useGetSubServices'
 import GetPackageAPI from '../../CommonFunctions/GetPackageAPI'
 import Loader from '../../CommonComponents/Loader'
+import { FaCheck } from "react-icons/fa6";
 
 
 
@@ -509,7 +510,14 @@ function AddClient() {
       if(pay_cycle_arr.length !== 0)
       {
         const result = pay_cycle_arr.filter((val)=>val.value === name)
-        return result[0].name
+        if(result.length !== 0)
+          {
+              return result[0].name
+          }
+          else
+          {
+              return ''
+          }  
       }
     }
 
@@ -554,7 +562,14 @@ function AddClient() {
           if(service_arr.length !== 0)
           {
               const result = service_arr.filter((val)=> val.id === parseInt(id))
-              return result[0].service_name 
+              if(result.length !== 0)
+                {
+                    return result[0].service_name
+                }
+                else
+                {
+                    return ''
+                }  
           }
       }
     //Server name
@@ -564,7 +579,14 @@ function AddClient() {
            if(server_arr.length !== 0) 
            {
             const result = server_arr.filter((val)=> val.id === parseInt(id))
-            return result[0].name
+            if(result.length !== 0)
+              {
+                  return result[0].name
+              }
+              else
+              {
+                  return ''
+              }  
            }
         }
 
@@ -575,7 +597,14 @@ function AddClient() {
       if(sub_service.length !== 0) 
         {
          const result = sub_service.filter((val)=> val.id === parseInt(id))
-         return result[0].service_name
+         if(result.length !== 0)
+          {
+              return result[0].service_name
+          }
+          else
+          {
+              return ''
+          }  
         }
     }
 
@@ -590,7 +619,14 @@ function AddClient() {
       if(packageData.length !== 0)
       {
         const result = packageData.filter((val)=> val.id === parseInt(id))
-        return result[0].package_name
+        if(result.length !== 0)
+          {
+              return result[0].package_name
+          }
+          else
+          {
+              return ''
+          } 
       }
     }
 
@@ -1039,8 +1075,11 @@ function AddClient() {
 
               return <button className={styles.service_btn} key={index}
                              onClick={()=>service_details_fun(val.id)}
-                             style={{pointerEvents: isDisabled ? 'none' : 'auto'}}>
-              {val.service_name}
+                             style={{pointerEvents: isDisabled ? 'none' : 'auto',
+                                     backgroundColor: isDisabled ? '#227F9E' : '#FFFFFF',
+                                     color: isDisabled ? '#FFFFFF' : '#227F9E',
+                             }}>
+              {isDisabled && <FaCheck/>} {val.service_name}
               </button>
             })
           }

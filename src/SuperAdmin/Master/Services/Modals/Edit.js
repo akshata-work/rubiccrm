@@ -88,22 +88,22 @@ function Edit(props) {
                         setFormData(newData)
                       }
                     }
-                    else if(name === 'is_parent')
-                    {
-                      if(value === 'yes')
-                      {
-                      setFormData({
-                        ...formData,
-                        is_parent: value,
-                        parent_service_id: ''
-                      })
-                      }
-                      else
-                      {
-                        newData[name] = value;
-                        setFormData(newData)
-                      }
-                    }
+                    // else if(name === 'is_parent')
+                    // {
+                    //   if(value === 'yes')
+                    //   {
+                    //   setFormData({
+                    //     ...formData,
+                    //     is_parent: value,
+                    //     parent_service_id: ''
+                    //   })
+                    //   }
+                    //   else
+                    //   {
+                    //     newData[name] = value;
+                    //     setFormData(newData)
+                    //   }
+                    // }
                     else
                     {
                       newData[name] = value;
@@ -354,11 +354,12 @@ function Edit(props) {
           </Form.Group>
 
           {/* Is Parent */}
-          <p className={`${styles.add_form_label} mb-1`}>
+          <Form.Group className={styles.add_form_grp}>
+          <Form.Label className={styles.add_form_label}>
            Is this service a parent service?
-          </p>
+          </Form.Label>
 
-            <div className='d-lg-flex gap-2 mb-1'>
+            <div className={styles.master_serv_main_div}>
             <Form.Check 
                      type='radio'
                      name='is_parent'
@@ -383,10 +384,11 @@ function Edit(props) {
             {errors.is_parent}
           </p>
        } 
+       </Form.Group>
 
             {
               formData.is_parent === 'no' &&
-              <Form.Group className={styles.add_form_grp}>
+              <Form.Group className={`${styles.add_form_grp} ${styles.master_serv_sub_serv_grp}`}>
               <Form.Label className={styles.add_form_label}>
               Sub Service <span>*</span>
               </Form.Label>
@@ -413,7 +415,10 @@ function Edit(props) {
             }
 
            {/* Status */}
-          <Form.Group className={styles.add_form_grp}>
+          <Form.Group className={styles.add_form_grp}
+                      style={{
+                        marginTop:  formData.is_parent === 'no' ? '0px' : '-10px'
+                      }}>
             <Form.Label className={styles.add_form_label}>
             Status <span>*</span>
             </Form.Label>
