@@ -46,7 +46,7 @@ function EditModal(props) {
               if(res_data.status === '1')
               {
                 const data_arr = res_data.data.filter((val)=>val.id === props.service_id)
-                //console.log('service_id_data:',data_arr)
+                console.log('service_id_data:',data_arr)
                 const data = data_arr[0]
                 setFormData({
                     client_id: data.client_id !== 'undefined' && data.client_id !== null ? data.client_id : '',

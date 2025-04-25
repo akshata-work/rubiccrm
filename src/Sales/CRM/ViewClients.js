@@ -24,7 +24,6 @@ import ExportLayout from './ExportLayout/ExportLayout';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
 const Allocate = lazy(()=>import('./Allocate'));
-const AssignServerModal = lazy(()=>import('./AssignServerModal'));
 
 function ViewClients() {
   
@@ -496,10 +495,8 @@ function ViewClients() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Status</Dropdown.Item>
-        <Dropdown.Item onClick={()=>setOnboarding(true)}>Onboarding</Dropdown.Item>
         <Dropdown.Item onClick={()=>setAllocate(true)}>Allocate</Dropdown.Item>
-        <Dropdown.Item onClick={()=>assign_server(val.id)}>Add Server</Dropdown.Item>
+        <Dropdown.Item onClick={()=>navigate('/services')}>Add Service</Dropdown.Item>
         <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
@@ -540,13 +537,6 @@ function ViewClients() {
         client_id={client_id}/>
       }
 
-      {
-        assign_modal &&
-        <AssignServerModal
-        show={assign_modal}
-        onHide={()=> setAssign_modal(false)}
-        assign_client_id={assign_client_id}/>
-      }
 
       {/* Export */}
       <div className={styles.print_content} ref={contentRef}>

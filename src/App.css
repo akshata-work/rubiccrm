@@ -400,6 +400,7 @@ button
     background-color: #FFFFFF;
     color: #1992BC;
     cursor: pointer;
+    position: relative;
 }
 
 .action_view_edit_del_div:hover
@@ -407,6 +408,22 @@ button
     color: #FFFFFF;
     background-color: #1992BC;
     border-color: #1992BC;
+}
+
+.action_text_div
+{
+  position: absolute;
+  /* top: 29px; */
+  top: 34px;
+  font-size: 14px;
+  color: #1992BC;
+  display: none;
+
+}
+
+.action_view_edit_del_div:hover .action_text_div
+{
+  display: block;
 }
   /* End of View,Delete,Edit icons */
 

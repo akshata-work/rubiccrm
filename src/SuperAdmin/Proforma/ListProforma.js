@@ -37,6 +37,8 @@ function ListProforma() {
             const [loading,setLoading] = useState(false)
             const getQuotation_list = async () =>
             {
+              try
+              {
                const response = await fetch(`${process.env.REACT_APP_BASE_URL}proforma/list`,{
                 method: 'GET',
                 headers: {
@@ -58,6 +60,11 @@ function ListProforma() {
                 setData([])
                 setOriginalData([])
                }
+              }
+              catch(error)
+              {
+                console.log('Api error:',error)
+              }
             }
        
     

@@ -743,12 +743,18 @@ function ClientDetails() {
               <div className='action_view_edit_del_div'
                    onClick={()=>edit_cor_service_host_fun(val.id,'contacts')}>
                 <FaRegEdit/>
+                <div className='action_text_div'>
+                Edit
+                </div>
               </div>
 
               {/* Delete */}
               <div className='action_view_edit_del_div'
                    onClick={()=>delete_fun(val.id)}>
                 <RiDeleteBin5Line/>
+                <div className='action_text_div'>
+                Delete
+                </div>
               </div>
               </div>
             </td>
@@ -769,9 +775,16 @@ function ClientDetails() {
         {
         my_service_arr.length !== 0 &&
        <div className={styles.detail_content_main_div}>
-        <p className={styles.detail_content_main_title}>
-         Service Information 
-        </p>
+         <div className={styles.client_detail_title_add_btn_main_div}>
+                <p className={`${styles.detail_content_main_title} mb-0`}>
+                Service Information
+                </p>
+        
+                <button className={styles.client_detail_add_btn}
+                        onClick={()=>navigate('/services')}>
+                  + Add
+                </button>
+                </div>
           
           <div className={styles.detail_table_main_div}>
         <Table className={styles.detail_table} responsive>
@@ -836,12 +849,18 @@ function ClientDetails() {
                    onClick={()=>edit_cor_service_host_fun(val.id,'service')}
                    >
                 <FaRegEdit/>
+                <div className='action_text_div'>
+                Edit
+                </div>
               </div>
 
               {/* Termination */}
               <div className='action_view_edit_del_div' 
                    onClick={()=>termination_fun(val.id)}>
                   <RiIndeterminateCircleLine />
+                  <div className='action_text_div'>
+                  Terminate
+                </div>
               </div>
               </div>
             </td>
@@ -881,7 +900,7 @@ function ClientDetails() {
           <th>Expiry Date</th>
           {/* <th>Assigned</th> */}
           <th>Cost</th>
-          <th></th>
+          {/* <th></th> */}
         </tr>
       </thead>
       <tbody>
@@ -930,13 +949,16 @@ function ClientDetails() {
                val.serverPackage.cost !== 'undefined' &&  val.serverPackage.cost !== null ?
               `₹ ${ val.serverPackage.cost}` : ''
             }</td>
-            <td>
-              {/* Edit */}
+            {/* <td>
+             
               <div className='action_view_edit_del_div'
                    onClick={()=>edit_cor_service_host_fun(val.id,'hosting')}>
                 <FaRegEdit/>
+                <div className='action_text_div'>
+                Edit
+                </div>
               </div>
-            </td>
+            </td> */}
               </tr>
             })
         }

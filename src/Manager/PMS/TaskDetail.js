@@ -22,6 +22,8 @@ import { RxDragHandleDots2 } from "react-icons/rx";
 import AddSubTask from './AddSubTask'
 import EditSubTask from './EditSubTask'
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound'
+import { FaRegEdit } from "react-icons/fa";
+import { RiDeleteBinLine } from "react-icons/ri";
 
 function TaskDetail() {
     //Parent
@@ -210,7 +212,6 @@ afterInit: (editorInstance) => {
 };
 
 //Tabs
-const [hover_display,setHover_display] =useState({id: null,text: false})
  const [addSubTask,setAddSubTask] = useState(false)
    const [editSubTask,setEditSubTask] = useState(false)
 
@@ -456,95 +457,145 @@ const [hover_display,setHover_display] =useState({id: null,text: false})
              ref={(el)=>open_ref.current[1]=el}>
             {/* Div 1 */}
             <div className={styles.task_tab_subtask_check_div}
-                  onMouseEnter={()=>setHover_display({id: 1,text: true})}
-                  //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  onTouchStart={()=>setHover_display({id: 1,text: true})}
-                  >
-            <Form.Check
-             label="Pagination"
-             className={styles.task_detail_tab_subtask_check}/>
+                 >
+           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              1. Pagination
+            </p>
             
-            {
-               hover_display.id === 1 && hover_display.text &&
+           
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                {/* Edit */}
+                <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             
             </div>
             
             {/* Div 2 */}
-            <div className={styles.task_tab_subtask_check_div}
-                  onMouseEnter={()=>setHover_display({id: 2,text: true})}
-                  //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  onTouchStart={()=>setHover_display({id: 2,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 2 && hover_display.text &&
+            <div className={styles.task_tab_subtask_check_div}>
+            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              2. Accordian
+            </p>
+               
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                {/* Edit */}
+                <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             </div>
 
             {/* Div 3 */}
             <div className={styles.task_tab_subtask_check_div}
-                  onMouseEnter={()=>setHover_display({id: 3,text: true})}
-                  //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  onTouchStart={()=>setHover_display({id: 3,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 3 && hover_display.text &&
+                  // onMouseEnter={()=>setHover_display({id: 3,text: true})}
+                  // onMouseLeave={()=>setHover_display({id: null,text: false})}
+                  // onTouchStart={()=>setHover_display({id: 3,text: true})}
+                  >
+            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              3. Accordian
+            </p>
+            
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                 {/* Edit */}
+                 <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
             </div>
 
              {/* Div 4 */}
              <div className={styles.task_tab_subtask_check_div}
-                   onMouseEnter={()=>setHover_display({id: 4,text: true})}
-                   //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                   onTouchStart={()=>setHover_display({id: 4,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 4 && hover_display.text &&
+                  >
+           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              4. Accordian
+            </p>
+               
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                 {/* Edit */}
+                 <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             </div>
             
              {/* Div 5 */}
              <div className={styles.task_tab_subtask_check_div}
-                   onMouseEnter={()=>setHover_display({id: 5,text: true})}
-                   //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                   onTouchStart={()=>setHover_display({id: 5,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 5 && hover_display.text &&
+                  >
+            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              5. Accordian
+            </p>
+              
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                 {/* Edit */}
+                 <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             </div>
 
 
@@ -552,7 +603,7 @@ const [hover_display,setHover_display] =useState({id: null,text: false})
          </div>
 
          {/* Sub  Task 2 */}
-         <div  className='mt-3'>
+         <div className='mt-3'>
          <div className='d-flex justify-content-between align-items-center'>
           <div className='d-flex gap-2 align-items-center'>
             <IoTriangleSharp className={styles.task_detail_tab_icon} onClick={() => open_subtask_fun(2)}/>
@@ -576,95 +627,145 @@ const [hover_display,setHover_display] =useState({id: null,text: false})
              ref={(el)=>open_ref.current[2]=el}>
             {/* Div 1 */}
             <div className={styles.task_tab_subtask_check_div}
-                  onMouseEnter={()=>setHover_display({id: 1,text: true})}
-                  //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  onTouchStart={()=>setHover_display({id: 1,text: true})}
-                  >
-            <Form.Check
-             label="Pagination"
-             className={styles.task_detail_tab_subtask_check}/>
+                 >
+           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              1. Pagination
+            </p>
             
-            {
-               hover_display.id === 1 && hover_display.text &&
+           
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                {/* Edit */}
+                <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             
             </div>
             
             {/* Div 2 */}
-            <div className={styles.task_tab_subtask_check_div}
-                  onMouseEnter={()=>setHover_display({id: 2,text: true})}
-                  //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  onTouchStart={()=>setHover_display({id: 2,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 2 && hover_display.text &&
+            <div className={styles.task_tab_subtask_check_div}>
+            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              2. Accordian
+            </p>
+               
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                {/* Edit */}
+                <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             </div>
 
             {/* Div 3 */}
             <div className={styles.task_tab_subtask_check_div}
-                  onMouseEnter={()=>setHover_display({id: 3,text: true})}
-                  //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  onTouchStart={()=>setHover_display({id: 3,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 3 && hover_display.text &&
+                  // onMouseEnter={()=>setHover_display({id: 3,text: true})}
+                  // onMouseLeave={()=>setHover_display({id: null,text: false})}
+                  // onTouchStart={()=>setHover_display({id: 3,text: true})}
+                  >
+            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              3. Accordian
+            </p>
+            
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                 {/* Edit */}
+                 <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
             </div>
 
              {/* Div 4 */}
              <div className={styles.task_tab_subtask_check_div}
-                   onMouseEnter={()=>setHover_display({id: 4,text: true})}
-                   //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                   onTouchStart={()=>setHover_display({id: 4,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 4 && hover_display.text &&
+                  >
+           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              4. Accordian
+            </p>
+               
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                 {/* Edit */}
+                 <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             </div>
             
              {/* Div 5 */}
              <div className={styles.task_tab_subtask_check_div}
-                   onMouseEnter={()=>setHover_display({id: 5,text: true})}
-                   //onMouseLeave={()=>setHover_display({id: null,text: false})}
-                   onTouchStart={()=>setHover_display({id: 5,text: true})}>
-            <Form.Check
-             label="Accordian"
-             className={styles.task_detail_tab_subtask_check}/>
-               {
-               hover_display.id === 5 && hover_display.text &&
+                  >
+            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
+              5. Accordian
+            </p>
+              
                <div className={styles.task_detail_tab_subtask_hover_div}>
-                <MdOutlineModeEdit className={styles.task_detail_tab_subtask_edit} onClick={()=>edit_sub_task_fun()}/>
-                <MdOutlineDelete className={styles.task_detail_tab_subtask_delete}/>
-                <RxDragHandleDots2 className={styles.task_detail_tab_subtask_dots}/>
+                 {/* Edit */}
+                 <div className='action_view_edit_del_div'
+                      onClick={()=>edit_sub_task_fun()}>
+                  <FaRegEdit/>
+                <div className='action_text_div'>
+                  Edit
+                </div>
+                </div>
+                                
+                {/* Delete */}
+                <div className='action_view_edit_del_div'>
+                  <RiDeleteBinLine/>
+                <div className='action_text_div'>
+                    Delete
+                </div>
+                </div>
                </div> 
-            }
+            
             </div>
 
 

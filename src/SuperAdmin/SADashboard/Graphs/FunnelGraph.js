@@ -35,7 +35,7 @@ function FunnelGraph({from_date,to_date}) {
             })
 
             const res_data = await response.json()
-            console.log('res_data_funnel:',res_data)
+            //console.log('res_data_funnel:',res_data)
             if(res_data.status === '1')
             {
               setData(res_data.data)

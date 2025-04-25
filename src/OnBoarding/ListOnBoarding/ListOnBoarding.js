@@ -265,6 +265,9 @@ function ListOnBoarding() {
                            <div className='action_view_edit_del_div'
                                 onClick={()=>edit_onboarding(lead.id)}>
                              <FaRegEdit/>
+                             <div className='action_text_div'>
+                             Edit
+                             </div>
                           </div>
 
                         </div>

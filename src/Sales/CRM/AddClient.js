@@ -1036,9 +1036,14 @@ function AddClient() {
                     </Col>
         
                     <Col md={1} className='d-flex align-items-center'>
+                    <div className={styles.add_cancel_btn_main_div}>
                     <button className={styles.cross_btn} onClick={()=>cancel_form_fun('coordination',index)}>
-                        X
+                      X
                     </button>
+                    <div className={styles.add_cancel_btn_text_div}>
+                      Remove
+                    </div>
+                    </div>
                     </Col>
                 </Row>
             })
@@ -1167,12 +1172,18 @@ function AddClient() {
                            <div className='action_view_edit_del_div'
                                 onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
                              <RiDeleteBinLine/>
+                             <div className='action_text_div'>
+                             Delete
+                             </div>
                           </div>
 
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
                                 onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
                              <FaRegEdit/>
+                             <div className='action_text_div'>
+                             Edit
+                             </div>
                           </div>
 
                         </div>
@@ -1269,12 +1280,18 @@ function AddClient() {
                            <div className='action_view_edit_del_div'
                                 onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
                              <RiDeleteBinLine/>
+                             <div className='action_text_div'>
+                             Delete
+                             </div>
                           </div>
 
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
                                 onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
                              <FaRegEdit/>
+                             <div className='action_text_div'>
+                             Edit
+                             </div>
                           </div>
 
                         </div>

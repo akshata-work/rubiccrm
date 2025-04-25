@@ -6,6 +6,7 @@ import styles from '../../styles/CommonCSS/AddModal.module.css'
 import { AddCRMDesignation } from '../../../CommonData/AddCRMDesignation'
 import { useSelector } from 'react-redux'
 import useGetClients from '../../../CustomHooks/useGetClients'
+import { IoClose } from 'react-icons/io5'
 
 function AddContactModal(props) {
      //Add service
@@ -221,7 +222,14 @@ function AddContactModal(props) {
          aria-labelledby="contained-modal-title-vcenter"
          centered
          className={styles.timeline_modal}>
-        
+         <Modal.Header className='d-flex justify-content-between align-items-center'>
+       <p className={styles.timeline_modal_title}>
+            Add Contact
+            </p>
+
+            <IoClose className={styles.timeline_modal_icon} onClick={()=>cancel_fun()}/>
+          
+      </Modal.Header>
          <Modal.Body>
                                <div>
                                <Form.Group className={styles.add_form_grp}>

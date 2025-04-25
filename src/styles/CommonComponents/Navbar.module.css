@@ -42,6 +42,7 @@
 {
     color: #A6A9AC;
     font-size: 19px;
+    cursor: pointer;
 }
 
 .nav_divider
@@ -99,6 +100,26 @@
 {
     text-decoration: underline;
     text-underline-offset: 5px;
+}
+
+.nav_change_bar_notify_main_div
+{
+    position: relative;
+}
+
+.nav_change_notify_text
+{
+    position: absolute;
+    top: 34px;
+    left: -40px;
+    font-size: 14px;
+    color: #1992BC;
+    display: none;
+}
+
+.nav_change_bar_notify_main_div:hover .nav_change_notify_text
+{
+  display: block;
 }
 /* Mobile View */
 @media only screen and (max-width: 500px)

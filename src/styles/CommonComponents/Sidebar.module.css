@@ -289,6 +289,25 @@
    display: none;
 }
 
+.logout_main_div
+{
+    position: relative;
+}
+
+.logout_text
+{
+    position: absolute;
+    top: 25px;
+    font-size: 14px;
+    color: #1992BC;
+    display: none;
+}
+
+.logout_main_div:hover .logout_text
+{
+  display: block;
+}
+
 /* Close Sidebar */
 .active_sidebar_main_div
 {

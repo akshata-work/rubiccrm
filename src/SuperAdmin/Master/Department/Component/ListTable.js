@@ -203,12 +203,18 @@ function ListTable({dept_check,setDept_check}) {
                            <div className='action_view_edit_del_div'
                                 onClick={()=>edit_fun(val.id)}>
                              <FaRegEdit/>
+                             <div className='action_text_div'>
+                              Edit
+                             </div>
                           </div>
 
                            {/* Delete */}
                            <div className='action_view_edit_del_div'
                                 onClick={()=>delete_fun(val.id)}>
                              <RiDeleteBinLine/>
+                             <div className='action_text_div'>
+                              Delete
+                             </div>
                           </div>
                         </div>
                       </td>

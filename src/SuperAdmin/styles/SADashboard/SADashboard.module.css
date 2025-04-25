@@ -658,7 +658,7 @@
 {
     background-color: transparent;
     border: none;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 300!important;
     color: #227F9E;
     margin-right: 10px;
@@ -670,6 +670,44 @@
     text-underline-offset: 5px;
 }
 
+/* Multiselect */
+.add_form_multiselect
+{
+    margin-bottom: 10px;
+}
+
+.add_form_multiselect :global(.css-13cymwt-control)
+{
+    width: 100%;
+    /* height: 40px; */
+    border-radius: 8px;
+    border-width: 1px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+}
+
+.add_form_multiselect :global(.css-13cymwt-control:hover)
+{
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect :global(.css-t3ipsp-control) 
+{
+    flex-wrap: wrap;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #DCE0E4;
+    box-shadow: none;
+}
+
+.add_form_multiselect :global(.css-t3ipsp-control:hover)
+{
+    border: 1px solid #DCE0E4;
+}
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {

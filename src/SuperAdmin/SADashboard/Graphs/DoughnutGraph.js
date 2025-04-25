@@ -183,9 +183,14 @@ function DoughnutGraph() {
          ctx.fillStyle = '#000000';
          ctx.textAlign = 'center';
          ctx.textBaseline = 'middle'//To get the chart value at the center
-         ctx.fillText(data_arr ? `₹${data_arr.total}` : '₹0.00',centerX,centerY)
-         //If we want to print data instead of text
-         //ctx.fillText(`$ ${data.datasets[0].data[0]}`,centerX,centerY)
+        
+         ctx.fillText(data_arr ? `₹${data_arr.total}` : '₹0.00',centerX,centerY-8)
+
+         ctx.font = '300 14px "Inter", sans-serif';
+            ctx.fillStyle = '#000000';
+            // Display "2,300" and "Industry" on two separate lines
+            ctx.fillText('Revenue', centerX, centerY + 8); // Reduced vertical gap
+         
       }
     }
     

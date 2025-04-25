@@ -208,9 +208,15 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
             </p>
            </div>
         </div>
-
+         
+        <div className={styles.logout_main_div}>
         <BiLogOutCircle className={styles.sidebar_mark_icon} 
                         onClick={()=>logout_fun()}/>
+           <div className={styles.logout_text}>
+           Logout
+           </div>
+           </div>
+      
        </div>
       </div>
       </div>

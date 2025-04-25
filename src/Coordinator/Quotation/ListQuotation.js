@@ -37,6 +37,8 @@ function ListQuotation() {
     const [loading,setLoading] = useState(false)
     const getQuotation_list = async () =>
     {
+        try
+        {
        const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/list`,{
         method: 'GET',
         headers: {
@@ -58,6 +60,11 @@ function ListQuotation() {
         setQuotation([])
         setOriginalQuotation([])
        }
+    }
+    catch(error)
+      {
+        console.log('Api error:',error)
+      }
     }
    
 

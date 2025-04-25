@@ -17,6 +17,7 @@ import NoDataFound from '../../../CommonComponent/NoDataFound';
 import { format } from 'date-fns';
 import { ServerListContext } from '../../ListServer';
 import { GetDate7or15DaysDiff } from '../../../../CommonFunctions/GetDate7or15DaysDiff';
+import MessageToast from '../../../CommonComponent/MessageToast';
 
 
 
@@ -111,6 +112,9 @@ function Section2({getListServer}) {
     }
 
     //Delete
+    //Toast
+    const [toast_show,setToast_show] = useState(false)
+    const [api_del_msg,setApi_del_msg] = useState('')
     const [delete_id,setDelete_id] = useState()
     const delete_fun = (id) =>
     {
@@ -313,7 +317,17 @@ function Section2({getListServer}) {
         show={delete_modal}
         onHide={()=>setDelete_modal(false)}
         delete_id={delete_id}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
+      }
+
+      {
+        toast_show &&
+        <MessageToast
+        show={toast_show}
+        setShow={setToast_show}
+        api_msg={api_del_msg}
+      />
       }
 
       </>

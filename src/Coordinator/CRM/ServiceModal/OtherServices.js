@@ -417,9 +417,14 @@ function OtherServices({props}) {
                                 </Col>
                     
                                 <Col lg={1} className='d-flex align-items-center ps-lg-0'>
-                                <button className={`${styles.cross_btn} mt-3`} onClick={()=>cancel_form_fun(ser_index)}>
-                                    X
-                                </button>
+                                <div className={`${styles.add_cancel_btn_main_div} mt-3`}>
+                                <button className={styles.cross_btn} onClick={()=>cancel_form_fun(ser_index)}>
+                                  X
+                               </button>
+                               <div className={styles.add_cancel_btn_text_div}>
+                                Remove
+                               </div>
+                               </div>
                                 </Col>
                             </Row>
                             })

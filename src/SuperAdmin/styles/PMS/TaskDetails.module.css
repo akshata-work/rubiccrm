@@ -190,7 +190,7 @@
 .task_detail_tab_icon
 {
     color: #7B849E;
-    font-size: 10px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -240,6 +240,7 @@
 .task_tab_subtask_div
 {
    margin-top: 15px;
+   padding-bottom: 20px;
    height: 150px;
    overflow-y: auto;
    display: none;
@@ -273,6 +274,7 @@
     align-items: center;
     border-radius: 8px;
     padding: 8px;
+    height: 40px;
 }
 
 .task_tab_subtask_check_div:hover
@@ -338,9 +340,14 @@
 
 .task_detail_tab_subtask_hover_div
 {
-    display: flex;
+    display: none;
     gap: 5px;
     align-items: center;
+}
+
+.task_tab_subtask_check_div:hover .task_detail_tab_subtask_hover_div
+{
+    display: flex;
 }
 
 /* End of Tab Content */

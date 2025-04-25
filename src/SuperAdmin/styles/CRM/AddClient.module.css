@@ -109,6 +109,25 @@
     letter-spacing: 0px;
 }
 
+.add_cancel_btn_main_div
+{
+    position: relative;
+}
+
+.add_cancel_btn_text_div
+{
+    position: absolute;
+    top: 50px;
+    font-size: 14px;
+    color: #1992BC;
+    text-align: center;
+    width: 100%;
+    display: none;
+}
+.add_cancel_btn_main_div:hover .add_cancel_btn_text_div
+{
+    display: block;
+}
 
 .cross_btn
 {

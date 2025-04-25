@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react'
 //CSS
 import styles from '../../styles/SADashboard/SADashboard.module.css'
 
+import Select from 'react-select';
+
 import {
     Chart as ChartJS,
     LineElement,
@@ -37,23 +39,24 @@ ChartJS.register(
 function RevenueDeptVertBarGraph({from_year,to_year}) {
   //API Reveune
   const [revenue_data,setRevenue_data] = useState({})
+  const [revenueSelected, setRevenueSelected] = useState([
+    { value: 2024, label: 2024 },
+    { value: 2025, label: 2025 },
+  ]);
   useEffect(()=>{
     getGraphRevenueData()
-  },[])
+  },[revenueSelected])
 
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
   
   const getGraphRevenueData = async() =>
     {
-        let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/revenue-comparison/${reg_id}?years=2024,2025`; 
-        //Time been pass this later range picker
-
-        // if (from_year && to_year) //This handles empty,undefined aand null
-        //   {
-        //   apiUrl += `?years=${from_year},${to_year}`;
-        // }
-        //console.log('url:',apiUrl)
+      const year = revenueSelected.length !== 0 ? revenueSelected.map((val)=>val.value).toString() : ''
+      //console.log('year:',year)
+        let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/revenue-comparison/${reg_id}?years=${year}`; 
+        
+        //console.log('reveue_url:',apiUrl)
         try
         {
             const response = await fetch(apiUrl,{
@@ -106,8 +109,8 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
               if (!tooltipEl) {
                 tooltipEl = document.createElement('div');
                 tooltipEl.id = 'chart-tooltip-bar';
-                //tooltipEl.style.maxWidth = '260px';
-                tooltipEl.style.width = 'auto'; // Let it size naturally if content is small
+                tooltipEl.style.maxWidth = '260px';
+                //tooltipEl.style.width = 'auto'; // Let it size naturally if content is small
                 tooltipEl.style.position = 'absolute';
                 tooltipEl.style.background = '#ffffff';
                 tooltipEl.style.border = '1px solid #EEEEEE';
@@ -132,8 +135,7 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
               //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
           
               let innerHtml = `<div style="display: flex; 
-                                    flex-direction: column; gap:5px;  
-                                     max-width: 240px; word-wrap: break-word;">`;
+                                    flex-direction: column; gap:5px; word-wrap: break-word;">`;
           
               tooltipModel.dataPoints.forEach((point) => {
                 const { dataset, raw } = point; //dataset gives borderColor,label and raw gives data
@@ -146,8 +148,7 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
       //console.log('extra:',extra)
                 //Adding another div to the innerHTML
                 innerHtml += `
-                  <div style="display: flex; align-items: center; 
-                        justify-content: space-between; gap: 15px; 
+                  <div style="display: flex; align-items: center; gap: 10px; 
                         margin-bottom: 4px;">
                   <div>
                     <span style="width: 12px; height: 12px; background: ${color}; border-radius: 4px; display: inline-block;"></span>
@@ -235,20 +236,20 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
     const service_arr = useGetServices()
     const [service_id,setService_id] = useState(1)
     const [service_data,setService_data] = useState({})
+    const [serviceSelected, setServiceSelected] = useState([
+      { value: 2024, label: 2024 },
+      { value: 2025, label: 2025 },
+    ]);
     useEffect(()=>{
       getGraphService()
-    },[service_id])
+    },[service_id,serviceSelected])
    
     const getGraphService = async() =>
       {
-          let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/sub-service-revenue/${reg_id}/${service_id}?years=2024,2025`; 
-          //Time been pass this later range picker
-  
-          // if (from_year && to_year) //This handles empty,undefined aand null
-          //   {
-          //   apiUrl += `?years=${from_year},${to_year}`;
-          // }
-          //console.log('url:',apiUrl)
+         const year = serviceSelected.length !== 0 ? serviceSelected.map((val)=>val.value).toString() : ''
+          let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/sub-service-revenue/${reg_id}/${service_id}?years=${year}`; 
+         
+          //console.log('serv_url:',apiUrl)
           try
           {
               const response = await fetch(apiUrl,{
@@ -259,7 +260,7 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
               })
   
               const res_data = await response.json()
-              console.log('res_data_service:',res_data)
+              //console.log('res_data_service:',res_data)
               if(res_data.status === '1')
               {
                 setService_data(res_data.data)
@@ -280,11 +281,43 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
          setService_id(id)
       }
 
+      const startYear = 2024;
+  const years = Array.from({ length: 1000 }, (_, i) => ({
+    value: startYear + i,
+    label: startYear + i
+  }));
+  //console.log('years:',years)
+
+  const get_service_name = () =>
+  {
+    if(service_arr.length!==0)
+    {
+      const result = service_arr.filter((val)=>val.id === service_id)
+      if(result.length !== 0)
+      {
+        return result[0].service_name
+      }
+      else
+      {
+        return ''
+      }
+    }
+  }
+
+  
+
   return (
     <>
       <Row className='m-0'>
       <Col lg={6} className={styles.dash_line_graph_left_col}>
       <div className={`${styles.dash_line_graph_main_div} ${styles.dash_bar_graph_main_div}`}>
+      <Select
+                isMulti
+                options={years}
+                value={revenueSelected}
+                onChange={setRevenueSelected}
+                placeholder="Select Years"
+                className={styles.add_form_multiselect}/>
       {
         Object.keys(revenue_data || {}).length !== 0 && Array.isArray(revenue_data.datasets) && revenue_data.datasets.length > 0 ?
         <>
@@ -311,6 +344,13 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
 
       <Col lg={6}>
       <div className={`${styles.dash_line_graph_main_div} ${styles.dash_bar_graph_main_div}`}>
+      <Select
+                isMulti
+                options={years}
+                value={serviceSelected}
+                onChange={setServiceSelected}
+                placeholder="Select Years"
+                className={styles.add_form_multiselect}/>
         {
           Object.keys(service_data || {}).length !== 0 && Array.isArray(service_data.datasets) && service_data.datasets.length > 0 ?
           <>
@@ -339,7 +379,7 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
       })),
     }} options={bar_options} />
       <p className={styles.dash_bar_title}>
-      Service Wise Comparison
+      {get_service_name()} Comparison
       </p>
         </>
           :

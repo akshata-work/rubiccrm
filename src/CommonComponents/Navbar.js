@@ -84,14 +84,24 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
 
          {/* Notification & Profile */}
          <div className={styles.nav_notif_prof_main_div}>
+         <div className={styles.nav_change_bar_notify_main_div}>
            <RiNotification2Fill className={styles.nav_notif_icon}/>
+           <div className={styles.nav_change_notify_text}>
+            Notification
+           </div>
+           </div>
 
            <div className={styles.nav_divider}></div>
-
+           
+           <div className={styles.nav_change_bar_notify_main_div}>
            <button className={styles.nav_change_pass_btn} 
                    onClick={()=>setChangePassword(true)}>
              <FaUser/>
            </button>
+           <div className={styles.nav_change_notify_text}>
+            Change<br/>Password
+           </div>
+           </div>
 
            {/* <div className={styles.nav_prof_main_div}>
             <div className={styles.nav_prof_div}>
