@@ -7,40 +7,12 @@ import styles from '../../styles/Leads/OverView.module.css'
 import { GoDotFill } from "react-icons/go";
 import { format  } from 'date-fns';
 import NoDataFound from '../../CommonComponent/NoDataFound';
+import useGetServices from '../../../CustomHooks/useGetServices';
 
 function Section2({arr,sec2_data}) {
      // Table
      const [overviewData,setOverviewData] = useState([])
-     const over_table_name = [
-        {
-            id: 1,
-            name: 'Staah'
-        },
-        {
-            id: 2,
-            name: 'Website'
-        },
-        {
-            id: 3,
-            name: 'Maintance'
-        },
-        {
-            id: 4,
-            name: 'Social Media'
-        },
-        {
-            id: 5,
-            name: 'LinkedIn'
-        },
-        {
-            id: 6,
-            name: 'SEO'
-        },
-        {
-            id: 7,
-            name: 'PM'
-        }
-    ];
+     const [over_table_name,setOver_table_name] = useState([])
  
     
     //GetType
@@ -63,12 +35,43 @@ function Section2({arr,sec2_data}) {
      
      //On Hover to display the data
      const [hoverData,setHoverData] = useState({ row: null, col: null, data: null })
-
-
+     const service_arr = useGetServices()
+    const get_service_name = (id) =>
+    {
+        if(service_arr.length !== 0)
+        {
+            const result = service_arr.filter((val)=>val.id === id)
+            if(result.length !== 0)
+            {
+                return result[0].service_code
+            }
+            else
+            {
+                return ''
+            }
+        }
+    }
         useEffect(()=>
          {
              //Call the API in CommonFunction and store it in variable
              const apiData = sec2_data
+             console.log('api_overview:',apiData)
+             
+             if(apiData.length !== 0 && service_arr.length !== 0)
+             {
+                //extracting the service name
+             const type_data = apiData.map((val)=> val.info.map((val_info)=> parseInt(val_info.type)))
+             // Flatten the array and get unique values
+             const type_data_final = [...new Set(type_data.flat())];
+             //console.log('type_data_final:',type_data_final)
+             
+             const type_data_arr = type_data_final.map((val)=>({
+                id: val,
+                name: get_service_name(val)
+             }))
+
+             //console.log('type_data_arr:',type_data_arr)
+             setOver_table_name(type_data_arr)
              if(arr.length !== 0) //OnFilter
              {
                  const filteredData = apiData.filter((item) =>
@@ -80,7 +83,8 @@ function Section2({arr,sec2_data}) {
              {
                setOverviewData(apiData) //On Load
              }
-         },[arr,sec2_data])
+            }
+         },[arr,sec2_data,service_arr])
   return (
     <>
       <>
@@ -106,7 +110,8 @@ function Section2({arr,sec2_data}) {
         overviewData.length !== 0 ?
       <div className={styles.overview_main_info_tbl_div}>
         {/* column name div */}
-        <div className={styles.overview_tbl_title_info__div}>
+        <div className={styles.overview_tbl_title_info__div}
+             style={{gridTemplateColumns: `repeat(${over_table_name.length + 1}, 1fr)`}}>
             <div className={styles.overview_client_title_div}>
                 Client
             </div>
@@ -124,7 +129,9 @@ function Section2({arr,sec2_data}) {
         {/* Column Content Div */}
         {
             overviewData.map((val,rowindex) => {
-                return <div className={styles.overview_tbl_title_info__div} key={rowindex}>
+                return <div className={styles.overview_tbl_title_info__div} 
+                style={{gridTemplateColumns: `repeat(${over_table_name.length + 1}, 1fr)`}}
+                            key={rowindex}>
                    <div className={styles.overview_client_name_div}
                         style={{
                                  borderBottomLeftRadius: rowindex === overviewData.length - 1 ? "10px" : "0px",
@@ -141,7 +148,7 @@ function Section2({arr,sec2_data}) {
                             //No data found than it return undefined
                             return  <div className={styles.overview_title_info_div} key={colindex}
                             style={{
-                                borderBottom: rowindex === over_table_name.length - 1 ? "none" : '1px solid #EDEDED80'
+                                borderBottom: rowindex === overviewData.length - 1 ? "none" : '1px solid #EDEDED80'
                                }}
                                     >
                               {

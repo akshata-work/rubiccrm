@@ -86,8 +86,8 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
     const bar_options = {
       responsive: true,
       interaction: {
-        mode: 'index', // Ensures all datasets at the same index are shown
-        intersect: true, // Ensures tooltip appears even if hovering between points
+        mode: 'nearest', // or 'dataset' if you want
+  intersect: true, // must be true to show only one bar's data
       },
       plugins: {
           legend: {
@@ -148,19 +148,22 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
       //console.log('extra:',extra)
                 //Adding another div to the innerHTML
                 innerHtml += `
-                  <div style="display: flex; align-items: center; gap: 10px; 
-                        margin-bottom: 4px;">
                   <div>
+                  <div style="display: flex; align-items: center; gap: 5px;">
                     <span style="width: 12px; height: 12px; background: ${color}; border-radius: 4px; display: inline-block;"></span>
                     <span style="font-size: 14px; color: #131313">${dataset.label}</span>
                   </div>
                   <div>
-                    <span style="font-size: 14px; color: #131313; font-weight: 600">₹${raw.toLocaleString()}</span>
+                    <span style="font-size: 14px; color: #131313; margin-bottom: 10px;">
+                    Revenue: ₹${raw.toLocaleString()}
+                    </span>
                     ${extra ? `
-                      <div style="font-size: 13px; color: #131313;">
-                        <div>Avg Client Pay: ₹${extra.avgClientPay.toLocaleString()}</div>
-                        <div>Total Clients: ${extra.totalClients}</div>
-                      </div>
+                        <div style="font-size: 13px; color: #131313">
+                        Average: ₹${extra.avgClientPay.toLocaleString()}
+                        </div>
+                        <div style="font-size: 13px; color: #131313">
+                        Client: ${extra.totalClients}
+                        </div>
                     ` : ''}
                     </div>
                   </div>
@@ -228,12 +231,19 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
           }
       },
       
-      categoryPercentage: 0.4, // Reduces overall space
-      barPercentage: 0.6,      // Decreases bar width
     };
 
     //Services
-    const service_arr = useGetServices()
+    const service_arr_val = useGetServices()
+    const [service_arr,setService_arr] = useState([])
+    useEffect(()=>{
+      if(service_arr_val.length !== 0)
+      {
+        const filter_data = service_arr_val.filter((val)=>val.is_parent === 1)
+        console.log('filter_data:',filter_data)
+        setService_arr(filter_data)
+      }
+    },[service_arr_val])
     const [service_id,setService_id] = useState(1)
     const [service_data,setService_data] = useState({})
     const [serviceSelected, setServiceSelected] = useState([
@@ -329,6 +339,8 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
         backgroundColor: val.backgroundColor ?? 'transparent',
         extraInfo: val.extraInfo,
         borderRadius: 6, // Rounded corners
+        barPercentage: 0.3,    // Thinner bars
+       categoryPercentage: 0.1, // Closer bars
       })),
     }} options={bar_options} />
       <p className={styles.dash_bar_title}>
@@ -360,7 +372,8 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
           {
           service_arr.map((val,index) => {
           return <button className={styles.bargraph_service_btn} key={index}
-                  onClick={()=>get_service_id(val.id)}>
+                  onClick={()=>get_service_id(val.id)}
+                  style={{textDecoration: val.id === service_id ? 'underline' : 'none'}}>
             {val.service_name}
           </button>
         })
@@ -376,6 +389,8 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
         backgroundColor: val.backgroundColor ?? 'transparent',
         extraInfo: val.extraInfo,
         borderRadius: 6, // Rounded corners
+        barPercentage: 0.4,    // Thinner bars
+       categoryPercentage: 0.1, // Closer bars
       })),
     }} options={bar_options} />
       <p className={styles.dash_bar_title}>

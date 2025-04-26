@@ -23,21 +23,8 @@ function AddLead() {
 
     //Multiselect Dropdown
     const [selectedOptions, setSelectedOptions] = useState([]);
-    // const service_data = [
-    //     { value: '1', label: 'Digital Marketing' },
-    //     { value: '2', label: 'Digital Marketing' },
-    //     { value: '3', label: 'Digital Marketing' },
-    //     { value: '4', label: 'Digital Marketing' },
-    //     { value: '5', label: 'Digital Marketing' },
-    //     { value: '6', label: 'Digital Marketing' },
-    //     { value: '7', label: 'Digital Marketing' },
-    //     { value: '8', label: 'Digital Marketing' },
-    //     { value: '9', label: 'Digital Marketing' },
-    //     { value: '10', label: 'Digital Marketing' },
-    //     { value: '11', label: 'Digital Marketing' },
-    // ];
     const service_api_data = useGetServices()
-    const service_data = service_api_data.length !== 0 ? service_api_data.map((val)=>({
+    const service_data = service_api_data.length !== 0 ? service_api_data.filter((val)=>val.is_parent === 1).map((val)=>({
       ...val,
       value: val.id,
       label: val.service_name

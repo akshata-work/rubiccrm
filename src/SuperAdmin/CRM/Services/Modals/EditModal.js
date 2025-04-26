@@ -12,7 +12,6 @@ import { useState } from 'react';
 import useGetClients from '../../../../CustomHooks/useGetClients';
 import { useSelector } from 'react-redux';
 import useGetServices from '../../../../CustomHooks/useGetServices';
-import useGetSubServices from '../../../../CustomHooks/useGetSubServices';
 import { AddPayScale } from '../../../../CommonData/AddPayScale';
 import { GetServiceList } from '../GetServiceList';
 
@@ -29,6 +28,33 @@ function EditModal(props) {
              })
          
              const [errors,setErrors] = useState({})
+             const [sub_service_arr,setSub_service_arr] = useState([]) 
+              const getSubService = async(id) =>
+               {
+                 try
+                 {
+                   const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/getSubServices/${id}`,{
+                     method: 'GET',
+                     headers: {
+                         'x-secret-key': process.env.REACT_APP_SECRET_KEY
+                     }
+                   })
+             
+                   const res_data = await response.json()
+                   if(res_data.status === '1')
+                   {
+                     setSub_service_arr(res_data.data)
+                   }
+                   else
+                   {
+                     setSub_service_arr([])
+                   }
+                 }
+                 catch(error)
+                 {
+                     console.error('Application errors:',error)
+                 }
+               }
             
              //Prefilling data
              useEffect(()=>{
@@ -46,16 +72,17 @@ function EditModal(props) {
               if(res_data.status === '1')
               {
                 const data_arr = res_data.data.filter((val)=>val.id === props.service_id)
-                console.log('service_id_data:',data_arr)
+                //console.log('service_id_data:',data_arr)
                 const data = data_arr[0]
+                if(data.service_id !== 'undefined' && data.service_id !== null)
+                {
+                  getSubService(data.service_id)
+                }
+
                 setFormData({
                     client_id: data.client_id !== 'undefined' && data.client_id !== null ? data.client_id : '',
-                    //Uncomment once service id is coming from the api
-                    //service_name: data.service_name !== 'undefined' && data.service_name !== null ? data.service_name : '',
-                    service_name: '',//Remove this once service is coming from the api
-                    //Uncomment once sub service id is coming from the api
-                    //sub_service_id: data.service_name !== 'undefined' && data.service_name !== null ? data.service_name : '',
-                    sub_service_id: '',//Remove this once sub service is coming from the api
+                    service_name: data.service_id !== 'undefined' && data.service_id !== null ? data.service_id : '',
+                    sub_service_id: data.sub_service_id !== 'undefined' && data.sub_service_id !== null ? data.sub_service_id : '',
                     pay_cycle: data.pay_cycle !== 'undefined' && data.pay_cycle !== null ? data.pay_cycle : '',
                     starting_date: data.starting_date !== 'undefined' && data.starting_date !== null ? data.starting_date : '',
                     timelines: data.timelines !== 'undefined' && data.timelines !== null ? data.timelines : '',
@@ -104,6 +131,12 @@ function EditModal(props) {
                 
                             }
                     }
+                    else if(name === 'service_name')
+                      {
+                        getSubService(value)
+                        newData[name] = value;
+                        setFormData(newData) 
+                      }
                     else
                     {
                         newData[name] = value;
@@ -251,10 +284,18 @@ function EditModal(props) {
         const client_arr = useGetClients()
     
         //Service
-        const servcie_arr = useGetServices()
+        //Service
+ const service_arr_data = useGetServices()
+ const [servcie_arr,setServcie_arr] = useState([])
+ useEffect(()=>{
+       if(service_arr_data.length !== 0)
+       {
+         const filter_data = service_arr_data.filter((val)=>val.is_parent === 1)
+        // console.log('filter_data:',filter_data)
+        setServcie_arr(filter_data)
+       }
+     },[service_arr_data])
 
-        //Sub Service
-        const sub_service_arr = useGetSubServices()
 
         //Pay Cycle
         const pay_cycle_arr = AddPayScale

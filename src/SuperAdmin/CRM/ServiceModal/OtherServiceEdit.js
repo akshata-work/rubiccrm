@@ -6,7 +6,6 @@ import { AddPayScale } from '../../../CommonData/AddPayScale';
 import styles from '../../styles/CRM/AddClient.module.css'
 
 import { Col, Form, Row } from 'react-bootstrap';
-import useGetSubServices from '../../../CustomHooks/useGetSubServices';
 
 function OtherServiceEdit({props}) {
      //Get PayScale
@@ -23,6 +22,37 @@ function OtherServiceEdit({props}) {
                    })
            
                    const [errors,setErrors] = useState({})
+                    const [sub_service,setSub_service] = useState([]) 
+                     useEffect(()=>{
+                              getSubService(props.edit_service_id)
+                            },[])
+                    
+                            const getSubService = async(id) =>
+                            {
+                              try
+                              {
+                                const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/getSubServices/${id}`,{
+                                  method: 'GET',
+                                  headers: {
+                                      'x-secret-key': process.env.REACT_APP_SECRET_KEY
+                                  }
+                                })
+                    
+                                const res_data = await response.json()
+                                if(res_data.status === '1')
+                                {
+                                  setSub_service(res_data.data)
+                                }
+                                else
+                                {
+                                  setSub_service([])
+                                }
+                              }
+                              catch(error)
+                              {
+                                  console.error('Application errors:',error)
+                              }
+                            }
            
                    useEffect(()=>{
                        if(props.edit_id !== '')
@@ -86,6 +116,27 @@ function OtherServiceEdit({props}) {
                      
                                  }
                          }
+                         else if(name === 'service_name')
+                          {
+                            setLocaldata({
+                              ...localData,
+                              service_id: props.edit_service_id,
+                              [name]: value
+                             })
+                            getSubService(value)
+                          }
+                          else if(name === 'sub_service_id')
+                            {
+                              const sub_service_name = sub_service.filter((val)=>val.id === parseInt(value))
+                              setLocaldata({
+                                ...localData,
+                                service_id: props.edit_service_id,
+                                sub_service_name: sub_service_name ? sub_service_name[0].service_name : '',
+                                [name]: value
+                               })
+            
+                                
+                            }
                          else
                          {
                             setLocaldata({
@@ -196,10 +247,18 @@ function OtherServiceEdit({props}) {
              };
             
             //Service
-            const service_arr = useGetServices()
+            const service_arr_data = useGetServices()
+        const [service_arr,setService_arr] = useState([])
+        useEffect(()=>{
+              if(service_arr_data.length !== 0)
+              {
+                const filter_data = service_arr_data.filter((val)=>val.is_parent === 1)
+                //console.log('filter_data:',filter_data)
+                setService_arr(filter_data)
+              }
+            },[service_arr_data])
 
-            //Sub Services
-            const sub_service = useGetSubServices()
+            
         
   return (
     <>
@@ -359,6 +418,8 @@ function OtherServiceEdit({props}) {
                              Close
                           </button>
                           </div>
+
+                          {/* {console.log('localDataEdit',localData)} */}
     </>
   )
 }

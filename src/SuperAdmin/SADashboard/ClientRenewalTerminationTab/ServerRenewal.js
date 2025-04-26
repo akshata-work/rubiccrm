@@ -10,6 +10,7 @@ import { Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 function ServerRenewal() {
             
@@ -35,7 +36,7 @@ function ServerRenewal() {
                     })
 
                     const res_data = await response.json()
-                    //console.log('res_data:',res_data)
+                    console.log('res_data:',res_data)
                     if(res_data.status === 1)
                     {
                         const sorted = res_data.data.sort((a, b) => {
@@ -64,6 +65,16 @@ function ServerRenewal() {
             const sortedData = GetTableSortColumn(data,column,sortConfig, setSortConfig)
             setData(sortedData);
             };
+    //Detail Page
+    const navigate = useNavigate()
+    const detail_fun = (id) =>
+    {
+        navigate('/server-details',{
+            state: {
+                server_id : id
+               }
+         })
+    }
   return (
     <>
        {
@@ -130,7 +141,10 @@ function ServerRenewal() {
                     <tr key={index}>
                        <td>{index+1}</td>
                         <td>
-                        {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                            onClick={() => detail_fun(val.id)}>
+                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                        </div>
                             
                         </td>
                         <td>

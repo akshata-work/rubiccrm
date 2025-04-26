@@ -24,7 +24,6 @@ import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast'
 import { CheckFeild } from './CommonFunction/CheckFeild'
 import useGetServices from '../../CustomHooks/useGetServices'
 import useGetServerList from '../../CustomHooks/useGetServerList'
-import useGetSubServices from '../../CustomHooks/useGetSubServices'
 import GetPackageAPI from '../../CommonFunctions/GetPackageAPI'
 import Loader from '../../CommonComponents/Loader'
 import { FaCheck } from "react-icons/fa6";
@@ -488,7 +487,16 @@ function AddClient() {
 
      //Services
 
-     const service_arr = useGetServices()
+     const service_arr_val = useGetServices()
+     const [service_arr,setService_arr] = useState([])
+     useEffect(()=>{
+       if(service_arr_val.length !== 0)
+       {
+         const filter_data = service_arr_val.filter((val)=>val.is_parent === 1)
+         //console.log('filter_data:',filter_data)
+         setService_arr(filter_data)
+       }
+     },[service_arr_val])
      const [service_modal,setService_modal] = useState()
      const [service_id,setService_id] = useState()
      const [service_save,setService_save] = useState(false)
@@ -517,7 +525,7 @@ function AddClient() {
           else
           {
               return ''
-          }
+          }  
       }
     }
 
@@ -569,7 +577,7 @@ function AddClient() {
                 else
                 {
                     return ''
-                }
+                }  
           }
       }
     //Server name
@@ -586,27 +594,10 @@ function AddClient() {
               else
               {
                   return ''
-              }
+              }  
            }
         }
 
-    //Sun Services
-     const sub_service = useGetSubServices()
-    const getSubService_name = (id) =>
-    {
-      if(sub_service.length !== 0) 
-        {
-         const result = sub_service.filter((val)=> val.id === parseInt(id))
-         if(result.length !== 0)
-          {
-              return result[0].service_name
-          }
-          else
-          {
-              return ''
-          }
-        }
-    }
 
     //Package id
     const [packageData,setPackageData] = useState([])
@@ -626,7 +617,7 @@ function AddClient() {
           else
           {
               return ''
-          }
+          } 
       }
     }
 
@@ -1036,14 +1027,14 @@ function AddClient() {
                     </Col>
         
                     <Col md={1} className='d-flex align-items-center'>
-                     <div className={styles.add_cancel_btn_main_div}>
-                      <button className={styles.cross_btn} onClick={()=>cancel_form_fun('coordination',index)}>
-                         X
-                      </button>
-                      <div className={styles.add_cancel_btn_text_div}>
-                        Remove
-                      </div>
-                      </div>
+                    <div className={styles.add_cancel_btn_main_div}>
+                    <button className={styles.cross_btn} onClick={()=>cancel_form_fun('coordination',index)}>
+                        X
+                    </button>
+                    <div className={styles.add_cancel_btn_text_div}>
+                      Remove
+                    </div>
+                    </div>
                     </Col>
                 </Row>
             })
@@ -1080,11 +1071,11 @@ function AddClient() {
 
               return <button className={styles.service_btn} key={index}
                              onClick={()=>service_details_fun(val.id)}
-                            style={{pointerEvents: isDisabled ? 'none' : 'auto',
-                                                                 backgroundColor: isDisabled ? '#227F9E' : '#FFFFFF',
-                                                                 color: isDisabled ? '#FFFFFF' : '#227F9E',
-                                                         }}>
-                                          {isDisabled && <FaCheck/>} {val.service_name}
+                             style={{pointerEvents: isDisabled ? 'none' : 'auto',
+                                     backgroundColor: isDisabled ? '#227F9E' : '#FFFFFF',
+                                     color: isDisabled ? '#FFFFFF' : '#227F9E',
+                             }}>
+              {isDisabled && <FaCheck/>} {val.service_name}
               </button>
             })
           }
@@ -1146,7 +1137,7 @@ function AddClient() {
               </td>
 
               <td>
-              {val_ser.sub_service_id ? getSubService_name(val_ser.sub_service_id) : '-'}
+              {val_ser.sub_service_name ? val_ser.sub_service_name : '-'}
               </td>
 
               <td>
@@ -1167,7 +1158,16 @@ function AddClient() {
 
               <td>
               <div className={styles.service_action_main_div}>
-
+                            
+                            {/* Edit */}
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
+                             <FaRegEdit/>
+                             <div className='action_text_div'>
+                             Edit
+                             </div>
+                          </div>
+                          
                            {/* Delete */}
                            <div className='action_view_edit_del_div'
                                 onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
@@ -1177,14 +1177,7 @@ function AddClient() {
                              </div>
                           </div>
 
-                           {/* Edit */}
-                           <div className='action_view_edit_del_div'
-                                onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
-                             <FaRegEdit/>
-                             <div className='action_text_div'>
-                             Edit
-                             </div>
-                          </div>
+                           
 
                         </div>
               </td>
@@ -1276,21 +1269,21 @@ function AddClient() {
               <td>
               <div className={styles.service_action_main_div}>
 
-                           {/* Delete */}
-                           <div className='action_view_edit_del_div'
-                                onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
-                             <RiDeleteBinLine/>
-                             <div className='action_text_div'>
-                             Delete
-                             </div>
-                          </div>
-
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
                                 onClick={()=>edit_service_info(ser_index,val_ser.service_id)}>
                              <FaRegEdit/>
                              <div className='action_text_div'>
                              Edit
+                             </div>
+                          </div>
+
+                           {/* Delete */}
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
+                             <RiDeleteBinLine/>
+                             <div className='action_text_div'>
+                             Delete
                              </div>
                           </div>
 
@@ -1571,8 +1564,8 @@ function AddClient() {
                     api_msg={api_err}
               />
       {/* End of Modal */}
-      {console.log('formData:',formData)}
-      {console.log('service_save:',service_save)}
+      {/* {console.log('formData:',formData)}
+      {console.log('service_save:',service_save)} */}
       </>
       :
       <Loader/>

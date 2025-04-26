@@ -67,7 +67,7 @@ function FunnelGraph({from_date,to_date}) {
             height: 200,  // Reduces the overall funnel height
            }, // Straight funnel (no bottleneck)
           block: {
-            dynamicHeight: true,
+            dynamicHeight: false,
             fill: {
               type: 'solid', // Options: 'solid', 'gradient'
               scale: ['#2DCFF5','#1888AF','#135E78'] // Custom Colors

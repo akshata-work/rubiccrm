@@ -20,10 +20,8 @@ import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
 import { format } from 'date-fns';
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation';
 import { AddPayScale } from '../../CommonData/AddPayScale';
-import useGetServices from '../../CustomHooks/useGetServices';
 import Loader from '../../CommonComponents/Loader';
 import useGetMyServices from './CommonFunction/useGetMyServices';
-import useGetSubServices from '../../CustomHooks/useGetSubServices';
 import useGetHosting from './CommonFunction/useGetHosting';
 
 //Icons
@@ -165,28 +163,10 @@ function ClientDetails() {
           else
           {
               return ''
-          }
+          } 
       }
     }
 
-    //Services
-    const service_arr = useGetServices()
-
-    const get_service = (id_val) =>
-    {
-      if(service_arr.length !== 0)
-      {
-        const result = service_arr.filter((val) => val.id === parseInt(id_val))
-        if(result.length !== 0)
-          {
-              return result[0].service_name
-          }
-          else
-          {
-              return ''
-          }
-      }
-    }
 
     //Pay cycle
     const pay_arr = AddPayScale
@@ -203,7 +183,7 @@ function ClientDetails() {
           else
           {
               return ''
-          }
+          } 
       }
     }
 
@@ -218,7 +198,7 @@ function ClientDetails() {
     //Get total hosting
    const get_total_hosting_fun = () =>
     {
-     const total =  my_hosting_arr.reduce((sum, amt) => amt.serverPackage.cost !== '' && 
+     const total =  my_hosting_arr.reduce((sum, amt) => amt.serverPackage && amt.serverPackage.cost !== '' && 
                                                         amt.serverPackage.cost !== 'undefined' && amt.serverPackage.cost !== null ? 
      sum + parseFloat(amt.serverPackage.cost) : sum, 0).toFixed(2);
      return total
@@ -237,24 +217,8 @@ function ClientDetails() {
 
     //Get Hosting
     const my_hosting_arr = useGetHosting(clientId)
+    //console.log('my_hosting_arr:',my_hosting_arr)
 
-    //Get Sub Service
-    const sub_service_arr = useGetSubServices()
-    const getSubService = (id) =>
-    {
-       if(sub_service_arr.length !== 0)
-       {
-        const result = sub_service_arr.filter((val,index)=> val.id === id)
-        if(result.length !== 0)
-          {
-              return result[0].service_name
-          }
-          else
-          {
-              return ''
-          }
-       }
-    }
 
     //Edit service,coordination,hosting
     const [edit_service_id,setEdit_service_id] = useState()
@@ -408,15 +372,12 @@ function ClientDetails() {
            </Col>
 
            <Col md={7} xs={6}>
-           <Form.Select name='pitched' className={styles.detials_drp}>
-             <option value='' disabled>Select</option>
-             {
-              status_arr.length !== 0 &&
-              status_arr.map((val,index)=>{
-                return  <option value={val.value} key={index}>{val.name}</option>
-              })
-             }
-             </Form.Select>
+           <p className={styles.detail_content_info}>
+           {
+              clientData.status !== 'undefined' && clientData.status !== null ?
+              clientData.status === 1 ? 'Active' : 'Inactive' : ''
+            }
+            </p>
            </Col>
           </Row>
 
@@ -775,7 +736,7 @@ function ClientDetails() {
         {
         my_service_arr.length !== 0 &&
        <div className={styles.detail_content_main_div}>
-        <div className={styles.client_detail_title_add_btn_main_div}>
+       <div className={styles.client_detail_title_add_btn_main_div}>
         <p className={`${styles.detail_content_main_title} mb-0`}>
         Service Information
         </p>
@@ -807,15 +768,15 @@ function ClientDetails() {
                 return  <tr key={index}>
                 <td>{index+1}</td>
                 <td>
-                {
+                {val.mainService ?
               val.mainService.service_name !== 'undefined' && val.mainService.service_name !== null ?
-              val.mainService.service_name : ''
+              val.mainService.service_name : '' : ''
             }
                 </td>
                 <td>
-                {
-              val.sub_service_id !== 'undefined' && val.sub_service_id !== null ?
-              getSubService(val.sub_service_id) : ''
+                {val.subService ? 
+              val.subService.service_name !== 'undefined' && val.subService.service_name !== null ?
+              val.subService.service_name : '' :''
             }
                 </td>
                 <td>
@@ -927,8 +888,9 @@ function ClientDetails() {
 
                 <td>
                 {
+                  val.serverPackage ?
               val.serverPackage.package_name !== 'undefined' && val.serverPackage.package_name !== null ?
-              val.serverPackage.package_name : ''
+              val.serverPackage.package_name : '' : ''
             }
                 </td>
                 <td>
@@ -946,11 +908,12 @@ function ClientDetails() {
                 {/* <td>{get_two_names(val.assigned)}</td> */}
                 <td>
                 {
+                  val.serverPackage ? 
                val.serverPackage.cost !== 'undefined' &&  val.serverPackage.cost !== null ?
-              `₹ ${ val.serverPackage.cost}` : ''
+              `₹ ${ val.serverPackage.cost}` : '' : ''
             }</td>
             {/* <td>
-              
+             
               <div className='action_view_edit_del_div'
                    onClick={()=>edit_cor_service_host_fun(val.id,'hosting')}>
                 <FaRegEdit/>

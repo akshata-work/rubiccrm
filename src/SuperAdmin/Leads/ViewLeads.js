@@ -75,7 +75,7 @@ function ViewLeads() {
             //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
-                console.log(res_data)
+                //console.log(res_data)
                 setLeadsData(res_data.leads)
                 setOriginalDataLeads(res_data.leads) //For search bar
                 setTotal_pages(res_data.total_pages)
@@ -165,7 +165,7 @@ function ViewLeads() {
                         ${label}
                         </span>
                         <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
-                        ₹${raw.toLocaleString()}
+                        ${raw.toLocaleString()}
                         </span>
                          <div style="
                                     position: absolute;
@@ -516,6 +516,7 @@ const options3 = {
        
 //Lead Status
   const lead_status = useLeadStatus()
+  //console.log('lead_status:',lead_status)
     //Open Update modal
    const [update_status_id,setUpdate_status_id] = useState('')
    const [lead_id,setLead_id] = useState()
@@ -729,7 +730,7 @@ const options3 = {
                         <option value='' disabled>Select</option>
                         {
                             lead_status.length !== 0 &&
-                            lead_status.map((val,index)=>{
+                            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.status_name}</option>
                             })
                         }
@@ -861,6 +862,8 @@ const options3 = {
                         </td>
                        
                         <td>
+                          {
+                            lead.status !== "Closed Won" &&
                         <Dropdown align="end">
       <Dropdown.Toggle className={`${styles.list_drp} ${styles.leads_list_drp}`}>
       Update Status
@@ -869,14 +872,15 @@ const options3 = {
       <Dropdown.Menu className={styles.list_drp_menu}>
         {
                   lead_status.length !== 0 &&
-                  lead_status.map((val,index)=>{
+                  lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
                     return <Dropdown.Item onClick={()=>open_update_modal(val.id,lead.lead_id)} key={index}>
                       {val.status_name}
                     </Dropdown.Item>
                   })
                 }
       </Dropdown.Menu>
-    </Dropdown>
+                        </Dropdown>
+                          }
                         </td>
                     </tr>
                 ))}

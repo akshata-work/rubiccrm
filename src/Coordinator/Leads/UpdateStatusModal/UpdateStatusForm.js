@@ -16,7 +16,7 @@ import useLeadStatus from '../../../CustomHooks/useLeadStatus';
 function UpdateStatusForm({props}) {
      //FormData
                  const [formData,setFormData] = useState({
-                  lead_status: '',
+                  lead_status: props.status_id,
                    notes: '',
                  })
 
@@ -148,7 +148,7 @@ function UpdateStatusForm({props}) {
                         <option value='' disabled>Select</option>
                         {
                            lead_status_arr.length !== 0 &&
-                           lead_status_arr.map((val,index)=>{
+                           lead_status_arr.filter((val)=>val.id !== 1).map((val,index)=>{
                               return <option value={val.id}>{val.status_name}</option>
                            })
                         }

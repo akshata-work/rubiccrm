@@ -71,7 +71,16 @@ function EditQuotation() {
         
         
       //Services
-      const service_arr = useGetServices()
+      const service_arr_val = useGetServices()
+      const [service_arr,setService_arr] = useState([])
+          useEffect(()=>{
+            if(service_arr_val.length !== 0)
+            {
+              const filter_data = service_arr_val.filter((val)=>val.is_parent === 1)
+              console.log('filter_data:',filter_data)
+              setService_arr(filter_data)
+            }
+          },[service_arr_val])
   
       //Get Client
       const client_details_arr = useGetClients()

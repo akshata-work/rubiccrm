@@ -57,8 +57,9 @@ function ViewClients() {
         {
             const data = res_data.clients.map((val)=>({
                 ...val,
-                status: val.status === 1 ? 'Active' : 'InActive'
+                status_name: val.status === 1 ? 'Active' : 'InActive'
             }))
+            //console.log('res_data_list:',data)
           setClients(data)
           setOriginalClientData(data)
           setTotal_pages(res_data.total_pages)
@@ -126,9 +127,10 @@ function ViewClients() {
         {
             const filteredData = originalClientData.filter((val) => 
                 val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.industry_type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.industry_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.mobile_no?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.current_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
+                val.current_revenue?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status_name?.toLowerCase().includes(e.target.value.toLowerCase())
             )
             setClients(filteredData)
         }
@@ -425,8 +427,8 @@ function ViewClients() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Industry <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_type')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_type')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -443,6 +445,14 @@ function ViewClients() {
                     Current Revenue <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('current_revenue')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('current_revenue')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -468,7 +478,7 @@ function ViewClients() {
                         </td>
                         
                         <td>
-                        {val.industry_type !== 'undefined' && val.industry_type !== null ? val.industry_type : ''}
+                        {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : ''}
                         </td>
                        
 
@@ -481,6 +491,11 @@ function ViewClients() {
                         `₹ ${val.current_revenue}`
                         : ''}
                         </td>
+
+                        <td>
+                        {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
+                        </td>
+
                         <td>
                              <Dropdown align="end">
       <Dropdown.Toggle className={styles.list_drp}>

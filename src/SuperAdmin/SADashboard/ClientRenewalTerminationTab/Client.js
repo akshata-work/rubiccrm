@@ -9,6 +9,8 @@ import { Table } from 'react-bootstrap';
 //Icons
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import NoDataFound from '../../CommonComponent/NoDataFound';
+import useGetClients from '../../../CustomHooks/useGetClients';
+import { useNavigate } from 'react-router-dom';
 
 function Client() {
     // Table
@@ -16,13 +18,15 @@ function Client() {
             { id: 1, client: 'Neeraj Shah', industry: 'Hotel', service: 'Social Media', mobile: '94829 29389',referred_by: 'Sachin Patil' },
             { id: 2, client: 'John Doe',  industry: 'IT', service: 'Hosting', mobile: '64829 29389',referred_by: 'Preeti Savant'  },
         ];
-    
+         
+        const client_arr = useGetClients()
+        //console.log('list:',client_arr)
         const [clients_data,setClients_data] = useState([])
-    
+       
         useEffect(()=>{
-            setClients_data(dummy_data)
+            setClients_data(client_arr.slice(0, 10))
         },[])
-      
+        
         //Sorting
         const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
     
@@ -30,6 +34,16 @@ function Client() {
         const sortedLeads = GetTableSortColumn(clients_data,column,sortConfig, setSortConfig)
         setClients_data(sortedLeads);
         };
+        //Detail Page
+        const navigate = useNavigate()
+        const detail_fun = (id) =>
+        {
+            navigate('/cilent-details',{
+                state:{
+                    client_id: id
+                }
+             })
+        }
   return (
     <>
        {
@@ -42,40 +56,32 @@ function Client() {
                         <div className='d-flex gap-2 align-items-center'>
                             Client <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('client')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('company_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Industry <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Service <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('industry_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('industry_name')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Mobile <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('mobile_no')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('mobile_no')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Referred By <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('referred_by')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('referred_by')}/>
+                            Revenue <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('current_revenue')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('current_revenue')}/>
                                 </div>
                         </div>
                     </th>
@@ -87,31 +93,25 @@ function Client() {
                     <tr key={index}>
                        <td>{index+1}</td>
                         <td>
-                        {val.client !== 'undefined' && val.client !== null ? val.client : ''}
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                            onClick={() => detail_fun(val.id)}>
+                            {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : ''}
+                        </div>
                             
                         </td>
                         <td>
-                        {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}  
+                        {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : ''}  
                         </td>
                         <td>
                           
-                        {val.service !== 'undefined' && val.service !== null ? 
-                        <div className={styles.dash_tbl_service_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
-                        {val.service}
-                        </div>
-                        : ''}
+                        {val.mobile_no !== 'undefined' && val.mobile_no !== null ? val.mobile_no : ''} 
                         
                         </td>
                         
                         <td>
-                        {val.mobile !== 'undefined' && val.mobile !== null ? val.mobile : ''}
+                        {val.current_revenue !== 'undefined' && val.current_revenue !== null ? val.current_revenue : ''}
                         </td>
 
-                        <td>
-                        {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : ''}
-                            
-                        </td>
                         
                        
                     </tr>

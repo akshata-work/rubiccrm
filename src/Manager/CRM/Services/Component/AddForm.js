@@ -1,4 +1,4 @@
-import React, { lazy, useState } from 'react'
+import React, { lazy, useEffect, useState } from 'react'
 
 //Css
 import styles from '../../../../SuperAdmin/styles/CommonCSS/AddModal.module.css'
@@ -6,7 +6,6 @@ import { Form } from 'react-bootstrap'
 import { useSelector } from 'react-redux'
 import useGetClients from '../../../../CustomHooks/useGetClients'
 import useGetServices from '../../../../CustomHooks/useGetServices'
-import useGetSubServices from '../../../../CustomHooks/useGetSubServices'
 import { AddPayScale } from '../../../../CommonData/AddPayScale'
 
 function AddForm({setAdd_check}) {
@@ -27,6 +26,33 @@ function AddForm({setAdd_check}) {
 
  // OnChange
  const [clear_check,setClear_check] = useState(true)
+  const [sub_service_arr,setSub_service_arr] = useState([]) 
+ const getSubService = async(id) =>
+  {
+    try
+    {
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/getSubServices/${id}`,{
+        method: 'GET',
+        headers: {
+            'x-secret-key': process.env.REACT_APP_SECRET_KEY
+        }
+      })
+
+      const res_data = await response.json()
+      if(res_data.status === '1')
+      {
+        setSub_service_arr(res_data.data)
+      }
+      else
+      {
+        setSub_service_arr([])
+      }
+    }
+    catch(error)
+    {
+        console.error('Application errors:',error)
+    }
+  }
  const handleChange = (e) =>
  {
   setApi_msg('')
@@ -61,6 +87,12 @@ function AddForm({setAdd_check}) {
                   }
     
                 }
+        }
+        else if(name === 'service_name')
+        {
+          getSubService(value)
+          newData[name] = value;
+          setFormData(newData) 
         }
         else
         {
@@ -221,10 +253,18 @@ function AddForm({setAdd_check}) {
 const client_arr = useGetClients()
 
 //Service
-const servcie_arr = useGetServices()
+ const service_arr_data = useGetServices()
+        const [servcie_arr,setServcie_arr] = useState([])
+        useEffect(()=>{
+              if(service_arr_data.length !== 0)
+              {
+                const filter_data = service_arr_data.filter((val)=>val.is_parent === 1)
+               // console.log('filter_data:',filter_data)
+               setServcie_arr(filter_data)
+              }
+            },[service_arr_data])
 
-//Sub Service
-const sub_service_arr = useGetSubServices()
+
 
 //Pay Cycle
 const pay_cycle_arr = AddPayScale

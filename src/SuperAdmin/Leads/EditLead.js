@@ -68,7 +68,7 @@ function EditLead() {
         const [selectedOptions, setSelectedOptions] = useState([]);
 
         const service_api_data = useGetServices()
-        const service_data = service_api_data.length !== 0 ? service_api_data.map((val)=>({
+        const service_data = service_api_data.length !== 0 ? service_api_data.filter((val)=>val.is_parent === 1).map((val)=>({
           ...val,
           value: val.id,
           label: val.service_name

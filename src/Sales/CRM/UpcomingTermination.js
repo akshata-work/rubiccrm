@@ -26,17 +26,11 @@ function UpcomingTermination() {
         const data_arr = useUpcomingTerminatedServices()
         const [loading,setLoading] = useState(false)
         useEffect(()=>{
-            if(data_arr.length !== 0)
-            {
+            
               setUp_termination(data_arr)  
               setOriginalData(data_arr)
               setLoading(true)
-            }
-            else
-            {
-              setUp_termination([])  
-              setOriginalData([])
-            }
+            
         },[data_arr])
     
         //Sorting
@@ -215,7 +209,7 @@ function UpcomingTermination() {
                         {val.termination_date !== 'undefined' && val.termination_date !== null ? 
                         <div className={styles.list_status_div}
                              style={GetDate7or15DaysDiff(val.termination_date)}>
-                         {format(new Date(val.termination_date),'dd-MM-yyyy')}
+                        {format(new Date(val.termination_date),'dd-MM-yyyy')}
                         </div>
                         : ''}  
                         </td>

@@ -90,6 +90,77 @@ function SADashboard() {
   //First Name,Last Name
   const fname = useSelector((state)=>state.crm_authData.fname)
   const lname = useSelector((state)=>state.crm_authData.lname)
+
+  //Revenue card
+  const [card_data,setCard_data] = useState({})
+
+  useEffect(()=>{
+    getCardData()
+  },[])
+
+  const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const getCardData = async() =>
+  {
+    try
+    {
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/stats/${reg_id}`,{
+        method: 'GET',
+        headers: {
+            'x-auth-token' : auth_token
+        }
+    })
+
+    const res_data = await response.json()
+    //console.log('res_data_card:',res_data)
+    if(res_data.status === '1')
+      {
+        setCard_data(res_data.data)
+      }
+      else
+      {
+        setCard_data({})
+      }
+    }
+    catch(error)
+    {
+      console.error('API error:',error)
+    }
+  }
+
+  //Top 10clients
+  const [top_10,setTop_10] = useState([])
+  useEffect(()=>{
+    getTop10Clients()
+  },[])
+
+  const getTop10Clients = async() =>
+  {
+    try
+    {
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/top-clients/${reg_id}`,{
+        method: 'GET',
+        headers: {
+            'x-auth-token' : auth_token
+        }
+    })
+
+    const res_data = await response.json()
+    //console.log('res_data_10:',res_data)
+    if(res_data.status === '1')
+      {
+        setTop_10(res_data.data)
+      }
+      else
+      {
+        setTop_10({})
+      }
+    }
+    catch(error)
+    {
+      console.error('API error:',error)
+    }
+  }
   return (
     <>
       {/* Top Bar */}
@@ -134,6 +205,9 @@ function SADashboard() {
 
         <Col md={6}>
         <div className={styles.dash_revenue_content_mian_div}>
+          {
+            Object.keys(card_data || {}).length > 0 ?
+            <>
           {/* Div 1 */}
         <div className={styles.dash_revenue_main_div}>
            <div>
@@ -142,17 +216,19 @@ function SADashboard() {
             </p>
 
             <p className={styles.dash_revenue_amt}>
-            ₹34,201
+            {card_data.total_revenue !== 'undefined' &&
+             card_data.total_revenue !== null ? 
+             `₹${card_data.total_revenue}` : ''}
             </p>
            </div>
 
-           <div className={styles.dash_revenue_percen_div}
+           {/* <div className={styles.dash_revenue_percen_div}
                 style={{
                         backgroundColor: '#189E0914',
                         color: "#189E09"
                 }}>
             <img src={growth_inc} alt='growth' className={styles.dash_revenue_growth_img}/> +9.33%
-           </div>
+           </div> */}
         </div>
          
          {/* Div 2 */}
@@ -163,17 +239,19 @@ function SADashboard() {
             </p>
 
             <p className={styles.dash_revenue_amt}>
-            34,201
+            {card_data.total_sales !== 'undefined' &&
+             card_data.total_sales !== null ? 
+             card_data.total_sales : ''}
             </p>
            </div>
 
-           <div className={styles.dash_revenue_percen_div}
+           {/* <div className={styles.dash_revenue_percen_div}
                 style={{
                         backgroundColor: '#189E0914',
                         color: "#189E09"
                 }}>
             <img src={growth_inc} alt='growth' className={styles.dash_revenue_growth_img}/> +8.33%
-           </div>
+           </div> */}
         </div>
 
         {/* Div 3 */}
@@ -184,17 +262,19 @@ function SADashboard() {
             </p>
 
             <p className={styles.dash_revenue_amt}>
-            320
+            {card_data.ongoing_clients !== 'undefined' &&
+             card_data.ongoing_clients !== null ? 
+             card_data.ongoing_clients : ''}
             </p>
            </div>
 
-           <div className={styles.dash_revenue_percen_div}
+           {/* <div className={styles.dash_revenue_percen_div}
                 style={{
                         backgroundColor: '#F5E9EA',
                         color: "#9E0909"
                 }}>
             <img src={growth_desc} alt='growth' className={styles.dash_revenue_growth_img}/> +8.03%
-           </div>
+           </div> */}
         </div>
 
         {/* Div 4 */}
@@ -205,18 +285,24 @@ function SADashboard() {
             </p>
 
             <p className={styles.dash_revenue_amt}>
-            2,480
+            {card_data.total_leads !== 'undefined' &&
+             card_data.total_leads !== null ? 
+             card_data.total_leads : ''}
             </p>
            </div>
 
-           <div className={styles.dash_revenue_percen_div}
+           {/* <div className={styles.dash_revenue_percen_div}
                 style={{
                         backgroundColor: '#189E0914',
                         color: "#189E09"
                 }}>
             <img src={growth_inc} alt='growth' className={styles.dash_revenue_growth_img}/> +8.03%
-           </div>
+           </div> */}
         </div>
+            </>
+            :
+            <NoDataFound/>
+          }
 
         </div>
        
@@ -266,28 +352,12 @@ function SADashboard() {
       </div>
 
       {/* Bar Graph */}
-      <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div}`}>
+      {/* <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div}`}>
       <div className={styles.team_graph_div}>
         <p>
         Team Performance 
         </p>
 
-        {/* <div className={styles.team_tab_main_div}>
-          <button className={team_cat === 'week' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
-                  onClick={()=>setTeam_cat('week')}>
-            Week
-          </button>
-
-          <button className={team_cat === 'month' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
-                  onClick={()=>setTeam_cat('month')}>
-            Month
-          </button>
-
-          <button className={team_cat === 'year' ? `${styles.team_tab_btn} ${styles.active}` : styles.team_tab_btn}
-                  onClick={()=>setTeam_cat('year')}>
-            Year
-          </button>
-        </div> */}
       </div>
 
       <div className='mt-3'>
@@ -296,19 +366,49 @@ function SADashboard() {
           <WeekTeamPerformance/>
         }
 
-        {/* {
-          team_cat === 'month' &&
-          <MonthlyPerformance/> 
-        }
-
-        {
-          team_cat === 'year' &&
-          <YearPerformance/>
-        } */}
         
       </div>
       
-      </div>
+      </div> */}
+
+<div className={styles.meeting_tab_div}>
+
+<div>
+<Tabs
+defaultActiveKey="top_10_clients"
+className={`${styles.dash_tab} ${styles.meeting_tab}`}
+>
+<Tab eventKey="top_10_clients" title="Top 10 Clients">
+  {
+    top_10.length !== 0 ?
+    <>
+     <ol className={styles.dash_top_clients_ol}>
+    {
+      top_10.map((val,index)=>{
+        return <li className={styles.dash_top_clients_main_div} key={index}>
+        <p className={styles.dash_top_client_name}>
+         {val.client_name ? val.client_name : ''}
+        </p>
+
+        <p className={styles.dash_top_clients_info}>
+         <span>{val.monthly_revenue !== 'undefined' && val.monthly_revenue !== null ? `₹${val.monthly_revenue}` : ''}</span> - <span>{val.service_codes ? val.service_codes : ''}</span>
+        </p>
+        </li>
+      })
+    }
+    
+
+  </ol>
+    </>
+    :
+    <NoDataFound/>
+  }
+ 
+</Tab>
+</Tabs>
+</div>
+  
+  </div>
       </Col>
 
       <Col lg={4} className={styles.funnel_col}>
@@ -316,202 +416,7 @@ function SADashboard() {
       <FunnelGraph from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
                           to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}/>
 
-      {/* Meetings */}
-      <div className={styles.meeting_tab_div}>
-        {/* <div className={styles.meeting_cal_main_div}>
-         <button onClick={()=>prevBtn_fun()}>
-          <FaAngleLeft/>
-         </button>
-
-         <p>
-         {format(new Date(currentDate_meeting), 'MMMM yyyy')}
-         </p>
-
-         <button onClick={()=>nextBtn_fun()}>
-          <FaAngleRight/>
-         </button>
-      </div> */}
-
-      <div>
-      <Tabs
-      defaultActiveKey="top_10_clients"
-      className={`${styles.dash_tab} ${styles.meeting_tab}`}
-    >
-      {/* <Tab eventKey="meetings" title="Meetings">
       
-      <div className={styles.dash_meet_main_div}>
-         <div className='d-flex justify-content-between align-items-center'>
-           <div className={styles.dash_meetname_div} 
-                style={{backgroundColor: '#189E0914',
-                        color: "#189E09"
-                }}>
-            Marketing Bussiness
-           </div>
-
-           <div className={styles.dash_meet_arrow_div}
-                onClick={()=>meet_open_fun(1)}>
-            <FaAngleDown/>
-           </div>
-         </div>
-
-         <div className={`${styles.meet_content_div} mt-3`} 
-              ref={(el)=>meet_ref.current[1] = el}>
-          <p className={styles.dash_meet_title}>
-          Meeting with Leslie Perez
-          </p>
-
-          <p className={styles.dash_meet_time}>
-          09:00 - 09:45 AM (UTC)
-          </p>
-         </div>
-      </div>
-
-       
-       <div className={styles.dash_meet_main_div}>
-         <div className='d-flex justify-content-between align-items-center'>
-           <div className={styles.dash_meetname_div} 
-                style={{backgroundColor: '#9E090914',
-                        color: "#9E0909"
-                }}>
-            Brainstorming Session
-           </div>
-
-           <div className={styles.dash_meet_arrow_div}
-                  onClick={()=>meet_open_fun(2)}>
-            <FaAngleDown/>
-           </div>
-         </div>
-
-         <div className={`${styles.meet_content_div} mt-3`} 
-              ref={(el)=>meet_ref.current[2] = el}>
-          <p className={styles.dash_meet_title}>
-          Meeting with Leslie Perez
-          </p>
-
-          <p className={styles.dash_meet_time}>
-          09:00 - 09:45 AM (UTC)
-          </p>
-         </div>
-      </div>
-      </Tab> */}
-      <Tab eventKey="top_10_clients" title="Top 10 Clients">
-        <ol className={styles.dash_top_clients_ol}>
-          {/* 1 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           Rubiq
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹4000</span> - <span>Digital Marketing</span>
-          </p>
-          </li>
-
-          {/* 2 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           Veara
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹5000</span> - <span>SEO</span>
-          </p>
-          </li>
-
-          {/* 3 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           Neelams
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹6000</span> - <span>SEO</span>
-          </p>
-          </li>
-
-          {/* 4 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           29Tech
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹9000</span> - <span>Development</span>
-          </p>
-          </li>
-
-           {/* 5 */}
-           <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           Yacht Club
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹10000</span> - <span>Hosting</span>
-          </p>
-          </li>
-
-          {/* 6 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           Mudra Art Academy
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹11000</span> - <span>Digital marketing</span>
-          </p>
-          </li>
-
-          {/* 7 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-           VVR
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹50000</span> - <span>Development</span>
-          </p>
-          </li>
-
-          {/* 8 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-          Vibrant Villa
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹30000</span> - <span>Digital marketing</span>
-          </p>
-          </li>
-
-          {/* 9 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-          HomeGuru
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹90000</span> - <span>SEO</span>
-          </p>
-          </li>
-
-          {/* 10 */}
-          <li className={styles.dash_top_clients_main_div}>
-          <p className={styles.dash_top_client_name}>
-          IndoThai
-          </p>
-
-          <p className={styles.dash_top_clients_info}>
-           <span>₹80000</span> - <span>Digital marketing</span>
-          </p>
-
-          </li>
-        </ol>
-      </Tab>
-    </Tabs>
-      </div>
-        
-        </div>
 
 
       </Col>

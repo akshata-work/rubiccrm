@@ -23,17 +23,11 @@ function TerminatedServices() {
           const data_arr = useTerminatedServices()
           const [loading,setLoading] = useState(false)
           useEffect(()=>{
-            if(data_arr.length !== 0)
-            {
+            
               setUp_termination(data_arr)  
               setOriginalData(data_arr)
               setLoading(true)
-            }
-            else
-            {
-              setUp_termination([])  
-              setOriginalData([])
-            }
+            
           },[data_arr])
       
           //Sorting

@@ -16,7 +16,6 @@ import Navbar from './CommonComponents/Navbar';
 import { SAMainMenuList } from './SuperAdmin/SASidebarList/SAMainMenuList';
 import SADashboard from './SuperAdmin/SADashboard/SADashboard';
 import { useRef, useState } from 'react';
-//Admin
 import OverView from './SuperAdmin/Leads/OverView';
 import ViewLeads from './SuperAdmin/Leads/ViewLeads';
 import FollowUp from './SuperAdmin/Leads/FollowUp';
@@ -51,6 +50,7 @@ import EditQuotation from './SuperAdmin/Quotation/EditQuotation';
 import ProformaEdit from './SuperAdmin/Proforma/ProformaEdit';
 import Services from './SuperAdmin/Master/Services/Services';
 import Industries from './SuperAdmin/Master/Industries/Industries';
+import ProjectDetails from './SuperAdmin/PMS/ProjectDetails';
 
 
 //Sales
@@ -222,6 +222,7 @@ function App() {
           <Route path='pms' element={<ListPMS/>}/>
           <Route path='project-task-list' element={<ProjectTaskList/>}/>
           <Route path='pms-task-details' element={<PMSTaskDetail/>}/>
+          <Route path='project-details' element={<ProjectDetails/>}/>
 
           {/* Master */}
           {/* Departments */}

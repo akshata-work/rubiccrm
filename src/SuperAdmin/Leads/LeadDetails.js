@@ -19,6 +19,7 @@ import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Loader from '../../CommonComponents/Loader';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -53,7 +54,7 @@ function LeadDetails() {
    const get_lead_fun = async (id) =>
    {
      const res_data = await GetLeadsAPIData(id,auth_token)
-     console.log('res_data:',res_data)
+     //console.log('res_data:',res_data)
      if(res_data.status === '1')
      {
       setLoading(true)//disable loader
@@ -178,22 +179,25 @@ function LeadDetails() {
            </button>
 
            {/* Action */}
-           <Dropdown align="end">
-      <Dropdown.Toggle className={styles.list_drp}>
-      Update Status
-      </Dropdown.Toggle>
-
-      <Dropdown.Menu className={styles.list_drp_menu}>
-        {
-          lead_status.length !== 0 &&
-          lead_status.map((val,index)=>{
-            return <Dropdown.Item onClick={()=>open_update_modal(val.id)} key={index}>
-              {val.status_name}
-            </Dropdown.Item>
-          })
-        }
-      </Dropdown.Menu>
-    </Dropdown>
+           {
+            lead_data.lead_status_id !== 6 &&
+            <Dropdown align="end">
+       <Dropdown.Toggle className={styles.list_drp}>
+       Update Status
+       </Dropdown.Toggle>
+ 
+       <Dropdown.Menu className={styles.list_drp_menu}>
+         {
+           lead_status.length !== 0 &&
+           lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+             return <Dropdown.Item onClick={()=>open_update_modal(val.id)} key={index}>
+               {val.status_name}
+             </Dropdown.Item>
+           })
+         }
+       </Dropdown.Menu>
+     </Dropdown>
+           }
         </div>
       </div>
       {/* End of Top Bar */}
@@ -256,19 +260,10 @@ function LeadDetails() {
              </Col>
              
              <Col md={10} xs={6}>
-             <Form.Select name='lead_tag' 
-                          className={styles.lead_detials_drp}
-                          value={
-                            lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? lead_data.lead_tag : ''
-                          }>
-             <option value='' disabled>Select</option>
-             {
-              lead_tag.length !== 0 &&
-              lead_tag.map((val,index)=>{
-                return <option value={val.value} key={index}>{val.name}</option>
-              })
-             }
-             </Form.Select>
+             <p className={styles.detail_content_info}>
+             {lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? CapitalizeFirstLetter(lead_data.lead_tag) : ''}
+             </p>
+             
              </Col>
             </Row>
           
