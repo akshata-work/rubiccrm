@@ -13,11 +13,7 @@ import useGetClients from '../../../CustomHooks/useGetClients';
 import { useNavigate } from 'react-router-dom';
 
 function Client() {
-    // Table
-    const dummy_data = [
-            { id: 1, client: 'Neeraj Shah', industry: 'Hotel', service: 'Social Media', mobile: '94829 29389',referred_by: 'Sachin Patil' },
-            { id: 2, client: 'John Doe',  industry: 'IT', service: 'Hosting', mobile: '64829 29389',referred_by: 'Preeti Savant'  },
-        ];
+
          
         const client_arr = useGetClients()
         //console.log('list:',client_arr)
@@ -25,7 +21,7 @@ function Client() {
        
         useEffect(()=>{
             setClients_data(client_arr.slice(0, 10))
-        },[])
+        },[client_arr])
         
         //Sorting
         const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
