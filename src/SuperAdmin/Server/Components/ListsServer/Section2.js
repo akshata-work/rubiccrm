@@ -18,6 +18,7 @@ import { format } from 'date-fns';
 import { ServerListContext } from '../../ListServer';
 import { GetDate7or15DaysDiff } from '../../../../CommonFunctions/GetDate7or15DaysDiff';
 import MessageToast from '../../../CommonComponent/MessageToast';
+import { ServerType } from '../../../../CommonData/ServerType';
 
 
 
@@ -38,14 +39,37 @@ function Section2({getListServer}) {
        getDataFun()
         
     },[getListServer,add_modal,edit_modal,delete_modal])
+
+      //Server Type
+  const server_type = ServerType
+
+  const getServertype = (id) => 
+  {
+    if(server_type.length !== 0)
+    {
+      const result = server_type.filter((val)=>val.value === id)
+      if(result.length !== 0)
+      {
+        return result[0].name
+      }
+      else
+      {
+        return ''
+      }
+    }
+  }
     const getDataFun = async () =>
     {
         const res_data = await getListServer()
         //console.log(res_data)
         if(res_data.status === 1)
             {
-                setServer(res_data.data)
-                setOriginalServer(res_data.data)
+                const data = res_data.data.map((val)=>({
+                    ...val,
+                    server_type_name: val.type !== 'undefined' && val.type !== null ? getServertype(val.type) : ''
+                }))
+                setServer(data)
+                setOriginalServer(data)
             }
             else
             {
@@ -88,7 +112,7 @@ function Section2({getListServer}) {
         {
             const filteredData = originalServer.filter((val)=>
                 val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.type?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.server_type_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.renewal_cost.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.renewal_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.space_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
@@ -121,6 +145,8 @@ function Section2({getListServer}) {
         setDelete_id(id)
         setDelete_modal(true)
     }
+
+  
   return (
     <>
       {/* Top Bar */}
@@ -186,8 +212,8 @@ function Section2({getListServer}) {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Server Type <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('type')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('type')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('server_type_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('server_type_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -244,7 +270,7 @@ function Section2({getListServer}) {
                         </td>
 
                         <td>
-                        {val.type !== 'undefined' && val.type !== null ? val.type : ''}
+                        {val.server_type_name !== 'undefined' && val.server_type_name !== null ? val.server_type_name : ''}
                         </td>
 
                         <td>
