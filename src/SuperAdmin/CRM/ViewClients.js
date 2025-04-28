@@ -23,7 +23,6 @@ import Loader from '../../CommonComponents/Loader';
 import ExportLayout from './ExportLayout/ExportLayout';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
-const Allocate = lazy(()=>import('./Allocate'));
 
 function ViewClients() {
   
@@ -32,13 +31,14 @@ function ViewClients() {
       const [page_id,setPage_id] = useState(1);
       const [total_pages,setTotal_pages] = useState()
       const [loading,setLoading] = useState(false)
+      const [archive_modal,setArchive_modal] = useState(false)
       
        //Token
         const auth_token = useSelector((state)=>state.crm_authData.token)
 
       useEffect(()=>{
          get_clent_list()
-      },[page_id])
+      },[page_id,archive_modal])
 
       const get_clent_list = async() =>
       {
@@ -113,8 +113,6 @@ function ViewClients() {
     // OnBoarding
     const [onboarding,setOnboarding] = useState(false)
 
-    //Allocate
-    const [allocate,setAllocate] = useState(false)
 
     //Search bar
     const [search_val,setSearch_val] = useState('')
@@ -254,7 +252,6 @@ function ViewClients() {
 
     //Delete Lead
      //Toast
-    const [archive_modal,setArchive_modal] = useState(false)
     const [client_id,setClient_id] = useState()
     const delete_lead = async (id) =>
     {
@@ -269,7 +266,15 @@ function ViewClients() {
       documentTitle: 'Client List'
     })
 
-   
+  //Service
+  const service_pg = (id) =>
+  {
+    navigate('/services',{
+      state: {
+        clientId: id
+      }
+    })
+  }
 
   return (
     <>
@@ -492,7 +497,7 @@ function ViewClients() {
                         : ''}
                         </td>
 
-                        <td>
+                        <td style={{color: val.status === 1 ? 'green' : '#dc3545'}}>
                         {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
                         </td>
 
@@ -504,8 +509,7 @@ function ViewClients() {
 
       <Dropdown.Menu className={styles.list_drp_menu}>
         {/* <Dropdown.Item onClick={()=>setOnboarding(true)}>Onboarding</Dropdown.Item> */}
-        <Dropdown.Item onClick={()=>setAllocate(true)}>Allocate</Dropdown.Item>
-        <Dropdown.Item onClick={()=>navigate('/services')}>Add Service</Dropdown.Item>
+        <Dropdown.Item onClick={()=>service_pg(val.id)}>Add Service</Dropdown.Item>
         <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
@@ -529,13 +533,6 @@ function ViewClients() {
         />
      }
      
-     {
-        allocate &&
-        <Allocate
-        show={allocate}
-        onHide={()=> setAllocate(false)}
-        />
-     }
 
       {/* Toast */}
       {

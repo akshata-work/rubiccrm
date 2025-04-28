@@ -98,6 +98,7 @@ function ListProforma() {
                 if(e.target.value !== '')
                 {
                     const filtered_data = originalData.filter((val)=>
+                      val.invoice_number?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                      val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.validity_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
@@ -204,6 +205,15 @@ function ListProforma() {
                     <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
+                            Invoice No. <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('invoice_number')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('invoice_number')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
                             Client Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client_name')}/>
@@ -245,6 +255,9 @@ function ListProforma() {
                 {data.map((val,index) => (
                     <tr key={index}>
                          <td>{index+1}</td>
+                         <td>
+                        {val.invoice_number !== 'undefined' && val.invoice_number !== null ? val.invoice_number : ''}
+                        </td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => detail_fun(val.id)}>

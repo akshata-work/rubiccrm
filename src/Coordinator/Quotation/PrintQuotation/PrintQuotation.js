@@ -65,22 +65,23 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
             <p className={styles.print_data_title}>
             Quotation No.: <span>
             {
+                 detail.quotation ?
                 detail.quotation.quotation_number !== 'undefined' && 
-                detail.quotation.quotation_number !== null ? detail.quotation.quotation_number : ''
+                detail.quotation.quotation_number !== null ? detail.quotation.quotation_number : '' : ''
             }
             </span>
             </p>
 
             <p className={styles.print_data_title}>
-            Dated: <span>{detail.quotation.created_at !== 'undefined' && 
-                               detail.quotation.created_at !== null ? 
-                               format(new Date(detail.quotation.created_at),'MM-dd-yyyy') : ''}</span>
+            Dated: 
             </p>
 
             <p className={styles.print_data_title}>
-            Valid Upto: <span>{detail.quotation.validity_date !== 'undefined' && 
+            Valid Upto: <span>{
+                                detail.quotation ?
+                               detail.quotation.validity_date !== 'undefined' && 
                                detail.quotation.validity_date !== null ? 
-                               format(new Date(detail.quotation.validity_date),'MM-dd-yyyy') : ''}</span>
+                               format(new Date(detail.quotation.validity_date),'MM-dd-yyyy') : '' : ''}</span>
             </p>
 
             <p className={`${styles.print_data_title} mt-3`}>
@@ -89,8 +90,9 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
 
             <p className={styles.print_addr}>
             {
+               detail.quotation ?
                 detail.quotation.address !== 'undefined' && 
-                detail.quotation.address !== null ? detail.quotation.address : ''
+                detail.quotation.address !== null ? detail.quotation.address : '' : ''
             }
             </p>
         </div>
@@ -99,7 +101,7 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
 
       {/* Item Information */}
       {
-            detail.items.length !== 0 &&
+           detail.items && detail.items.length !== 0 &&
       <>
         <Table className={styles.print_tbl}>
           <thead>
@@ -160,8 +162,9 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
         <div className={styles.print_total_amt_main_div}>
         <p className={styles.print_total_amt}>
         SUBTOTAL :{
+                    detail.quotation ?
                     detail.quotation.sub_total !== 'undefined' && 
-                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : ''
+                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : '' : ''
                   }
         </p>
         
@@ -169,16 +172,18 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
                 detail.quotation.includes_gst === true &&
                 <p className={styles.print_total_amt}>
                 GST :{
+                              detail.quotation ?
                              detail.quotation.gst_percentage !== 'undefined' && 
-                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : ''
+                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : '' : ''
                             }
                 </p>
         }
 
         <p className={styles.print_grand_total_amt}>
         GRAND TOTAL (Rs) :{
+           detail.quotation ?
                     detail.quotation.total !== 'undefined' && 
-                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : ''
+                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : '' : ''
                   }
         </p>
         </div>
@@ -192,7 +197,11 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
         </p>
         <ul className={styles.print_terms_ul}>
             <li>
-            Payment Terms: 100% advance
+            Payment Terms: {
+               detail.quotation ?
+                detail.quotation.terms !== 'undefined' && 
+                detail.quotation.terms !== null ? detail.quotation.terms : '' : ''
+            }
             </li>
         </ul>
         </div>

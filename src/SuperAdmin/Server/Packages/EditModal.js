@@ -9,7 +9,6 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Form } from 'react-bootstrap';
 import { useState } from 'react';
-import { AddServerSpaceBandwidth } from '../../../CommonData/AddServerSpaceBandwidth';
 import { useSelector } from 'react-redux';
 import { GetServerList } from '../GetServerList';
 import GetServerPackageDetails from './GetServerPackageDetails';
@@ -82,6 +81,12 @@ function EditModal(props) {
           
                       }
               }
+              else if((name === 'space_gb') || (name === 'bandwidth_gb'))
+                {
+                  const val = e.target.value.replace(/[^0-9]/g, "");
+                  newData[name] = val;
+                  setFormData(newData) 
+                }
               else
               {
                       newData[name] = value;
@@ -178,9 +183,9 @@ function EditModal(props) {
       
                if(package_name === '') {newErrors.package_name = 'Please enter the package name'}
       
-               if(space_gb === '') {newErrors.space_gb = 'Please select the space'}
+               if(space_gb === '') {newErrors.space_gb = 'Please enter the space'}
   
-               if(bandwidth_gb === '') {newErrors.bandwidth_gb = 'Please select the bandwidth'}
+               if(bandwidth_gb === '') {newErrors.bandwidth_gb = 'Please enter the bandwidth'}
   
                if(cost === '' || cost === '.' || cost === '₹' || cost === '₹.') 
                 {newErrors.cost = 'Please enter the cost'}
@@ -210,8 +215,6 @@ function EditModal(props) {
                props.onHide()
            }
   
-    //Server Space,Bandwidth
-    const serv_bandwidth_arr = AddServerSpaceBandwidth
   
     //Server Name
     const [serverList,setServerList] = useState([])
@@ -290,27 +293,17 @@ function EditModal(props) {
                       </Form.Control.Feedback>
                     </Form.Group>
 
-       <Form.Group className={styles.add_form_grp}>
+      
+                    <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Space <span>*</span>
             </Form.Label>
-            <Form.Select name='space_gb'
+            <Form.Control type='text'
+                         name='space_gb'
                          className={styles.add_form_input}
                          value={formData.space_gb}
-                         style={{ color: formData.space_gb === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.space_gb === "" ? "13px" : "16px",
-                          fontWeight: formData.space_gb === "" ? "300px" : "400", }}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.space_gb}>
-                        <option value='' disabled>Select</option>
-                        {
-                          serv_bandwidth_arr.length !== 0 &&
-                          serv_bandwidth_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.value}</option>
-                          })
-                        }
-                       
-            </Form.Select>
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.space_gb}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.space_gb}
             </Form.Control.Feedback>
@@ -320,22 +313,12 @@ function EditModal(props) {
             <Form.Label className={styles.add_form_label}>
             Bandwidth <span>*</span>
             </Form.Label>
-            <Form.Select name='bandwidth_gb'
+            <Form.Control type='text'
+                         name='bandwidth_gb'
                          className={styles.add_form_input}
                          value={formData.bandwidth_gb}
-                         style={{ color: formData.bandwidth_gb === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.bandwidth_gb === "" ? "13px" : "16px",
-                          fontWeight: formData.bandwidth_gb === "" ? "300px" : "400", }}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.bandwidth_gb}>
-                        <option value='' disabled>Select</option>
-                        {
-                          serv_bandwidth_arr.length !== 0 &&
-                          serv_bandwidth_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.value}</option>
-                          })
-                        }
-            </Form.Select>
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.bandwidth_gb}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.bandwidth_gb}
             </Form.Control.Feedback>

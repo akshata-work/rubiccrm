@@ -72,7 +72,7 @@ function ViewLeads() {
             })
 
             const res_data = await response.json()
-            //console.log('res_data:',res_data)
+            console.log('res_data_details:',res_data)
             if(res_data.status === '1')
             {
                 //console.log(res_data)
@@ -533,6 +533,16 @@ const options3 = {
   {
     setPage_id(e.target.value)
   }
+
+  //Convert to client
+  const convert_client = (id) =>
+  {
+    navigate('/add-client',{
+      state: {
+        leadId: id
+      }
+    })
+  }
   return (
     <>
      {
@@ -863,7 +873,7 @@ const options3 = {
                        
                         <td>
                           {
-                            lead.status !== "Closed Won" &&
+                            lead.status !== "Closed Won" ?
                         <Dropdown align="end">
       <Dropdown.Toggle className={`${styles.list_drp} ${styles.leads_list_drp}`}>
       Update Status
@@ -880,6 +890,11 @@ const options3 = {
                 }
       </Dropdown.Menu>
                         </Dropdown>
+                        :
+                        <button className={`${styles.list_drp} ${styles.leads_list_drp}`}
+                                onClick={()=>convert_client(lead.lead_id)}>
+                          Convert into Client
+                        </button>
                           }
                         </td>
                     </tr>

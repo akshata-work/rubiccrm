@@ -9,9 +9,9 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Form } from 'react-bootstrap';
 import { useState } from 'react';
-import { AddServerSpaceBandwidth } from '../../../../CommonData/AddServerSpaceBandwidth';
 import GetServerDetailsAPI from '../../GetServerDetailsAPI';
 import { useSelector } from 'react-redux';
+import { ServerType } from '../../../../CommonData/ServerType';
 
 function EditModal(props) {
   const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -93,6 +93,12 @@ function EditModal(props) {
           
                       }
               }
+              else if((name === 'space') || (name === 'bandwidth'))
+                {
+                  const val = e.target.value.replace(/[^0-9]/g, "");
+                  newData[name] = val;
+                  setFormData(newData) 
+                }
               else
               {
                       newData[name] = value;
@@ -193,9 +199,9 @@ function EditModal(props) {
       
                if(server_type === '') {newErrors.server_type = 'Please select the server type'}
       
-               if(space === '') {newErrors.space = 'Please select the space'}
+               if(space === '') {newErrors.space = 'Please enter the space'}
   
-               if(bandwidth === '') {newErrors.bandwidth = 'Please select the bandwidth'}
+               if(bandwidth === '') {newErrors.bandwidth = 'Please enter the bandwidth'}
   
                if(server_amount === '' || server_amount === '.' || server_amount === '₹' || server_amount === '₹.') 
                 {newErrors.server_amount = 'Please enter the amount'}
@@ -233,9 +239,9 @@ function EditModal(props) {
                })
                props.onHide()
            }
-  
-    //Server Space,Bandwidth
-    const serv_bandwidth_arr = AddServerSpaceBandwidth
+  //Server Type
+     const sever_type_arr = ServerType
+     
   return (
     <>
     <Modal
@@ -283,63 +289,47 @@ function EditModal(props) {
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.server_type}>
                      <option value='' disabled>Select</option>
-                     <option value='aws'>AWS</option>
+                     {
+                          sever_type_arr.length !== 0 &&
+                          sever_type_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                        }
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.server_type}
          </Form.Control.Feedback>
        </Form.Group>
 
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Space <span>*</span>
-         </Form.Label>
-         <Form.Select name='space'
-                      className={styles.add_form_input}
-                      value={formData.space}
-                      style={{ color: formData.space === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.space === "" ? "13px" : "16px",
-                        fontWeight: formData.space === "" ? "300px" : "400", }}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.space}>
-                     <option value='' disabled>Select</option>
-                     {
-                       serv_bandwidth_arr.length !== 0 &&
-                       serv_bandwidth_arr.map((val,index)=>{
-                         return <option value={val.value} key={index}>{val.value}</option>
-                       })
-                     }
-                    
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.space}
-         </Form.Control.Feedback>
-       </Form.Group>
-
        <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Bandwidth <span>*</span>
-         </Form.Label>
-         <Form.Select name='bandwidth'
-                      className={styles.add_form_input}
-                      value={formData.bandwidth}
-                      style={{ color: formData.bandwidth === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.bandwidth === "" ? "13px" : "16px",
-                        fontWeight: formData.bandwidth === "" ? "300px" : "400",  }}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.bandwidth}>
-                     <option value='' disabled>Select</option>
-                     {
-                       serv_bandwidth_arr.length !== 0 &&
-                       serv_bandwidth_arr.map((val,index)=>{
-                         return <option value={val.value} key={index}>{val.value}</option>
-                       })
-                     }
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.bandwidth}
-         </Form.Control.Feedback>
-       </Form.Group>
+            <Form.Label className={styles.add_form_label}>
+            Space <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                         name='space'
+                         className={styles.add_form_input}
+                         value={formData.space}
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.space}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.space}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Bandwidth <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                         name='bandwidth'
+                         className={styles.add_form_input}
+                         value={formData.bandwidth}
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.bandwidth}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.bandwidth}
+            </Form.Control.Feedback>
+          </Form.Group>
       
       <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>

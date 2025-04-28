@@ -49,7 +49,7 @@ function ListQuotation() {
        })
 
        const res_data = await response.json()
-       //console.log('res_data:',res_data)
+       //console.log('res_data_quotation:',res_data)
        if(res_data.status === '1')
        {
         setQuotation(res_data.data)
@@ -99,6 +99,7 @@ function ListQuotation() {
             if(e.target.value !== '')
             {
                 const filtered_data = originalQuotation.filter((val)=>
+                  val.quotation_number?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                  val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.quotation_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
@@ -206,6 +207,15 @@ function ListQuotation() {
                     <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
+                            Quotation No. <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('quotation_number')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('quotation_number')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
                             Client Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client_name')}/>
@@ -254,6 +264,9 @@ function ListQuotation() {
                 {quotation.map((val,index) => (
                     <tr key={index}>
                          <td>{index+1}</td>
+                         <td>
+                        {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : ''}
+                        </td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => detail_fun(val.id)}>

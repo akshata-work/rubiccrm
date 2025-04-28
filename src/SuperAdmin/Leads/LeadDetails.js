@@ -16,7 +16,6 @@ import { GetLeadsAPIData } from './GetLeadsAPIData';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
-import NoDataFound from '../CommonComponent/NoDataFound';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Loader from '../../CommonComponents/Loader';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
@@ -54,7 +53,7 @@ function LeadDetails() {
    const get_lead_fun = async (id) =>
    {
      const res_data = await GetLeadsAPIData(id,auth_token)
-     //console.log('res_data:',res_data)
+     //console.log('res_data_details:',res_data)
      if(res_data.status === '1')
      {
       setLoading(true)//disable loader
@@ -526,13 +525,14 @@ function LeadDetails() {
 
         <Col lg={4} className='pe-0'>
         {/* Meeting */}
+
+        {
+            meeting_data.length !== 0 &&
         <div className={styles.detail_timeline_meeting_main_div}>
         <p className={styles.detail_content_main_title}>
         Meeting
           </p>
           
-          {
-            meeting_data.length !== 0 ?
             <div className='mt-3'>
               {
                 meeting_data.map((val,index) => {
@@ -559,11 +559,10 @@ function LeadDetails() {
                 })
               }
           </div>
-          :
-          <NoDataFound/>
-          }
+         
           
-        </div>
+        </div> 
+        }
         
         {/* Timeline */}
         <div className={styles.detail_timeline_meeting_main_div}>

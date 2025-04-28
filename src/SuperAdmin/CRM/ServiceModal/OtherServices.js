@@ -24,12 +24,12 @@ function OtherServices({props}) {
             ]
         })
         
-        const [sub_service,setSub_service] = useState([]) 
         const [localServiceInfo, setLocalServiceInfo] = useState({
             service_info: [
                 {
                     service_name: props.formData.services,
                     sub_service_id: '',
+                    sub_service_arr: [],
                     pay_cycle: "",
                     starting_date: "",
                     timelines: "",
@@ -39,10 +39,10 @@ function OtherServices({props}) {
         });
 
         useEffect(()=>{
-          getSubService(props.formData.services)
+          getSubService(props.formData.services,0)
         },[])
 
-        const getSubService = async(id) =>
+        const getSubService = async(id,index_val) =>
         {
           try
           {
@@ -56,11 +56,20 @@ function OtherServices({props}) {
             const res_data = await response.json()
             if(res_data.status === '1')
             {
-              setSub_service(res_data.data)
+              //setSub_service(res_data.data)
+              setLocalServiceInfo((prevData)=>({
+                ...prevData,
+                service_info: prevData.service_info.map((form_val,index)=>
+                  index_val === index ? 
+                    {...form_val,
+                     service_id: props.formData.services,
+                     sub_service_arr: res_data.data,} : form_val
+                )
+                }))
             }
             else
             {
-              setSub_service([])
+              //setSub_service([])
             }
           }
           catch(error)
@@ -84,6 +93,7 @@ function OtherServices({props}) {
                         ...prevData.service_info,
                         {
                             service_name: "",
+                            sub_service_arr: [],
                             sub_service_id: '',
                             pay_cycle: "",
                             starting_date: "",
@@ -108,8 +118,6 @@ function OtherServices({props}) {
             ]
         }));
 
-        //Clear sub service arr
-        setSub_service([])
         }
     
         //OnChange
@@ -180,11 +188,11 @@ function OtherServices({props}) {
                          [name]: value} : form_val
                     )
                     }))
-                  getSubService(value)
+                  getSubService(value,id)
                 }
-                else if(name === 'sub_service_id')
+                else if(name === 'sub_service_id') //This is needed to print the sub service name in the tble of add client
                 {
-                  const sub_service_name = sub_service.filter((val)=>val.id === parseInt(value))
+                  const sub_service_name = localServiceInfo.service_info[id].sub_service_arr.filter((val)=>val.id === parseInt(value))
                   
                   setLocalServiceInfo((prevData)=>({
                     ...prevData,
@@ -386,8 +394,8 @@ function OtherServices({props}) {
                                               >
                                             <option value='' disabled>Select</option>
                                             {
-                                              sub_service.length !== 0 &&
-                                              sub_service.map((val,index)=>{
+                                              localServiceInfo.service_info[ser_index].sub_service_arr.length !== 0 &&
+                                              localServiceInfo.service_info[ser_index].sub_service_arr.map((val,index)=>{
                                                 return <option value={val.id} key={index}>{val.service_name}</option>
                                               })
                                             }

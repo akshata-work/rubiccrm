@@ -14,6 +14,8 @@ import { useSelector } from 'react-redux';
 import useGetServices from '../../../../CustomHooks/useGetServices';
 import { AddPayScale } from '../../../../CommonData/AddPayScale';
 import { GetServiceList } from '../GetServiceList';
+import useGetServerList from '../../../../CustomHooks/useGetServerList';
+import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI';
 
 function EditModal(props) {
     //FormData
@@ -28,6 +30,9 @@ function EditModal(props) {
              })
          
              const [errors,setErrors] = useState({})
+             const server_arr = useGetServerList()
+             
+              const [package_arr,setPackage_arr] = useState([])
              const [sub_service_arr,setSub_service_arr] = useState([]) 
               const getSubService = async(id) =>
                {
@@ -59,9 +64,32 @@ function EditModal(props) {
              //Prefilling data
              useEffect(()=>{
                 getData()
+                getPackageData()
              },[])
              
              const auth_token = useSelector((state)=>state.crm_authData.token)
+             //API
+                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+              const getPackageData = async() =>
+              {
+               try
+                   {
+                     const res_data = await GetPackageAPI(auth_token,reg_id);
+                     if(res_data.status === 1)
+                     {
+                       setPackage_arr(res_data.data)
+                     }
+                     else
+                     {
+                       setPackage_arr([])
+                     }
+               
+                   }
+                   catch(error)
+                   {
+                     console.error('Api error:',error)
+                   }
+              }
              const getData = async() =>
              {
                 try
@@ -81,7 +109,11 @@ function EditModal(props) {
 
                 setFormData({
                     client_id: data.client_id !== 'undefined' && data.client_id !== null ? data.client_id : '',
-                    service_name: data.service_id !== 'undefined' && data.service_id !== null ? data.service_id : '',
+                    service_name: data.service_id !== 'undefined' && data.service_id !== null ? data.service_id.toString() : '',
+                    server_name: data.server_name  ? 
+                                 data.server_name !== 'undefined' && data.server_name !== null ? data.server_name : '' : '',
+                    package_name: data.package_name ?
+                                  data.package_name !== 'undefined' && data.package_name !== null ? data.package_name : '' : '',
                     sub_service_id: data.sub_service_id !== 'undefined' && data.sub_service_id !== null ? data.sub_service_id : '',
                     pay_cycle: data.pay_cycle !== 'undefined' && data.pay_cycle !== null ? data.pay_cycle : '',
                     starting_date: data.starting_date !== 'undefined' && data.starting_date !== null ? data.starting_date : '',
@@ -173,6 +205,10 @@ function EditModal(props) {
                   const res_body = {
                     client_id:formData.client_id,
                     service_name: formData.service_name,
+                    ...(formData.service_name === '4' && {
+                      server_name: formData.service_name,
+                      package_name: formData.service_name,
+                    }),
                     sub_service_id: formData.sub_service_id,
                     pay_cycle: formData.pay_cycle,
                     starting_date: formData.starting_date,
@@ -196,13 +232,16 @@ function EditModal(props) {
                     setFormData({
                         client_id:'',
                         service_name: '',
+                        server_name: '',
+                        package_name: '',
                         sub_service_id: '',
                         pay_cycle: "",
                         starting_date: "",
                         timelines: "",
                         cost: ""
                      })
-           
+                     props.setApi_del_ter_msg(res_data.message)
+                     props.setToast_show(true)
                   props.onHide()
                   }
                   else
@@ -221,39 +260,45 @@ function EditModal(props) {
          
              //Validate
              const validate = () =>
-             {
-                 const {
-                    client_id,
-                    service_name,
-                    sub_service_id,
-                    pay_cycle,
-                    starting_date,
-                    timelines,
-                    cost
-                 } = {...formData}
-         
-                 const newErrors = {}
-    
-         
-                 if(client_id === '') {newErrors.client_id = 'Please select the client name'}
-        
-                 if(service_name === '') {newErrors.service_name = 'Please select the service name'}
-        
-                 if(sub_service_id === '') {newErrors.sub_service_id = 'Please select the sub service'}
-        
-                 if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
-                 
-                 if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
-    
-                 if(timelines === '') {newErrors.timelines = 'Please enter timelines'}
-    
-                 if(cost === '' || cost === '.' || 
-                    cost === '₹.' || cost === '₹')
-                {newErrors.cost = 'Please enter the cost'}
-    
-                 return newErrors
-         
-             }
+              {
+                  const {
+                     client_id,
+                     service_name,
+                     server_name,
+                     package_name,
+                     sub_service_id,
+                     pay_cycle,
+                     starting_date,
+                     timelines,
+                     cost
+                  } = {...formData}
+             
+                  const newErrors = {}
+             
+             
+                  if(client_id === '') {newErrors.client_id = 'Please select the client name'}
+             
+                  if(service_name === '') {newErrors.service_name = 'Please select the service name'}
+             
+                  if(service_name === '4' && server_name === '') {newErrors.server_name = 'Please select the server name'}
+                  
+                  if(service_name === '4' && package_name === '') {newErrors.package_name = 'Please select the package name'}
+             
+                  if(sub_service_id === '') {newErrors.sub_service_id = 'Please select the sub service'}
+             
+                  if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
+                  
+                  if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+             
+                  if(timelines === '') {newErrors.timelines = 'Please enter timelines'}
+             
+                  if(cost === '' || cost === '.' || 
+                     cost === '₹.' || cost === '₹')
+                 {newErrors.cost = 'Please enter the cost'}
+             
+                  return newErrors
+             
+              }
          
              //Close
              const close_fun = () => 
@@ -261,6 +306,8 @@ function EditModal(props) {
                  setFormData({
                     client_id:'',
                     service_name: '',
+                    server_name: '',
+                    package_name: '',
                     sub_service_id: '',
                     pay_cycle: "",
                     starting_date: "",
@@ -271,6 +318,8 @@ function EditModal(props) {
                  setErrors({
                     client_id:'',
                     service_name: '',
+                    server_name: '',
+                    package_name: '',
                     sub_service_id: '',
                     pay_cycle: "",
                     starting_date: "",
@@ -370,7 +419,64 @@ function EditModal(props) {
                 {errors.service_name}
             </Form.Control.Feedback>
           </Form.Group>
-       
+        
+          {
+            formData.service_name === '4' &&
+            <>
+             <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Server Name <span>*</span>
+            </Form.Label>
+            <Form.Select name='server_name'
+                         className={styles.add_form_input}
+                         value={formData.server_name}
+                         style={{ color: formData.server_name === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.server_name === "" ? "13px" : "16px",
+                          fontWeight: formData.server_name === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.server_name}>
+                        <option value='' disabled>Select</option>
+                        {
+                          server_arr.length !== 0 &&
+                          server_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.name}</option>
+                          })
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.server_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Package Name <span>*</span>
+            </Form.Label>
+            <Form.Select name='package_name'
+                         className={styles.add_form_input}
+                         value={formData.package_name}
+                         style={{ color: formData.package_name === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.package_name === "" ? "13px" : "16px",
+                          fontWeight: formData.package_name === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.package_name}>
+                        <option value='' disabled>Select</option>
+                        {
+                          package_arr.length !== 0 &&
+                          package_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.package_name}</option>
+                          })
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.service_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+            </>
+          }
+
         {/* Sub Services */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>

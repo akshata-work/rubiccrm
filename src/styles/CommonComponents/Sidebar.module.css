@@ -298,7 +298,10 @@
 {
     position: absolute;
     top: 25px;
+    left: -15px;
     font-size: 14px;
+    background-color: #FFFFFF;
+    padding: 2px 5px;
     color: #1992BC;
     display: none;
 }

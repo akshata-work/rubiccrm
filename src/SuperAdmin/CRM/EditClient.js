@@ -262,10 +262,9 @@ function EditClient() {
             state: formData.state,
             pincode: formData.zip,
             assigned_to: selectedOptions.map((val)=>val.value).toString(),
-            lead_id: 0,
             minutes_of_meeting: formData.meeting_of_minutes,
             remarks: formData.remarks,
-            //status: formData.status
+            status: formData.status
         }
         //console.log('res_body:',res_body)
         try

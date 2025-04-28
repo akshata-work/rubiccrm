@@ -4,7 +4,7 @@ import React, { lazy, useEffect, useRef, useState } from 'react'
 import styles from '../styles/CRM/AddClient.module.css'
 import { Col, Form, Row,InputGroup, Table } from 'react-bootstrap'
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import Select from 'react-select';
 import useGetIndustries from '../../CustomHooks/useGetIndustries'
@@ -27,6 +27,7 @@ import useGetServerList from '../../CustomHooks/useGetServerList'
 import GetPackageAPI from '../../CommonFunctions/GetPackageAPI'
 import Loader from '../../CommonComponents/Loader'
 import { FaCheck } from "react-icons/fa6";
+import { GetLeadsAPIData } from '../Leads/GetLeadsAPIData'
 
 
 
@@ -72,6 +73,45 @@ function AddClient() {
         remarks: '',
             
         })
+       
+        //Getting the data from the leads
+        const location = useLocation()
+        const [lead_id,setLead_id] = useState('')
+        useEffect(()=>{
+         if(location.state !== null)
+         {
+          const {leadId} = location.state;
+          if(leadId !== '')
+          {
+            setLead_id(leadId)
+            getLeadData(leadId)
+          }
+         }
+        },[location])
+
+        const getLeadData = async(id) =>
+        {
+          const res_data = await GetLeadsAPIData(id,auth_token)
+          //console.log('res_data_leads_details:',res_data)
+          if(res_data.status === '1')
+          {
+            const data = res_data.data.lead
+            //console.log('data:',data)
+            setFormData({
+              ...formData,
+              company_name: data.company_name !== 'undefined' && data.company_name !== null ? data.company_name : '',
+              industry_type: data.industry_id !== 'undefined' && data.industry_id !== null ? data.industry_id : '',
+              website_url: data.website_url !== 'undefined' && data.website_url !== null ? data.website_url : '',
+              mobile_no: data.mobile_number !== 'undefined' && data.mobile_number !== null ? data.mobile_number : '',
+              email: data.email !== 'undefined' && data.email !== null ? data.email : '',
+              source: data.source_id !== 'undefined' && data.source_id !== null ? data.source_id : '',
+              street: data.street !== 'undefined' && data.street !== null ? data.street : '',
+              zip: data.zipcode !== 'undefined' && data.zipcode !== null ? data.zipcode : '',
+              city: data.city !== 'undefined' && data.city !== null ? data.city : '',
+              state: data.state !== 'undefined' && data.state !== null ? data.state : '',
+            })
+          }
+        }
 
         const [selectedOptions, setSelectedOptions] = useState([]);
                 const service_data = [
@@ -312,8 +352,10 @@ function AddClient() {
     const [api_err,setApi_err] = useState('')
     //Toast
     const [toast_show,setToast_show] = useState(false)
+    const [service_check,setService_check] = useState(false)
     const save_fun = async () =>
     {
+      setService_check(false)
         if (validateForm()) //If returning true than submits
         {
           if((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save)
@@ -337,7 +379,7 @@ function AddClient() {
               state: formData.state,
               pincode: formData.zip,
               assigned_to: selectedOptions.map((val)=>val.value).toString(),
-              lead_id: 0,
+              lead_id: lead_id !== '' ? lead_id : 0,
               minutes_of_meeting: formData.meeting_of_minutes,
               remarks: formData.remarks,
               current_revenue: get_total_cost(),
@@ -359,7 +401,7 @@ function AddClient() {
                   timelines: val.timelines,
                   cost: val.cost.replace('₹','')
                 })),
-              //status: formData.status //commented timebeing
+              status: formData.status //commented timebeing
           }
           //console.log('res_body:',res_body)
           try
@@ -388,6 +430,10 @@ function AddClient() {
           {
             console.error('Application error:',error)
           }
+        }
+        else
+        {
+          setService_check(true) //Service are not added
         }
         } 
     }
@@ -422,7 +468,8 @@ function AddClient() {
                 dob: info.dob ? '' : 'Date of birth is required',
                 designation: info.designation ? '' : 'Designation is required',
             })),
-            services: formData.services ? '' : 'Please add services',
+            services: (formData.service_info.length === 0 && formData.hosting_info.length === 0)  ? 
+                      setService_check(true) : '',
             street: formData.street ? '' : 'Street is required',
             zip: formData.zip === '' ? 'Zip Code is required' : 
                  formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
@@ -506,8 +553,11 @@ function AddClient() {
       // setService_id(id)
       setFormData({
         ...formData,
-        services: id
+        services: id //Need to comapre in the modal
       })
+
+      //Clearing the error for service
+      setService_check(false)
      }
     //  End of Search Services
   
@@ -538,7 +588,7 @@ function AddClient() {
         // console.log('deleted_id_arr',deleted_id_arr)
          setFormData((prevData)=>({
            ...prevData,
-           hosting_info: deleted_id_arr
+           hosting_info: deleted_id_arr,
           }))
       }
       else
@@ -547,7 +597,7 @@ function AddClient() {
        // console.log('deleted_id_arr',deleted_id_arr)
         setFormData((prevData)=>({
           ...prevData,
-          service_info: deleted_id_arr
+          service_info: deleted_id_arr,
          }))
 
       }
@@ -1065,9 +1115,10 @@ function AddClient() {
           {
             service_arr.length !== 0 &&
             service_arr.map((val,index)=>{
-              const selectedIds = formData.service_info.map(item => parseInt(item.service_name));//getting service name
+              const selectedIds_serv = formData.service_info.map(item => parseInt(item.service_name));//getting service name
+              const selectedIds_host = formData.hosting_info.map(item => parseInt(item.service_name));//getting service name
                                                   
-              const isDisabled = selectedIds.includes(val.id);//disabling the option if val.id of service_arr is there in selectedIds
+              const isDisabled = ((selectedIds_serv.includes(val.id)) || ((selectedIds_host.includes(val.id))));//disabling the option if val.id of service_arr is there in selectedIds
 
               return <button className={styles.service_btn} key={index}
                              onClick={()=>service_details_fun(val.id)}
@@ -1082,8 +1133,7 @@ function AddClient() {
           
         </div>
         {
-          ((formData.service_info.length === 0 || formData.hosting_info.length === 0) 
-            && errors.services !== '' && !service_save) &&
+          service_check &&
           <p className='error_form_msg'>
             Please select services
           </p>
@@ -1520,8 +1570,6 @@ function AddClient() {
        
        {/* Scroll Top */}
        <Scrolltop/>
-      {/* {console.log('errors:',errors)}
-      {console.log('formData:',formData)} */}
       
       {/* Modal */}
       {
@@ -1564,8 +1612,12 @@ function AddClient() {
                     api_msg={api_err}
               />
       {/* End of Modal */}
-      {/* {console.log('formData:',formData)}
-      {console.log('service_save:',service_save)} */}
+      {console.log('formData:',formData)}
+          {/* {console.log('errors:',errors)} */}
+      {/* {console.log('service_save:',service_save)} */}
+
+
+
       </>
       :
       <Loader/>

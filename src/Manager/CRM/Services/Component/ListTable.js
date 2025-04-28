@@ -22,6 +22,7 @@ import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { GetServiceList } from '../GetServiceList';
 import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
+import { GetFirstLetters } from '../../../../CommonFunctions/GetFirstLetters';
 
 
 
@@ -54,8 +55,13 @@ function ListTable({add_check,setAdd_check}) {
               //console.log('res_data_list:',res_data)
               if(res_data.status === '1')
               {
-                setServicedata(res_data.data)
-                setOrignalService(res_data.data)
+                const data = res_data.data.map((val)=>({
+                  ...val,
+                  terminated_val: val.is_terminated !== 'undefined' && val.is_terminated !== null ? 
+                                  val.is_terminated === 1 ? 'Yes' : 'No' : ''
+                }))
+                setServicedata(data)
+                setOrignalService(data)
               }
               else
               {
@@ -91,7 +97,8 @@ function ListTable({add_check,setAdd_check}) {
                       val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.starting_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.pay_cycle?.toLowerCase().includes(e.target.value.toLowerCase())
+                      val.pay_cycle?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.terminated_val?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
                       setServicedata(filteredData)
                   }
@@ -112,7 +119,7 @@ function ListTable({add_check,setAdd_check}) {
         const result = pay_cycle_arr.filter((val)=>val.value === id)
         if(result.length !== 0)
           {
-              return result[0].name
+              return GetFirstLetters(result[0].name)
           }
           else
           {
@@ -223,9 +230,18 @@ function ListTable({add_check,setAdd_check}) {
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                  Pay Cycle <div className='d-flex gap-0 flex-column'>
+                  Pay <div className='d-flex gap-0 flex-column'>
                               <FaAngleUp className={styles.list_angle} onClick={() => handleSort('pay_cycle')}/>
                               <FaAngleDown className={styles.list_angle} onClick={() => handleSort('pay_cycle')}/>
+                              </div>
+                      </div>
+                  </th>
+
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Term <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('terminated_val')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('terminated_val')}/>
                               </div>
                       </div>
                   </th>
@@ -255,12 +271,16 @@ function ListTable({add_check,setAdd_check}) {
 
                       <td>
                       {val.starting_date !== 'undefined' && val.starting_date !== null ? 
-                       format(new Date(val.starting_date),'dd-MM-yyyy')
-                       : ''}
+                      format(new Date(val.starting_date),'dd-MM-yyyy')
+                      : ''}
                       </td>
 
                       <td>
                       {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : ''}
+                      </td>
+
+                      <td style={{color: val.is_terminated === 1 ? 'green' : '#dc3545'}}>
+                      {val.terminated_val}
                       </td>
 
                       
@@ -281,7 +301,7 @@ function ListTable({add_check,setAdd_check}) {
                                onClick={()=>termination_fun(val.id)}>
                              <RiIndeterminateCircleLine />
                              <div className='action_text_div'>
-                             Terminate
+                              Terminate
                              </div>
                           </div>
 
@@ -312,7 +332,8 @@ function ListTable({add_check,setAdd_check}) {
       show={edit_modal}
       onHide={() => setEdit_modal(false)}
       service_id={service_id}
-      />
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}/>
     }
 
     {

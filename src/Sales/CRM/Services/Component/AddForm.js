@@ -7,12 +7,16 @@ import { useSelector } from 'react-redux'
 import useGetClients from '../../../../CustomHooks/useGetClients'
 import useGetServices from '../../../../CustomHooks/useGetServices'
 import { AddPayScale } from '../../../../CommonData/AddPayScale'
+import useGetServerList from '../../../../CustomHooks/useGetServerList'
+import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI'
 
-function AddForm({setAdd_check}) {
+function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg}) {
   //FormData
   const [formData,setFormData] = useState({
     client_id:'',
     service_name: '',
+    server_name: '',
+    package_name: '',
     sub_service_id: '',
     pay_cycle: "",
     starting_date: "",
@@ -21,6 +25,44 @@ function AddForm({setAdd_check}) {
  })
 
  const [errors,setErrors] = useState({})
+
+ //Server list
+const server_arr = useGetServerList()
+
+ const [package_arr,setPackage_arr] = useState([])
+
+ useEffect(()=>{
+  setFormData({
+    ...formData,
+    client_id: client_Id,
+  })
+
+  getPackageData()
+ },[client_Id])
+
+
+ //API
+   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+ const getPackageData = async() =>
+ {
+  try
+      {
+        const res_data = await GetPackageAPI(auth_token,reg_id);
+        if(res_data.status === 1)
+        {
+          setPackage_arr(res_data.data)
+        }
+        else
+        {
+          setPackage_arr([])
+        }
+  
+      }
+      catch(error)
+      {
+        console.error('Api error:',error)
+      }
+ }
 
  
 
@@ -55,7 +97,7 @@ function AddForm({setAdd_check}) {
   }
  const handleChange = (e) =>
  {
-  setApi_msg('')
+  setApi_del_ter_msg('')
   setClear_check(false)
     const {name,value} = e.target
     const newData = {...formData}
@@ -91,8 +133,21 @@ function AddForm({setAdd_check}) {
         else if(name === 'service_name')
         {
           getSubService(value)
-          newData[name] = value;
-          setFormData(newData) 
+          if(value !== 4)
+          {
+            setFormData({
+              ...formData,
+              service_name: value,
+              server_name: '',
+              package_name: '',
+            })
+          }
+          else
+          {
+            newData[name] = value;
+            setFormData(newData)
+          }
+           
         }
         else
         {
@@ -114,8 +169,7 @@ function AddForm({setAdd_check}) {
  //On Submit
  const auth_token = useSelector((state)=>state.crm_authData.token)
 
-  const [api_msg,setApi_msg] = useState('')
-  const [api_msg_status,setApi_msg_status] = useState('')
+ 
  const handleSubmit = async (e) =>
  {
     e.preventDefault()
@@ -133,6 +187,10 @@ function AddForm({setAdd_check}) {
       const res_body = {
         client_id:formData.client_id,
         service_name: formData.service_name,
+        ...(formData.service_name === '4' && {
+          server_name: formData.service_name,
+          package_name: formData.service_name,
+        }),
         sub_service_id: formData.sub_service_id,
         pay_cycle: formData.pay_cycle,
         starting_date: formData.starting_date,
@@ -156,26 +214,22 @@ function AddForm({setAdd_check}) {
         setFormData({
             client_id:'',
             service_name: '',
+            server_name: '',
+            package_name: '',
             sub_service_id: '',
             pay_cycle: "",
             starting_date: "",
             timelines: "",
             cost: ""
          })
-         
-         setApi_msg(res_data.message)
-         setApi_msg_status(res_data.status)
-         //Clear the message in 2second
-         setTimeout(() => {
-          setApi_msg('')
-          setApi_msg_status(""); // Clear the message after 2 seconds
-        }, 2000);
-         setAdd_check(true)
+         setToast_show(true)
+         setApi_del_ter_msg(res_data.message)
+         setAdd_check(true) //list gets updated
       }
       else
       {
-        setApi_msg('Something went wrong!!')
-        setApi_msg_status(res_data.status)
+        setToast_show(true)
+         setApi_del_ter_msg(res_data.error)
       }
     }
     catch(error)
@@ -193,6 +247,8 @@ function AddForm({setAdd_check}) {
      const {
         client_id,
         service_name,
+        server_name,
+        package_name,
         sub_service_id,
         pay_cycle,
         starting_date,
@@ -206,6 +262,10 @@ function AddForm({setAdd_check}) {
      if(client_id === '') {newErrors.client_id = 'Please select the client name'}
 
      if(service_name === '') {newErrors.service_name = 'Please select the service name'}
+
+     if(service_name === '4' && server_name === '') {newErrors.server_name = 'Please select the server name'}
+     
+     if(service_name === '4' && package_name === '') {newErrors.package_name = 'Please select the package name'}
 
      if(sub_service_id === '') {newErrors.sub_service_id = 'Please select the sub service'}
 
@@ -226,11 +286,13 @@ function AddForm({setAdd_check}) {
  //Close
  const close_fun = () => 
  {
-     setApi_msg('')
+  setApi_del_ter_msg('')
      setClear_check(true)
      setFormData({
         client_id:'',
         service_name: '',
+        server_name: '',
+        package_name: '',
         sub_service_id: '',
         pay_cycle: "",
         starting_date: "",
@@ -241,6 +303,8 @@ function AddForm({setAdd_check}) {
      setErrors({
         client_id:'',
         service_name: '',
+        server_name: '',
+        package_name: '',
         sub_service_id: '',
         pay_cycle: "",
         starting_date: "",
@@ -259,7 +323,7 @@ const client_arr = useGetClients()
               if(service_arr_data.length !== 0)
               {
                 const filter_data = service_arr_data.filter((val)=>val.is_parent === 1)
-               // console.log('filter_data:',filter_data)
+               //console.log('filter_data:',filter_data)
                setServcie_arr(filter_data)
               }
             },[service_arr_data])
@@ -268,6 +332,8 @@ const client_arr = useGetClients()
 
 //Pay Cycle
 const pay_cycle_arr = AddPayScale
+
+
   return (
     <>
         {/* name */}
@@ -323,6 +389,63 @@ const pay_cycle_arr = AddPayScale
                 {errors.service_name}
             </Form.Control.Feedback>
           </Form.Group>
+
+          {
+            formData.service_name === '4' &&
+            <>
+             <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Server Name <span>*</span>
+            </Form.Label>
+            <Form.Select name='server_name'
+                         className={styles.add_form_input}
+                         value={formData.server_name}
+                         style={{ color: formData.server_name === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.server_name === "" ? "13px" : "16px",
+                          fontWeight: formData.server_name === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.server_name}>
+                        <option value='' disabled>Select</option>
+                        {
+                          server_arr.length !== 0 &&
+                          server_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.name}</option>
+                          })
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.server_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Package Name <span>*</span>
+            </Form.Label>
+            <Form.Select name='package_name'
+                         className={styles.add_form_input}
+                         value={formData.package_name}
+                         style={{ color: formData.package_name === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.package_name === "" ? "13px" : "16px",
+                          fontWeight: formData.package_name === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.package_name}>
+                        <option value='' disabled>Select</option>
+                        {
+                          package_arr.length !== 0 &&
+                          package_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.package_name}</option>
+                          })
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.service_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+            </>
+          }
        
         {/* Sub Services */}
        <Form.Group className={styles.add_form_grp}>
@@ -350,6 +473,7 @@ const pay_cycle_arr = AddPayScale
                 {errors.sub_service_id}
             </Form.Control.Feedback>
           </Form.Group>
+          
          
          {/* Pay Cycle */}
          <Form.Group className={styles.add_form_grp}>
@@ -433,12 +557,7 @@ const pay_cycle_arr = AddPayScale
             </Form.Control.Feedback>
           </Form.Group>
         
-        {
-          api_msg !== '' &&
-          <p className='error_form_msg' style={{color: api_msg_status === '1' ? 'green' : '#dc3545'}}>
-            {api_msg}
-          </p>
-        }
+        
           <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            + Add

@@ -52,7 +52,7 @@ function DoughnutGraph() {
       })
   
       const res_data = await response.json()
-      //console.log('res_data_comparison:',res_data)
+      console.log('res_data_comparison:',res_data)
       if(res_data.status === '1')
         {
           setData_arr(res_data.data)
@@ -212,7 +212,8 @@ function DoughnutGraph() {
     <>
        <div className={styles.doughnut_main_div}>
         {
-          Object.keys(data_arr || {}).length !== 0 ?
+          (Object.keys(data_arr || {}).length !== 0 &&
+          data_arr.breakdown.length !== 0) ?
           <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
             doughnutLabel
            ]}

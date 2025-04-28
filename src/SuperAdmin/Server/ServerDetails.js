@@ -9,7 +9,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import { Col, Form, ProgressBar, Row } from 'react-bootstrap';
 
-import ProgressBarComp from '../CommonComponent/ProgressBarComp';
 import { useSelector } from 'react-redux';
 import GetServerDetailsAPI from './GetServerDetailsAPI';
 import Loader from '../../CommonComponents/Loader';
@@ -235,23 +234,6 @@ function ServerDetails() {
 
         </div>
 
-        <div className='d-flex flex-column justify-content-between'>
-        {/* Ram Usage */}
-        <div className={styles.server_progress_main_div}>
-          <ProgressBarComp name='RAM Usage' percentage='90'/>
-        </div>
-
-        {/* Disk Usage */}
-        <div className={styles.server_circular_progress_main_div}>
-        <ProgressBarComp name='Disk Usage' percentage='90'/>
-        </div>
-
-        {/* CPU Usage */}
-        <div className={styles.server_circular_progress_main_div}>
-        <ProgressBarComp name='CPU Usage' percentage='90'/>
-        </div>
-
-        </div>
     </div>
 
     </>

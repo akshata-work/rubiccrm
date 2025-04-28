@@ -17,17 +17,21 @@ import { useSelector } from 'react-redux';
 import Loader from '../../CommonComponents/Loader';
 import useGetSources from '../../CustomHooks/useGetSources';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
+import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 
 function FollowUp() {
     
         const [leads,setLeads] = useState([])
         const [orignalLeads,setOrignalLeads] = useState([])
         const [page_id,setPage_id] = useState(1)
+         const [status_update_check,setStatus_update_check] = useState(false)
     
         useEffect(()=>{
+          setStatus_update_check(false) //Change so that it could hit api again
             //API
             getData()
-        },[page_id])
+        },[page_id,status_update_check])
          
         const auth_token = useSelector((state)=>state.crm_authData.token)
         const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -51,7 +55,7 @@ function FollowUp() {
             //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
-                console.log(res_data)
+                //console.log(res_data)
                 setLeads(res_data.leads)
                 setOrignalLeads(res_data.leads) //For search bar
                 setTotal_pages(res_data.total_pages)
@@ -230,6 +234,20 @@ function FollowUp() {
   const source_arr = useGetSources()
   
   const industry_arr = useGetIndustries()
+  
+  //Lead Status
+    const lead_status = useLeadStatus()
+    //console.log('lead_status:',lead_status)
+      //Open Update modal
+     const [update_status_id,setUpdate_status_id] = useState('')
+     const [lead_id,setLead_id] = useState()
+           const [update_status_modal,setUpdate_status_modal] = useState(false)
+           const open_update_modal = (status_id,lead_id_val) =>
+           {
+              setLead_id(lead_id_val)
+             setUpdate_status_id(status_id)
+              setUpdate_status_modal(true)
+           }
 
   return (
     <>
@@ -458,18 +476,26 @@ function FollowUp() {
                       {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
                       </td>
                       <td>
-                      <Dropdown align="end">
-      <Dropdown.Toggle className={styles.list_drp}>
-      Status
+                          {
+                            lead.status !== "Closed Won" &&
+                        <Dropdown align="end">
+      <Dropdown.Toggle className={`${styles.list_drp} ${styles.leads_list_drp}`}>
+      Update Status
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Status</Dropdown.Item>
-        <Dropdown.Item>Another Status</Dropdown.Item>
-        <Dropdown.Item>Something else</Dropdown.Item>
+        {
+                  lead_status.length !== 0 &&
+                  lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+                    return <Dropdown.Item onClick={()=>open_update_modal(val.id,lead.lead_id)} key={index}>
+                      {val.status_name}
+                    </Dropdown.Item>
+                  })
+                }
       </Dropdown.Menu>
-    </Dropdown>
-                      </td>
+                        </Dropdown>
+                          }
+                        </td>
                   </tr>
               ))}
           </tbody>
@@ -483,6 +509,14 @@ function FollowUp() {
         :
         <Loader/>
     }
+
+     {/* Modal */}
+          <MainUpdateStatusModal
+                 show={update_status_modal}
+                 onHide={()=>setUpdate_status_modal(false)}
+                 status_id={update_status_id}
+                 lead_id={lead_id}
+                 setStatus_update_check={setStatus_update_check}/>
   </>
   )
 }

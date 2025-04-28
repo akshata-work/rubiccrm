@@ -100,6 +100,7 @@ function OverView() {
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
   const auth_token = useSelector((state)=> state.crm_authData.token)
   const [card_data,setCard_data] = useState({})
+  const [loading,setLoading] = useState({stats: false,overviewData: false})
 
   const getStats_fun = async() =>
   {
@@ -124,10 +125,14 @@ function OverView() {
 
       const res_data = await response.json()
       // console.log('url_stats:',apiUrl)
-      // console.log('res_data_stats:',res_data)
+      //console.log('res_data_stats:',res_data)
       if(res_data.status === '1')
       {
           setCard_data(res_data.data)
+          setLoading({
+            ...loading,
+            stats: true
+          })
       }
       else
       {
@@ -167,10 +172,14 @@ function OverView() {
   })
   const res_data = await response.json()
   // console.log('url_overview:',apiUrl)
-  //     console.log('res_data_overview:',res_data)
+       //console.log('res_data_overview:',res_data)
       if(res_data.status === '1')
       {
         setSec2_data(res_data.data)
+        setLoading({
+          ...loading,
+          overviewData: true
+        })
       }
       else
       {
@@ -253,8 +262,8 @@ function OverView() {
         {/* End of Filter */}
       </div>
      {
-      (Object.keys(card_data).length !== 0 &&
-      sec2_data.length !== 0) ?
+      (loading.stats ||
+      loading.overviewData) ?
       <>
      {/* Card */}
      <Section1 card_data={card_data}/>

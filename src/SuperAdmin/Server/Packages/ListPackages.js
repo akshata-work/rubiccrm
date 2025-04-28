@@ -48,8 +48,12 @@ function ListPackages()
        //console.log('res_data:',res_data)
        if(res_data.status === 1)
        {
-          setServer_package(res_data.data)
-          setOriginalPackage(res_data.data)
+          const data = res_data.data.map((val)=>({
+            ...val,
+            server_name: val.Server ? val.Server.name : ''
+          }))
+          setServer_package(data)
+          setOriginalPackage(data)
           setLoading(true)
        }
        else
@@ -86,7 +90,7 @@ function ListPackages()
             if(e.target.value !== '')
             {
                 const filteredData = originalServerPackage.filter((val)=>
-                    val.server_id.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.server_name.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.package_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.space_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.bandwidth_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
@@ -169,8 +173,8 @@ function ListPackages()
                         <div className='d-flex gap-2 align-items-center'>
                             Server Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('server_id')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('server_id')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('server_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('server_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -220,7 +224,7 @@ function ListPackages()
                             <div className={styles.list_info_img_div}>
                                 
                                 <p>
-                            {val.server_id !== 'undefined' && val.server_id !== null ? val.server_id : ''}
+                            {val.server_name !== 'undefined' && val.server_name !== null ? val.server_name : ''}
                             </p>
                             </div>
                             

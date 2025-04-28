@@ -15,6 +15,7 @@ function OtherServiceEdit({props}) {
                 service_id: '',
                 service_name: "",
                 sub_service_id: '',
+                sub_service_arr: [],
                 pay_cycle: "",
                 starting_date: "",
                 timelines: "",
@@ -22,10 +23,6 @@ function OtherServiceEdit({props}) {
                    })
            
                    const [errors,setErrors] = useState({})
-                    const [sub_service,setSub_service] = useState([]) 
-                     useEffect(()=>{
-                              getSubService(props.edit_service_id)
-                            },[])
                     
                             const getSubService = async(id) =>
                             {
@@ -39,13 +36,16 @@ function OtherServiceEdit({props}) {
                                 })
                     
                                 const res_data = await response.json()
+                                //console.log('edit_sub_service:',res_data)
                                 if(res_data.status === '1')
                                 {
-                                  setSub_service(res_data.data)
+                                  //setSub_service(res_data.data)
+                                  return res_data.data
                                 }
                                 else
                                 {
-                                  setSub_service([])
+                                  //setSub_service([])
+                                  return []
                                 }
                               }
                               catch(error)
@@ -58,11 +58,14 @@ function OtherServiceEdit({props}) {
                        if(props.edit_id !== '')
                        {
                            const data = props.formData.service_info.filter((val,index) => index === props.edit_id)
-                           //console.log('otherdata:',data)
+                           //console.log('editdata:',data)
+                           //console.log('props.edit_id:',props.edit_id)
+
                            setLocaldata({
                                service_id: props.edit_service_id,
                                service_name: data[0].service_name,
                                sub_service_id: data[0].sub_service_id,
+                               sub_service_arr: data[0].sub_service_arr,//acess the array of sub services
                                pay_cycle: data[0].pay_cycle,
                                starting_date: data[0].starting_date,
                                timelines: data[0].timelines,
@@ -74,7 +77,7 @@ function OtherServiceEdit({props}) {
            
         
             //OnChange
-            const handleChange = (e) =>
+            const handleChange = async(e) =>
                 {
                     const {name,value} = e.target
                     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
@@ -118,16 +121,19 @@ function OtherServiceEdit({props}) {
                          }
                          else if(name === 'service_name')
                           {
+                            const sub_ser_arr = await getSubService(value)
                             setLocaldata({
                               ...localData,
                               service_id: props.edit_service_id,
-                              [name]: value
+                              [name]: value,
+                              sub_service_arr: sub_ser_arr
                              })
-                            getSubService(value)
+                            
                           }
-                          else if(name === 'sub_service_id')
+                          else if(name === 'sub_service_id') //This is needed to print the sub service name in the tble of add client
                             {
-                              const sub_service_name = sub_service.filter((val)=>val.id === parseInt(value))
+                              const sub_service_name = localData.sub_service_arr.filter((val)=>val.id === parseInt(value))
+                              //console.log('sub_service_name[0].service_name:',sub_service_name[0].service_name)
                               setLocaldata({
                                 ...localData,
                                 service_id: props.edit_service_id,
@@ -280,7 +286,7 @@ function OtherServiceEdit({props}) {
                                                             <option value='' disabled>Select</option>
                                                             {
                                                                 service_arr.length !== 0 &&
-                                                                service_arr.map((val,index)=>{
+                                                                service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
                                                                   return <option value={val.id} key={index}>{val.service_name}</option>
                                                                 })
                                                             }
@@ -308,8 +314,8 @@ function OtherServiceEdit({props}) {
                                                     >
                                                   <option value='' disabled>Select</option>
                                                   {
-                                                    sub_service.length !== 0 &&
-                                                    sub_service.map((val,index)=>{
+                                                    localData.sub_service_arr.length !== 0 &&
+                                                    localData.sub_service_arr.map((val,index)=>{
                                                       return <option value={val.id} key={index}>{val.service_name}</option>
                                                     })
                                                   }

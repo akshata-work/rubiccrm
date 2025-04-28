@@ -416,6 +416,9 @@ button
   /* top: 29px; */
   top: 34px;
   font-size: 14px;
+  background-color: #FFFFFF;
+  padding: 2px 5px;
+  border-radius: 5px;
   color: #1992BC;
   display: none;
 
