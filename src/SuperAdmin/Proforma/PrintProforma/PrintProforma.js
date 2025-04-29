@@ -159,37 +159,50 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                 </tr>
                }) 
             }
-          </tbody>
-        </Table>
-        
-        <div className={styles.print_total_amt_main_div}>
-        <p className={styles.print_total_amt}>
-        SUBTOTAL :{
+
+<tr>
+          <td colSpan={4} className={styles.sub_gst_total_td}>
+          Subtotal : 
+          </td>
+          <td className='text-end border-0'>
+          {
                     detail.quotation ?
                     detail.quotation.sub_total !== 'undefined' && 
                     detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : '' : ''
                   }
-        </p>
-        
+          </td>
+        </tr>
         {
-                detail.quotation.includes_gst === true &&
-                <p className={styles.print_total_amt}>
-                GST :{
-                             detail.quotation ?
+          detail.quotation.includes_gst === true &&
+        <tr>
+          <td colSpan={4} className={styles.sub_gst_total_td}>
+          GST Percentage :
+          </td>
+          <td className='text-end border-0'>
+          {
+                              detail.quotation ?
                              detail.quotation.gst_percentage !== 'undefined' && 
                              detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : '' : ''
                             }
-                </p>
+          </td>
+        </tr>
         }
 
-        <p className={styles.print_grand_total_amt}>
-        GRAND TOTAL (Rs) :{
-                    detail.quotation ?
+        <tr>
+          <td colSpan={4} className={`${styles.sub_gst_total_td} ${styles.print_grand_total_amt}`}>
+          GRAND TOTAL (Rs) : 
+          </td>
+          <td className={`${styles.print_grand_total_amt} text-end border-0`}>
+          {
+           detail.quotation ?
                     detail.quotation.total !== 'undefined' && 
                     detail.quotation.total !== null ? `₹${detail.quotation.total}` : '' : ''
                   }
-        </p>
-        </div>
+          </td>
+        </tr>
+          </tbody>
+        </Table>
+        
       </>
         }
         

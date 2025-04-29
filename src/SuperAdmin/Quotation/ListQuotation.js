@@ -20,6 +20,7 @@ import Loader from '../../CommonComponents/Loader';
 import PrintQuotation from './PrintQuotation/PrintQuotation';
 import { format } from 'date-fns';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
+import ExportLayout from './ExportLayout/ExportLayout';
 
 function ListQuotation() {
 
@@ -130,6 +131,80 @@ function ListQuotation() {
     setDownload_trigger(prev => prev + 1);  // this always changes so that getDetails in Print is getting hit and the print opens for same id
     setShouldPrint(true); // trigger print once data is ready
    }
+
+      //Export
+         const contentRef_export = useRef(null)
+         const export_tbl = useReactToPrint({
+           contentRef: contentRef_export,
+           documentTitle: 'Leads List'
+         })
+
+         //CSV
+      const headers = [
+        { label: 'Quotation Number', key: 'quotation_number' },
+        { label: 'Client Name', key: 'client_name' },
+        { label: 'Quotation Date', key: 'quotation_date' },
+        { label: 'Validity Date', key: 'validity_date' },
+        { label: 'Sub Total', key: 'sub_total' },
+        { label: 'GST Percentage', key: 'gst_percentage' },
+        { label: 'Total', key: 'total' },
+        { label: 'Address', key: 'address' },
+        { label: 'Payment Status', key: 'payment_status' },
+      ];
+      const downloadCSV = () => {
+        if(quotation.length !== 0)
+        {
+          let csvContent = '';
+        
+        // Add headers
+        csvContent += headers.map(header => `"${header.label}"`).join(',') + '\n';
+    
+        // Add data rows
+        quotation.forEach(item => {
+          const row = headers.map(header => {
+            if(header.key === 'quotation_date')
+              {
+                if(item.quotation_date !== 'undefined' && item.quotation_date !== null)
+                {
+                  const name = format(new Date(item.quotation_date),'dd-MM-yyyy')
+                  return name
+                }
+              }
+              else if(header.key === 'payment_status')
+                {
+                  if(item.payment_status !== 'undefined' && item.payment_status !== null)
+                  {
+                    const name = CapitalizeFirstLetter(item.payment_status)
+                    return name
+                  }
+                }
+             else if(header.key === 'validity_date')
+                {
+                  if(item.validity_date !== 'undefined' && item.validity_date !== null)
+                  {
+                    const name = format(new Date(item.validity_date),'dd-MM-yyyy')
+                    return name
+                  }
+                }
+            const value = item[header.key];
+            return `"${value == null ? '' : value}"`;//handles if value is undefined or null
+          });
+          csvContent += row.join(',') + '\n';
+        });
+    
+        // Create blob and download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+    
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Quotation List.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    
+        }
+      };
   return (
     <>
     {
@@ -175,6 +250,19 @@ function ListQuotation() {
          {/* Filter,Add,Action */}
          <div className={styles.topbar_filt_add_action_div}>
             <div className={styles.topbar_filt_add_div}>
+              {/* Export */}
+            <div>
+              <Dropdown align="end">
+                                  <Dropdown.Toggle className={styles.list_drp}>
+                                  Export As
+                                  </Dropdown.Toggle>
+                            
+                                  <Dropdown.Menu className={styles.list_drp_menu}>
+                                    <Dropdown.Item onClick={()=>downloadCSV()}>CSV</Dropdown.Item>
+                                    <Dropdown.Item onClick={()=>export_tbl()}>PDF</Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+            </div>
             {/* Filter */}
             <div>
                 <button className='tbl_filter_btn'>
@@ -265,15 +353,14 @@ function ListQuotation() {
                     <tr key={index}>
                          <td>{index+1}</td>
                          <td>
-                        {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : ''}
-                        </td>
-                        <td>
-                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
-                                 onClick={() => detail_fun(val.id)}>
-                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
-                            </div>
-                            
-                        </td>
+                       <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                               onClick={() => detail_fun(val.id)}>
+                      {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : ''}
+                      </div>
+                      </td>
+                      <td>
+                          {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''} 
+                      </td>
 
                         <td>
                         {val.quotation_date !== 'undefined' && val.quotation_date !== null ? 
@@ -344,6 +431,11 @@ function ListQuotation() {
                           />
         </div>
       }
+
+       {/* Export */}
+       <div className={styles.print_content} ref={contentRef_export}>
+               <ExportLayout/>
+              </div>
         </>
         :
         <Loader/>

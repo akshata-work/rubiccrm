@@ -21,6 +21,7 @@ import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
 import { useReactToPrint } from 'react-to-print';
 import Loader from '../../CommonComponents/Loader';
 import ExportLayout from './ExportLayout/ExportLayout';
+import useGetSources from '../../CustomHooks/useGetSources';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
 
@@ -275,6 +276,98 @@ function ViewClients() {
       }
     })
   }
+  
+  //CSV
+  const source_arr = useGetSources()
+  const getSource = (id) =>
+  {
+    if(source_arr.length !== 0)
+    {
+      const result = source_arr.filter((val)=>val.id === parseInt(id))
+      if(result.length !== 0)
+      {
+        return result[0].source_name
+      }
+      else
+      {
+        return ''
+      }
+    }
+  }
+
+  //State
+  const getState = (id) =>
+  {
+    return 'Goa'
+  }
+  const headers = [
+    { label: 'Company Name', key: 'company_name' },
+    { label: 'Industry', key: 'industry_name' },
+    { label: 'Website Url', key: 'website_url' },
+    { label: 'Email', key: 'email' },
+    { label: 'Mobile No', key: 'mobile_no' },
+    { label: 'Phone No', key: 'phone_no' },
+    { label: 'No. of Employees', key: 'no_of_employees' },
+    { label: 'Annual Revenue', key: 'annual_revenue' },
+    { label: 'GST No.', key: 'gst_no' },
+    { label: 'Source', key: 'source' },//id comes from api
+    { label: 'Referred By', key: 'referred_by' },
+    { label: 'Services', key: 'services' }, //array comes
+    { label: 'Street', key: 'street' },
+    { label: 'City', key: 'city' },
+    { label: 'State', key: 'state' },
+    { label: 'Pincode', key: 'pincode' },
+    { label: 'Status', key: 'status_name' },
+  ];
+  const downloadCSV = () => {
+    if(clients.length !== 0)
+    {
+      let csvContent = '';
+    
+    // Add headers
+    csvContent += headers.map(header => `"${header.label}"`).join(',') + '\n';
+
+    // Add data rows
+    clients.forEach(item => {
+      const row = headers.map(header => {
+        if (header.key === 'services') {
+          return `"${(item.services || []).map(s => s.service_name).join(', ')}"`; //handles if array is empty
+        }
+        else if(header.key === 'source')
+            {
+              if(item.source !== 'undefined' && item.source !== null)
+              {
+                const name = getSource(item.source) 
+                return name
+              }
+            }
+            else if(header.key === 'state')
+              {
+                if(item.state !== 'undefined' && item.state !== null)
+                {
+                  const name = getState(item.state) 
+                  return name
+                }
+              }
+        const value = item[header.key];
+        return `"${value == null ? '' : value}"`;//handles if value is undefined or null
+      });
+      csvContent += row.join(',') + '\n';
+    });
+
+    // Create blob and download
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'Clients List.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    }
+  };
 
   return (
     <>
@@ -328,10 +421,16 @@ function ViewClients() {
             <div className={`${styles.topbar_filt_add_div} ${styles.crm_topbar_filt_add_div}`}>
             {/* Export */}
             <div>
-                <button className='tbl_filter_btn'
-                        onClick={()=>export_client_tbl()}>
-                        Export
-                </button>
+            <Dropdown align="end">
+      <Dropdown.Toggle className={styles.list_drp}>
+      Export As
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu className={styles.list_drp_menu}>
+        <Dropdown.Item onClick={()=>downloadCSV()}>CSV</Dropdown.Item>
+        <Dropdown.Item onClick={()=>export_client_tbl()}>PDF</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
             </div>
 
              {/* Filter */}

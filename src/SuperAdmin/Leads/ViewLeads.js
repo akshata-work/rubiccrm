@@ -29,6 +29,8 @@ import Loader from '../../CommonComponents/Loader';
 import useGetDoughnutService from './useGetDoughnutService';
 import useGetDoughnutStatus from './useGetDoughnutStatus';
 import useGetDoughnutSource from './useGetDoughnutSource';
+import { useReactToPrint } from 'react-to-print';
+import ExportLayout from './ExportLayout/ExportLayout';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -72,10 +74,9 @@ function ViewLeads() {
             })
 
             const res_data = await response.json()
-            console.log('res_data_details:',res_data)
+            //console.log('res_data_list:',res_data)
             if(res_data.status === '1')
             {
-                //console.log(res_data)
                 setLeadsData(res_data.leads)
                 setOriginalDataLeads(res_data.leads) //For search bar
                 setTotal_pages(res_data.total_pages)
@@ -543,6 +544,54 @@ const options3 = {
       }
     })
   }
+
+   //Export
+      const contentRef = useRef(null)
+      const export_tbl = useReactToPrint({
+        contentRef: contentRef,
+        documentTitle: 'Leads List'
+      })
+
+      //CSV
+      const headers = [
+        { label: 'Lead Name', key: 'lead_name' },
+        { label: 'Industry', key: 'industry' },
+        { label: 'Company Name', key: 'company_name' },
+        { label: 'Handled By', key: 'sales_representative' },
+        { label: 'Source', key: 'source' },
+        { label: 'Status', key: 'status' }
+      ];
+      const downloadCSV = () => {
+        if(leadsData.length !== 0)
+        {
+          let csvContent = '';
+        
+        // Add headers
+        csvContent += headers.map(header => `"${header.label}"`).join(',') + '\n';
+    
+        // Add data rows
+        leadsData.forEach(item => {
+          const row = headers.map(header => {
+            
+            const value = item[header.key];
+            return `"${value == null ? '' : value}"`;//handles if value is undefined or null
+          });
+          csvContent += row.join(',') + '\n';
+        });
+    
+        // Create blob and download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+    
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Leads List.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    
+        }
+      };
   return (
     <>
      {
@@ -652,6 +701,19 @@ const options3 = {
          {/* Filter,Add,Action */}
          <div className={`${styles.topbar_filt_add_action_div} ${styles.lead_topbar_filt_add_action_div}`}>
             <div className={`${styles.topbar_filt_add_div} ${styles.lead_topbar_filt_add_div}`}>
+              {/* Export */}
+            <div>
+               <Dropdown align="end">
+                    <Dropdown.Toggle className={styles.list_drp}>
+                    Export As
+                    </Dropdown.Toggle>
+              
+                    <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>downloadCSV()}>CSV</Dropdown.Item>
+                      <Dropdown.Item onClick={()=>export_tbl()}>PDF</Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+            </div>
             {/* Filter */}
             <div className='tbl_filter_btn_main_div'>
                 <button className='tbl_filter_btn'
@@ -919,6 +981,11 @@ const options3 = {
              setStatus_update_check={setStatus_update_check}/>
 
         {/* {console.log('formData:',formData)} */}
+
+         {/* Export */}
+              <div className={styles.print_content} ref={contentRef}>
+               <ExportLayout/>
+              </div>
         </>
         :
         <Loader/>

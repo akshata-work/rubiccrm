@@ -434,15 +434,21 @@
     {
         word-wrap: break-word;
     }
+
+    /* Table */
+    .detail_table tr th 
+    {
+        padding: 10px 45px;
+    }
 }
 /* End of Mobile Screen */
 
 /* Tablet */
 @media only screen and (min-width: 740px) and (max-width: 990px)
 {
-    /* Content */
-    /* .content_info_col
+    /* Table */
+    .detail_table tr th 
     {
-        padding-right: 0px;
-    } */
+        padding: 10px 45px;
+    }
 }

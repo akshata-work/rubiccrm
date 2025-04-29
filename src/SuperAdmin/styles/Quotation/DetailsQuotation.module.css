@@ -382,6 +382,14 @@
 {
     padding-left: 40px;
 }
+
+.sub_gst_total_td
+{
+    /* text-align: end;
+    padding-right: 90px !important; */
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
@@ -403,6 +411,11 @@
     {
         word-wrap: break-word;
     }
+
+    .sub_gst_total_td
+    {
+        padding-right: 10px!important;
+    }
 }
 /* End of Mobile Screen */
 
@@ -410,8 +423,17 @@
 @media only screen and (min-width: 740px) and (max-width: 990px)
 {
     /* Content */
-    /* .content_info_col
+    /* .sub_gst_total_td
     {
-        padding-right: 0px;
+        padding-right: 10px!important;
+    } */
+}
+
+/* Mini screen */
+@media only screen and (min-width: 990px) and (max-width: 1091px)
+{
+    /* .sub_gst_total_td
+    {
+        padding-right: 48px!important;
     } */
 }

@@ -290,36 +290,52 @@ function ProformaDetails() {
               </tr>
             })
         }
+
+<tr>
+        <td colSpan={4}></td>
+          <td className={styles.sub_gst_total_td}>
+          Subtotal : 
+          </td>
+          <td>
+           {
+               quotationData.sub_total !== 'undefined' && quotationData.sub_total !== null ?
+              `₹${quotationData.sub_total}` : ''
+            }
+          </td>
+        </tr>
+        {
+          quotationData.includes_gst === true &&
+        <tr>
+          <td colSpan={4}></td>
+          <td className={styles.sub_gst_total_td}>
+          GST Percentage :
+          </td>
+          <td>
+          {
+               quotationData.gst_percentage !== 'undefined' && quotationData.gst_percentage !== null ?
+              `${quotationData.gst_percentage}%` : ''
+            }
+          </td>
+        </tr>
+        }
+
+        <tr>
+          <td colSpan={4}></td>
+          <td className={styles.sub_gst_total_td}>
+          Total : 
+          </td>
+          <td>
+          {
+               quotationData.total !== 'undefined' && quotationData.total !== null ?
+              `₹${quotationData.total}` : ''
+            }
+          </td>
+        </tr>
        
       </tbody>
         </Table>
        </div>
        
-       {/* Sub total */}
-        <p className={styles.detail_service_total}>
-        Subtotal : {
-               quotationData.sub_total !== 'undefined' && quotationData.sub_total !== null ?
-              `₹${quotationData.sub_total}` : ''
-            }
-        </p>
-       {/* Gst Percent */}
-       {
-        quotationData.includes_gst === true &&
-        <p className={styles.detail_service_total}>
-         GST Percentage : {
-               quotationData.gst_percentage !== 'undefined' && quotationData.gst_percentage !== null ?
-              `${quotationData.gst_percentage}%` : ''
-            }
-        </p>
-       }
-
-         {/* Total */}
-         <p className={styles.detail_service_total}>
-        Total : {
-               quotationData.total !== 'undefined' && quotationData.total !== null ?
-              `₹${quotationData.total}` : ''
-            }
-        </p>
         
       </div>
        }

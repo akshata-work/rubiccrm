@@ -256,14 +256,13 @@ function ListProforma() {
                     <tr key={index}>
                          <td>{index+1}</td>
                          <td>
+                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                 onClick={() => detail_fun(val.id)}>
                         {val.invoice_number !== 'undefined' && val.invoice_number !== null ? val.invoice_number : ''}
+                        </div>
                         </td>
                         <td>
-                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
-                                 onClick={() => detail_fun(val.id)}>
                             {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
-                            </div>
-                            
                         </td>
 
                         <td>

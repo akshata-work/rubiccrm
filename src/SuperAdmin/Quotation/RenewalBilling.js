@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, useEffect, useRef, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -19,11 +19,18 @@ import { AddPayScale } from '../../CommonData/AddPayScale';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 import { format } from 'date-fns';
 import Loader from '../../CommonComponents/Loader';
+import { useReactToPrint } from 'react-to-print';
+import RenewalExportLayout from './ExportLayout/RenewalExportLayout';
+
+const StatusModal =lazy(()=>import('./RenewalStatusModal/StatusModal')) ;
+const MessageToast =lazy(()=>import('../CommonComponent/MessageToast')) ;
 
 function RenewalBilling() {
+
+    const [renewal_status_modal,setRenewal_status_modal] = useState(false)
       useEffect(()=>{
                        getRenewal()
-                   },[])
+                   },[renewal_status_modal])
                    
                    const auth_token = useSelector((state)=>state.crm_authData.token)
                    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -41,13 +48,14 @@ function RenewalBilling() {
                            })
        
                            const res_data = await response.json()
-                           //console.log('res_data:',res_data)
+                           
                            if(res_data.status === '1')
                            {
                                const data_changed = res_data.data.map((val)=>({
                                    ...val,
                                    service_name: val.serviceDetail.service_name
                                }))
+                               //console.log('res_data:',data_changed)
                                setBills(data_changed)
                                setOrignalBills(data_changed)
                                setLoading(true)
@@ -131,6 +139,87 @@ function RenewalBilling() {
                                 } 
                         }
                 }
+    
+    //Renewal status
+     const [toast_show,setToast_show] = useState(false)
+     const [api_del_msg,setApi_del_msg] = useState('')
+     const [client_id,setClient_id] = useState()
+    const renewalStatus = (id) =>
+    {
+        setClient_id(id)
+        setRenewal_status_modal(true)
+    }
+
+     //Export
+             const contentRef = useRef(null)
+             const export_tbl = useReactToPrint({
+               contentRef: contentRef,
+               documentTitle: 'Leads List'
+             })
+
+//CSV
+      const headers = [
+        { label: 'Client Name', key: 'client_name' },
+        { label: 'Service Name', key: 'service_name' },
+        { label: 'Cost', key: 'cost' },
+        { label: 'Starting Date', key: 'starting_date' },
+        { label: 'Renewal date', key: 'renewal_date' },
+        { label: 'Pay Cycle', key: 'pay_cycle' },
+      ];
+      const downloadCSV = () => {
+        if(bills.length !== 0)
+        {
+          let csvContent = '';
+        
+        // Add headers
+        csvContent += headers.map(header => `"${header.label}"`).join(',') + '\n';
+    
+        // Add data rows
+        bills.forEach(item => {
+          const row = headers.map(header => {
+            if(header.key === 'starting_date')
+              {
+                if(item.starting_date !== 'undefined' && item.starting_date !== null)
+                {
+                  const name = format(new Date(item.starting_date),'dd-MM-yyyy')
+                  return name
+                }
+              }
+             else if(header.key === 'renewal_date')
+                {
+                  if(item.renewal_date !== 'undefined' && item.renewal_date !== null)
+                  {
+                    const name = format(new Date(item.renewal_date),'dd-MM-yyyy')
+                    return name
+                  }
+                }
+             else if(header.key === 'pay_cycle')
+                {
+                  if(item.pay_cycle !== 'undefined' && item.pay_cycle !== null)
+                  {
+                    const name = getPayCycle(item.pay_cycle)
+                    return name
+                  }
+                }
+            const value = item[header.key];
+            return `"${value == null ? '' : value}"`;//handles if value is undefined or null
+          });
+          csvContent += row.join(',') + '\n';
+        });
+    
+        // Create blob and download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+    
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Renewal & Bills List.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    
+        }
+      };
   return (
     <>
     {
@@ -176,6 +265,20 @@ function RenewalBilling() {
        {/* Filter,Add,Action */}
        <div className={styles.topbar_filt_add_action_div}>
           <div className={styles.topbar_filt_add_div}>
+             {/* Export */}
+             <div>
+                <Dropdown align="end">
+                                                  <Dropdown.Toggle className={styles.list_drp}>
+                                                  Export As
+                                                  </Dropdown.Toggle>
+                                            
+                                                  <Dropdown.Menu className={styles.list_drp_menu}>
+                                                    <Dropdown.Item onClick={()=>downloadCSV()}>CSV</Dropdown.Item>
+                                                    <Dropdown.Item onClick={()=>export_tbl()}>PDF</Dropdown.Item>
+                                                  </Dropdown.Menu>
+                                                </Dropdown>
+            </div>
+
           {/* Filter */}
           <div>
               <button className='tbl_filter_btn'>
@@ -240,6 +343,7 @@ function RenewalBilling() {
                                 </div>
                         </div>
                     </th>
+                    <th></th>
                    
                 </tr>
             </thead>
@@ -277,7 +381,17 @@ function RenewalBilling() {
                         {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : ''}
                         </td>
 
-                        
+                        <td>
+                        <Dropdown>
+      <Dropdown.Toggle className={styles.list_drp}>
+      Actions
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu className={styles.list_drp_menu}>
+        <Dropdown.Item onClick={()=>renewalStatus(val.client_id)}>Update Renewal Status</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+                        </td>
                        
                     </tr>
                 ))}
@@ -288,10 +402,34 @@ function RenewalBilling() {
       }
     </div>
     {/* End of List */}
+    {/* Export */}
+    <div className={styles.print_content} ref={contentRef}>
+        <RenewalExportLayout/>
+    </div>
         </>
         :
         <Loader/>
     }
+
+    {
+        renewal_status_modal &&
+        <StatusModal
+        show={renewal_status_modal}
+        onHide={()=>setRenewal_status_modal(false)}
+        client_id={client_id}
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
+    }
+
+    {
+        toast_show &&
+        <MessageToast
+        show={toast_show}
+        setShow={setToast_show}
+        api_msg={api_del_msg}
+      />
+    }
+    {console.log(toast_show)}
   </>
   )
 }

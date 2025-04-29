@@ -27,6 +27,7 @@ import useGetHosting from './CommonFunction/useGetHosting';
 //Icons
 import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { RiDeleteBin5Line } from "react-icons/ri";
+import useGetIndustries from '../../CustomHooks/useGetIndustries';
 
 
 
@@ -79,7 +80,7 @@ function ClientDetails() {
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
-        console.log('res_data_detail:',res_data)
+        //console.log('res_data_detail:',res_data)
         if(res_data.status === '1')
         {
           setLoading(true)
@@ -93,28 +94,28 @@ function ClientDetails() {
 
    //Timeline arr
    const timeline_dummy_data = [
-    {
-        id:  1,
-        name: "Digital Marketing",
-        date: "13-Feb-23",
-        by: "Project description",
-        info:[
-            {
-                id: 1,
-                name: 'Vikash Kumar',
-                meeting_name: "Meeting with Design Team",
-                desg: "Complete",
-                date_by: " 12 November 2025, by Vikash Kumar"
-            },
-        ]
-    },
-    {
-        id:  2,
-        name: "Digital Marketing",
-        date: "14-Feb-23",
-        by: "Project description",
-        info:[]
-    }
+    // {
+    //     id:  1,
+    //     name: "Digital Marketing",
+    //     date: "13-Feb-23",
+    //     by: "Project description",
+    //     info:[
+    //         {
+    //             id: 1,
+    //             name: 'Vikash Kumar',
+    //             meeting_name: "Meeting with Design Team",
+    //             desg: "Complete",
+    //             date_by: " 12 November 2025, by Vikash Kumar"
+    //         },
+    //     ]
+    // },
+    // {
+    //     id:  2,
+    //     name: "Digital Marketing",
+    //     date: "14-Feb-23",
+    //     by: "Project description",
+    //     info:[]
+    // }
    ]
 
    //Edit Page
@@ -128,11 +129,7 @@ function ClientDetails() {
    }
    
 
-   //Add Note
-   const [add_note,setAdd_note] = useState(false)
 
-    // Remark
-    const [remark_data,setRemark_data] = useState([])
 
     //Get only first two name assigned to
     const get_two_names = (val) =>
@@ -270,6 +267,34 @@ function ClientDetails() {
      setEdit_contact_id(id);
      setContact_del_modal(true)
     }
+
+    //Industry type
+    const industry_type = useGetIndustries()
+
+    const get_industry_type = (id_val) =>
+    {
+      if(pay_arr.length !== 0)
+      {
+        const result = industry_type.filter((val) => val.id === parseInt(id_val))
+        if(result.length !== 0)
+          {
+              return result[0].industry_name
+          }
+          else
+          {
+              return ''
+          } 
+      }
+    }
+
+    const service_pg = () =>
+      {
+        navigate('/services',{
+          state: {
+            clientId: clientId
+          }
+        })
+      }
    return (
     <>
     {
@@ -423,7 +448,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.industry_type !== 'undefined' && clientData.industry_type !== null ?
-              clientData.industry_type : ''
+              get_industry_type(clientData.industry_type) : ''
             }
            </p>
            </Col>
@@ -615,13 +640,13 @@ function ClientDetails() {
            {
               clientData.street!== 'undefined' && clientData.street !== null ?
               clientData.street : ''
-            },{
+            }, {
               clientData.city !== 'undefined' && clientData.city !== null ?
               clientData.city : ''
-            },{
+            }, {
               clientData.state !== 'undefined' && clientData.state !== null ?
               get_state(clientData.state) : ''
-            },{
+            }, {
               clientData.pincode !== 'undefined' && clientData.pincode !== null ?
               clientData.pincode : ''
             }
@@ -742,7 +767,7 @@ function ClientDetails() {
         </p>
 
         <button className={styles.client_detail_add_btn}
-                onClick={()=>navigate('/services')}>
+                onClick={()=>service_pg()}>
           + Add
         </button>
         </div>
@@ -828,14 +853,18 @@ function ClientDetails() {
               </tr>
             })
         }
+       <tr>
+        <td colSpan={7} className={styles.detail_service_total}>
        
+        Total Business Worth : ₹ {get_total_fun()}
+        
+        </td>
+       </tr>
       </tbody>
         </Table>
        </div>
         
-        <p className={styles.detail_service_total}>
-        Total Business Worth : ₹ {get_total_fun()}
-        </p>
+        
       </div>
        }
        {/* End of Service Information */}
@@ -949,7 +978,7 @@ function ClientDetails() {
 
         {/* TimeLine */}
         {
-          timeline_dummy_data.length !== 0 &&
+          timeline_dummy_data.length !== 0 ?
           timeline_dummy_data.map((val,index) => {
               return <div className={styles.detail_timeline_data_div} key={index}>
                 <div className={styles.timeline_dot_main_div}>
@@ -1004,40 +1033,17 @@ function ClientDetails() {
                 </div>
               </div>
           })
+          :
+          <div className={styles.no_data_found_main_div}>
+                  No Projects found for this client
+          </div>
         }
         {/* End of TimeLine */}
 
         
 
-        {/* Add Note */}
-       {
-        add_note &&
-        <Form.Group className={styles.add_form_grp}>
-            <Form.Control name='add_note'
-                          placeholder='Enter Note'
-                         className={styles.add_form_input}/>
-          </Form.Group>
-       }
       </div>
      
-     {/* Remarks */}
-    <div className={styles.detail_timeline_meeting_main_div}>
-      <p className={styles.detail_content_main_title}>
-      Remark
-        </p>
-
-        <div className='mt-3'>
-            {
-                remark_data.length === 0 ?
-                <div className={styles.no_data_found_main_div}>
-                  No remark Found
-                </div>
-                : ''
-            }
-
-
-        </div>
-      </div>
 
       </Col>
     </Row>

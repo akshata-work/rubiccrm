@@ -434,7 +434,7 @@ function AddModal(props) {
             <Form.Label className={styles.add_form_label}>
             Password <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
+            <Form.Control type='password'
                           name='password'
                           placeholder='Enter password'
                           className={styles.add_form_input}

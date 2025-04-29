@@ -165,7 +165,7 @@ className={styles.timeline_modal}>
     <Form.Label className={styles.add_form_label}>
    Current Password <span>*</span>
     </Form.Label>
-    <Form.Control type='text'
+    <Form.Control type='password'
                   name='current_password'
                   placeholder='Enter current password'
                   className={styles.add_form_input}
@@ -182,7 +182,7 @@ className={styles.timeline_modal}>
     <Form.Label className={styles.add_form_label}>
    New Password <span>*</span>
     </Form.Label>
-    <Form.Control type='text'
+    <Form.Control type='password'
                   name='new_password'
                   placeholder='Enter new password'
                   className={styles.add_form_input}

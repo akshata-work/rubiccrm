@@ -17,6 +17,7 @@ function useGetIndustries() {
               })
 
               const res_data = await response.json()
+              //console.log('industry_type:',res_data)
               if(res_data.status === '1')
               {
                 setIndustries(res_data.data)
