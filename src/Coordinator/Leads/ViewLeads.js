@@ -31,6 +31,8 @@ import useGetDoughnutStatus from './useGetDoughnutStatus';
 import useGetDoughnutSource from './useGetDoughnutSource';
 import ExportLayout from './ExportLayout/ExportLayout';
 import { useReactToPrint } from 'react-to-print';
+import ReallocationModal from './ReallocationModal/ReallocationModal';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -44,6 +46,7 @@ function ViewLeads() {
  const industry_arr = useGetIndustries()
  const [status_update_check,setStatus_update_check] = useState(false)
  const [loading,setLoading] = useState(false)
+ const [reallocateLead_modal,setReallocateLead_modal] = useState(false)
 
 
   //Pagination hook
@@ -56,7 +59,7 @@ function ViewLeads() {
   useEffect(()=>{
      setStatus_update_check(false) //Change so that it could hit api again
       get_leads()
-  },[status_update_check,page_id])
+  },[status_update_check,page_id,reallocateLead_modal])
 
 
   const get_leads = async () =>
@@ -74,7 +77,7 @@ function ViewLeads() {
           })
 
           const res_data = await response.json()
-          //console.log('res_data_list:',res_data)
+          console.log('res_data_list:',res_data)
           if(res_data.status === '1')
           {
               setLeadsData(res_data.leads)
@@ -592,6 +595,15 @@ const convert_client = (id) =>
   
       }
     };
+
+    //Reallocation of lead
+     const [toast_show,setToast_show] = useState(false)
+         const [api_del_msg,setApi_del_msg] = useState('')
+    const reallocate_lead = (id) =>
+    {
+      setLead_id(id)
+      setReallocateLead_modal(true)
+    }
 return (
   <>
    {
@@ -885,6 +897,8 @@ return (
                   </th>
                   
                   <th></th>
+
+                  <th></th>
               </tr>
           </thead>
           <tbody>
@@ -959,6 +973,18 @@ return (
                       </button>
                         }
                       </td>
+
+                      <td>
+                      <Dropdown align="end">
+                  <Dropdown.Toggle className={styles.list_drp}>
+                  Action
+                  </Dropdown.Toggle>
+            
+                  <Dropdown.Menu className={styles.list_drp_menu}>
+                    <Dropdown.Item onClick={()=>reallocate_lead(lead.lead_id)}>Reallocation</Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+                      </td>
                   </tr>
               ))}
           </tbody>
@@ -973,15 +999,36 @@ return (
     {/* {console.log('leads:',leads)} */}
 
     {/* Modal */}
+    {
+      update_status_modal &&
     <MainUpdateStatusModal
            show={update_status_modal}
            onHide={()=>setUpdate_status_modal(false)}
            status_id={update_status_id}
            lead_id={lead_id}
-           setStatus_update_check={setStatus_update_check}/>
+           setStatus_update_check={setStatus_update_check}
+           setApi_del_msg={setApi_del_msg}
+           setToast_show={setToast_show}/>
+    }
 
-      {/* {console.log('formData:',formData)} */}
-
+    {
+      reallocateLead_modal &&
+      <ReallocationModal
+      show={reallocateLead_modal}
+      onHide={()=>setReallocateLead_modal(false)}
+      lead_id={lead_id}
+      setApi_del_msg={setApi_del_msg}
+      setToast_show={setToast_show}/>
+    }
+        
+      {
+      toast_show &&
+      <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_msg}
+    />
+  }
        {/* Export */}
             <div className={styles.print_content} ref={contentRef}>
              <ExportLayout/>

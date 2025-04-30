@@ -54,7 +54,7 @@ function EditModal(props) {
            // OnChange
            const handleChange = (e) =>
            {
-            setApi_msg('')
+            props.setApi_del_msg('')
               const {name,value} = e.target
               const newData = {...formData}
               if(name === 'cost')
@@ -105,12 +105,11 @@ function EditModal(props) {
            // End of OnChange
        
            //On Submit
-           const [api_msg,setApi_msg] = useState('')
   
            const handleSubmit = async (e) =>
            {
               e.preventDefault()
-              setApi_msg('')
+              props.setApi_del_msg('')
               const formerrors = validate()
               if(Object.keys(formerrors).length > 0)
               {
@@ -150,12 +149,15 @@ function EditModal(props) {
                 bandwidth_gb: '',
                 cost: '',
                })
-       
+               props.setToast_show(true)
+               props.setApi_del_msg('Updated Successfully')
                props.onHide()
                 }
                 else
                 {
-                  setApi_msg('Something went wrong!!')
+                  props.setToast_show(true)
+               props.setApi_del_msg(res_data.error)
+               props.onHide()
                 }
               }
               catch(error)
@@ -196,7 +198,7 @@ function EditModal(props) {
        
            //Close
            const close_fun = () => 
-           {setApi_msg('')
+           { props.setApi_del_msg('')
                setFormData({
                 server_id: '',
                 package_name: '',
@@ -340,12 +342,6 @@ function EditModal(props) {
             </Form.Control.Feedback>
           </Form.Group>
 
-        {
-          api_msg !== '' &&
-          <p className='error_form_msg'>
-           {api_msg}
-          </p>
-        }
         <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save

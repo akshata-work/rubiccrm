@@ -6,7 +6,7 @@ import { Form } from 'react-bootstrap'
 import { AddStatusCRM } from '../../../../CommonData/AddStatusCRM'
 import { useSelector } from 'react-redux'
 
-function AddForm({setAdd_check}) {
+function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg}) {
   //FormData
            const [formData,setFormData] = useState({
             industry_name: '',
@@ -22,7 +22,7 @@ function AddForm({setAdd_check}) {
            // OnChange
            const handleChange = (e) =>
            {
-            setApi_msg('')
+            setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
               setClear_check(false) //Enabling clear
@@ -44,8 +44,6 @@ function AddForm({setAdd_check}) {
            //On Submit
            const reg_id = useSelector((state)=>state.crm_authData.reg_id)
             const auth_token = useSelector((state)=>state.crm_authData.token)
-              const [api_msg,setApi_msg] = useState('')
-              const [api_msg_status,setApi_msg_status] = useState('')
            const handleSubmit = async (e) =>
            {
               e.preventDefault()
@@ -84,20 +82,14 @@ function AddForm({setAdd_check}) {
                     industry_code: '',
                     status: ''
                    })
-                   
-                   setApi_msg(res_data.message)
-                   setApi_msg_status(res_data.status)
-                   //Clear the message in 2second
-                   setTimeout(() => {
-                    setApi_msg('')
-                    setApi_msg_status(""); // Clear the message after 2 seconds
-                  }, 2000);
+                   setToast_show(true)
+                   setApi_del_ter_msg(res_data.message)
                   setAdd_check(true)
                 }
                 else
                 {
-                  setApi_msg('Something went wrong!!')
-                  setApi_msg_status(res_data.status)
+                  setToast_show(true)
+                  setApi_del_ter_msg(res_data.error)
                 }
               }
               catch(error)
@@ -133,7 +125,7 @@ function AddForm({setAdd_check}) {
            //Close
            const close_fun = () => 
            {
-            setApi_msg('')
+            setApi_del_ter_msg('')
             setClear_check(true)
                setFormData({
                 industry_name: '',
@@ -210,13 +202,7 @@ function AddForm({setAdd_check}) {
                 {errors.status}
             </Form.Control.Feedback>
           </Form.Group>
-         
-          {
-          api_msg !== '' &&
-          <p className='error_form_msg' style={{color: api_msg_status === '1' ? 'green' : '#dc3545'}}>
-            {api_msg}
-          </p>
-        }
+        
         
           <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

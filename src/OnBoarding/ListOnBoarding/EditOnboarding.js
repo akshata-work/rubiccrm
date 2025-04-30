@@ -113,7 +113,6 @@ function EditOnboarding(props) {
          // End of OnChange
      
          //On Submit
-         const [api_msg,setApi_msg] = useState('')
          const handleSubmit = async(e) =>
          {
             e.preventDefault()
@@ -142,7 +141,7 @@ function EditOnboarding(props) {
               })
 
               const res_data = await response.json()
-              console.log('res_data:',res_data)
+              //console.log('res_data:',res_data)
               if(res_data.status === '1')
               {
                 setFormData({
@@ -150,12 +149,15 @@ function EditOnboarding(props) {
                     payment_utr: '',
                     note: '',
                  })
-              
+                 props.setApi_del_msg(res_data.message)
+                 props.setToast_show(true)
               props.onHide()
               }
               else
               {
-                setApi_msg('Something went wrong!!')
+                props.setApi_del_msg(res_data.error)
+                 props.setToast_show(true)
+              props.onHide()
               }
             }
             catch(error)
@@ -288,12 +290,7 @@ function EditOnboarding(props) {
             </Form.Control.Feedback>
           </Form.Group>
 
-          {
-            api_msg !== '' &&
-            <p className='error_form_msg'>
-                {api_msg}
-            </p>
-          }
+          
         <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save

@@ -339,8 +339,11 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
         backgroundColor: val.backgroundColor ?? 'transparent',
         extraInfo: val.extraInfo,
         borderRadius: 6, // Rounded corners
-        barPercentage: 0.3,    // Thinner bars
-       categoryPercentage: 0.1, // Closer bars
+      //   barPercentage: 0.3,    // Thinner bars
+      //  categoryPercentage: 0.1, // Closer bars
+      barPercentage: 0.3,
+      categoryPercentage: 0.8,
+      maxBarThickness: 10, // Controls max width per bar
       })),
     }} options={bar_options} />
       <p className={styles.dash_bar_title}>
@@ -389,8 +392,11 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
         backgroundColor: val.backgroundColor ?? 'transparent',
         extraInfo: val.extraInfo,
         borderRadius: 6, // Rounded corners
-        barPercentage: 0.4,    // Thinner bars
-       categoryPercentage: 0.1, // Closer bars
+      //   barPercentage: 0.4,    // Thinner bars
+      //  categoryPercentage: 0.1, // Closer bars
+      barPercentage: 0.3,
+      categoryPercentage: 0.8,
+      maxBarThickness: 10, // Controls max width per bar
       })),
     }} options={bar_options} />
       <p className={styles.dash_bar_title}>

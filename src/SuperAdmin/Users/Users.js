@@ -20,6 +20,7 @@ import { AddUserRole } from '../../CommonData/AddUserRole';
 import { useReactToPrint } from 'react-to-print';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import ExportLayout from './ExportLayout/ExportLayout';
+import MessageToast from '../CommonComponent/MessageToast';
 
 
 const AddModal =lazy(()=>import('./AddModal')) ;
@@ -121,6 +122,9 @@ function Users() {
     }
 
     //Edit
+      //Toast
+                 const [toast_show,setToast_show] = useState(false)
+                 const [api_del_msg,setApi_del_msg] = useState('')
     const [edit_id,setEdit_id] = useState()
     const edit_modal_fun = (id) =>
     {
@@ -308,7 +312,9 @@ function Users() {
         add_modal &&
         <AddModal 
          show={add_modal}
-         onHide={()=>setAdd_modal(false)}/>
+         onHide={()=>setAdd_modal(false)}
+         setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
       }
      
      {
@@ -317,8 +323,18 @@ function Users() {
          show={edit_modal}
          onHide={()=>setEditModal(false)}
          edit_id={edit_id}
-         />
+         setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
      }
+
+     {
+              toast_show &&
+              <MessageToast
+              show={toast_show}
+              setShow={setToast_show}
+              api_msg={api_del_msg}
+            />
+            }
 
     
       {/* End of Modal */}

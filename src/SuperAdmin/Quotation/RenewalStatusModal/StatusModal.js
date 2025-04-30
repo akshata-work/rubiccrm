@@ -101,7 +101,7 @@ function StatusModal(props) {
 
       const res_data = await response.json()
       //console.log('res_data:',res_data)
-      if(res_data.status === '1')
+      if(res_data.status === '1') //informed about adding status '1' in response
       {
         setFormData({
             renewal_status: '',

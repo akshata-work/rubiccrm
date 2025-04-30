@@ -12,10 +12,9 @@ function Archieve(props) {
 
     //Token
     const auth_token = useSelector((state)=>state.crm_authData.token)
-    const [api_msg,setApi_msg] = useState('')
      const delete_lead = async (id) =>
         {
-            console.log('id_val:',id)
+            //console.log('id_val:',id)
             //API
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/archive/${id}`,{
                 method: 'PUT',
@@ -30,17 +29,21 @@ function Archieve(props) {
             if(res_data.status === '1')
             {
                 navigate('/view-clients')
+                props.setToast_show(true)
+                props.setApi_del_msg(res_data.message)
                 props.onHide()
             }
             else
             {
-                setApi_msg(res_data.message)
+              props.setToast_show(true)
+              props.setApi_del_msg(res_data.error)
+              props.onHide()
             }
         }
 
       const no_fun = () =>
       {
-        setApi_msg('')
+        props.setApi_del_msg('')
         props.onHide()
       }
   return (
@@ -61,12 +64,6 @@ function Archieve(props) {
           Do you want to archive ?
         </p>
         
-        {
-            api_msg !== '' &&
-            <p className='error_form_msg'>
-                {api_msg}
-            </p>
-        }
         <div className={styles.close_btn_main_div}>
         <button className={styles.close_modal_yes_btn}
                 onClick={()=>delete_lead(props.client_id)}>

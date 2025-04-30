@@ -59,7 +59,7 @@ function EditModal(props) {
    // OnChange
    const handleChange = (e) =>
    {
-    setApi_msg('')
+    props.setApi_del_msg('')
       const {name,value} = e.target
       const newData = {...formData}
       if(name === 'mobile')
@@ -88,7 +88,6 @@ function EditModal(props) {
    //On Submit
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const auth_token = useSelector((state)=>state.crm_authData.token)
-    const [api_msg,setApi_msg] = useState('')
    const handleSubmit = async (e) =>
    {
       e.preventDefault()
@@ -115,7 +114,7 @@ function EditModal(props) {
            joining_date: formData.joining_date,
            address: formData.addr,
         }
-        //console.log('res_body:',res_body)
+       // console.log('res_body:',res_body)
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/edit/${props.edit_id}`,{
           method: 'PUT',
           headers: {
@@ -140,12 +139,15 @@ function EditModal(props) {
             joining_date: '',
             addr: '',
          })
-
+         props.setToast_show(true)
+         props.setApi_del_msg(res_data.message)
       props.onHide()
         }
         else
         {
-          setApi_msg('Something went wrong!!')
+          props.setToast_show(true)
+              props.setApi_del_msg(res_data.error)
+              props.onHide()
         }
       }
       catch(error)
@@ -206,7 +208,7 @@ function EditModal(props) {
 
    //Close
    const close_fun = () => 
-   {setApi_msg('')
+   {props.setApi_del_msg('')
        setFormData({
           fname: '',
           lname: '',
@@ -441,12 +443,6 @@ const user_role_arr = AddUserRole
          </Form.Control.Feedback>
        </Form.Group>
 
-       {
-       api_msg !== '' &&
-       <p className='error_form_msg'>
-        {api_msg}
-       </p>
-     }
 
      <div className={styles.add_btn_main_div}>
      <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

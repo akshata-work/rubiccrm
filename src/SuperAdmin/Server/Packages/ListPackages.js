@@ -16,7 +16,7 @@ import { format } from 'date-fns';
 import { useSelector } from 'react-redux';
 import Loader from '../../../CommonComponents/Loader';
 import GetPackageAPI from '../../../CommonFunctions/GetPackageAPI';
-
+import MessageToast from '../../CommonComponent/MessageToast';
 
 
 const AddModal = lazy(()=>import('./AddModal')) ;
@@ -105,6 +105,9 @@ function ListPackages()
         }
     
         //Edit Modal
+         //Toast
+            const [toast_show,setToast_show] = useState(false)
+            const [api_del_msg,setApi_del_msg] = useState('')
         const [edit_id,setEdit_id] = useState()
         
         const edit_fun = (id) =>
@@ -272,7 +275,8 @@ function ListPackages()
         <AddModal 
         show={add_modal}
         onHide={()=>setAdd_modal(false)}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
       }
 
       {
@@ -281,7 +285,8 @@ function ListPackages()
         show={edit_modal}
         onHide={()=>setEdit_modal(false)}
         edit_id = {edit_id}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
       }
 
       {
@@ -290,8 +295,18 @@ function ListPackages()
         show={delete_modal}
         onHide={()=>setDelete_modal(false)}
         delete_id={delete_id}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
       }
+
+      {
+              toast_show &&
+              <MessageToast
+              show={toast_show}
+              setShow={setToast_show}
+              api_msg={api_del_msg}
+            />
+            }
       </>
       :
       <Loader/>

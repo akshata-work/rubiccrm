@@ -235,7 +235,8 @@ function ListTable({dept_check,setDept_check}) {
      show = {editModal}
      onHide={()=>setEditModal(false)}
      dept_id={dept_id}
-     />
+     setApi_del_msg={setApi_del_msg}
+     setToast_show={setToast_show}/>
   }  
 
       {

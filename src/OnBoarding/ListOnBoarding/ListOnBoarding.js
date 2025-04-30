@@ -19,6 +19,7 @@ import { FaRegEdit } from "react-icons/fa";
 import { format } from 'date-fns';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import { GetOnBoardingList } from './GetOnBoardingList';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 
 
 const EditOnboarding =lazy(()=> import('./EditOnboarding')) ;
@@ -110,6 +111,8 @@ function ListOnBoarding() {
    
      //Start OnBoarding
      const [edit_id,setEdit_id] = useState()
+       const [toast_show,setToast_show] = useState(false)
+            const [api_del_msg,setApi_del_msg] = useState('')
      const edit_onboarding = (id) =>
      {
        // console.log('client_id:',id)
@@ -289,8 +292,19 @@ function ListOnBoarding() {
          show={edit_modal}
          onHide={()=>setEdit_modal(false)}
          edit_id={edit_id}
-         />
+         setApi_del_msg={setApi_del_msg}
+         setToast_show={setToast_show}/>
        }
+
+       {/* Toast */}
+    {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_msg}
+    />
+    }
            </>
            :
            <Loader/>

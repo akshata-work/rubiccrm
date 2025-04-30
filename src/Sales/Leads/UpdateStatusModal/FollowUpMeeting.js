@@ -76,7 +76,6 @@ function FollowUpMeeting({props}) {
              //Token
              const auth_token = useSelector((state)=>state.crm_authData.token)
              const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-             const [api_err,setApi_err] = useState('')
              const handleSubmit = async (e) =>
              {
                 e.preventDefault()
@@ -98,9 +97,9 @@ function FollowUpMeeting({props}) {
                      notes:formData.notes, 
                      meeting_type: formData.meeting_type
                      }
-                     console.log('res_body_update:',res_body)
+                     //console.log('res_body_update:',res_body)
                      const res_data = await FunUpdateAPI(res_body,auth_token) //pass body
-                     console.log('res_data:',res_data)
+                     //console.log('res_data:',res_data)
                      if(res_data.status === '1')
                      {
                         props.setStatus_update_check(true)
@@ -111,11 +110,15 @@ function FollowUpMeeting({props}) {
                         notes: '',
                         meeting_type: ''
                      })
+                     props.setToast_show(true)
+                     props.setApi_del_msg(res_data.message)
                         props.onHide()
                      }
                      else
                      {
-                        setApi_err('Something went wrong')
+                        props.setToast_show(true)
+                        props.setApi_del_msg(res_data.error)
+                        props.onHide()
                     }
                 }
              }

@@ -70,7 +70,7 @@ function Edit(props) {
                // OnChange
                const handleChange = (e) =>
                {
-                setApi_msg('')
+                props.setApi_del_msg('')
                   const {name,value} = e.target
                   const newData = {...formData}
                   const regex = /^[#a-zA-Z0-9]*$/; //color regex
@@ -123,7 +123,6 @@ function Edit(props) {
            
                //On Submit
                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-                  const [api_msg,setApi_msg] = useState('')
                const handleSubmit = async (e) =>
                {
                   e.preventDefault()
@@ -150,7 +149,7 @@ function Edit(props) {
                       is_top: 0,
                       status: formData.status
                     }
-                    console.log('res_body_edit:',res_body)
+                    //console.log('res_body_edit:',res_body)
                     const response = await fetch(`${process.env.REACT_APP_BASE_URL}services/edit/${props.dept_id}`,{
                         method: 'PUT',
                         headers: {
@@ -161,7 +160,7 @@ function Edit(props) {
                       })
         
                       const res_data = await response.json()
-                      console.log('res_data_edit:',res_data)
+                     // console.log('res_data_edit:',res_data)
                       if(res_data.status === '1')
                       {
                         setFormData({
@@ -173,12 +172,14 @@ function Edit(props) {
                           parent_service_id: '',
                           status: ''
                          })
-               
+                         props.setToast_show(true)
+                         props.setApi_del_msg(res_data.message)
                       props.onHide()
                       }
                       else
                       {
-                        setApi_msg('Something went wrong!!')
+                        props.setToast_show(true)
+                         props.setApi_del_msg(res_data.error)
                       }
                     }
                     catch(error)
@@ -228,7 +229,7 @@ function Edit(props) {
                //Close
                const close_fun = () => 
                {
-                setApi_msg('')
+                props.setApi_del_msg('')
                 setFormData({
                   department_ids: '',
                   service_name: '',
@@ -443,12 +444,6 @@ function Edit(props) {
             </Form.Control.Feedback>
           </Form.Group>
       
-       {
-       api_msg !== '' &&
-       <p className='error_form_msg'>
-         {api_msg}
-       </p>
-     }
      
      <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

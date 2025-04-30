@@ -422,7 +422,7 @@ const save_fun = async () =>
     else
     {
       setToast_show(true);
-      setApi_err(res_data.message)
+      setApi_err(res_data.error)
     }
   }
 }

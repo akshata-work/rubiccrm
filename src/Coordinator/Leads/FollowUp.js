@@ -19,6 +19,7 @@ import useGetSources from '../../CustomHooks/useGetSources';
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 
 function FollowUp() {
     
@@ -236,6 +237,8 @@ const source_arr = useGetSources()
 const industry_arr = useGetIndustries()
 
 //Lead Status
+const [toast_show,setToast_show] = useState(false)
+       const [api_del_msg,setApi_del_msg] = useState('')
 const lead_status = useLeadStatus()
 //console.log('lead_status:',lead_status)
 //Open Update modal
@@ -516,7 +519,18 @@ Update Status
            onHide={()=>setUpdate_status_modal(false)}
            status_id={update_status_id}
            lead_id={lead_id}
-           setStatus_update_check={setStatus_update_check}/>
+           setStatus_update_check={setStatus_update_check}
+           setApi_del_msg={setApi_del_msg}
+       setToast_show={setToast_show}/>
+
+       {
+               toast_show &&
+               <MessageToast
+               show={toast_show}
+               setShow={setToast_show}
+               api_msg={api_del_msg}
+             />
+           }
 </>
 )
 }

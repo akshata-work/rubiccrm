@@ -22,6 +22,7 @@ import { useReactToPrint } from 'react-to-print';
 import Loader from '../../CommonComponents/Loader';
 import ExportLayout from './ExportLayout/ExportLayout';
 import useGetSources from '../../CustomHooks/useGetSources';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
 
@@ -253,6 +254,8 @@ const no_filter_fun = () =>
 
 //Delete Lead
  //Toast
+  const [toast_show,setToast_show] = useState(false)
+            const [api_del_msg,setApi_del_msg] = useState('')
 const [client_id,setClient_id] = useState()
 const delete_lead = async (id) =>
 {
@@ -639,10 +642,19 @@ return (
     <Archieve
     show={archive_modal}
     onHide={()=> setArchive_modal(false)}
-    client_id={client_id}/>
+    client_id={client_id}
+    setApi_del_msg={setApi_del_msg}
+    setToast_show={setToast_show}/>
   }
 
-
+{
+    toast_show &&
+    <MessageToast
+    show={toast_show}
+    setShow={setToast_show}
+    api_msg={api_del_msg}
+  />
+}
   {/* Export */}
   <div className={styles.print_content} ref={contentRef}>
    <ExportLayout/>

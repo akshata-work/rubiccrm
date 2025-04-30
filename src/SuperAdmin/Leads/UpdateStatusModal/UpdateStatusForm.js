@@ -46,7 +46,6 @@ function UpdateStatusForm({props}) {
                  //Token
                   const auth_token = useSelector((state)=>state.crm_authData.token)
                   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-                  const [api_err,setApi_err] = useState('')
                  const handleSubmit = async (e) =>
                  {
                     e.preventDefault()
@@ -74,11 +73,15 @@ function UpdateStatusForm({props}) {
                       lead_status: '',
                       notes: '',
                      })
+                     props.setToast_show(true)
+                     props.setApi_del_msg(res_data.message)
                      props.onHide()
                     }
                     else
                     {
-                      setApi_err('Something went wrong')
+                     props.setToast_show(true)
+                     props.setApi_del_msg(res_data.error)
+                     props.onHide()
                     }
                     }
             
@@ -177,13 +180,6 @@ function UpdateStatusForm({props}) {
             </Form.Control.Feedback>
            </Form.Group>
 
-           {
-            api_err !== '' &&
-            <p className='error_form_msg'>
-               {api_err}
-            </p>
-
-           }
 
          <div className={styles.add_btn_main_div}>
          <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

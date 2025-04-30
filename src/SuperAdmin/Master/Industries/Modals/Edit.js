@@ -57,7 +57,7 @@ function Edit(props) {
                // OnChange
                const handleChange = (e) =>
                {
-                setApi_msg('')
+                props.setApi_del_msg('')
                   const {name,value} = e.target
                   const newData = {...formData}
                   
@@ -77,7 +77,6 @@ function Edit(props) {
            
                //On Submit
                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-                  const [api_msg,setApi_msg] = useState('')
                const handleSubmit = async (e) =>
                {
                   e.preventDefault()
@@ -116,12 +115,15 @@ function Edit(props) {
                           industry_code: '',
                           status: ''
                          })
-               
+                         props.setToast_show(true)
+                         props.setApi_del_msg(res_data.message)
                       props.onHide()
                       }
                       else
                       {
-                        setApi_msg('Something went wrong!!')
+                        props.setToast_show(true)
+                         props.setApi_del_msg(res_data.error)
+                      props.onHide()
                       }
                     }
                     catch(error)
@@ -158,7 +160,7 @@ function Edit(props) {
                //Close
                const close_fun = () => 
                {
-                setApi_msg('')
+                props.setApi_del_msg('')
                 setFormData({
                   industry_name: '',
                   industry_code: '',
@@ -252,12 +254,6 @@ function Edit(props) {
             </Form.Control.Feedback>
           </Form.Group>
       
-       {
-       api_msg !== '' &&
-       <p className='error_form_msg'>
-         {api_msg}
-       </p>
-     }
      
      <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

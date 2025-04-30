@@ -325,7 +325,8 @@ function Section2({getListServer}) {
         <AddModal 
         show={add_modal}
         onHide={()=>setAdd_modal(false)}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
       }
 
       {
@@ -334,7 +335,8 @@ function Section2({getListServer}) {
         show={edit_modal}
         onHide={()=>setEdit_modal(false)}
         edit_id = {edit_id}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}/>
       }
 
       {

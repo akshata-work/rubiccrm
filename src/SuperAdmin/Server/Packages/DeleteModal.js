@@ -11,7 +11,6 @@ function DeleteModal(props) {
     //Token
           const auth_token = useSelector((state)=>state.crm_authData.token)
            const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-          const [api_msg,setApi_msg] = useState('')
            const delete_lead = async (id) =>
               {
                   //console.log('id_val:',id)
@@ -28,16 +27,20 @@ function DeleteModal(props) {
                   //console.log('res_data_del:',res_data)
                   if(res_data.status === '1')
                   {
+                    props.setToast_show(true)
+                    props.setApi_del_msg(res_data.message)
                       props.onHide()
                   }
                   else
                   {
-                      setApi_msg(res_data.message)
+                    props.setToast_show(true)
+                    props.setApi_del_msg(res_data.error)
+                      props.onHide()
                   }
               }
               const no_fun = () =>
                 {
-                  setApi_msg('')
+                  props.setApi_del_msg('')
                   props.onHide()
                 }
   return (
@@ -58,12 +61,6 @@ function DeleteModal(props) {
        Do you want to delete ?
      </p>
      
-     {
-         api_msg !== '' &&
-         <p className='error_form_msg'>
-             {api_msg}
-         </p>
-     }
      <div className={styles.close_btn_main_div}>
      <button className={styles.close_modal_yes_btn}
              onClick={()=>delete_lead(props.delete_id)}>
