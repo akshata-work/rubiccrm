@@ -5,8 +5,7 @@ import AddParent from './AddParent'
 import AddIssueType from './AddIssueType'
 import { Col, Form, Row } from 'react-bootstrap'
 
-//Icons
-import { GoDotFill } from "react-icons/go";
+
 
 //Editor
 import JoditEditor from 'jodit-react';
@@ -15,15 +14,11 @@ import JoditEditor from 'jodit-react';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 //Icons
-import { IoTriangleSharp } from "react-icons/io5";
-import { MdOutlineModeEdit } from "react-icons/md";
-import { MdOutlineDelete } from "react-icons/md";
-import { RxDragHandleDots2 } from "react-icons/rx";
-import AddSubTask from './AddSubTask'
-import EditSubTask from './EditSubTask'
 import NoDataFound from '../CommonComponent/NoDataFound'
-import { FaRegEdit } from "react-icons/fa";
-import { RiDeleteBinLine } from "react-icons/ri";
+import EditTask from './EditTask'
+import SubTaskTab from './TaskTabContent/SubTaskTab'
+import AttachmentTab from './TaskTabContent/AttachmentTab'
+import MessageToast from '../CommonComponent/MessageToast'
 
 function TaskDetail() {
     //Parent
@@ -211,49 +206,25 @@ afterInit: (editorInstance) => {
 }
 };
 
-//Tabs
- const [addSubTask,setAddSubTask] = useState(false)
-   const [editSubTask,setEditSubTask] = useState(false)
 
-   //Open the subtask
-   const open_ref = useRef([])
-   const [open_id,setOpen_id] = useState(null)
-   const open_subtask_fun = (id) =>
-   {
-     if(open_id === id)
-     {
-      open_ref.current[id].classList.remove(styles.active_subtask)
-      setOpen_id(null)
-     }
-     else
-     {
-      //Clearing the opened drp
-      open_ref.current.forEach((el)=>{
-        if(el)
-        {
-          el.classList.remove(styles.active_subtask)
-        }
-      })
+    
 
-      open_ref.current[id].classList.add(styles.active_subtask)
-      setOpen_id(id)
-     }
-   }
-     //Add Sub Task
-     const add_sub_task_fun = () =>
-        {
-         setAddSubTask(true)
-        }
-     
-        //Edit Sub Task
-        const edit_sub_task_fun = () =>
-         {
-          setEditSubTask(true)
-         }
+  //Edit
+  const [editModal,setEditModal] = useState(false)
+
+  const edit_fun = () =>
+  {
+    setEditModal(true)
+  }
+ 
+  //Toast
+   const [toast_show,setToast_show] = useState(false)
+      const [toast_msg,setToast_msg] = useState('') 
   return (
     <>
       <div className={styles.pms_task_detial_main_div}>
          {/* Add Parent and Add Parent Task*/}
+    <div className={styles.pms_task_top_bar_main_div}>
     <div className='d-flex gap-4 align-items-center'>
     <div className={styles.pms_add_parent_task_main_div}>
       <button className={styles.add_parent_task_btn}
@@ -305,6 +276,13 @@ afterInit: (editorInstance) => {
 
       </div>
     </div>
+    </div>
+
+    {/* Edit */}
+    <button className={styles.top_bar_edit_btn}
+                    onClick={()=>edit_fun(1)}>
+      Edit
+    </button>
     </div>
     {/* End of Add Parent and Add Parent Task */}
 
@@ -431,351 +409,12 @@ afterInit: (editorInstance) => {
       className={`${styles.dash_tab} mt-4`}
     >
       <Tab eventKey="sub_task" title="Subtasks">
-        <div className={styles.task_detail_tab_content_main_div}>
-          {/* Sub  Task 1 */}
-          <div className='mt-3'>
-         <div className='d-flex justify-content-between align-items-center'>
-          <div className='d-flex gap-2 align-items-center'>
-            <IoTriangleSharp className={styles.task_detail_tab_icon} onClick={() => open_subtask_fun(1)}/>
-            <p className={styles.task_detail_tab_content_title}>
-                Subtask
-            </p>
-
-            <p className={styles.task_detail_tab_content_count}>
-            12/25
-            </p>
-          </div>
-
-          <button className={styles.task_detail_tab_content_add_btn}
-                  onClick={()=>add_sub_task_fun()}>
-            + Add Subtask
-          </button>
-         </div>
-
-         {/* Content */}
-        <div className={styles.task_tab_subtask_div}
-             ref={(el)=>open_ref.current[1]=el}>
-            {/* Div 1 */}
-            <div className={styles.task_tab_subtask_check_div}
-                 >
-           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              1. Pagination
-            </p>
-            
-           
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            
-            </div>
-            
-            {/* Div 2 */}
-            <div className={styles.task_tab_subtask_check_div}>
-            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              2. Accordian
-            </p>
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-            {/* Div 3 */}
-            <div className={styles.task_tab_subtask_check_div}
-                  // onMouseEnter={()=>setHover_display({id: 3,text: true})}
-                  // onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  // onTouchStart={()=>setHover_display({id: 3,text: true})}
-                  >
-            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              3. Accordian
-            </p>
-            
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            </div>
-
-             {/* Div 4 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              4. Accordian
-            </p>
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-            
-             {/* Div 5 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              5. Accordian
-            </p>
-              
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-
-         </div>
-         </div>
-
-         {/* Sub  Task 2 */}
-         <div className='mt-3'>
-         <div className='d-flex justify-content-between align-items-center'>
-          <div className='d-flex gap-2 align-items-center'>
-            <IoTriangleSharp className={styles.task_detail_tab_icon} onClick={() => open_subtask_fun(2)}/>
-            <p className={styles.task_detail_tab_content_title}>
-                Subtask
-            </p>
-
-            <p className={styles.task_detail_tab_content_count}>
-            12/25
-            </p>
-          </div>
-
-          <button className={styles.task_detail_tab_content_add_btn}
-                  onClick={()=>add_sub_task_fun()}>
-            + Add Subtask
-          </button>
-         </div>
-
-         {/* Content */}
-        <div className={styles.task_tab_subtask_div}
-             ref={(el)=>open_ref.current[2]=el}>
-            {/* Div 1 */}
-            <div className={styles.task_tab_subtask_check_div}
-                 >
-           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              1. Pagination
-            </p>
-            
-           
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            
-            </div>
-            
-            {/* Div 2 */}
-            <div className={styles.task_tab_subtask_check_div}>
-            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              2. Accordian
-            </p>
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-            {/* Div 3 */}
-            <div className={styles.task_tab_subtask_check_div}
-                  // onMouseEnter={()=>setHover_display({id: 3,text: true})}
-                  // onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  // onTouchStart={()=>setHover_display({id: 3,text: true})}
-                  >
-            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              3. Accordian
-            </p>
-            
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            </div>
-
-             {/* Div 4 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              4. Accordian
-            </p>
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-            
-             {/* Div 5 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
-              5. Accordian
-            </p>
-              
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-
-         </div>
-         </div>
-         
-        </div>
+        <SubTaskTab/>
       </Tab>
       <Tab eventKey="attachments" title="Attachments">
-       <NoDataFound/>
+        <div className={styles.tab_content_main_div}>
+       <AttachmentTab setToast_show={setToast_show} setToast_msg={setToast_msg}/>
+       </div>
       </Tab>
       <Tab eventKey="comments" title="Comments">
       <NoDataFound/>
@@ -788,25 +427,38 @@ afterInit: (editorInstance) => {
       
 
       {/* Modal */}
+      {
+        add_parent_modal &&
       <AddParent
       show={add_parent_modal}
       onHide={()=>setAdd_parent_modal(false)}
       />
-
+    }
+     
+     {
+      add_issue_modal &&
        <AddIssueType
       show={add_issue_modal}
       onHide={()=>setAdd_issue_modal(false)}
       />
+    }
 
-      <AddSubTask
-      show={addSubTask}
-      onHide={()=>setAddSubTask(false)}
-      />
+     {
+      editModal &&
+       <EditTask
+     show={editModal}
+     onHide={()=>setEditModal(false)}
+     edit_it={1}/>
+    }
 
-       <EditSubTask
-     show={editSubTask}
-     onHide={()=>setEditSubTask(false)}
-     />
+    {
+          toast_show &&
+          <MessageToast
+          show={toast_show}
+          setShow={setToast_show}
+          api_msg={toast_msg}
+        />
+        }
     </>
   )
 }

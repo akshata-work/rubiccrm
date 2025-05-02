@@ -112,7 +112,9 @@ function AddTask(props) {
 
          //Clearing assigned to
          setSelectedOptions([])
- 
+          
+         props.setToast_show(true)
+         props.setToast_msg('Added')
          props.onHide()
          
 

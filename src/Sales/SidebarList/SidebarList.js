@@ -71,8 +71,8 @@ export const SidebarList = [
     },
     {
         id: 7,
-        name: 'Tasks',
-        path: '/tasks',
+        name: 'Internal Tasks',
+        path: '/internal-tasks',
         submenu: false,
         icon_val: CgNotes,
     }

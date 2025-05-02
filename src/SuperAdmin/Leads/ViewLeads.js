@@ -77,7 +77,7 @@ function ViewLeads() {
             })
 
             const res_data = await response.json()
-            console.log('res_data_list:',res_data)
+            //console.log('res_data_list:',res_data)
             if(res_data.status === '1')
             {
                 setLeadsData(res_data.leads)

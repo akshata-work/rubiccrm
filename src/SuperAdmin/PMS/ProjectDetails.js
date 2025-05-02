@@ -15,6 +15,9 @@ import { Table } from 'react-bootstrap';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import EditPMS from './EditPMS';
+import MessageToast from '../CommonComponent/MessageToast';
+import AddTask from './AddTask';
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -40,11 +43,13 @@ function ProjectDetails() {
             due_date: '20/04/2025'
         },
     ]
-
+   
     const [data,setData] = useState([])
+    //Add Modal
+    const [addModal,setAddModal] = useState(false)
     useEffect(()=>{
         setData(dummy_data)
-    },[])
+    },[addModal])
       //Sorting
         const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
           
@@ -55,6 +60,31 @@ function ProjectDetails() {
 
     //Create auto task
     const [auto_task,setAuto_task] = useState(false)
+
+    // Detail page
+    const detail_fun = (id) =>
+      {
+         navigate('/pms-task-details')
+      }
+
+      //Edit
+      const [edit_modal,setEdit_modal] = useState(false)
+      const [edit_id,setEdit_id] = useState()
+      const edit_fun = (id) =>
+      {
+        setEdit_id(id)
+        setEdit_modal(true)
+      }
+
+    //Add Task
+    const [task_id,setTask_id] = useState()
+    const [toast_show,setToast_show] = useState(false)
+    const [toast_msg,setToast_msg] = useState('')
+    const add_task = (id) =>
+      {
+        setTask_id(id)
+        setAddModal(true)
+      } 
   return (
     <>
        {/* Top Bar */}
@@ -82,6 +112,11 @@ function ProjectDetails() {
 
         {/* Edit Action button */}
         <div className='d-flex gap-2'>
+           {/* Edit */}
+           <button className={styles.top_bar_edit_btn}
+                    onClick={()=>edit_fun(1)}>
+              Edit
+            </button>
             {/* Create Auto Task */}
            <button className={styles.top_bar_task_btn} 
            //onClick={()=>setAuto_task(true)}
@@ -185,6 +220,16 @@ function ProjectDetails() {
 
       {/* List */}
     <div className={styles.list_main_div}>
+    <div className={styles.detail_title_add_btn_main_div}>
+          <p className={`${styles.detail_content_main_title} mb-0`}>
+           Task List
+          </p>
+  
+          <button className={styles.detail_add_btn}
+                  onClick={()=>add_task(1)}>
+            + Add
+          </button>
+          </div>
       {
           data.length !== 0 ?
     <Table className={styles.list_main_table} responsive>
@@ -240,7 +285,6 @@ function ProjectDetails() {
                       </div>
                   </th>
 
-                  <th></th>
               </tr>
           </thead>
           <tbody>
@@ -248,10 +292,11 @@ function ProjectDetails() {
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                          <div className={styles.list_info_img_div}>
-                             
-                          {val.task !== 'undefined' && val.task !== null ? val.task : ''}
-                          </div>
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
+                         
+                         {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                          
+                        </div>
                           
                       </td>
                       <td>
@@ -292,8 +337,35 @@ function ProjectDetails() {
         onHide={()=>setAuto_task(false)}
         />
     }
+    
+    {
+        edit_modal &&
+        <EditPMS
+        show={edit_modal}
+        onHide={()=>setEdit_modal(false)}
+        />
+    }
 
-    {console.log('auto_task:',auto_task)}
+     {
+        addModal &&
+        <AddTask
+        show={addModal}
+        onHide={()=>setAddModal(false)}
+        setToast_show={setToast_show}
+        setToast_msg={setToast_msg}/>
+    }
+
+    {
+      toast_show &&
+      <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={toast_msg}
+    />
+    }
+
+
+    {/* {console.log('auto_task:',auto_task)} */}
     </>
   )
 }

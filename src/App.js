@@ -34,7 +34,6 @@ import RenewalBilling from './SuperAdmin/Quotation/RenewalBilling';
 import CreateQuotation from './SuperAdmin/Quotation/CreateQuotation';
 import ListTasks from './SuperAdmin/Tasks/ListTasks';
 import ListPMS from './SuperAdmin/PMS/ListPMS';
-import ProjectTaskList from './SuperAdmin/PMS/ProjectTaskList';
 import PMSTaskDetail from './SuperAdmin/PMS/TaskDetail';
 import Department from './SuperAdmin/Master/Department/Department';
 import QuotationDetails from './SuperAdmin/Quotation/QuotationDetails';
@@ -51,6 +50,8 @@ import ProformaEdit from './SuperAdmin/Proforma/ProformaEdit';
 import Services from './SuperAdmin/Master/Services/Services';
 import Industries from './SuperAdmin/Master/Industries/Industries';
 import ProjectDetails from './SuperAdmin/PMS/ProjectDetails';
+import TaskList from './SuperAdmin/PMS/TaskPage/TaskList';
+import TaskPageTaskList from './SuperAdmin/PMS/TaskPage/TaskDetail';
 
 
 //Sales
@@ -92,8 +93,10 @@ import ManagerListTasks from './Manager/Tasks/ListTasks';
 import ManagerTaskDetail from './Manager/Tasks/TaskDetail';
 //PMS
 import ManagerListPMS from './Manager/PMS/ListPMS';
-import ManagerProjectTaskList from './Manager/PMS/ProjectTaskList';
 import ManagerPMSTaskDetail from './Manager/PMS/TaskDetail';
+import ManagerProjectDetails from './Manager/PMS/ProjectDetails';
+import ManagerTaskList from './Manager/PMS/TaskPage/TaskList';
+import ManagerTaskPageTaskList from './Manager/PMS/TaskPage/TaskDetail';
 
 //Coordinator
 import { CoordinatorSidebarList } from './Coordinator/SidebarList/CoordinatorSidebarList';
@@ -118,8 +121,11 @@ import CoordinatorListTasks from './Coordinator/Tasks/ListTasks';
 import CoordinatorTaskDetail from './Coordinator/Tasks/TaskDetail';
 //PMS
 import CoordinatorListPMS from './Coordinator/PMS/ListPMS';
-import CoordinatorProjectTaskList from './Coordinator/PMS/ProjectTaskList';
 import CoordinatorPMSTaskDetail from './Coordinator/PMS/TaskDetail';
+import CoordinatorProjectDetails from './Coordinator/PMS/ProjectDetails';
+import CoordinatorTaskList from './Coordinator/PMS/TaskPage/TaskList';
+import CoordinatorTaskPageTaskList from './Coordinator/PMS/TaskPage/TaskDetail';
+
 //Quotation
 import CoordinatorListQuotation from './Coordinator/Quotation/ListQuotation';
 import CoordinatorRenewalBilling from './Coordinator/Quotation/RenewalBilling';
@@ -131,6 +137,34 @@ import CoordinatorEditQuotation from './Coordinator/Quotation/EditQuotation';
 import { OnBoardingSidebar } from './OnBoarding/SideBarList/OnBoardingSidebar';
 import ListNotOnBoarded from './OnBoarding/ListNotOnBoarded/ListNotOnBoarded';
 import ListOnBoarding from './OnBoarding/ListOnBoarding/ListOnBoarding';
+
+
+//Project Manager
+import { PMSidebarList } from './ProjectManager/SidebarList/PMSidebarList';
+//PMS
+import PMListPMS from './ProjectManager/ProjectList/ListPMS';
+import PMPMSTaskDetail from './ProjectManager/ProjectList/TaskDetail';
+import PMProjectDetails from './ProjectManager/ProjectList/ProjectDetails';
+import PMTaskList from './ProjectManager/TaskList/TaskList';
+import PMTaskPageTaskList from './ProjectManager/TaskList/TaskDetail';
+
+//Team Leader
+import { TLSidebarList } from './TeamLeader/SidebarList/TLSidebarList';
+//PMS
+import TLListPMS from './TeamLeader/ProjectList/ListPMS';
+import TLPMSTaskDetail from './TeamLeader/ProjectList/TaskDetail';
+import TLProjectDetails from './TeamLeader/ProjectList/ProjectDetails';
+import TLTaskList from './TeamLeader/TaskList/TaskList';
+import TLTaskPageTaskList from './TeamLeader/TaskList/TaskDetail';
+
+//Team Members
+import { TMSidebarList } from './TeamMember/SidebarList/TMSidebarList';
+//PMS
+import TMListPMS from './TeamMember/ProjectList/ListPMS';
+import TMPMSTaskDetail from './TeamMember/ProjectList/TaskDetail';
+import TMProjectDetails from './TeamMember/ProjectList/ProjectDetails';
+import TMTaskList from './TeamMember/TaskList/TaskList';
+import TMTaskPageTaskList from './TeamMember/TaskList/TaskDetail';
 
 function App() {
   //Redux
@@ -216,13 +250,14 @@ function App() {
           <Route path='edit-proforma' element={<ProformaEdit/>}/>
 
           {/* Tasks */}
-          <Route path='tasks' element={<ListTasks/>}/>
-          <Route path='task-details' element={<TaskDetail/>}/>
+          <Route path='internal-tasks' element={<ListTasks/>}/>
+          <Route path='internal-task-details' element={<TaskDetail/>}/>
           {/* PMS */}
           <Route path='pms' element={<ListPMS/>}/>
-          <Route path='project-task-list' element={<ProjectTaskList/>}/>
           <Route path='pms-task-details' element={<PMSTaskDetail/>}/>
           <Route path='project-details' element={<ProjectDetails/>}/>
+          <Route path='task-list' element={<TaskList/>}/>
+          <Route path='task-details' element={<TaskPageTaskList/>}/>
 
           {/* Master */}
           {/* Departments */}
@@ -282,8 +317,8 @@ function App() {
           <Route path='edit-lead' element={<SalesEditLead/>}/>
 
            {/* Tasks */}
-           <Route path='tasks' element={<SalesListTasks/>}/>
-          <Route path='task-details' element={<SalesTaskDetail/>}/>
+           <Route path='internal-tasks' element={<SalesListTasks/>}/>
+          <Route path='internal-task-details' element={<SalesTaskDetail/>}/>
 
           </Route>
         }
@@ -327,13 +362,15 @@ function App() {
           <Route path='terminated-services' element={<ManagerTerminatedServices/>}/>
 
            {/* Tasks */}
-           <Route path='tasks' element={<ManagerListTasks/>}/>
-          <Route path='task-details' element={<ManagerTaskDetail/>}/>
+          <Route path='internal-tasks' element={<ManagerListTasks/>}/>
+          <Route path='internal-task-details' element={<ManagerTaskDetail/>}/>
 
           {/* PMS */}
           <Route path='pms' element={<ManagerListPMS/>}/>
-          <Route path='project-task-list' element={<ManagerProjectTaskList/>}/>
           <Route path='pms-task-details' element={<ManagerPMSTaskDetail/>}/>
+          <Route path='project-details' element={<ManagerProjectDetails/>}/>
+          <Route path='task-list' element={<ManagerTaskList/>}/>
+          <Route path='task-details' element={<ManagerTaskPageTaskList/>}/>
 
           </Route>
         }
@@ -385,13 +422,15 @@ function App() {
           <Route path='edit-lead' element={<CoordinatorEditLead/>}/>
 
            {/* Tasks */}
-           <Route path='tasks' element={<CoordinatorListTasks/>}/>
-          <Route path='task-details' element={<CoordinatorTaskDetail/>}/>
+          <Route path='internal-tasks' element={<CoordinatorListTasks/>}/>
+          <Route path='internal-task-details' element={<CoordinatorTaskDetail/>}/>
 
           {/* PMS */}
           <Route path='pms' element={<CoordinatorListPMS/>}/>
-          <Route path='project-task-list' element={<CoordinatorProjectTaskList/>}/>
           <Route path='pms-task-details' element={<CoordinatorPMSTaskDetail/>}/>
+          <Route path='project-details' element={<CoordinatorProjectDetails/>}/>
+          <Route path='task-list' element={<CoordinatorTaskList/>}/>
+          <Route path='task-details' element={<CoordinatorTaskPageTaskList/>}/>
 
            {/* Quotation */}
            <Route path='view-quotations' element={<CoordinatorListQuotation/>}/>
@@ -438,13 +477,124 @@ function App() {
           </Route>
         }
 
+        {/* Project Manger */}
+        {
+          user_role === 'project-manager' && user_token !== '' &&
+           <Route path='/*'
+                 element={
+                  <ProtectedRoute>
+                    <div className='dashboard'>
+                      <Sidebar main_list={PMSidebarList}
+                               sidebar_ref={sidebar_ref}
+                               drp_ref={drp_ref}
+                               drp_title_ref={drp_title_ref}
+                               openDropdown={openDropdown}
+                               setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_main_content_div' ref={main_content_div_ref}>
+                         <Navbar main_content_div_ref={main_content_div_ref}
+                                 sidebar_ref={sidebar_ref}
+                                 drp_ref={drp_ref}
+                                 openDropdown={openDropdown}
+                                 setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_content_div'>
+                        <Outlet/>
+                      </div>
+                      </div>
+                    </div>
+                  </ProtectedRoute>
+                 }>
+
+          {/* PMS */}
+          <Route path='pms' element={<PMListPMS/>}/>
+          <Route path='pms-task-details' element={<PMPMSTaskDetail/>}/>
+          <Route path='project-details' element={<PMProjectDetails/>}/>
+          <Route path='task-list' element={<PMTaskList/>}/>
+          <Route path='task-details' element={<PMTaskPageTaskList/>}/>
+
+          </Route>
+        }
+
+        {/* Team Leader */}
+        {
+          user_role === 'team-leader' && user_token !== '' &&
+           <Route path='/*'
+                 element={
+                  <ProtectedRoute>
+                    <div className='dashboard'>
+                      <Sidebar main_list={TLSidebarList}
+                               sidebar_ref={sidebar_ref}
+                               drp_ref={drp_ref}
+                               drp_title_ref={drp_title_ref}
+                               openDropdown={openDropdown}
+                               setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_main_content_div' ref={main_content_div_ref}>
+                         <Navbar main_content_div_ref={main_content_div_ref}
+                                 sidebar_ref={sidebar_ref}
+                                 drp_ref={drp_ref}
+                                 openDropdown={openDropdown}
+                                 setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_content_div'>
+                        <Outlet/>
+                      </div>
+                      </div>
+                    </div>
+                  </ProtectedRoute>
+                 }>
+
+          {/* PMS */}
+          <Route path='pms' element={<TLListPMS/>}/>
+          <Route path='pms-task-details' element={<TLPMSTaskDetail/>}/>
+          <Route path='project-details' element={<TLProjectDetails/>}/>
+          <Route path='task-list' element={<TLTaskList/>}/>
+          <Route path='task-details' element={<TLTaskPageTaskList/>}/>
+
+          </Route>
+        }
+
+        {/* Team Member */}
+        {
+          user_role === 'team-member' && user_token !== '' &&
+           <Route path='/*'
+                 element={
+                  <ProtectedRoute>
+                    <div className='dashboard'>
+                      <Sidebar main_list={TMSidebarList}
+                               sidebar_ref={sidebar_ref}
+                               drp_ref={drp_ref}
+                               drp_title_ref={drp_title_ref}
+                               openDropdown={openDropdown}
+                               setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_main_content_div' ref={main_content_div_ref}>
+                         <Navbar main_content_div_ref={main_content_div_ref}
+                                 sidebar_ref={sidebar_ref}
+                                 drp_ref={drp_ref}
+                                 openDropdown={openDropdown}
+                                 setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_content_div'>
+                        <Outlet/>
+                      </div>
+                      </div>
+                    </div>
+                  </ProtectedRoute>
+                 }>
+
+          {/* PMS */}
+          <Route path='pms' element={<TMListPMS/>}/>
+          <Route path='pms-task-details' element={<TMPMSTaskDetail/>}/>
+          <Route path='project-details' element={<TMProjectDetails/>}/>
+          <Route path='task-list' element={<TMTaskList/>}/>
+          <Route path='task-details' element={<TMTaskPageTaskList/>}/>
+
+          </Route>
+        }
+
         {/* Catch-All Route for Unauthorized Access go to login. If any of the above mentioned path does'nt exists than following code will execute */}
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </Router>
 
-    {/* {console.log('user_role:',user_role)}
-    {console.log('user_token:',user_token)} */}
+    {console.log('user_role:',user_role)}
+    {console.log('user_token:',user_token)}
     </div>
   );
 }

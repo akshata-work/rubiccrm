@@ -391,7 +391,9 @@ className={`${styles.dash_tab} ${styles.meeting_tab}`}
         </p>
 
         <p className={styles.dash_top_clients_info}>
-         <span>{val.monthly_revenue !== 'undefined' && val.monthly_revenue !== null ? `₹${val.monthly_revenue}` : ''}</span> - <span>{val.service_codes ? val.service_codes : ''}</span>
+         <span>{val.one_time_revenue ? `₹${val.one_time_revenue} - ` : 
+               val.monthly_revenue ? `₹${val.monthly_revenue} - ` : ''}
+          {val.service_codes ? val.service_codes : ''}</span>
         </p>
         </li>
       })

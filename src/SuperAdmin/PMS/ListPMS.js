@@ -14,6 +14,7 @@ import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
 import AddPMS from './AddPMS';
 import NoDataFound from '../CommonComponent/NoDataFound';
+import MessageToast from '../CommonComponent/MessageToast';
 
 function ListPMS() {
      const dummy_pms = [
@@ -22,12 +23,14 @@ function ListPMS() {
         ];
     
         const [pms,setPms] = useState([])
-        const [orignalPms,setOrignalPms] = useState([])
+        const [orignalPms,setOrignalPms] = useState([])  
+        //Add project
+        const [add_modal,setAdd_modal] = useState(false)
     
         useEffect(()=>{
             setPms(dummy_pms)
             setOrignalPms(dummy_pms)
-        },[])
+        },[add_modal])
        
     
         //Sorting
@@ -43,11 +46,10 @@ function ListPMS() {
         // Detail page
         const lead_detail_fun = (id) =>
         {
-           navigate('/project-task-list')
+           navigate('/project-details')
         }
 
-        //Add project
-        const [add_modal,setAdd_modal] = useState(false)
+      
     
     //Search bar
            const [search_val,setSearch_val] = useState('')
@@ -74,6 +76,10 @@ function ListPMS() {
                 setPms(orignalPms)
                }
            }
+
+    //Toast
+      const [toast_show,setToast_show] = useState(false)
+      const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
   return (
     <>
        {/* Top Bar */}
@@ -272,7 +278,17 @@ function ListPMS() {
       <AddPMS
       show={add_modal}
       onHide={()=>setAdd_modal(false)}
-      />
+      setToast_show={setToast_show}
+      setApi_del_ter_msg={setApi_del_ter_msg}/>
+
+    {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    />
+    }
     </>
   )
 }

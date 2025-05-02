@@ -64,38 +64,43 @@ function ReallocationModal(props) {
         }
         else
         {
-              //Call the API common one
-             const res_body ={
-             reg_id:reg_id,
-             lead_id: props.lead_id,
-             user_role: formData.user_role,
-             }
-             console.log('res_body_update:',res_body)
-             props.setToast_show(true)
-             props.setApi_del_msg('Reallocated successfully')
-                props.onHide()
-            //  const res_data = await FunUpdateAPI(res_body,auth_token) //pass body
-            //  console.log('res_data:',res_data)
-            //  if(res_data.status === '1')
-            //  {
-            //     props.setStatus_update_check(true)
-            //    setFormData({
-            //     meeting_date: "", 
-            //     meeting_time: "", 
-            //     meeting_title:"", 
-            //     notes: '',
-            //     meeting_type: ''
-            //  })
-            //  props.setToast_show(true)
-            //  props.setApi_del_msg(res_data.message)
-            //     props.onHide()
-            //  }
-            //  else
-            //  {
-            //     props.setToast_show(true)
-            //     props.setApi_del_msg(res_data.error)
-            //     props.onHide()
-            // }
+            try
+            {
+                //Call the API common one
+               const res_body ={
+               assigned_to: formData.user_role,
+               }
+               //console.log('res_body:',res_body)
+               const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/allocate/${props.lead_id}`,{
+                method: 'POST',
+                headers: {
+                    'x-auth-token': auth_token
+                },
+                body: JSON.stringify(res_body)
+               })
+               const res_data = await response.json()
+               //console.log('res_data:',res_data)
+               if(res_data.status === '1')
+               {
+                 setFormData({
+                    user_role: "",
+               })
+               props.setToast_show(true)
+               props.setApi_del_msg(res_data.message)
+                  props.onHide()
+               }
+               else
+               {
+                  props.setToast_show(true)
+                  props.setApi_del_msg(res_data.error)
+                  props.onHide()
+              }
+
+            }
+            catch(error)
+            {
+                console.error('API error:',error)
+            }
         }
      }
  

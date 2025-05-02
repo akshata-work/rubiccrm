@@ -103,15 +103,22 @@ function Login() {
            dispatch(lname_val(res_data.last_name))
            dispatch(reg_id_val(res_data.reg_id))
            dispatch(role_val(res_data.user_role))
-           //dispatch(role_val('manager'))
+           //dispatch(role_val('team-member'))
            dispatch(token_val(res_data.token))
-           navigate(
-            res_data.user_role === 'onboarding' 
-            ?
-            '/new-client-onboardings' //Only for onBoarding since it does'nt have dashboard
-            :
-            '/dashboard'
-          )
+           if(res_data.user_role === 'onboarding')
+           {
+            navigate('/new-client-onboardings')
+           }
+           else if((res_data.user_role === 'project-manager') ||
+           (res_data.user_role === 'team-leader') ||
+           (res_data.user_role === 'team-member'))//ths will work when from api we get project-manger
+          {
+            navigate('/pms')
+           }
+           else
+           {
+            navigate('/dashboard')
+           }
         }
         else if(res_data.status === '0')
         {

@@ -36,7 +36,7 @@ function ListTasks() {
     const navigate = useNavigate()
     const detail_task_fun = (id) =>
     {
-        navigate('/task-details',{
+        navigate('/internal-task-details',{
             state: {
                 task_id: id
             }

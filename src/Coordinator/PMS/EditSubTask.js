@@ -323,7 +323,7 @@ const handleOnclickOutsideParent = (event) =>
     const add_parent_fun = () =>
     {
         setAdd_parent_modal(true);
-        props.onHide()
+        //props.onHide()
     }
 
      //Issue Modal
@@ -331,7 +331,7 @@ const handleOnclickOutsideParent = (event) =>
      const add_parent_task_fun = () =>
      {
          setAdd_parent_task_modal(true);
-         props.onHide()
+         //props.onHide()
      }
   return (
     <>

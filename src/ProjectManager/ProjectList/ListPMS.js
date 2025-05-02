@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
@@ -7,115 +7,83 @@ import styles from "../../SuperAdmin/styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { MdSubdirectoryArrowRight } from "react-icons/md";
-
 import { Col, Dropdown, FormSelect, Row, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
-import AddTask from './AddTask';
-import AddSubTask from './AddSubTask';
+import AddPMS from './AddPMS';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 
+function ListPMS() {
+     const dummy_pms = [
+            { id: 'RUQ9', name: 'CRM', status: "Approved", percentage: '20',task: '4/12', owner: 'Vikram K', duration: '12 Feb to 29 March'},
+            { id: 'RUQ10', name: 'Neelams', status: "On Hold", percentage: '30', task: '6/12',owner: 'Preeti S', duration: '30 Feb to 40 March'},
+        ];
+    
+        const [pms,setPms] = useState([])
+        const [orignalPms,setOrignalPms] = useState([])  
+        //Add project
+        const [add_modal,setAdd_modal] = useState(false)
+    
+        useEffect(()=>{
+            setPms(dummy_pms)
+            setOrignalPms(dummy_pms)
+        },[add_modal])
+       
+    
+        //Sorting
+        const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+    
+        const handleSort = (column) => {
+        const sorted = GetTableSortColumn(pms,column,sortConfig, setSortConfig)
+        setPms(sorted);
+        };
+    
+        const navigate = useNavigate()
+    
+        // Detail page
+        const lead_detail_fun = (id) =>
+        {
+           navigate('/project-details')
+        }
 
-function ProjectTaskList() {
-    const dummy_pms = [
-        { id: 'RUQ9', sub_task: 'yes', name: 'CRM', owner: 'Vikram K', status: "Approved", priority: 'High',completion: '4/12',  duration: '12 Feb to 29 March'},
-        { id: 'RUQ10',sub_task: 'yes', name: 'Neelams',owner: 'Preeti S', status: "On Hold", priority: 'Low', completion: '6/12', duration: '30 Feb to 40 March'},
-        { id: 'RUQ10',sub_task: 'no', name: 'Neelams',owner: 'Preeti S', status: "On Hold", priority: 'High', completion: '6/12', duration: '30 Feb to 40 March'},
-    ];
-
-    const [pms,setPms] = useState([])
-    const [orignalPmsTask,setOrignalPmsTask] = useState([])
-
-    useEffect(()=>{
-        setPms(dummy_pms)
-        setOrignalPmsTask(dummy_pms)
-    },[])
-   
-
-    //Sorting
-    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-
-    const handleSort = (column) => {
-    const sorted = GetTableSortColumn(pms,column,sortConfig, setSortConfig)
-    setPms(sorted);
-    };
-
-    const navigate = useNavigate()
-
-    // Detail page
-    const lead_detail_fun = (id) =>
-    {
-       navigate('/pms-task-details')
-    }
-
-   //Add btn option
-   const add_btn_ref = useRef([])
-   const add_btn_option_ref = useRef([])
-   const [add_option,setAdd_option] = useState(false)
-
-   const open_add_option_fun = () =>
-   {
-    add_btn_option_ref.current.classList.toggle(styles.pms_add_btn_option_main_div_display)
-    setAdd_option(!add_option)
-   }
-
-   const handleOnclickOutside = (event) =>
-   {
-    if(
-        add_btn_ref.current && !add_btn_ref.current.contains(event.target) &&
-        add_btn_option_ref.current && !add_btn_option_ref.current.contains(event.target)
-    )
-    {
-        add_btn_option_ref.current.classList.remove(styles.pms_add_btn_option_main_div_display)
-    }
-   }
-
-   useEffect(()=>{
-    if(add_option)
-    {
-        document.addEventListener('mousedown',handleOnclickOutside)
-    }
-    else
-    {
-        document.removeEventListener('mousedown',handleOnclickOutside)
-    }
-   },[add_option])
-
-   //Add Task
-   const [add_task,setAdd_task] = useState(false)
-   const [sub_task,setSub_task] = useState(false)
-  
-   //Search bar
-       const [search_val,setSearch_val] = useState('')
-   
-       const onHandle_fun = (e) =>
-       {
-           setSearch_val(e.target.value)
-           if(e.target.value !== '')
+      
+    
+    //Search bar
+           const [search_val,setSearch_val] = useState('')
+       
+           const onHandle_fun = (e) =>
            {
-            const filteredData = orignalPmsTask.filter((val)=>
-                val.id?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.priority?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.completion?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
-            )
-            setPms(filteredData)
+               setSearch_val(e.target.value)
+
+               if(e.target.value !== '')
+               {
+                const filteredData = orignalPms.filter((val)=>
+                    val.id?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.percentage?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
+                )
+                setPms(filteredData)
+               }
+               else
+               {
+                setPms(orignalPms)
+               }
            }
-           else
-           {
-            setPms(orignalPmsTask)
-           }
-       }
+
+    //Toast
+      const [toast_show,setToast_show] = useState(false)
+      const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
   return (
     <>
-      {/* Top Bar */}
-      <div className={styles.top_bar_main_div}>
+       {/* Top Bar */}
+       <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
          <div className={styles.topbar_search_list}>
          <InputGroup className={styles.top_search_bar}>
@@ -123,10 +91,10 @@ function ProjectTaskList() {
         <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
         </InputGroup.Text>
         <Form.Control
-          name='search_val'
-          value={search_val}
-          onChange={(e)=>onHandle_fun(e)}
-          style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
+           name='search_val'
+           value={search_val}
+           onChange={(e)=>onHandle_fun(e)}
+           style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
           placeholder="Search Project"
           />
       </InputGroup>
@@ -154,27 +122,19 @@ function ProjectTaskList() {
          {/* Filter,Add,Action */}
          <div className={styles.topbar_filt_add_action_div}>
             <div className={styles.topbar_filt_add_div}>
-
-            {/* Add New Project */}
-            <div className={styles.pms_add_btn_main_div}>
-                <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
-                        onClick={()=>open_add_option_fun()}
-                        ref={add_btn_ref}>
-                 + Add
-                </button>
-            
-            {/* List Div */}
-            <div className={styles.pms_add_btn_option_main_div} ref={add_btn_option_ref}>
-                <button className={styles.pms_add_btn_option_btn}
-                        onClick={() => setAdd_task(true)}>
-                   Add Task
-                </button>
-
-                <button className={styles.pms_add_btn_option_btn}
-                         onClick={() => setSub_task(true)}>
-                   Add Sub Task
+            {/* Filter */}
+            <div>
+                <button className='tbl_filter_btn'>
+                         <PiSlidersHorizontal/> Filter
                 </button>
             </div>
+
+
+            {/* Add New Project */}
+            <div>
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
+                 + Add
+                </button>
             </div>
             </div>
 
@@ -202,20 +162,10 @@ function ProjectTaskList() {
                     </th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
-                            Task Name <div className='d-flex gap-0 flex-column'>
+                            Project Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
-                                </div>
-                        </div>
-                    </th>
-
-
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Owner <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
                                 </div>
                         </div>
                     </th>
@@ -231,21 +181,29 @@ function ProjectTaskList() {
 
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    Priority <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                    Percentage <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('percentage')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('percentage')}/>
                                 </div>
                         </div>
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                    Completion <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('completion')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('completion')}/>
+                    Task <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
                                 </div>
                         </div>
                     </th>
 
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Owner <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
+                                </div>
+                        </div>
+                    </th>
 
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
@@ -269,17 +227,11 @@ function ProjectTaskList() {
 
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
-                            <MdSubdirectoryArrowRight 
-                                  style={{display: val.sub_task === 'yes' ? 'block' : 'none'}}/> 
-                                <p>
-                                {val.name !== 'undefined' && val.name !== null ? val.name : ''}
-                                </p>
+                            <p>
+                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                            </p>
                             </div>
                             
-                        </td>
-
-                        <td>
-                        {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
                         </td>
 
                         <td>
@@ -295,15 +247,17 @@ function ProjectTaskList() {
                         </td>
 
                         <td>
-                        {val.priority !== 'undefined' && val.priority !== null ? val.priority : ''}
+                        {val.percentage !== 'undefined' && val.percentage !== null ? `${val.percentage}%` : ''}
                             
                         </td>
 
                         <td>
-                        {val.completion !== 'undefined' && val.completion !== null ? val.completion : ''}
+                        {val.task !== 'undefined' && val.task !== null ? val.task : ''}
                         </td>
 
-                       
+                        <td>
+                        {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
+                        </td>
 
                         <td>
                         {val.duration !== 'undefined' && val.duration !== null ? val.duration : ''}
@@ -321,17 +275,22 @@ function ProjectTaskList() {
       {/* End of List */}
 
       {/* Modal */}
-      <AddTask
-      show={add_task}
-      onHide={()=>setAdd_task(false)}
-      />
+      <AddPMS
+      show={add_modal}
+      onHide={()=>setAdd_modal(false)}
+      setToast_show={setToast_show}
+      setApi_del_ter_msg={setApi_del_ter_msg}/>
 
-      <AddSubTask
-       show={sub_task}
-       onHide={()=>setSub_task(false)}
-       />
+    {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    />
+    }
     </>
   )
 }
 
-export default ProjectTaskList
+export default ListPMS

@@ -15,6 +15,7 @@ import { useState } from 'react';
 //Editor
 import JoditEditor from 'jodit-react';
 import { useNavigate } from 'react-router-dom';
+import { FiUpload } from 'react-icons/fi';
 
 function AddPMS(props) {
   //FormData
@@ -25,6 +26,8 @@ function AddPMS(props) {
               due_date: '',
               tag: '',
               prority: '',
+              file_name: '',
+              link: ''
            })
 
             //Editor
@@ -38,6 +41,8 @@ function AddPMS(props) {
             content_info: '',//Editor
             tag: '',
             prority: '',
+            file_name: '',
+            link: ''
            })
        
        
@@ -46,9 +51,21 @@ function AddPMS(props) {
            {
               const {name,value} = e.target
               const newData = {...formData}
-              
-              newData[name] = value;
-              setFormData(newData) 
+              if(name === 'file_name')
+                {
+                 const selectedFile = e.target.files[0];
+                 if (selectedFile) {
+                    setFormData({
+                     ...formData,
+                     [name]: selectedFile
+                    })
+                 }
+                }
+                else
+                {
+                  newData[name] = value;
+                  setFormData(newData) 
+                }
        
                //Clearing errors
                if(!!errors[name])
@@ -90,15 +107,17 @@ function AddPMS(props) {
                 due_date: '',
                 tag: '',
                 prority: '',
+                file_name: '',
+                link: ''
                })
 
                //Editor
                setContent('<p><br></p>')
-       
+              
+               props.setToast_show(true)
+               props.setApi_del_ter_msg('Added')
                props.onHide()
                
-               //Navigate toProjectTaskList Page
-               navigate('/project-task-list')
 
               }
            }
@@ -113,11 +132,14 @@ function AddPMS(props) {
                 due_date,
                 tag,
                 prority,
+                link
                } = {...formData}
        
                const newErrors = {}
 
                const contents = modal_editor.current?.value;
+
+               const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
   
                if(project_title === '') {newErrors.project_title = 'Please enter the project title'}
       
@@ -137,6 +159,11 @@ function AddPMS(props) {
                   newErrors.content_info = 'Please enter the content'
                 }
 
+                if((link !== '') && (!urlPattern.test(formData.link)))
+                {
+                   newErrors.link = 'Please enter valid the file link'
+                }
+
                return newErrors
        
            }
@@ -151,6 +178,8 @@ function AddPMS(props) {
                 due_date: '',
                 tag: '',
                 prority: '',
+                file_name: '',
+                link: ''
                })
                
               //Editor
@@ -164,6 +193,8 @@ function AddPMS(props) {
                 content_info: '',//Editor
                 tag: '',
                 prority: '',
+                file_name: '',
+                link: ''
                })
                props.onHide()
            }
@@ -236,6 +267,17 @@ const modal_config = {
   //   }
   // }, [content,props.add_modal]);
   //End of set the Editor focus when the error message is removed
+
+  //Upload Agreement
+      const upload_agreeRef = useRef()
+      
+     
+  
+      const handleButtonClick = (name) => 
+      {
+        upload_agreeRef.current.click(); // Triggers the file input click  
+      };
+  
   return (
     <>
     <Modal
@@ -357,7 +399,7 @@ const modal_config = {
 
      <Row>
         <Col md={6} className={styles.pms_add_input_col_right}>
-          {/* Tag */}
+         {/* Tag */}
    <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Tag <span>*</span>
@@ -373,13 +415,14 @@ const modal_config = {
              {errors.tag}
          </Form.Control.Feedback>
        </Form.Group>
+         
         </Col>
 
         <Col md={6}>
          {/* Prority */}
    <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
-         Prority <span>*</span>
+         Priority <span>*</span>
          </Form.Label>
          <Form.Control type='text'
                        name='prority'
@@ -395,6 +438,60 @@ const modal_config = {
         </Col>
 
        </Row>
+       
+       {/* Attachments */}
+       <>
+       <p className={`${styles.add_form_label} mb-0`}>
+        Attachment (Optional)
+       </p>
+
+       <Row>
+        <Col md={6} className={styles.pms_add_input_col_right}>
+          {/* Upload file */}
+          <Form.Group className={styles.add_form_grp}>
+       <Form.Label className={styles.add_form_label}>
+       Upload Attachment
+        </Form.Label>
+           <div className={styles.upload_doc_div}
+            onClick={()=>handleButtonClick()}>
+               {
+                    formData.file_name === '' ?
+                    <><span>Upload here</span> <FiUpload/></> :
+                    formData.file_name.name
+                }
+           </div>
+        <input
+                type="file"
+                name='file_name'
+                ref={upload_agreeRef}
+                style={{ display: 'none' }}
+                onChange={(e)=>handleChange(e)}
+        />
+       
+        </Form.Group>
+        </Col>
+
+        <Col md={6}>
+         {/* Link */}
+   <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Link
+         </Form.Label>
+         <Form.Control type='text'
+                       name='link'
+                       placeholder='Enter attachment link'
+                       className={styles.add_form_input}
+                       value={formData.link}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.link}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.link}
+         </Form.Control.Feedback>
+       </Form.Group>
+        </Col>
+
+       </Row>
+       </>
    
 
      <div className={styles.add_btn_main_div}>

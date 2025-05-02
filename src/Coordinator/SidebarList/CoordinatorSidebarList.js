@@ -93,14 +93,26 @@ export const CoordinatorSidebarList = [
     {
         id: 5,
         name: 'PMS',
-        path: '/pms',
-        submenu: false,
+        path: '',
+        submenu: true,
         icon_val: FiPieChart,
+        sub_menu_arr: [
+            {
+                id: 1,
+                menu_name: 'Projects',
+                menu_path: '/pms',
+            },
+            {
+                id: 2,
+                menu_name: 'Task',
+                menu_path: '/task-list',
+            },
+            ]
     },
     {
         id: 6,
-        name: 'Tasks',
-        path: '/tasks',
+        name: 'Internal Tasks',
+        path: '/internal-tasks',
         submenu: false,
         icon_val: CgNotes,
     }
