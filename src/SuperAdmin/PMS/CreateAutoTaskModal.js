@@ -2,7 +2,7 @@ import React from 'react'
 
 //Css
 import styles from '../styles/CommonCSS/AddModal.module.css'
-import { Modal } from 'react-bootstrap'
+import { Col, Form, Modal, Row } from 'react-bootstrap'
 import { IoClose } from 'react-icons/io5'
 
 function CreateAutoTaskModal(props) {
@@ -31,11 +31,62 @@ function CreateAutoTaskModal(props) {
    </Modal.Header>
    <Modal.Body>
     {/* Check box design */}
+    <div className={styles.create_auto_task_checkbox_main_div}>
+      <Form.Check
+            type='checkbox'
+            name='auto_task'
+            label='Web Design'
+            className={styles.check_box}
+                  />
+
+     <Form.Check
+            type='checkbox'
+            name='auto_task'
+            label='SEO'
+            className={styles.check_box}
+                  />
+      
+      <Form.Check
+            type='checkbox'
+            name='auto_task'
+            label='Social Media'
+            className={styles.check_box}
+                  />
+
+      <Form.Check
+            type='checkbox'
+            name='auto_task'
+            label='Meta Ads'
+            className={styles.check_box}
+                  />
+    </div>
+    
+    <Row className='mt-3'>
+      <Col md={6}>
+      <p className={styles.create_auto_task_serv_list}>
+      Keyword Research
+      </p>
+
+      <p className={styles.create_auto_task_serv_list}>
+      Competitor Research
+      </p>
+      </Col>
+
+      <Col md={6}>
+      <p className={styles.create_auto_task_serv_list}>
+      Monthly SEO Audit
+      </p>
+
+      <p className={styles.create_auto_task_serv_list}>
+      Image Optimization
+      </p>
+      </Col>
+    </Row>
     
     {/* End of Check box design */}
      <div className={styles.add_btn_main_div}>
      <button className={`${styles.save_btn} tbl_add_btn`}>
-        Save
+        Create
      </button>
 
      <button className={styles.close_btn} onClick={()=>close_fun()}>

@@ -76,62 +76,6 @@ import SalesEditLead from './Sales/Leads/EditLead';
 import SalesListTasks from './Sales/Tasks/ListTasks';
 import SalesTaskDetail from './Sales/Tasks/TaskDetail';
 
-//Manager
-import { ManagerSidebarList } from './Manager/SidebarList/ManagerSidebarList';
-import ManagerDashboard from './Manager/Dashboard/ManagerDashboard';
-//Crm
-import ManagerViewClients from './Manager/CRM/ViewClients';
-import ManagerAddClient from './Manager/CRM/AddClient';
-import ManagerClientDetails from './Manager/CRM/ClientDetails';
-import ManagerEditClient from './Manager/CRM/EditClient';
-import ManagerCRMServices from './Manager/CRM/Services/Services';
-import ManagerUpcomingTermination from './Manager/CRM/UpcomingTermination';
-import ManagerTerminatedServices from './Manager/CRM/TerminatedServices';
-
-//Task
-import ManagerListTasks from './Manager/Tasks/ListTasks';
-import ManagerTaskDetail from './Manager/Tasks/TaskDetail';
-//PMS
-import ManagerListPMS from './Manager/PMS/ListPMS';
-import ManagerPMSTaskDetail from './Manager/PMS/TaskDetail';
-import ManagerProjectDetails from './Manager/PMS/ProjectDetails';
-import ManagerTaskList from './Manager/PMS/TaskPage/TaskList';
-import ManagerTaskPageTaskList from './Manager/PMS/TaskPage/TaskDetail';
-
-//Coordinator
-import { CoordinatorSidebarList } from './Coordinator/SidebarList/CoordinatorSidebarList';
-import CoordinatorDashboard from './Coordinator/Dashboard/CoordinatorDashboard';
-//Crm
-import CoordinatorViewClients from './Coordinator/CRM/ViewClients';
-import CoordinatorAddClient from './Coordinator/CRM/AddClient';
-import CoordinatorClientDetails from './Coordinator/CRM/ClientDetails';
-import CoordinatorEditClient from './Coordinator/CRM/EditClient';
-import CoordinatorCRMServices from './Coordinator/CRM/Services/Services';
-import CoordinatorUpcomingTermination from './Coordinator/CRM/UpcomingTermination';
-import CoordinatorTerminatedServices from './Coordinator/CRM/TerminatedServices';
-//Leads
-import CoordinatorOverView from './Coordinator/Leads/OverView';
-import CoordinatorViewLeads from './Coordinator/Leads/ViewLeads';
-import CoordinatorFollowUp from './Coordinator/Leads/FollowUp';
-import CoordinatorAddLead from './Coordinator/Leads/AddLead';
-import CoordinatorLeadDetails from './Coordinator/Leads/LeadDetails';
-import CoordinatorEditLead from './Coordinator/Leads/EditLead';
-//Task
-import CoordinatorListTasks from './Coordinator/Tasks/ListTasks';
-import CoordinatorTaskDetail from './Coordinator/Tasks/TaskDetail';
-//PMS
-import CoordinatorListPMS from './Coordinator/PMS/ListPMS';
-import CoordinatorPMSTaskDetail from './Coordinator/PMS/TaskDetail';
-import CoordinatorProjectDetails from './Coordinator/PMS/ProjectDetails';
-import CoordinatorTaskList from './Coordinator/PMS/TaskPage/TaskList';
-import CoordinatorTaskPageTaskList from './Coordinator/PMS/TaskPage/TaskDetail';
-
-//Quotation
-import CoordinatorListQuotation from './Coordinator/Quotation/ListQuotation';
-import CoordinatorRenewalBilling from './Coordinator/Quotation/RenewalBilling';
-import CoordinatorCreateQuotation from './Coordinator/Quotation/CreateQuotation';
-import CoordinatorQuotationDetails from './Coordinator/Quotation/QuotationDetails';
-import CoordinatorEditQuotation from './Coordinator/Quotation/EditQuotation';
 
 //OnBoarding
 import { OnBoardingSidebar } from './OnBoarding/SideBarList/OnBoardingSidebar';
@@ -323,125 +267,6 @@ function App() {
           </Route>
         }
 
-        {/* Manager */}
-        {
-          user_role === 'manager' && user_token !== '' &&
-           <Route path='/*'
-                 element={
-                  <ProtectedRoute>
-                    <div className='dashboard'>
-                      <Sidebar main_list={ManagerSidebarList}
-                               sidebar_ref={sidebar_ref}
-                               drp_ref={drp_ref}
-                               drp_title_ref={drp_title_ref}
-                               openDropdown={openDropdown}
-                               setOpenDropdown={setOpenDropdown}/>
-                      <div className='app_main_content_div' ref={main_content_div_ref}>
-                         <Navbar main_content_div_ref={main_content_div_ref}
-                                 sidebar_ref={sidebar_ref}
-                                 drp_ref={drp_ref}
-                                 openDropdown={openDropdown}
-                                 setOpenDropdown={setOpenDropdown}/>
-                      <div className='app_content_div'>
-                        <Outlet/>
-                      </div>
-                      </div>
-                    </div>
-                  </ProtectedRoute>
-                 }>
-          {/* Dashboard */}
-          <Route path='dashboard' element={<ManagerDashboard/>}/>
-          
-          {/* CRM */}
-          <Route path='view-clients' element={<ManagerViewClients/>}/>
-          <Route path='add-client' element={<ManagerAddClient/>}/>
-          <Route path='cilent-details' element={<ManagerClientDetails/>}/>
-          <Route path='edit-client' element={<ManagerEditClient/>}/>
-          <Route path='services' element={<ManagerCRMServices/>}/>
-          <Route path='upcoming-terminations' element={<ManagerUpcomingTermination/>}/>
-          <Route path='terminated-services' element={<ManagerTerminatedServices/>}/>
-
-           {/* Tasks */}
-          <Route path='internal-tasks' element={<ManagerListTasks/>}/>
-          <Route path='internal-task-details' element={<ManagerTaskDetail/>}/>
-
-          {/* PMS */}
-          <Route path='pms' element={<ManagerListPMS/>}/>
-          <Route path='pms-task-details' element={<ManagerPMSTaskDetail/>}/>
-          <Route path='project-details' element={<ManagerProjectDetails/>}/>
-          <Route path='task-list' element={<ManagerTaskList/>}/>
-          <Route path='task-details' element={<ManagerTaskPageTaskList/>}/>
-
-          </Route>
-        }
-
-        {/* Coordinator */}
-        {
-          user_role === 'coordinator' && user_token !== '' &&
-           <Route path='/*'
-                 element={
-                  <ProtectedRoute>
-                    <div className='dashboard'>
-                      <Sidebar main_list={CoordinatorSidebarList}
-                               sidebar_ref={sidebar_ref}
-                               drp_ref={drp_ref}
-                               drp_title_ref={drp_title_ref}
-                               openDropdown={openDropdown}
-                               setOpenDropdown={setOpenDropdown}/>
-                      <div className='app_main_content_div' ref={main_content_div_ref}>
-                         <Navbar main_content_div_ref={main_content_div_ref}
-                                 sidebar_ref={sidebar_ref}
-                                 drp_ref={drp_ref}
-                                 openDropdown={openDropdown}
-                                 setOpenDropdown={setOpenDropdown}/>
-                      <div className='app_content_div'>
-                        <Outlet/>
-                      </div>
-                      </div>
-                    </div>
-                  </ProtectedRoute>
-                 }>
-          {/* Dashboard */}
-          <Route path='dashboard' element={<CoordinatorDashboard/>}/>
-          
-          {/* CRM */}
-          <Route path='view-clients' element={<CoordinatorViewClients/>}/>
-          <Route path='add-client' element={<CoordinatorAddClient/>}/>
-          <Route path='cilent-details' element={<CoordinatorClientDetails/>}/>
-          <Route path='edit-client' element={<CoordinatorEditClient/>}/>
-          <Route path='services' element={<CoordinatorCRMServices/>}/>
-          <Route path='upcoming-terminations' element={<CoordinatorUpcomingTermination/>}/>
-          <Route path='terminated-services' element={<CoordinatorTerminatedServices/>}/>
-
-           {/* Leads */}
-           <Route path='overview-leads' element={<CoordinatorOverView/>}/>
-          <Route path='view-leads' element={<CoordinatorViewLeads/>}/>
-          <Route path='follow-ups' element={<CoordinatorFollowUp/>}/>
-          <Route path='add-lead' element={<CoordinatorAddLead/>}/>
-          <Route path='lead-details' element={<CoordinatorLeadDetails/>}/>
-          <Route path='edit-lead' element={<CoordinatorEditLead/>}/>
-
-           {/* Tasks */}
-          <Route path='internal-tasks' element={<CoordinatorListTasks/>}/>
-          <Route path='internal-task-details' element={<CoordinatorTaskDetail/>}/>
-
-          {/* PMS */}
-          <Route path='pms' element={<CoordinatorListPMS/>}/>
-          <Route path='pms-task-details' element={<CoordinatorPMSTaskDetail/>}/>
-          <Route path='project-details' element={<CoordinatorProjectDetails/>}/>
-          <Route path='task-list' element={<CoordinatorTaskList/>}/>
-          <Route path='task-details' element={<CoordinatorTaskPageTaskList/>}/>
-
-           {/* Quotation */}
-           <Route path='view-quotations' element={<CoordinatorListQuotation/>}/>
-          <Route path= 'renewal-and-billings' element={<CoordinatorRenewalBilling/>}/>
-          <Route path= 'create-quotation' element={<CoordinatorCreateQuotation/>}/>
-          <Route path= 'edit-quotation' element={<CoordinatorEditQuotation/>}/>
-          <Route path= 'quotation-details' element={<CoordinatorQuotationDetails/>}/>
-
-          </Route>
-        }
-
         {/* OnBoarding */}
         {
           user_role === 'onboarding' && user_token !== '' &&
@@ -479,7 +304,7 @@ function App() {
 
         {/* Project Manger */}
         {
-          user_role === 'project-manager' && user_token !== '' &&
+          user_role === 'manager' && user_token !== '' &&
            <Route path='/*'
                  element={
                   <ProtectedRoute>
@@ -516,7 +341,7 @@ function App() {
 
         {/* Team Leader */}
         {
-          user_role === 'team-leader' && user_token !== '' &&
+          user_role === 'teamleader' && user_token !== '' &&
            <Route path='/*'
                  element={
                   <ProtectedRoute>
@@ -553,7 +378,7 @@ function App() {
 
         {/* Team Member */}
         {
-          user_role === 'team-member' && user_token !== '' &&
+          user_role === 'staff' && user_token !== '' &&
            <Route path='/*'
                  element={
                   <ProtectedRoute>
@@ -593,8 +418,8 @@ function App() {
       </Routes>
     </Router>
 
-    {console.log('user_role:',user_role)}
-    {console.log('user_token:',user_token)}
+    {/* {console.log('user_role:',user_role)}
+    {console.log('user_token:',user_token)} */}
     </div>
   );
 }

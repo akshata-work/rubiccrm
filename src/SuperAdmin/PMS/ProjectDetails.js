@@ -1,7 +1,7 @@
 import React, { lazy, useEffect, useState } from 'react'
 //Css
 import styles from '../styles/PMS/ProjectDetails.module.css'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //Icons
 import { FaArrowLeftLong } from "react-icons/fa6";
@@ -11,18 +11,59 @@ import { LuCopyCheck } from "react-icons/lu";
 import { IoCalendarClearOutline } from "react-icons/io5";
 
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
-import { Table } from 'react-bootstrap';
+import { Col, Row, Table } from 'react-bootstrap';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import EditPMS from './EditPMS';
 import MessageToast from '../CommonComponent/MessageToast';
 import AddTask from './AddTask';
+import { GetProjDetails } from './APIDetails/GetProjDetails';
+import { useSelector } from 'react-redux';
+import Loader from '../../CommonComponents/Loader';
+import { PMSPriority } from '../../CommonData/PMSPriority';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
+import { format } from 'date-fns';
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
 function ProjectDetails() {
     const navigate = useNavigate()
+    const location = useLocation()
+    const [project_id,setProject_id] = useState()
+    useEffect(()=>{
+      if(location.state !== null)
+      {
+        const {projId} = location.state;
+        if(projId !== '')
+        {
+          setProject_id(projId)
+          getDeatils(projId)
+        }
+      }
+      else
+      {
+        navigate('/pms')
+      }
+    },[location])
+    
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const [detail_data,setDetail_data] = useState({})
+    const [loading,setLoading] = useState(false)
+    const getDeatils = async(id) =>
+    {
+      const res_data = await GetProjDetails(id,auth_token)
+      //console.log('res_data_details:',res_data)
+      if(res_data.status === '1')
+      {
+         setDetail_data(res_data.data)
+         setLoading(true)
+      }
+      else
+      {
+        setDetail_data({})
+      }
+    }
     const dummy_data = [
         {
             id: 1,
@@ -85,8 +126,33 @@ function ProjectDetails() {
         setTask_id(id)
         setAddModal(true)
       } 
+     
+      //Priority
+      const priority_arr = PMSPriority
+      const getpriority = (id) =>
+      {
+        if(priority_arr.length !== 0)
+        {
+          const result = priority_arr.filter((val)=>val.value === id)
+          if(result.length !== 0)
+          {
+            return result[0].name
+          }
+          else
+          {
+            return ''
+          }
+        }
+      }
   return (
     <>
+    {
+      loading ?
+      <>
+     {
+      Object.keys(detail_data || {}).length > 0 &&
+      <>
+      
        {/* Top Bar */}
        <div className={styles.top_bar_main_div}>
         {/* User Info */}
@@ -96,14 +162,16 @@ function ProjectDetails() {
           <div className='d-flex gap-3 align-items-center'>
             
              <div className={styles.dummy_name_div}>
-             {GetFirstLetters('Project Name')}
+             {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : ''}
               
             </div>
             <div>
                 <p className={styles.top_bar_lead_name}>
                 <span> 
-                Project Name
-                  </span> - Project Name
+                {detail_data.project_name ? detail_data.project_name : ''}
+                  </span> - <b>Due On:</b> {detail_data.due_date ? 
+                                     format(new Date(detail_data.due_date),'do MM yyyy')
+                                     : ''}
                 </p>
 
             </div>
@@ -114,12 +182,12 @@ function ProjectDetails() {
         <div className='d-flex gap-2'>
            {/* Edit */}
            <button className={styles.top_bar_edit_btn}
-                    onClick={()=>edit_fun(1)}>
+                    onClick={()=>edit_fun(project_id)}>
               Edit
             </button>
             {/* Create Auto Task */}
            <button className={styles.top_bar_task_btn} 
-           //onClick={()=>setAuto_task(true)}
+           onClick={()=>setAuto_task(true)}
            >
             Create Auto Task
            </button>
@@ -128,6 +196,133 @@ function ProjectDetails() {
         </div>
       </div>
       {/* End of Top Bar */} 
+
+      {/* Information */}
+              <div className={`${styles.detail_content_main_div} pt-4`}>
+                  <p className={styles.detail_content_main_title}>
+                  Project Information
+                  </p>
+                  <Row>
+                    {/* First Col */}
+                      <Col md={6}>
+                  
+      
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Project Manager
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.project_manager ? 
+                      detail_data.project_manager.first_name ? detail_data.project_manager.first_name : ''
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Priority
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.priority ? 
+                      getpriority(detail_data.priority)
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Tag
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.tag ? 
+                      detail_data.tag
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Status
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.status ? 
+                      CapitalizeFirstLetter(detail_data.status)
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Start Date
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.start_date ? 
+                      format(new Date(detail_data.start_date),'dd-MM-yyyy')
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Due Date
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.due_date ? 
+                      format(new Date(detail_data.due_date),'dd-MM-yyyy')
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                      <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Description
+                   </p>
+                   </Col>
+                   
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.project_description ? detail_data.project_description : ''}
+                   </p>
+                   </Col>
+                  </Row>
+                      </Col>
+                 
+                 {/* Second Col */}
+                  <Col md={6}></Col>
+                  </Row>
+                
+              </div>
 
       {/* Content */}
       <div className={styles.card_content_main_div}>
@@ -362,7 +557,13 @@ function ProjectDetails() {
       setShow={setToast_show}
       api_msg={toast_msg}
     />
-    }
+    } 
+    </>
+   }
+    </>
+    :
+    <Loader/>
+  }
 
 
     {/* {console.log('auto_task:',auto_task)} */}

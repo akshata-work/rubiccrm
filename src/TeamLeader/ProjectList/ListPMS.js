@@ -15,282 +15,344 @@ import { useNavigate } from 'react-router-dom';
 import AddPMS from './AddPMS';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import { useSelector } from 'react-redux';
+import Loader from '../../CommonComponents/Loader';
+import AssignTeamModal from './AssignTeamModal';
+import { format } from 'date-fns';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 
 function ListPMS() {
-     const dummy_pms = [
-            { id: 'RUQ9', name: 'CRM', status: "Approved", percentage: '20',task: '4/12', owner: 'Vikram K', duration: '12 Feb to 29 March'},
-            { id: 'RUQ10', name: 'Neelams', status: "On Hold", percentage: '30', task: '6/12',owner: 'Preeti S', duration: '30 Feb to 40 March'},
-        ];
     
-        const [pms,setPms] = useState([])
-        const [orignalPms,setOrignalPms] = useState([])  
-        //Add project
-        const [add_modal,setAdd_modal] = useState(false)
+    const [pms,setPms] = useState([])
+    const [orignalPms,setOrignalPms] = useState([]) 
+    const [loading,setLoading] = useState(false) 
+    //Add project
+    const [add_modal,setAdd_modal] = useState(false)
+
+    useEffect(()=>{
+
+        getProjectData()
+        
+    },[add_modal])
     
-        useEffect(()=>{
-            setPms(dummy_pms)
-            setOrignalPms(dummy_pms)
-        },[add_modal])
-       
-    
-        //Sorting
-        const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-    
-        const handleSort = (column) => {
-        const sorted = GetTableSortColumn(pms,column,sortConfig, setSortConfig)
-        setPms(sorted);
-        };
-    
-        const navigate = useNavigate()
-    
-        // Detail page
-        const lead_detail_fun = (id) =>
-        {
-           navigate('/project-details')
-        }
-
-      
-    
-    //Search bar
-           const [search_val,setSearch_val] = useState('')
-       
-           const onHandle_fun = (e) =>
-           {
-               setSearch_val(e.target.value)
-
-               if(e.target.value !== '')
-               {
-                const filteredData = orignalPms.filter((val)=>
-                    val.id?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.percentage?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.owner?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
-                )
-                setPms(filteredData)
-               }
-               else
-               {
-                setPms(orignalPms)
-               }
-           }
-
-    //Toast
-      const [toast_show,setToast_show] = useState(false)
-      const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
-  return (
-    <>
-       {/* Top Bar */}
-       <div className={styles.top_bar_main_div}>
-         {/* Seacrh bar & List */}
-         <div className={styles.topbar_search_list}>
-         <InputGroup className={styles.top_search_bar}>
-        <InputGroup.Text>
-        <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
-        </InputGroup.Text>
-        <Form.Control
-           name='search_val'
-           value={search_val}
-           onChange={(e)=>onHandle_fun(e)}
-           style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
-          placeholder="Search Project"
-          />
-      </InputGroup>
-
-
-        {/* Pagination */}
-        <div className='d-flex gap-2 align-items-center'>
-         <Form.Group className='d-flex align-items-center gap-2'>
-            <Form.Label className={styles.top_pag_drp_label}>
-                Showing
-            </Form.Label>
-            <FormSelect name='page_num'
-                        className={styles.top_pag_drp}>
-                        <option value='1'>1</option>
-                        <option value='20'>20</option>
-            </FormSelect>
-         </Form.Group>
-
-         <p className={styles.top_pag_remain_val}>
-            of <span>60</span> result
-         </p>
-        </div>
-         </div>
-
-         {/* Filter,Add,Action */}
-         <div className={styles.topbar_filt_add_action_div}>
-            <div className={styles.topbar_filt_add_div}>
-            {/* Filter */}
-            <div>
-                <button className='tbl_filter_btn'>
-                         <PiSlidersHorizontal/> Filter
-                </button>
-            </div>
-
-
-            {/* Add New Project */}
-            <div>
-                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
-                 + Add
-                </button>
-            </div>
-            </div>
-
-         </div>
-
-      </div>
-      {/* End of Top Bar */}
-
-      {/* List */}
-      <div className={styles.list_main_div}>
-        {
-            pms.length !== 0 ?
-      <Table className={styles.list_main_table} responsive>
-      <thead>
-                <tr>
-                    <th></th>
-                    <th>
-                        <div className='d-flex gap-2 align-items-center'>
-                            ID <div className='d-flex gap-0 flex-column'>
-                                 {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('id')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('id')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                        <div className='d-flex gap-2 align-items-center'>
-                            Project Name <div className='d-flex gap-0 flex-column'>
-                                 {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
-                                </div>
-                        </div>
-                    </th>
-                    
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Status <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                </div>
-                        </div>
-                    </th>
-
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Percentage <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('percentage')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('percentage')}/>
-                                </div>
-                        </div>
-                    </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Task <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
-                                </div>
-                        </div>
-                    </th>
-
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Owner <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('owner')}/>
-                                </div>
-                        </div>
-                    </th>
-
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Duration <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('duration')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('duration')}/>
-                                </div>
-                        </div>
-                    </th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                {pms.map((val,index) => (
-                    <tr key={index}>
-                        
-                        <td>{index+1}</td>
-                        <td>
-                        {val.id !== 'undefined' && val.id !== null ? val.id : ''}
-                        </td>
-
-                        <td>
-                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
-                            <p>
-                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
-                            </p>
-                            </div>
-                            
-                        </td>
-
-                        <td>
-                        {
-                        val.status !== 'undefined' && val.status !== null ? 
-                        <div
-                        className={styles.list_status_div}
-                        style={{ backgroundColor: '#AEE5AE54' }}
-                        >
-                        {val.status}
-                        </div> 
-                        : ''}
-                        </td>
-
-                        <td>
-                        {val.percentage !== 'undefined' && val.percentage !== null ? `${val.percentage}%` : ''}
-                            
-                        </td>
-
-                        <td>
-                        {val.task !== 'undefined' && val.task !== null ? val.task : ''}
-                        </td>
-
-                        <td>
-                        {val.owner !== 'undefined' && val.owner !== null ? val.owner : ''}
-                        </td>
-
-                        <td>
-                        {val.duration !== 'undefined' && val.duration !== null ? val.duration : ''}
-                        </td>
-                       
-                       
-                    </tr>
-                ))}
-            </tbody>
-    </Table>
-    :
-    <NoDataFound/>
-        }
-      </div>
-      {/* End of List */}
-
-      {/* Modal */}
-      <AddPMS
-      show={add_modal}
-      onHide={()=>setAdd_modal(false)}
-      setToast_show={setToast_show}
-      setApi_del_ter_msg={setApi_del_ter_msg}/>
-
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const getProjectData = async() =>
     {
-      toast_show &&
-    <MessageToast
-      show={toast_show}
-      setShow={setToast_show}
-      api_msg={api_del_ter_msg}
-    />
+        try
+        {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/list`,{
+                method: 'GET',
+                headers: {
+                    'x-auth-token': auth_token
+                }
+            })
+            const res_data = await response.json()
+            if(res_data.status === '1')
+            {
+                const data = res_data.data.map((val)=>({
+                    ...val,
+                    reporter_name: val.project_manager.first_name ? val.project_manager.first_name : '',
+                    duration: (val.start_date  && val.due_date) ? 
+                              `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
+                              : '',
+                    task: '1/5',//Remove after passing from the api
+                }))
+                //console.log('data:',data)
+                setPms(data)
+                setOrignalPms(data)
+                setLoading(true)
+            }
+            else
+            {
+                setPms([])
+                setOrignalPms([])
+            }
+        }
+        catch(error)
+        {
+            console.error('Api error:',error)
+        }
     }
-    </>
-  )
+   
+
+    //Sorting
+    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+
+    const handleSort = (column) => {
+    const sorted = GetTableSortColumn(pms,column,sortConfig, setSortConfig)
+    setPms(sorted);
+    };
+
+    const navigate = useNavigate()
+
+    // Detail page
+    const lead_detail_fun = (id) =>
+    {
+       navigate('/project-details',{
+        state: {
+            projId: id
+        }
+       })
+    }
+
+  
+
+//Search bar
+       const [search_val,setSearch_val] = useState('')
+   
+       const onHandle_fun = (e) =>
+       {
+           setSearch_val(e.target.value)
+
+           if(e.target.value !== '')
+           {
+            const filteredData = orignalPms.filter((val)=>
+                val.project_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.reporter_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
+            )
+            setPms(filteredData)
+           }
+           else
+           {
+            setPms(orignalPms)
+           }
+       }
+
+//Toast
+  const [toast_show,setToast_show] = useState(false)
+  const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+
+  //Assign Team
+  const [assign_modal,setAssign_modal] = useState(false)
+  const [proj_id,setProj_id] = useState()
+  const assign_fun = (id) =>
+  {
+    setProj_id(id);
+    setAssign_modal(true)
+  }
+return (
+<>
+{
+    loading ?
+    <>
+   {/* Top Bar */}
+   <div className={styles.top_bar_main_div}>
+     {/* Seacrh bar & List */}
+     <div className={styles.topbar_search_list}>
+     <InputGroup className={styles.top_search_bar}>
+    <InputGroup.Text>
+    <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
+    </InputGroup.Text>
+    <Form.Control
+       name='search_val'
+       value={search_val}
+       onChange={(e)=>onHandle_fun(e)}
+       style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
+      placeholder="Search Project"
+      />
+  </InputGroup>
+
+
+    {/* Pagination */}
+    <div className='d-flex gap-2 align-items-center'>
+     <Form.Group className='d-flex align-items-center gap-2'>
+        <Form.Label className={styles.top_pag_drp_label}>
+            Showing
+        </Form.Label>
+        <FormSelect name='page_num'
+                    className={styles.top_pag_drp}>
+                    <option value='1'>1</option>
+                    <option value='20'>20</option>
+        </FormSelect>
+     </Form.Group>
+
+     <p className={styles.top_pag_remain_val}>
+        of <span>60</span> result
+     </p>
+    </div>
+     </div>
+
+     {/* Filter,Add,Action */}
+     <div className={styles.topbar_filt_add_action_div}>
+        <div className={styles.topbar_filt_add_div}>
+        {/* Filter */}
+        <div>
+            <button className='tbl_filter_btn'>
+                     <PiSlidersHorizontal/> Filter
+            </button>
+        </div>
+
+
+        {/* Add New Project */}
+        <div>
+            <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
+             + Add
+            </button>
+        </div>
+        </div>
+
+     </div>
+
+  </div>
+  {/* End of Top Bar */}
+
+  {/* List */}
+  <div className={styles.list_main_div}>
+    {
+        pms.length !== 0 ?
+  <Table className={styles.list_main_table} responsive>
+  <thead>
+            <tr>
+                <th></th>
+                <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                        Project Name <div className='d-flex gap-0 flex-column'>
+                             {/* 'name' This name the name coming from the api should be same */}
+                            <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('project_name')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_name')}/>
+                            </div>
+                    </div>
+                </th>
+                
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                        Status <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Task <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Reporter <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reporter_name')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reporter_name')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Duration <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('duration')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('duration')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th></th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {pms.map((val,index) => (
+                <tr key={index}>
+                    
+                    <td>{index+1}</td>
+
+                    <td>
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                             onClick={() => lead_detail_fun(val.id)}>
+                        <p>
+                        {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : ''}
+                        </p>
+                        </div>
+                        
+                    </td>
+
+                    <td>
+                    {
+                    val.status !== 'undefined' && val.status !== null ? 
+                    <div
+                    className={styles.list_status_div}
+                    style={{ backgroundColor: '#AEE5AE54' }}
+                    >
+                    {CapitalizeFirstLetter(val.status)}
+                    </div> 
+                    : ''}
+                    </td>
+
+                    <td>
+                    {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                    </td>
+
+                    <td>
+                    {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : ''}
+                    </td>
+
+                    <td>
+                    {val.duration !== 'undefined' && val.duration !== null ? val.duration : ''}
+                    </td>
+                   
+                    <td>
+                    <Dropdown align="end">
+                <Dropdown.Toggle className={styles.list_drp}>
+                Action
+                </Dropdown.Toggle>
+          
+                <Dropdown.Menu className={styles.list_drp_menu}>
+                  <Dropdown.Item onClick={()=>assign_fun(val.id)}>Assign Team</Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown>
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+</Table>
+:
+<NoDataFound/>
+    }
+  </div>
+  {/* End of List */}
+
+  {/* Modal */}
+  {
+    add_modal &&
+    <AddPMS
+    show={add_modal}
+    onHide={()=>setAdd_modal(false)}
+    setToast_show={setToast_show}
+    setApi_del_ter_msg={setApi_del_ter_msg}/>
+  }
+
+  {
+    assign_modal &&
+    <AssignTeamModal
+    show={assign_modal}
+    onHide={()=>setAssign_modal(false)}
+    proj_id={proj_id}
+    setToast_show={setToast_show}
+    setApi_del_msg={setApi_del_ter_msg}/>
+  }
+
+{
+  toast_show &&
+<MessageToast
+  show={toast_show}
+  setShow={setToast_show}
+  api_msg={api_del_ter_msg}
+/>
 }
+</>
+:
+<Loader/>
+}
+</>
+)
+}
+
 
 export default ListPMS

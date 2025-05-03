@@ -19,6 +19,7 @@ import EditTask from './EditTask'
 import SubTaskTab from './TaskTabContent/SubTaskTab'
 import AttachmentTab from './TaskTabContent/AttachmentTab'
 import MessageToast from '../CommonComponent/MessageToast'
+import CommentTab from './TaskTabContent/CommentTab'
 
 function TaskDetail() {
     //Parent
@@ -417,7 +418,9 @@ afterInit: (editorInstance) => {
        </div>
       </Tab>
       <Tab eventKey="comments" title="Comments">
-      <NoDataFound/>
+      <div className={styles.tab_content_main_div}>
+      <CommentTab/>
+      </div>
       </Tab>
     </Tabs>
       

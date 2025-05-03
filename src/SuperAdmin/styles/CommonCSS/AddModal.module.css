@@ -279,6 +279,133 @@
 }
 /* End of Master Service */
 
+/* Comment Tab */
+.comment_tag_name_main_div
+{
+    width: 220px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 8px;
+    position: absolute;
+    z-index: 10;
+}
+
+.comment_tag_name
+{
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 300;
+    color: #15799C;
+}
+
+.comment_tag_name:hover
+{
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.comment_submit_title
+{
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.comment_data_main_div
+{
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.comment_tagged_title
+{
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.comment_tagged_name
+{
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.comment_tagged_img_name_text_main_div
+{
+    display: flex;
+    gap: 10px;
+}
+
+.comment_tagged_img
+{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.comment_tagged_img_name_div
+{
+   display: flex;
+   gap: 10px;
+   align-items: center;
+}
+
+.comment_tagged_img_name
+{
+    font-size: 14px;
+    font-weight: 300;
+    color: #000;
+}
+/* End of Comment tab */
+
+/* Check box */
+.check_box
+{
+    cursor: pointer;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -2%;
+    color: #0B0D1E;    
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+.check_box :global(.form-check-input:focus)
+{
+    box-shadow: none!important;
+}
+
+.check_box :global(.form-check-input:checked label)
+{
+    color: #7B849E!important;
+}
+
+/* Create auto task */
+.create_auto_task_checkbox_main_div
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap:20px
+}
+
+.create_auto_task_serv_list
+{
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 5px;
+    color: #000;
+}
+
 /* Mobile screen */
 @media only screen and (max-width: 500px)
 {

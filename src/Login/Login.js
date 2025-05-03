@@ -12,7 +12,7 @@ import login_logo from '../assets/login_logo.png'
 //React Redux
 import { useDispatch } from 'react-redux'
 
-import { fname_val,lname_val,reg_id_val,role_val,token_val,resetState } from '../authSlice'
+import { fname_val,lname_val,reg_id_val,role_val,token_val,role_id_val,resetState } from '../authSlice'
 import { useNavigate } from 'react-router-dom'
 
 function Login() {
@@ -66,6 +66,7 @@ function Login() {
     dispatch(reg_id_val(''))
     dispatch(role_val(''))
     dispatch(token_val(''))
+    dispatch(role_id_val(''))
   },[])
 
   const onSubmit_fun = async (e) =>
@@ -95,7 +96,7 @@ function Login() {
           body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        //console.log('res_data:',res_data)
+        //console.log('res_data_login:',res_data)
         if(res_data.status === 1)
         {
           //Updating the state in the redux
@@ -103,15 +104,16 @@ function Login() {
            dispatch(lname_val(res_data.last_name))
            dispatch(reg_id_val(res_data.reg_id))
            dispatch(role_val(res_data.user_role))
-           //dispatch(role_val('team-member'))
+           dispatch(role_id_val(res_data.id))
+           //dispatch(role_val('staff'))
            dispatch(token_val(res_data.token))
            if(res_data.user_role === 'onboarding')
            {
             navigate('/new-client-onboardings')
            }
-           else if((res_data.user_role === 'project-manager') ||
-           (res_data.user_role === 'team-leader') ||
-           (res_data.user_role === 'team-member'))//ths will work when from api we get project-manger
+           else if((res_data.user_role === 'manager') ||
+           (res_data.user_role === 'teamleader') ||
+           (res_data.user_role === 'staff'))//ths will work when from api we get project-manger
           {
             navigate('/pms')
            }

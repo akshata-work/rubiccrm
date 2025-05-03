@@ -5,7 +5,8 @@ const initialState = {
     lname: '',
     reg_id: '',
     role: '',
-    token: ''
+    token: '',
+    role_id: ''
 }
 
 const authSlice = createSlice({
@@ -27,9 +28,12 @@ const authSlice = createSlice({
         token_val: (state,action) => {
          state.token = action.payload
         },
+        role_id_val: (state,action) => {
+            state.role_id = action.payload
+        },
         resetState: () => initialState // Resets Redux state to initial values
     }
 });
 
-export const {fname_val,lname_val,reg_id_val,role_val,token_val,resetState} = authSlice.actions
+export const {fname_val,lname_val,reg_id_val,role_val,token_val,role_id_val,resetState} = authSlice.actions
 export default authSlice.reducer

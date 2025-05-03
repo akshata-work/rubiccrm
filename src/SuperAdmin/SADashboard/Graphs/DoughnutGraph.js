@@ -52,7 +52,7 @@ function DoughnutGraph() {
       })
   
       const res_data = await response.json()
-      console.log('res_data_comparison:',res_data)
+      //console.log('res_data_comparison:',res_data)
       if(res_data.status === '1')
         {
           setData_arr(res_data.data)

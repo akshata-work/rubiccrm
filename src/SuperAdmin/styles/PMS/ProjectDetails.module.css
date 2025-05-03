@@ -191,7 +191,7 @@
     background-color: #FFFFFF;
     border: 1px solid #EFF3F5;
     padding: 10px 10px 0px 10px;
-    margin-top: 20px;
+    margin-top: 15px;
 }
 
 .list_main_table
@@ -302,6 +302,44 @@
     text-underline-offset: 5px;
 }
 /* End of Table */
+
+/* Information */
+.detail_content_main_div
+{
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    padding: 20px;
+    margin: 15px 0px;
+}
+
+.detail_content_main_title
+{
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #227F9E;
+    margin-bottom: 30px;
+}
+
+.detail_content_title
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #626262;
+}
+
+.detail_content_info
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #979797;;
+    word-wrap: break-word;
+}
 
 @media only screen and (max-width: 500px)
 {
