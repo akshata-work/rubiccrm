@@ -43,15 +43,15 @@ function EditModal(props) {
     {
       const data = res_data.data
        setFormData({
-        fname: data.first_name !== 'undefined' && data.first_name !== null ? data.first_name : '',
-        lname: data.last_name !== 'undefined' && data.last_name !== null ? data.last_name : '',
-        email: data.email !== 'undefined' && data.email !== null ? data.email : '',
-        mobile: data.mobile_number !== 'undefined' && data.mobile_number !== null ? data.mobile_number : '',
-        role: data.user_role !== 'undefined' && data.user_role !== null ? data.user_role : '',
-        dept: data.department !== 'undefined' && data.department !== null ? data.department : '',
-        dob: data.dob !== 'undefined' && data.dob !== null ? format(new Date(data.dob),'yyyy-MM-dd'): '',
-        joining_date: data.joining_date !== 'undefined' && data.joining_date !== null ? data.joining_date : '',
-        addr: data.address !== 'undefined' && data.address !== null ? data.address : '',
+        fname: data.first_name ? data.first_name : '',
+        lname: data.last_name ? data.last_name : '',
+        email: data.email  ? data.email : '',
+        mobile: data.mobile_number ? data.mobile_number : '',
+        role: data.user_role  ? data.user_role : '',
+        dept: data.department  ? data.department : '',
+        dob: data.dob ? format(new Date(data.dob),'yyyy-MM-dd'): '',
+        joining_date: data.joining_date ? data.joining_date : '',
+        addr: data.address ? data.address : '',
        })
     }
    }

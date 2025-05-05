@@ -57,7 +57,7 @@ function ViewClients() {
     //console.log('res_data_list:',res_data)
     if(res_data.status === '1')
     {
-        const data = res_data.clients.map((val)=>({
+        const data = res_data.clients.filter((val)=>val.status === 1).map((val)=>({
             ...val,
             status_name: val.status === 1 ? 'Active' : 'InActive'
         }))

@@ -19,6 +19,7 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import useGetDepartments from '../../CustomHooks/useGetDepartments';
 import useGetClients from '../../CustomHooks/useGetClients';
 import { PMSPriority } from '../../CommonData/PMSPriority';
+import { GetProjDetails } from './APIDetails/GetProjDetails';
 
 function EditPMS(props) {
    //FormData
@@ -63,7 +64,86 @@ function EditPMS(props) {
                link: ''
               })
           
+          //API
+          useEffect(()=>{
+            getpmsData()
+          },[])
           
+
+          const auth_token = useSelector((state)=>state.crm_authData.token)
+          const getpmsData = async() =>
+          {
+            try
+            {
+             const res_data = await GetProjDetails(props.project_id,auth_token)
+              console.log('res_data_details:',res_data)
+             if(res_data.status === '1')
+             {
+                const data = res_data.data;
+                setFormData({
+                 project_title: data.project_name ? data.project_name : '',
+                 client_id: data.client_id ? data.client_id : '',
+                 department_id: data.department_id ? data.department_id : '',
+                 project_manager_id: data.project_manager_id ? data.project_manager_id : '',
+                 starting_date: data.start_date ? data.start_date : '',
+                 due_date: data.due_date ? data.due_date : '',
+                 project_description: data.project_description ? data.project_description : '',
+                 tag: data.tag ? data.tag : '',
+                 prority: data.priority ? data.priority : '',
+                 file_name: data.file_name ? data.file_name : '',
+                 link: data.link ? data.link : '',
+                })
+
+                setErrors({
+                  project_title: '',
+                  client_id: '',
+                  department_id: '',
+                  project_manager_id: '',
+                  starting_date: '',
+                  due_date: '',
+                  project_description: '',
+                  tag: '',
+                  prority: '',
+                  file_name: '',
+                  link: ''
+                })
+             }
+             else
+             {
+                setFormData({
+                  project_title: '',
+                  client_id: '',
+                  department_id: '',
+                  project_manager_id: '',
+                  starting_date: '',
+                  due_date: '',
+                  project_description: '',
+                  tag: '',
+                  prority: '',
+                  file_name: '',
+                  link: ''
+                })
+
+                setErrors({
+                  project_title: '',
+                  client_id: '',
+                  department_id: '',
+                  project_manager_id: '',
+                  starting_date: '',
+                  due_date: '',
+                  project_description: '',
+                  tag: '',
+                  prority: '',
+                  file_name: '',
+                  link: ''
+                })
+             }
+            }
+            catch(error)
+            {
+              console.error('API error:',error)
+            }
+          }
               // OnChange
               const handleChange = (e) =>
               {
@@ -98,7 +178,6 @@ function EditPMS(props) {
           
               //On Submit
               const navigate = useNavigate()
-              const auth_token = useSelector((state)=>state.crm_authData.token)
                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
                const role_id = useSelector((state)=>state.crm_authData.role_id)
                const [force_create,setForce_create] = useState(false)

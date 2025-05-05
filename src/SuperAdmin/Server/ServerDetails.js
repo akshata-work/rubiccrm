@@ -13,6 +13,7 @@ import { useSelector } from 'react-redux';
 import GetServerDetailsAPI from './GetServerDetailsAPI';
 import Loader from '../../CommonComponents/Loader';
 import { format } from 'date-fns';
+import MessageToast from '../CommonComponent/MessageToast';
 
 const EditModal = lazy(() => import('./Components/ListsServer/EditModal'));
 
@@ -50,7 +51,9 @@ function ServerDetails() {
     }
     
       //Edit Modal
-
+      //Toast
+      const [toast_show,setToast_show] = useState(false)
+      const [api_del_msg,setApi_del_msg] = useState('')
       const edit_fun = () =>
       {
         setEdit_modal(true)
@@ -245,8 +248,18 @@ function ServerDetails() {
       show={edit_modal}
       onHide={()=>setEdit_modal(false)}
       edit_id={edit_id}
-      />
+      setApi_del_msg={setApi_del_msg}
+      setToast_show={setToast_show}/>
     }
+
+     {
+            toast_show &&
+            <MessageToast
+            show={toast_show}
+            setShow={setToast_show}
+            api_msg={api_del_msg}
+          />
+          }
     </>
     :
     <Loader/>

@@ -281,14 +281,19 @@ function EditClient() {
             //console.log('res_data:',res_data)
             if(res_data.status === '1')
               {
-               navigate('/view-clients')
+                setToast_show(true);
+                setApi_err(res_data.message)
+                navigate('/cilent-details',{
+                  state:{
+                      client_id: client_id
+                  }
+               })
               }
               else
               {
                 setToast_show(true);
                 setApi_err(res_data.message)
               }
-           // navigate('/view-clients')
           }
           catch(error)
           {
@@ -388,7 +393,7 @@ function EditClient() {
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
         <p>
-        Add New Client
+        Edit Client
         </p>
 
         <div className='d-flex gap-2'>

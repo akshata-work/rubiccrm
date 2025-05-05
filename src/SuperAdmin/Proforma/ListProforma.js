@@ -294,7 +294,7 @@ function ListProforma() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item>Update Payment Status</Dropdown.Item>
+        {/* <Dropdown.Item>Update Payment Status</Dropdown.Item> */}
         <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>

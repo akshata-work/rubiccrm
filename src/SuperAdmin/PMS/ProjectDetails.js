@@ -538,7 +538,9 @@ function ProjectDetails() {
         <EditPMS
         show={edit_modal}
         onHide={()=>setEdit_modal(false)}
-        />
+        project_id={project_id}
+        setToast_show={setToast_show}
+        setToast_msg={setToast_msg}/>
     }
 
      {

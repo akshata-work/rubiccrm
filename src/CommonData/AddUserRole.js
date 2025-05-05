@@ -6,7 +6,7 @@ export const AddUserRole = [
     },
     {
         id: 2,
-        name: 'Manager',
+        name: 'Project Manager',
         value: 'manager'
     },
     {
@@ -16,13 +16,13 @@ export const AddUserRole = [
     },
     {
         id: 4,
-        name: 'Coordinator',
-        value: 'coordinator'
+        name: 'Team Leader',
+        value: 'teamleader'
     },
     {
         id: 5,
-        name: 'Team',
-        value: 'team'
+        name: 'Staff',
+        value: 'staff'
     },
     {
         id: 6,
