@@ -6,9 +6,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 //Icons
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { FaRegCircleCheck } from "react-icons/fa6";
-import { BiEditAlt } from "react-icons/bi";
 import { LuCopyCheck } from "react-icons/lu";
-import { IoCalendarClearOutline } from "react-icons/io5";
 
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 import { Col, Row, Table } from 'react-bootstrap';
@@ -24,6 +22,10 @@ import Loader from '../../CommonComponents/Loader';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import { format } from 'date-fns';
+
+import { TbCalendarDue } from "react-icons/tb";
+import { RiTaskLine } from "react-icons/ri";
+import { FiUsers } from "react-icons/fi";
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -64,33 +66,49 @@ function ProjectDetails() {
         setDetail_data({})
       }
     }
-    const dummy_data = [
-        {
-            id: 1,
-            task: 'PSD to HTML Conversion for the screens',
-            reporter: 'Rashmi',
-            status: 'In Progress',
-            priority: 'High',
-            subtask: '0/3',
-            due_date: '20/04/2025'
-        },
-        {
-            id: 2,
-            task: 'PSD to HTML',
-            reporter: 'Rashmi',
-            status: 'In Progress',
-            priority: 'High',
-            subtask: '0/3',
-            due_date: '20/04/2025'
-        },
-    ]
    
+    //Task Table
     const [data,setData] = useState([])
     //Add Modal
     const [addModal,setAddModal] = useState(false)
     useEffect(()=>{
-        setData(dummy_data)
-    },[addModal])
+      getTaskData()
+        
+    },[addModal,project_id])
+
+    const getTaskData = async() =>
+    {
+      try
+    {
+      
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/${project_id}/tasks/`,{
+          method: 'GET',
+          headers: {
+            'Content-Type' : 'application/json',
+            'x-auth-token': auth_token
+          }
+         })
+         const res_data = await response.json()
+         //console.log('res_data_details:',res_data)
+         if(res_data.status === '1')
+         {
+          const data = res_data.data.map((val)=>({
+            ...val,
+            parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
+            due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '' 
+          }))
+          setData(data)
+         }
+         else
+         {
+          setData([])
+         }
+      }
+      catch(error)
+      {
+        console.log('API error:',error)
+      }
+    }
       //Sorting
         const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
           
@@ -105,27 +123,20 @@ function ProjectDetails() {
     // Detail page
     const detail_fun = (id) =>
       {
-         navigate('/pms-task-details')
+         navigate('/pms-task-details',{
+          state: {
+            taskId: id
+          }
+         })
       }
 
       //Edit
       const [edit_modal,setEdit_modal] = useState(false)
-      const [edit_id,setEdit_id] = useState()
-      const edit_fun = (id) =>
-      {
-        setEdit_id(id)
-        setEdit_modal(true)
-      }
 
     //Add Task
-    const [task_id,setTask_id] = useState()
     const [toast_show,setToast_show] = useState(false)
     const [toast_msg,setToast_msg] = useState('')
-    const add_task = (id) =>
-      {
-        setTask_id(id)
-        setAddModal(true)
-      } 
+    
      
       //Priority
       const priority_arr = PMSPriority
@@ -144,6 +155,7 @@ function ProjectDetails() {
           }
         }
       }
+
   return (
     <>
     {
@@ -182,7 +194,7 @@ function ProjectDetails() {
         <div className='d-flex gap-2'>
            {/* Edit */}
            <button className={styles.top_bar_edit_btn}
-                    onClick={()=>edit_fun(project_id)}>
+                    onClick={()=>setEdit_modal(true)}>
               Edit
             </button>
             {/* Create Auto Task */}
@@ -196,6 +208,131 @@ function ProjectDetails() {
         </div>
       </div>
       {/* End of Top Bar */} 
+
+
+      {/* Card */}
+      <div className={styles.card_content_main_div}>
+        {/* Card */}
+        <div className={styles.card_main_div}>
+         {/* Completed */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}
+                 style={{backgroundColor: '#00800036',color: '#008000'}}>
+              <FaRegCircleCheck/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.completed_tasks !== 'undefined' &&  detail_data.stats.completed_tasks !== null ? 
+                      detail_data.stats.completed_tasks : ''
+                      : ''} completed
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the last 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+ 
+         {/* Overdue */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <TbCalendarDue/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.overdue_tasks !== 'undefined' &&  detail_data.stats.overdue_tasks !== null ? 
+                      detail_data.stats.overdue_tasks : ''
+                      : ''} overdue
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the last 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+ 
+         {/* Total Subtask */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <LuCopyCheck/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.total_subtasks !== 'undefined' &&  detail_data.stats.total_subtasks !== null ? 
+                      detail_data.stats.total_subtasks : ''
+                      : ''} subtask
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the last 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+
+         {/* Task */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <RiTaskLine/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.total_tasks !== 'undefined' &&  detail_data.stats.total_tasks !== null ? 
+                      detail_data.stats.total_tasks : ''
+                      : ''} task
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the next 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+
+         {/* Team Members */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <FiUsers/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.total_team_members !== 'undefined' &&  detail_data.stats.total_team_members !== null ? 
+                      detail_data.stats.total_team_members : ''
+                      : ''} team members
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the next 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+       </div>
+       {/* End of Card */}
+      </div>
+      {/* End of Card */}
 
       {/* Information */}
               <div className={`${styles.detail_content_main_div} pt-4`}>
@@ -324,95 +461,6 @@ function ProjectDetails() {
                 
               </div>
 
-      {/* Content */}
-      <div className={styles.card_content_main_div}>
-        {/* Card */}
-        <div className={styles.card_main_div}>
-         {/* Completed */}
-         <div className={styles.card_div}>
-         <div className={styles.card_title_amt_div}>
-            <div className={styles.card_icon_div}
-                 style={{backgroundColor: '#00800036',color: '#008000'}}>
-              <FaRegCircleCheck/>
-            </div>
-
-            <div>
-           <p className={styles.card_title}>
-           10 completed
-           </p> 
- 
-           <p className={styles.card_subtitle}>
-           in the last 7 days
-           </p> 
-           </div>
-           </div>
- 
-         </div>
- 
-         {/* Updated */}
-         <div className={styles.card_div}>
-         <div className={styles.card_title_amt_div}>
-            <div className={styles.card_icon_div}>
-              <BiEditAlt/>
-            </div>
-
-            <div>
-           <p className={styles.card_title}>
-           37 updated
-           </p> 
- 
-           <p className={styles.card_subtitle}>
-           in the last 7 days
-           </p> 
-           </div>
-           </div>
- 
-         </div>
- 
-         {/* Created */}
-         <div className={styles.card_div}>
-         <div className={styles.card_title_amt_div}>
-            <div className={styles.card_icon_div}>
-              <LuCopyCheck/>
-            </div>
-
-            <div>
-           <p className={styles.card_title}>
-           37 created
-           </p> 
- 
-           <p className={styles.card_subtitle}>
-           in the last 7 days
-           </p> 
-           </div>
-           </div>
- 
-         </div>
-
-         {/* Due */}
-         <div className={styles.card_div}>
-         <div className={styles.card_title_amt_div}>
-            <div className={styles.card_icon_div}>
-              <IoCalendarClearOutline/>
-            </div>
-
-            <div>
-           <p className={styles.card_title}>
-           0 due soon
-           </p> 
- 
-           <p className={styles.card_subtitle}>
-           in the next 7 days
-           </p> 
-           </div>
-           </div>
- 
-         </div>
-       </div>
-       {/* End of Card */}
-      </div>
-      {/* End of Content */}
-
       {/* List */}
     <div className={styles.list_main_div}>
     <div className={styles.detail_title_add_btn_main_div}>
@@ -421,7 +469,7 @@ function ProjectDetails() {
           </p>
   
           <button className={styles.detail_add_btn}
-                  onClick={()=>add_task(1)}>
+                  onClick={()=>setAddModal(true)}>
             + Add
           </button>
           </div>
@@ -434,16 +482,42 @@ function ProjectDetails() {
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Task <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('title')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('title')}/>
+                              </div>
+                      </div>
+                  </th>
+
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                         Parent Task <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                              </div>
+                      </div>
+                  </th>
+
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Priority <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
                               </div>
                       </div>
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                          Reporter <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reporter')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reporter')}/>
+                          Due Date <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Estimated Hours <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
                               </div>
                       </div>
                   </th>
@@ -455,30 +529,6 @@ function ProjectDetails() {
                               </div>
                       </div>
                   </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Priority <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Subtask <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('subtask')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('subtask')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Due Date <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                              </div>
-                      </div>
-                  </th>
 
               </tr>
           </thead>
@@ -487,30 +537,35 @@ function ProjectDetails() {
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                             onClick={() => detail_fun(val.id)}>
                          
-                         {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}
                           
                         </div>
                           
                       </td>
                       <td>
-                      {val.reporter !== 'undefined' && val.reporter !== null ? val.reporter : ''}
+                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : ''}
                           
                       </td>
+
+                      <td>
+                      {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : ''}
+                      </td>
+
+                      <td>
+                      {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : ''}
+                      </td>
+
+                      <td>
+                      {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : ''}
+                      </td>
+
                       <td>
                         <div className={styles.list_status_div}>
-                        {val.status !== 'undefined' && val.status !== null ? val.status : ''}
+                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : ''}
                         </div>
-                      </td>
-                      <td>
-                      {val.priority !== 'undefined' && val.priority !== null ? val.priority : ''}
-                      </td>
-                      <td>
-                      {val.subtask !== 'undefined' && val.subtask !== null ? val.subtask : ''}
-                      </td>
-                      <td>
-                      {val.due_date !== 'undefined' && val.due_date !== null ? val.due_date : ''}
                       </td>
 
                       
@@ -548,6 +603,7 @@ function ProjectDetails() {
         <AddTask
         show={addModal}
         onHide={()=>setAddModal(false)}
+        project_id={project_id}
         setToast_show={setToast_show}
         setToast_msg={setToast_msg}/>
     }

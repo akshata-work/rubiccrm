@@ -9,418 +9,105 @@ import AddSubTask from '../AddSubTask'
 import EditSubTask from '../EditSubTask'
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
+import { useSelector } from 'react-redux';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
-function SubTaskTab() {
+function SubTaskTab({setToast_show,setToast_msg,task_id}) {
 //Tabs
  const [addSubTask,setAddSubTask] = useState(false)
    const [editSubTask,setEditSubTask] = useState(false)
 
-   //Open the subtask
-   const open_ref = useRef([])
-   const [open_id,setOpen_id] = useState(null)
-   const open_subtask_fun = (id) =>
-   {
-     if(open_id === id)
-     {
-      open_ref.current[id].classList.remove(styles.active_subtask)
-      setOpen_id(null)
-     }
-     else
-     {
-      //Clearing the opened drp
-      open_ref.current.forEach((el)=>{
-        if(el)
-        {
-          el.classList.remove(styles.active_subtask)
-        }
-      })
-
-      open_ref.current[id].classList.add(styles.active_subtask)
-      setOpen_id(id)
-     }
-   }
-     //Add Sub Task
-         const add_sub_task_fun = () =>
-            {
-             setAddSubTask(true)
-            }
          
             //Edit Sub Task
             const edit_sub_task_fun = () =>
              {
               setEditSubTask(true)
              }
+
+    // Sub Task
+    const [subtask,setSubtask] = useState([])
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    useEffect(()=>{
+              getfile()
+            },[task_id,addSubTask])
+    
+            const getfile = async() =>
+            {
+              try
+              {
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/tasks/${task_id}/subtasks/`,{
+                    method: 'GET',
+                    headers: {
+                      'Content-Type' : 'application/json',
+                      'x-auth-token': auth_token
+                    }
+                   })
+                   const res_data = await response.json()
+                   console.log('res_data_attach:',res_data)
+                   if(res_data.status === '1')
+                   {
+                    setSubtask(res_data.data)
+                   }
+                   else
+                   {
+                    setSubtask([])
+                   }
+                  return res_data
+                }
+                catch(error)
+                {
+                  console.log('API error:',error)
+                }
+            }
   return (
     <>
-      <div className={styles.task_detail_tab_content_main_div}>
-          {/* Sub  Task 1 */}
-          <div className='mt-3'>
-         <div className='d-flex justify-content-between align-items-center'>
-          <div className='d-flex gap-2 align-items-center'>
-            <IoTriangleSharp className={styles.task_detail_tab_icon} onClick={() => open_subtask_fun(1)}/>
-            <p className={styles.task_detail_tab_content_title}>
-                Subtask
-            </p>
-
-            <p className={styles.task_detail_tab_content_count}>
-            12/25
-            </p>
-          </div>
-
-          <button className={styles.task_detail_tab_content_add_btn}
-                  onClick={()=>add_sub_task_fun()}>
-            + Add Subtask
+      {/* <div className={styles.task_detail_tab_content_main_div}> */}
+     
+          <div>
+            <div className={styles.sub_tasktitle_add_btn}>
+            <p className={styles.comment_attach_subTask_list_title}>
+      Subtask List
+    </p>
+            <button className={styles.task_detail_tab_content_add_btn}
+                  onClick={()=>setAddSubTask(true)}>
+            + Add
           </button>
-         </div>
 
-         {/* Content */}
-        <div className={styles.task_tab_subtask_div}
-             ref={(el)=>open_ref.current[1]=el}>
-            {/* Div 1 */}
-            <div className={styles.task_tab_subtask_check_div}
-                 >
-           <Form.Check
+            </div>
+    
+    {
+      subtask.length !== 0 ?
+      <>
+      {
+        subtask.map((val,index)=>{
+          return <div className='mt-4' key={index}>
+      
+      <Form.Check
                   type='checkbox'
-                  label='Pagination'
+                  label={val.title ? val.title : ''}
                   className={styles.task_detail_tab_subtask_check}
             />
-            
-           
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            
-            </div>
-            
-            {/* Div 2 */}
-            <div className={styles.task_tab_subtask_check_div}>
-            <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-            {/* Div 3 */}
-            <div className={styles.task_tab_subtask_check_div}
-                  // onMouseEnter={()=>setHover_display({id: 3,text: true})}
-                  // onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  // onTouchStart={()=>setHover_display({id: 3,text: true})}
-                  >
-           <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-            
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            </div>
-
-             {/* Div 4 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-          <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-            
-             {/* Div 5 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-           <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-              
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-
-         </div>
-         </div>
-
-         {/* Sub  Task 2 */}
-         <div className='mt-3'>
-         <div className='d-flex justify-content-between align-items-center'>
-          <div className='d-flex gap-2 align-items-center'>
-            <IoTriangleSharp className={styles.task_detail_tab_icon} onClick={() => open_subtask_fun(2)}/>
-            <p className={styles.task_detail_tab_content_title}>
-                Subtask
-            </p>
-
-            <p className={styles.task_detail_tab_content_count}>
-            12/25
-            </p>
           </div>
-
-          <button className={styles.task_detail_tab_content_add_btn}
-                  onClick={()=>add_sub_task_fun()}>
-            + Add Subtask
-          </button>
-         </div>
-
-         {/* Content */}
-        <div className={styles.task_tab_subtask_div}
-             ref={(el)=>open_ref.current[2]=el}>
-            {/* Div 1 */}
-            <div className={styles.task_tab_subtask_check_div}
-                 >
-           <Form.Check
-                  type='checkbox'
-                  label='Pagination'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-            
-           
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            
-            </div>
-            
-            {/* Div 2 */}
-            <div className={styles.task_tab_subtask_check_div}>
-            <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                {/* Edit */}
-                <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-            {/* Div 3 */}
-            <div className={styles.task_tab_subtask_check_div}
-                  // onMouseEnter={()=>setHover_display({id: 3,text: true})}
-                  // onMouseLeave={()=>setHover_display({id: null,text: false})}
-                  // onTouchStart={()=>setHover_display({id: 3,text: true})}
-                  >
-            <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-            
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            </div>
-
-             {/* Div 4 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-           <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-               
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-            
-             {/* Div 5 */}
-             <div className={styles.task_tab_subtask_check_div}
-                  >
-            <Form.Check
-                  type='checkbox'
-                  label='Accordian'
-                  className={styles.task_detail_tab_subtask_check}
-            />
-              
-               <div className={styles.task_detail_tab_subtask_hover_div}>
-                 {/* Edit */}
-                 <div className='action_view_edit_del_div'
-                      onClick={()=>edit_sub_task_fun()}>
-                  <FaRegEdit/>
-                <div className='action_text_div'>
-                  Edit
-                </div>
-                </div>
-                                
-                {/* Delete */}
-                <div className='action_view_edit_del_div'>
-                  <RiDeleteBinLine/>
-                <div className='action_text_div'>
-                    Delete
-                </div>
-                </div>
-               </div> 
-            
-            </div>
-
-
-         </div>
-         </div>
+        })
+      }
+      
+      </>
+      :
+      <NoDataFound/>
+    }
+    </div>
+          
          
-        </div>
+        {/* </div> */}
 
         {
     addSubTask &&
       <AddSubTask
       show={addSubTask}
       onHide={()=>setAddSubTask(false)}
-      />
+      task_id={task_id}
+      setToast_show={setToast_show}
+      setToast_msg={setToast_msg}/>
     }
 
 

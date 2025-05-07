@@ -15,246 +15,216 @@ import JoditEditor from 'jodit-react';
 import Select from 'react-select';
 import AddParent from './AddParent';
 import AddParentTask from './AddParentTask';
+import { useSelector } from 'react-redux';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
+import { PMSPriority } from '../../CommonData/PMSPriority';
 
 function AddSubTask(props) {
-    //FormData
-         const [formData,setFormData] = useState({
-            task_title: '',
-            owner: '',
-            status: '',
-            priority: '',
-            tag: '',
-            starting_date: '',
-            due_date: '',
-            working_hours: ''
-         })
-    
-          const [selectedOptions, setSelectedOptions] = useState([]);
-          const service_data = [
-                { value: 'vikash kumar', label: 'Vikash Kumar' },
-                { value: 'preeti savant', label: 'Preeti savant' },
-                { value: 'amit', label: 'Amit' },
-           ];
-    
-          //Editor
-         const [content, setContent] = useState(); // State to store editor content
-     
-         const [errors,setErrors] = useState({
-            task_title: '',
-            owner: '',
-            status: '',
-            priority: '',
-            tag: '',
-            starting_date: '',
-            due_date: '',
-            working_hours: '',
-            assigned_to: '',//multiselect
-            content_info: '',//Editor
-         })
-     
-     
-         // OnChange
-         const handleChange = (e) =>
-         {
-            const {name,value} = e.target
-            const newData = {...formData}
-            
-            newData[name] = value;
-            setFormData(newData) 
-     
-             //Clearing errors
-             if(!!errors[name])
-             {
-                 setErrors({
-                     ...errors,
-                     [name]: ''
-                 })
-             }
-         }
-         // End of OnChange
-     
-         //On Submit
-         const handleSubmit = (e) =>
-         {
-            e.preventDefault()
-            const formerrors = validate()
-            //Contents
-            const contents = modal_editor.current?.value;
-    
-            if(Object.keys(formerrors).length > 0)
-            {
-             setErrors(formerrors)
-            }
-            else
-            {
-    
-              //Clearing assignedto
-              setErrors({
-                ...errors,
-                content_info: '',
-                assigned_to: ''
-              })
-    
-              //setContent(contents) //when doing api intgrtion
-    
-             setFormData({
-                task_title: '',
-                owner: '',
-                status: '',
-                priority: '',
-                tag: '',
-                starting_date: '',
-                due_date: '',
-                working_hours: '',
-             })
-    
-             //Editor
-             setContent('<p><br></p>')
-    
-             //Clearing assigned to
-             setSelectedOptions([])
-     
-             props.onHide()
-             
-    
-            }
-         }
-     
-         //Validate
-         const validate = () =>
-         {
-             const {
-                task_title,
-                owner,
-                status,
-                priority,
-                tag,
-                starting_date,
-                due_date,
-                working_hours,
-             } = {...formData}
-     
-             const newErrors = {}
-    
-             const contents = modal_editor.current?.value;
-    
-             if(task_title === '') {newErrors.task_title = 'Please enter the task title'}
-    
-             if(owner === '') {newErrors.owner = 'Please enter the owner'}
-    
-             if(status === '') {newErrors.status = 'Please select the status'}
-    
-             if(priority === '') {newErrors.priority = 'Please select the priority'}
-    
-             if(tag === '') {newErrors.tag = 'Please enter the tag'}
-    
-             if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
-    
-             if(due_date === '') {newErrors.due_date = 'Please select the due date'}
-    
-             if(working_hours === '') {newErrors.working_hours = 'Please enter the working hours'}
-             
-             //Editor
-             if(contents === '<p><br></p>') 
-              {
-                newErrors.content_info = 'Please enter the content'
-              }
-    
-            //Assigned to
-            if(selectedOptions.length === 0)
-            {
-                newErrors.assigned_to = 'Please select assigned to'
-            }
-    
-             return newErrors
-     
-         }
-     
-         //Close
-         const close_fun = () => 
-         {
-             setFormData({
-                task_title: '',
-                owner: '',
-                status: '',
-                priority: '',
-                tag: '',
-                starting_date: '',
-                due_date: '',
-                working_hours: ''
-             })
-             
-            //Editor
-            setContent('<p><br></p>')
-    
-            //Assigned to
-            setSelectedOptions([])
-    
-             setErrors({
-                task_title: '',
-                owner: '',
-                status: '',
-                priority: '',
-                tag: '',
-                starting_date: '',
-                due_date: '',
-                working_hours: '',
-                assigned_to: '',//multiselect
-                content_info: '',//Editor
-             })
-             props.onHide()
-         }
+  //FormData
+  const [formData,setFormData] = useState({
+   task_title: '',
+   assigned_to: '',
+   priority: '',
+   due_date: '',
+   estimated_hours: '',
+   description: ''
+  })
 
-    //Text Editor 
-const modal_editor = useRef(null);
 
-const modal_config = {
-readonly: false,
-uploader: {
-insertImageAsBase64URI: true
-},
-buttons: [
-'source', '|',
-'bold', 'italic', 'underline', '|',
-'ul', 'ol', '|',
-'outdent', 'indent', '|',
-'font', 'fontsize', 'brush', 'paragraph', '|',
-'image', 'link', '|',
-'align', 'undo', 'redo', '|',
-],
-toolbarAdaptive: false, // Disable adaptive behavior
-removeButtons: ['table', 'file', 'video', 'preview','print','fullsize', 'eraser','speechRecognize'], // Removes additional unwanted buttons
-events: {
-afterInit: (editorInstance) => {
-  modal_editor.current = editorInstance;
 
-  // Custom button logic
-  editorInstance.registerButton({
-    exec: (editor) => {
-      const selectedImage = editor.selection.current();
-      if (selectedImage && selectedImage.nodeName === 'IMG') {
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.onchange = (e) => {
-          const file = e.target.files[0];
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-              selectedImage.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-          }
-        };
-        fileInput.click();
-      } else {
-        alert('Please select an image to replace.');
+  const [errors,setErrors] = useState({})
+
+
+  // OnChange
+  const handleChange = (e) =>
+  {
+     const {name,value} = e.target
+     const newData = {...formData}
+     
+     if(name === 'estimated_hours')
+     {
+       const val = value.replace(/[^0-9.]/g, "")
+     newData[name] = val;
+     setFormData(newData) 
+     }
+     else
+     {
+       newData[name] = value;
+       setFormData(newData) 
+     }
+
+      //Clearing errors
+      if(!!errors[name])
+      {
+          setErrors({
+              ...errors,
+              [name]: ''
+          })
       }
-    }
-  });
-}
-}
-};
+  }
+  // End of OnChange
+
+  //On Submit
+   const auth_token = useSelector((state)=>state.crm_authData.token)
+  const handleSubmit = async(e) =>
+  {
+     e.preventDefault()
+     const formerrors = validate()
+
+     if(Object.keys(formerrors).length > 0)
+     {
+      setErrors(formerrors)
+     }
+     else
+     {
+      
+       try
+             {
+               const res_body = {
+                   title: formData.task_title,
+                   description: formData.description,
+                   priority: formData.priority,
+                   assigned_to: formData.assigned_to,
+                   due_date: formData.due_date,
+                   estimated_hours: formData.estimated_hours,
+                   status: 1
+               }
+               //console.log('res_body:',res_body)
+
+               const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/tasks/${props.task_id}/subtasks`,{
+                 method: 'POST',
+                 headers: {
+                   'Content-Type' : 'application/json',
+                   'x-auth-token': auth_token
+                 },
+                 body: JSON.stringify(res_body)
+             })
+             const res_data = await response.json()
+             //console.log('res_data:',res_data)
+             if(res_data.status === '1')
+             {
+ 
+                setFormData({
+                 task_title: '',
+                 assigned_to: '',
+                 priority: '',
+                 due_date: '',
+                 estimated_hours: '',
+                 description: ''
+                })
+                 
+                props.setToast_show(true)
+                props.setToast_msg(res_data.message)
+                props.onHide()
+             }
+             else
+             {
+               props.setToast_show(true)
+               props.setToast_msg(res_data.message)
+               props.onHide()
+             }
+             }
+             catch(error)
+             {
+               console.error('API error:',error)
+             }
+             
+
+
+     
+      
+
+     }
+  }
+
+  //Validate
+  const validate = () =>
+  {
+      const {
+       task_title,
+       assigned_to,
+       priority,
+       due_date,
+       estimated_hours,
+       description
+      } = {...formData}
+
+      const newErrors = {}
+
+      if(task_title === '') {newErrors.task_title = 'Please enter the task title'}
+
+      if(assigned_to === '') {newErrors.assigned_to = 'Please enter the assigned to'}
+
+
+      if(priority === '') {newErrors.priority = 'Please select the priority'}
+
+
+      if(due_date === '') {newErrors.due_date = 'Please select the due date'}
+
+      if(estimated_hours === '') {newErrors.estimated_hours = 'Please enter the estimated hours'}
+
+      if(description === '') {newErrors.description = 'Please enter the description'}
+      
+
+
+      return newErrors
+
+  }
+
+  //Close
+  const close_fun = () => 
+  {
+      setFormData({
+         task_title: '',
+         assigned_to: '',
+         priority: '',
+         due_date: '',
+         estimated_hours: '',
+         description: ''
+      })
+      
+
+      setErrors({
+       task_title: '',
+       assigned_to: '',
+       priority: '',
+       due_date: '',
+       estimated_hours: '',
+       description: ''
+      })
+      props.onHide()
+  }
+
+//List of users
+ const [user,setUser] = useState([])
+ useEffect(()=>{
+   getUser()
+ },[])
+
+ const getUser = async() =>
+ {
+      try
+             {
+               const res_data = await GetUserList(auth_token);
+               //console.log('user list:',res_data)
+               if(res_data.status === '1')
+               {
+                 setUser(res_data.data)
+               }
+               else 
+               {
+                 setUser([])
+               }
+             }
+             catch(error)
+             {
+                console.error('API error:',error)
+             }
+ }
+
+ //Priority
+ const priority = PMSPriority
+
 
 //Parent
 const add_parent_btn_ref = useRef(null)
@@ -268,393 +238,315 @@ const [add_parent_task,setAdd_parent_task] = useState(false)
 
 const parent_option_fun = () =>
 {
-    add_parent_option_btn_ref.current.classList.toggle(styles.pms_add_parent_option_div_display)
-    setAdd_parent(!add_parent)
-    setAdd_parent_task(false)
+ add_parent_option_btn_ref.current.classList.toggle(styles.pms_add_parent_option_div_display)
+ setAdd_parent(!add_parent)
+ setAdd_parent_task(false)
 }
 
 const handleOnclickOutsideParent = (event) =>
-    {
+ {
+  if(
+     add_parent_btn_ref.current && !add_parent_btn_ref.current.contains(event.target) &&
+     add_parent_option_btn_ref.current && !add_parent_option_btn_ref.current.contains(event.target)
+  )
+  {
+     add_parent_option_btn_ref.current.classList.remove(styles.pms_add_parent_option_div_display)
+  }
+ }
+
+ useEffect(()=>{
+  if(add_parent || add_parent_task)
+  {  
+         document.addEventListener('mousedown',handleOnclickOutsideParent)
+  }
+  else if(add_parent_task)
+     {
+         document.addEventListener('mousedown',handleOnclickOutsideParentTask)
+     }
+  else
+  {
+         document.addEventListener('mousedown',handleOnclickOutsideParent)
+         document.addEventListener('mousedown',handleOnclickOutsideParentTask)
+  }
+ },[add_parent,add_parent_task])
+
+ //Issue Type
+ const parent_task_option_fun = () =>
+ {
+     add_parent_task_option_btn_ref.current.classList.toggle(styles.pms_add_parent_task_option_div_display)
+     setAdd_parent(false)
+     setAdd_parent_task(!add_parent_task)
+ }
+     
+ const handleOnclickOutsideParentTask = (event) =>
+ {
      if(
-        add_parent_btn_ref.current && !add_parent_btn_ref.current.contains(event.target) &&
-        add_parent_option_btn_ref.current && !add_parent_option_btn_ref.current.contains(event.target)
+         add_parent_task_btn_ref.current && !add_parent_task_btn_ref.current.contains(event.target) &&
+         add_parent_task_option_btn_ref.current && !add_parent_task_option_btn_ref.current.contains(event.target)
      )
      {
-        add_parent_option_btn_ref.current.classList.remove(styles.pms_add_parent_option_div_display)
+         add_parent_task_option_btn_ref.current.classList.remove(styles.pms_add_parent_task_option_div_display)
      }
-    }
- 
-    useEffect(()=>{
-     if(add_parent || add_parent_task)
-     {  
-            document.addEventListener('mousedown',handleOnclickOutsideParent)
-     }
-     else if(add_parent_task)
-        {
-            document.addEventListener('mousedown',handleOnclickOutsideParentTask)
-        }
-     else
-     {
-            document.addEventListener('mousedown',handleOnclickOutsideParent)
-            document.addEventListener('mousedown',handleOnclickOutsideParentTask)
-     }
-    },[add_parent,add_parent_task])
-   
-    //Issue Type
-    const parent_task_option_fun = () =>
-    {
-        add_parent_task_option_btn_ref.current.classList.toggle(styles.pms_add_parent_task_option_div_display)
-        setAdd_parent(false)
-        setAdd_parent_task(!add_parent_task)
-    }
-        
-    const handleOnclickOutsideParentTask = (event) =>
-    {
-        if(
-            add_parent_task_btn_ref.current && !add_parent_task_btn_ref.current.contains(event.target) &&
-            add_parent_task_option_btn_ref.current && !add_parent_task_option_btn_ref.current.contains(event.target)
-        )
-        {
-            add_parent_task_option_btn_ref.current.classList.remove(styles.pms_add_parent_task_option_div_display)
-        }
-    }
-    //Parent Modal
-    const [add_parent_modal,setAdd_parent_modal] = useState(false)
-    const add_parent_fun = () =>
-    {
-        setAdd_parent_modal(true);
-        //props.onHide()  //if we hide than the trigger evet is lost
-    }
+ }
+ //Parent Modal
+ const [add_parent_modal,setAdd_parent_modal] = useState(false)
+ const add_parent_fun = () =>
+ {
+     setAdd_parent_modal(true);
+     //props.onHide()  //if we hide than the trigger evet is lost
+ }
 
-     //Issue Modal
-     const [add_parent_task_modal,setAdd_parent_task_modal] = useState(false)
-     const add_parent_task_fun = () =>
-     {
-         setAdd_parent_task_modal(true);
-         //props.onHide()
-     }
-  return (
-    <>
-    <Modal
-   {...props}
-   size="lg"
-   aria-labelledby="contained-modal-title-vcenter"
-   centered
-   className={styles.timeline_modal}>
-   <Modal.Header className='d-flex justify-content-between align-items-center'>
-    <p className={styles.timeline_modal_title}>
-         Task Information
-         </p>
+  //Issue Modal
+  const [add_parent_task_modal,setAdd_parent_task_modal] = useState(false)
+  const add_parent_task_fun = () =>
+  {
+      setAdd_parent_task_modal(true);
+      //props.onHide()
+  }
+return (
+ <>
+ <Modal
+{...props}
+size="lg"
+aria-labelledby="contained-modal-title-vcenter"
+centered
+className={styles.timeline_modal}>
+<Modal.Header className='d-flex justify-content-between align-items-center'>
+ <p className={styles.timeline_modal_title}>
+      Add Subtask
+      </p>
 
-         <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
-       
-   </Modal.Header>
-   <Modal.Body>
+      <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
+    
+</Modal.Header>
+<Modal.Body>
 
-    {/* Add Parent and Add Parent Task*/}
-    <div className='d-flex gap-4 align-items-center'>
-    <div className={styles.pms_add_parent_task_main_div}>
+ {/* Add Parent and Add Parent Task*/}
+ {/* <div className='d-flex gap-4 align-items-center'>
+ <div className={styles.pms_add_parent_task_main_div}>
+   <button className={styles.add_parent_task_btn}
+           onClick={()=>parent_option_fun()}
+           ref={add_parent_btn_ref}>
+      + Add Parent
+   </button>
+
+   <div className={styles.pms_add_parent_task_option_div} ref={add_parent_option_btn_ref}>
       <button className={styles.add_parent_task_btn}
-              onClick={()=>parent_option_fun()}
-              ref={add_parent_btn_ref}>
-         + Add Parent
+              onClick={() => add_parent_fun()}>
+         Parent1
       </button>
 
-      <div className={styles.pms_add_parent_task_option_div} ref={add_parent_option_btn_ref}>
-         <button className={styles.add_parent_task_btn}
-                 onClick={() => add_parent_fun()}>
-            Parent1
-         </button>
-
-         <button className={styles.add_parent_task_btn}
-                  onClick={() => add_parent_fun()}>
-            Parent2
-         </button>
-
-         <button className={styles.add_parent_task_btn}
-                  onClick={() => add_parent_fun()}>
-            Parent3
-         </button>
-
-      </div>
-    </div>
-    <div className={styles.pms_add_parent_task_main_div}>
       <button className={styles.add_parent_task_btn}
-              onClick={()=>parent_task_option_fun()}
-              ref={add_parent_task_btn_ref}>
-         + Add Parent Task
+               onClick={() => add_parent_fun()}>
+         Parent2
       </button>
 
-      <div className={styles.pms_add_parent_task_option_div} ref={add_parent_task_option_btn_ref}>
-         <button className={styles.add_parent_task_btn}
-                 onClick={() => add_parent_task_fun()}>
-            Parent Task1
-         </button>
+      <button className={styles.add_parent_task_btn}
+               onClick={() => add_parent_fun()}>
+         Parent3
+      </button>
 
-         <button className={styles.add_parent_task_btn}
-                  onClick={() => add_parent_task_fun()}>
-            Parent Task2
-         </button>
+   </div>
+ </div>
+ <div className={styles.pms_add_parent_task_main_div}>
+   <button className={styles.add_parent_task_btn}
+           onClick={()=>parent_task_option_fun()}
+           ref={add_parent_task_btn_ref}>
+      + Add Parent Task
+   </button>
 
-         <button className={styles.add_parent_task_btn}
-                  onClick={() => add_parent_task_fun()}>
-            Parent Task3
-         </button>
+   <div className={styles.pms_add_parent_task_option_div} ref={add_parent_task_option_btn_ref}>
+      <button className={styles.add_parent_task_btn}
+              onClick={() => add_parent_task_fun()}>
+         Parent Task1
+      </button>
 
-      </div>
-    </div>
-    </div>
-    {/* End of Add Parent and Add Parent Task */}
-    {/* Task Title */}
+      <button className={styles.add_parent_task_btn}
+               onClick={() => add_parent_task_fun()}>
+         Parent Task2
+      </button>
+
+      <button className={styles.add_parent_task_btn}
+               onClick={() => add_parent_task_fun()}>
+         Parent Task3
+      </button>
+
+   </div>
+ </div>
+ </div> */}
+ {/* End of Add Parent and Add Parent Task */}
+
+  {/* Task Title */}
+  <Form.Group className={styles.add_form_grp}>
+      <Form.Label className={styles.add_form_label}>
+      Task Title <span>*</span>
+      </Form.Label>
+      <Form.Control type='text'
+                    name='task_title'
+                    placeholder='Enter task title'
+                    className={styles.add_form_input}
+                    value={formData.task_title}
+                    onChange={(e)=> handleChange(e)}
+                    isInvalid={!!errors.task_title}/>
+      <Form.Control.Feedback type='invalid'>
+          {errors.task_title}
+      </Form.Control.Feedback>
+    </Form.Group>
+    
+
+  <Row>
+     <Col md={6}>
+       {/* Assigned To */}
+<Form.Group className={styles.add_form_grp}>
+      <Form.Label className={styles.add_form_label}>
+      Assigned To <span>*</span>
+      </Form.Label>
+      <Form.Select name='assigned_to'
+                   className={styles.add_form_input}
+                   value={formData.assigned_to}
+                   style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                     fontSize: formData.assigned_to === "" ? "13px" : "16px",
+                     fontWeight: formData.assigned_to === "" ? "300px" : "400", }} 
+                    onChange={(e)=> handleChange(e)}
+                    isInvalid={!!errors.assigned_to}>
+                  <option value='' disabled>Select</option>
+                  {
+                   user.length !== 0 &&
+                   user.map((val,index)=>{
+                     return <option value={val.id} key={index}>{val.first_name}</option>
+                   })
+                  }
+      </Form.Select>
+      <Form.Control.Feedback type='invalid'>
+          {errors.assigned_to}
+      </Form.Control.Feedback>
+    </Form.Group>
+     </Col>
+
+     <Col md={6}>
+      {/* Priority */}
     <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Task Title <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='task_title'
-                       placeholder='Enter task title'
-                       className={styles.add_form_input}
-                       value={formData.task_title}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.task_title}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.task_title}
-         </Form.Control.Feedback>
-       </Form.Group>
-       
+      <Form.Label className={styles.add_form_label}>
+      Priority <span>*</span>
+      </Form.Label>
+      <Form.Select name='priority'
+                   className={styles.add_form_input}
+                   value={formData.priority}
+                   style={{ color: formData.priority === "" ? "#CBCBCB" : "#000000",
+                     fontSize: formData.priority === "" ? "13px" : "16px",
+                     fontWeight: formData.priority === "" ? "300px" : "400", }} 
+                    onChange={(e)=> handleChange(e)}
+                    isInvalid={!!errors.priority}>
+                  <option value='' disabled>Select</option>
+                  {
+                   priority.length !== 0 &&
+                   priority.map((val,index)=>{
+                     return <option value={val.value} key={index}>{val.name}</option>
+                   })
+                  }
+      </Form.Select>
+      <Form.Control.Feedback type='invalid'>
+          {errors.priority}
+      </Form.Control.Feedback>
+    </Form.Group>
+     </Col>
 
-     <Row>
-        <Col md={4}>
-          {/* Owner */}
-   <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Owner <span>*</span>
-         </Form.Label>
-         <Form.Select name='owner'
-                      className={styles.add_form_input}
-                      value={formData.owner}
-                      style={{ color: formData.owner === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.owner === "" ? "13px" : "16px",
-                        fontWeight: formData.owner === "" ? "300px" : "400", }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.owner}>
-                     <option value='' disabled>Select</option>
-                     <option value='Vikash Kumar'>Vikash Kumar</option>
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.owner}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
+    </Row>
 
-        <Col md={8}>
-         {/* Assigned */}
-   <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Assigned <span>*</span>
-         </Form.Label>
-         <Select
-                isMulti
-                options={service_data}
-                value={selectedOptions}
-                onChange={setSelectedOptions}
-                placeholder="Select options..."
-                className={errors.assigned_to !== '' && selectedOptions.length === 0 ? 
-                  styles.add_form_multiselect_err
-                  :
-                  styles.add_form_multiselect
-                }/>
+    <Row>
+     <Col md={6}>
+       {/* Due date */}
+ <Form.Group className={styles.add_form_grp}>
+      <Form.Label className={styles.add_form_label}>
+      Due Date <span>*</span>
+      </Form.Label>
+      <Form.Control type='date'
+                    name='due_date'
+                    className={styles.add_form_input}
+                    value={formData.due_date}
+                    style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",
+                     fontSize: formData.due_date === "" ? "13px" : "16px",
+                     fontWeight: formData.due_date === "" ? "300px" : "400",  }} 
+                    onChange={(e)=> handleChange(e)}
+                    isInvalid={!!errors.due_date}/>
+      <Form.Control.Feedback type='invalid'>
+          {errors.due_date}
+      </Form.Control.Feedback>
+    </Form.Group>
+     </Col>
 
-          {
-            errors.assigned_to !== '' && selectedOptions.length === 0 &&
-            <p className='error_form_msg'>
-                 {errors.assigned_to}
-            </p>
-          }
-       </Form.Group>
-        </Col>
+     <Col md={6}>
+     {/* Estimated Hours */}
+ <Form.Group className={styles.add_form_grp}>
+      <Form.Label className={styles.add_form_label}>
+      Estimated Hours <span>*</span>
+      </Form.Label>
+      <Form.Control type='text'
+                    name='estimated_hours'
+                    placeholder='Enter estimated hours'
+                    className={styles.add_form_input}
+                    value={formData.estimated_hours}
+                    onChange={(e)=> handleChange(e)}
+                    isInvalid={!!errors.estimated_hours}/>
+      <Form.Control.Feedback type='invalid'>
+          {errors.estimated_hours}
+      </Form.Control.Feedback>
+    </Form.Group>
+     </Col>
+    </Row>
 
-       </Row>
-
-       <Row>
-        <Col md={4}>
-         {/* Status */}
-       <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Status <span>*</span>
-         </Form.Label>
-         <Form.Select name='status'
-                      className={styles.add_form_input}
-                      value={formData.status}
-                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.status === "" ? "13px" : "16px",
-                        fontWeight: formData.status === "" ? "300px" : "400", }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.status}>
-                     <option value='' disabled>Select</option>
-                     <option value='Open'>Open</option>
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.status}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-
-        <Col md={4}>
-       {/* Priority */}
-       <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Priority <span>*</span>
-         </Form.Label>
-         <Form.Select name='priority'
-                      className={styles.add_form_input}
-                      value={formData.priority}
-                      style={{ color: formData.priority === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.priority === "" ? "13px" : "16px",
-                        fontWeight: formData.priority === "" ? "300px" : "400", }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.priority}>
-                     <option value='' disabled>Select</option>
-                     <option value='None'>None</option>
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.priority}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-
-        <Col md={4}>
-         {/* Tag */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Tag <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='tag'
-                       className={styles.add_form_input}
-                       value={formData.tag}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.tag}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.tag}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-       </Row>
-
-       <Row>
-        <Col md={4}>
-        {/* Starting Date */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Starting Date <span>*</span>
-         </Form.Label>
-         <Form.Control type='date'
-                       name='starting_date'
-                       className={styles.add_form_input}
-                       value={formData.starting_date}
-                       style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.starting_date === "" ? "13px" : "16px",
-                        fontWeight: formData.starting_date === "" ? "300px" : "400", }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.starting_date}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.starting_date}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-
-        <Col md={4}>
-         {/* Due date */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Due Date <span>*</span>
-         </Form.Label>
-         <Form.Control type='date'
-                       name='due_date'
-                       className={styles.add_form_input}
-                       value={formData.due_date}
-                       style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.due_date === "" ? "13px" : "16px",
-                        fontWeight: formData.due_date === "" ? "300px" : "400",  }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.due_date}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.due_date}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-
-        <Col md={4}>
-         {/* Working Hours */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Working Hours <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='working_hours'
-                       className={styles.add_form_input}
-                       value={formData.working_hours}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.working_hours}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.working_hours}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-       </Row>
-      
-      {/* Editor */}
-       <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Description <span>*</span>
-         </Form.Label>
-       <JoditEditor
-      ref={modal_editor}
-      value={content}
-      config={modal_config}/>
-
-      {
-        errors.content_info !== '' &&
-        <p className='error_form_msg'>
-        {errors.content_info}
-       </p>
-      }
-     </Form.Group>
-
+    
    
+    {/* Description */}
+<Form.Group className={styles.add_form_grp}>
+      <Form.Label className={styles.add_form_label}>
+       Description <span>*</span>
+      </Form.Label>
+      <Form.Control as='textarea'
+                    rows={3}
+                    name='description'
+                    placeholder='Enter description'
+                    className={`${styles.add_form_input} h-auto`}
+                    value={formData.description}
+                    onChange={(e)=> handleChange(e)}
+                    isInvalid={!!errors.description}/>
+      <Form.Control.Feedback type='invalid'>
+          {errors.description}
+      </Form.Control.Feedback>
+    </Form.Group>
 
-     <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-        Save
-     </button>
 
-     <button className={styles.close_btn} onClick={()=>close_fun()}>
-        Cancel
-     </button>
-     </div>
-   </Modal.Body>
-   
- </Modal>
 
- {/* {console.log('formData:',formData)} */}
- {/* {console.log('content:', content)} */}
- {/* {console.log('errors:', errors)} */}
+  <div className={styles.add_btn_main_div}>
+  <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
+     Save
+  </button>
 
- {console.log('add_parent_modal:',add_parent_modal)}
+  <button className={styles.close_btn} onClick={()=>close_fun()}>
+     Cancel
+  </button>
+  </div>
+</Modal.Body>
 
- {/* Modal */}
- <AddParent
- show={add_parent_modal}
- onHide={()=>setAdd_parent_modal(false)}
- />
+</Modal>
 
- <AddParentTask
- show={add_parent_task_modal}
- onHide={()=>setAdd_parent_task_modal(false)}
- />
- </>
-  )
+{/* {console.log('formData:',formData)} */}
+{/* {console.log('content:', content)} */}
+{/* {console.log('errors:', errors)} */}
+
+
+{/* Modal */}
+{/* <AddParent
+show={add_parent_modal}
+onHide={()=>setAdd_parent_modal(false)}
+/>
+
+<AddParentTask
+show={add_parent_task_modal}
+onHide={()=>setAdd_parent_task_modal(false)}
+/> */}
+</>
+)
 }
 
 export default AddSubTask

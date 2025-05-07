@@ -11,11 +11,11 @@ export const PMSidebarList = [
         submenu: false,
         icon_val: FiPieChart,
     },
-    {
-        id: 2,
-        name: 'Task',
-        path: '/task-list',
-        submenu: false,
-        icon_val: CgNotes,
-    },
+    // {
+    //     id: 2,
+    //     name: 'Task',
+    //     path: '/task-list',
+    //     submenu: false,
+    //     icon_val: CgNotes,
+    // },
 ]

@@ -23,534 +23,596 @@ import { format } from 'date-fns';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import { useSelector } from 'react-redux';
 import { GetProjDetails } from './APIDetails/GetProjDetails';
+import { TbCalendarDue } from "react-icons/tb";
+import { RiTaskLine } from "react-icons/ri";
+import { FiUsers } from "react-icons/fi";
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
 function ProjectDetails() {
-  const navigate = useNavigate()
-  const location = useLocation()
-  const [project_id,setProject_id] = useState()
-  useEffect(()=>{
-    if(location.state !== null)
-    {
-      const {projId} = location.state;
-      if(projId !== '')
+    const navigate = useNavigate()
+    const location = useLocation()
+    const [project_id,setProject_id] = useState()
+    useEffect(()=>{
+      if(location.state !== null)
       {
-        setProject_id(projId)
-        getDeatils(projId)
-      }
-    }
-    else
-    {
-      navigate('/pms')
-    }
-  },[location])
-  
-  const auth_token = useSelector((state)=>state.crm_authData.token)
-  const [detail_data,setDetail_data] = useState({})
-  const [loading,setLoading] = useState(false)
-  const getDeatils = async(id) =>
-  {
-    const res_data = await GetProjDetails(id,auth_token)
-    //console.log('res_data_details:',res_data)
-    if(res_data.status === '1')
-    {
-       setDetail_data(res_data.data)
-       setLoading(true)
-    }
-    else
-    {
-      setDetail_data({})
-    }
-  }
-  const dummy_data = [
-      {
-          id: 1,
-          task: 'PSD to HTML Conversion for the screens',
-          reporter: 'Rashmi',
-          status: 'In Progress',
-          priority: 'High',
-          subtask: '0/3',
-          due_date: '20/04/2025'
-      },
-      {
-          id: 2,
-          task: 'PSD to HTML',
-          reporter: 'Rashmi',
-          status: 'In Progress',
-          priority: 'High',
-          subtask: '0/3',
-          due_date: '20/04/2025'
-      },
-  ]
- 
-  const [data,setData] = useState([])
-  //Add Modal
-  const [addModal,setAddModal] = useState(false)
-  useEffect(()=>{
-      setData(dummy_data)
-  },[addModal])
-    //Sorting
-      const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-        
-      const handleSort = (column) => {
-      const sortedData = GetTableSortColumn(data,column,sortConfig, setSortConfig)
-          setData(sortedData);
-      };
-
-  //Create auto task
-  const [auto_task,setAuto_task] = useState(false)
-
-  // Detail page
-  const detail_fun = (id) =>
-    {
-       navigate('/pms-task-details')
-    }
-
-  
-   
-
-  //Add Task
-  const [task_id,setTask_id] = useState()
-  const [toast_show,setToast_show] = useState(false)
-  const [toast_msg,setToast_msg] = useState('')
-  const add_task = (id) =>
-    {
-      setTask_id(id)
-      setAddModal(true)
-    } 
-   
-    //Priority
-    const priority_arr = PMSPriority
-    const getpriority = (id) =>
-    {
-      if(priority_arr.length !== 0)
-      {
-        const result = priority_arr.filter((val)=>val.value === id)
-        if(result.length !== 0)
+        const {projId} = location.state;
+        if(projId !== '')
         {
-          return result[0].name
-        }
-        else
-        {
-          return ''
+          setProject_id(projId)
+          getDeatils(projId)
         }
       }
-    }
-return (
-  <>
-  {
-    loading ?
-    <>
-   {
-    Object.keys(detail_data || {}).length > 0 &&
-    <>
+      else
+      {
+        navigate('/pms')
+      }
+    },[location])
     
-     {/* Top Bar */}
-     <div className={styles.top_bar_main_div}>
-      {/* User Info */}
-      <div className='d-flex gap-3 align-items-center'>
-        <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const [detail_data,setDetail_data] = useState({})
+    const [loading,setLoading] = useState(false)
+    const getDeatils = async(id) =>
+    {
+      const res_data = await GetProjDetails(id,auth_token)
+      //console.log('res_data_details:',res_data)
+      if(res_data.status === '1')
+      {
+         setDetail_data(res_data.data)
+         setLoading(true)
+      }
+      else
+      {
+        setDetail_data({})
+      }
+    }
+   
+    //Task Table
+    const [data,setData] = useState([])
+    //Add Modal
+    const [addModal,setAddModal] = useState(false)
+    useEffect(()=>{
+      getTaskData()
+        
+    },[addModal,project_id])
 
-        <div className='d-flex gap-3 align-items-center'>
+    const getTaskData = async() =>
+    {
+      try
+    {
+      
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/${project_id}/tasks/`,{
+          method: 'GET',
+          headers: {
+            'Content-Type' : 'application/json',
+            'x-auth-token': auth_token
+          }
+         })
+         const res_data = await response.json()
+         //console.log('res_data_details:',res_data)
+         if(res_data.status === '1')
+         {
+          const data = res_data.data.map((val)=>({
+            ...val,
+            parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
+            due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '' 
+          }))
+          setData(data)
+         }
+         else
+         {
+          setData([])
+         }
+      }
+      catch(error)
+      {
+        console.log('API error:',error)
+      }
+    }
+      //Sorting
+        const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
           
-           <div className={styles.dummy_name_div}>
-           {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : ''}
-            
-          </div>
-          <div>
-              <p className={styles.top_bar_lead_name}>
-              <span> 
-              {detail_data.project_name ? detail_data.project_name : ''}
-                </span> - <b>Due On:</b> {detail_data.due_date ? 
-                                   format(new Date(detail_data.due_date),'do MM yyyy')
-                                   : ''}
-              </p>
+        const handleSort = (column) => {
+        const sortedData = GetTableSortColumn(data,column,sortConfig, setSortConfig)
+            setData(sortedData);
+        };
 
-          </div>
-        </div>
-      </div>
+    //Create auto task
+    const [auto_task,setAuto_task] = useState(false)
 
-      {/* Edit Action button */}
-      <div className='d-flex gap-2'>
-        
-          {/* Create Auto Task */}
-         <button className={styles.top_bar_task_btn} 
-         onClick={()=>setAuto_task(true)}
-         >
-          Create Auto Task
-         </button>
+    // Detail page
+    const detail_fun = (id) =>
+      {
+         navigate('/pms-task-details',{
+          state: {
+            taskId: id
+          }
+         })
+      }
 
-        
-      </div>
-    </div>
-    {/* End of Top Bar */} 
-
-    {/* Information */}
-            <div className={`${styles.detail_content_main_div} pt-4`}>
-                <p className={styles.detail_content_main_title}>
-                Project Information
-                </p>
-                <Row>
-                  {/* First Col */}
-                    <Col md={6}>
-                
     
-                <Row>
-                <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Project Manager
-                 </p>
-                 </Col>
-                  
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.project_manager ? 
-                    detail_data.project_manager.first_name ? detail_data.project_manager.first_name : ''
-                    : ''}
-                 </p>
-                 </Col>
-                </Row>
 
-                <Row>
-                <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Priority
-                 </p>
-                 </Col>
-                  
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.priority ? 
-                    getpriority(detail_data.priority)
-                    : ''}
-                 </p>
-                 </Col>
-                </Row>
+    //Add Task
+    const [task_id,setTask_id] = useState()
+    const [toast_show,setToast_show] = useState(false)
+    const [toast_msg,setToast_msg] = useState('')
+    
+     
+      //Priority
+      const priority_arr = PMSPriority
+      const getpriority = (id) =>
+      {
+        if(priority_arr.length !== 0)
+        {
+          const result = priority_arr.filter((val)=>val.value === id)
+          if(result.length !== 0)
+          {
+            return result[0].name
+          }
+          else
+          {
+            return ''
+          }
+        }
+      }
 
-                <Row>
-                <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Tag
-                 </p>
-                 </Col>
-                  
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.tag ? 
-                    detail_data.tag
-                    : ''}
-                 </p>
-                 </Col>
-                </Row>
+  return (
+    <>
+    {
+      loading ?
+      <>
+     {
+      Object.keys(detail_data || {}).length > 0 &&
+      <>
+      
+       {/* Top Bar */}
+       <div className={styles.top_bar_main_div}>
+        {/* User Info */}
+        <div className='d-flex gap-3 align-items-center'>
+          <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
 
-                <Row>
-                <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Status
-                 </p>
-                 </Col>
-                  
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.status ? 
-                    CapitalizeFirstLetter(detail_data.status)
-                    : ''}
-                 </p>
-                 </Col>
-                </Row>
-
-                <Row>
-                <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Start Date
-                 </p>
-                 </Col>
-                  
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.start_date ? 
-                    format(new Date(detail_data.start_date),'dd-MM-yyyy')
-                    : ''}
-                 </p>
-                 </Col>
-                </Row>
-
-                <Row>
-                <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Due Date
-                 </p>
-                 </Col>
-                  
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.due_date ? 
-                    format(new Date(detail_data.due_date),'dd-MM-yyyy')
-                    : ''}
-                 </p>
-                 </Col>
-                </Row>
-
-                <Row>
-                    <Col md={3} xs={6}>
-                 <p className={styles.detail_content_title}>
-                 Description
-                 </p>
-                 </Col>
-                 
-                 <Col md={9} xs={6}>
-                 <p className={styles.detail_content_info}>
-                 {detail_data.project_description ? detail_data.project_description : ''}
-                 </p>
-                 </Col>
-                </Row>
-                    </Col>
-               
-               {/* Second Col */}
-                <Col md={6}></Col>
-                </Row>
+          <div className='d-flex gap-3 align-items-center'>
+            
+             <div className={styles.dummy_name_div}>
+             {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : ''}
               
             </div>
+            <div>
+                <p className={styles.top_bar_lead_name}>
+                <span> 
+                {detail_data.project_name ? detail_data.project_name : ''}
+                  </span> - <b>Due On:</b> {detail_data.due_date ? 
+                                     format(new Date(detail_data.due_date),'do MM yyyy')
+                                     : ''}
+                </p>
 
-    {/* Content */}
-    <div className={styles.card_content_main_div}>
-      {/* Card */}
-      <div className={styles.card_main_div}>
-       {/* Completed */}
-       <div className={styles.card_div}>
-       <div className={styles.card_title_amt_div}>
-          <div className={styles.card_icon_div}
-               style={{backgroundColor: '#00800036',color: '#008000'}}>
-            <FaRegCircleCheck/>
+            </div>
           </div>
-
-          <div>
-         <p className={styles.card_title}>
-         10 completed
-         </p> 
-
-         <p className={styles.card_subtitle}>
-         in the last 7 days
-         </p> 
-         </div>
-         </div>
-
-       </div>
-
-       {/* Updated */}
-       <div className={styles.card_div}>
-       <div className={styles.card_title_amt_div}>
-          <div className={styles.card_icon_div}>
-            <BiEditAlt/>
-          </div>
-
-          <div>
-         <p className={styles.card_title}>
-         37 updated
-         </p> 
-
-         <p className={styles.card_subtitle}>
-         in the last 7 days
-         </p> 
-         </div>
-         </div>
-
-       </div>
-
-       {/* Created */}
-       <div className={styles.card_div}>
-       <div className={styles.card_title_amt_div}>
-          <div className={styles.card_icon_div}>
-            <LuCopyCheck/>
-          </div>
-
-          <div>
-         <p className={styles.card_title}>
-         37 created
-         </p> 
-
-         <p className={styles.card_subtitle}>
-         in the last 7 days
-         </p> 
-         </div>
-         </div>
-
-       </div>
-
-       {/* Due */}
-       <div className={styles.card_div}>
-       <div className={styles.card_title_amt_div}>
-          <div className={styles.card_icon_div}>
-            <IoCalendarClearOutline/>
-          </div>
-
-          <div>
-         <p className={styles.card_title}>
-         0 due soon
-         </p> 
-
-         <p className={styles.card_subtitle}>
-         in the next 7 days
-         </p> 
-         </div>
-         </div>
-
-       </div>
-     </div>
-     {/* End of Card */}
-    </div>
-    {/* End of Content */}
-
-    {/* List */}
-  <div className={styles.list_main_div}>
-  <div className={styles.detail_title_add_btn_main_div}>
-        <p className={`${styles.detail_content_main_title} mb-0`}>
-         Task List
-        </p>
-
-        <button className={styles.detail_add_btn}
-                onClick={()=>add_task(1)}>
-          + Add
-        </button>
         </div>
-    {
-        data.length !== 0 ?
-  <Table className={styles.list_main_table} responsive>
-  <thead>
-            <tr>
-                <th></th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Task <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
-                            </div>
-                    </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Reporter <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reporter')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reporter')}/>
-                            </div>
-                    </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Status <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            </div>
-                    </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Priority <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                            </div>
-                    </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Subtask <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('subtask')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('subtask')}/>
-                            </div>
-                    </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Due Date <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                            </div>
-                    </div>
-                </th>
 
-            </tr>
-        </thead>
-        <tbody>
-            {data.map((val,index) => (
-                <tr key={index}>
-                     <td>{index+1}</td>
-                    <td>
-                      <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
-                       
-                       {val.task !== 'undefined' && val.task !== null ? val.task : ''}
-                        
-                      </div>
-                        
-                    </td>
-                    <td>
-                    {val.reporter !== 'undefined' && val.reporter !== null ? val.reporter : ''}
-                        
-                    </td>
-                    <td>
-                      <div className={styles.list_status_div}>
-                      {val.status !== 'undefined' && val.status !== null ? val.status : ''}
-                      </div>
-                    </td>
-                    <td>
-                    {val.priority !== 'undefined' && val.priority !== null ? val.priority : ''}
-                    </td>
-                    <td>
-                    {val.subtask !== 'undefined' && val.subtask !== null ? val.subtask : ''}
-                    </td>
-                    <td>
-                    {val.due_date !== 'undefined' && val.due_date !== null ? val.due_date : ''}
-                    </td>
+        {/* Edit Action button */}
+        <div className='d-flex gap-2'>
+          
+            {/* Create Auto Task */}
+           <button className={styles.top_bar_task_btn} 
+           onClick={()=>setAuto_task(true)}
+           >
+            Create Auto Task
+           </button>
 
+          
+        </div>
+      </div>
+      {/* End of Top Bar */} 
+
+
+      {/* Card */}
+      <div className={styles.card_content_main_div}>
+        {/* Card */}
+        <div className={styles.card_main_div}>
+         {/* Completed */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}
+                 style={{backgroundColor: '#00800036',color: '#008000'}}>
+              <FaRegCircleCheck/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.completed_tasks !== 'undefined' &&  detail_data.stats.completed_tasks !== null ? 
+                      detail_data.stats.completed_tasks : ''
+                      : ''} completed
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the last 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+ 
+         {/* Overdue */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <TbCalendarDue/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.overdue_tasks !== 'undefined' &&  detail_data.stats.overdue_tasks !== null ? 
+                      detail_data.stats.overdue_tasks : ''
+                      : ''} overdue
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the last 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+ 
+         {/* Total Subtask */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <LuCopyCheck/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.total_subtasks !== 'undefined' &&  detail_data.stats.total_subtasks !== null ? 
+                      detail_data.stats.total_subtasks : ''
+                      : ''} subtask
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the last 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+
+         {/* Task */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <RiTaskLine/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.total_tasks !== 'undefined' &&  detail_data.stats.total_tasks !== null ? 
+                      detail_data.stats.total_tasks : ''
+                      : ''} task
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the next 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+
+         {/* Team Members */}
+         <div className={styles.card_div}>
+         <div className={styles.card_title_amt_div}>
+            <div className={styles.card_icon_div}>
+              <FiUsers/>
+            </div>
+
+            <div>
+           <p className={styles.card_title}>
+           {detail_data.stats ? 
+                      detail_data.stats.total_team_members !== 'undefined' &&  detail_data.stats.total_team_members !== null ? 
+                      detail_data.stats.total_team_members : ''
+                      : ''} team members
+           </p> 
+ 
+           {/* <p className={styles.card_subtitle}>
+           in the next 7 days
+           </p>  */}
+           </div>
+           </div>
+ 
+         </div>
+       </div>
+       {/* End of Card */}
+      </div>
+      {/* End of Card */}
+
+      {/* Information */}
+              <div className={`${styles.detail_content_main_div} pt-4`}>
+                  <p className={styles.detail_content_main_title}>
+                  Project Information
+                  </p>
+                  <Row>
+                    {/* First Col */}
+                      <Col md={6}>
+                  
+      
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Project Manager
+                   </p>
+                   </Col>
                     
-                </tr>
-            ))}
-        </tbody>
-</Table>
-:
-<NoDataFound/>
-    }
-  </div>
-  {/* End of List */}
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.project_manager ? 
+                      detail_data.project_manager.first_name ? detail_data.project_manager.first_name : ''
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
 
-  {/* Modal */}
-  {
-      auto_task &&
-      <CreateAutoTaskModal
-      show={auto_task}
-      onHide={()=>setAuto_task(false)}
-      />
-  }
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Priority
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.priority ? 
+                      getpriority(detail_data.priority)
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
 
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Tag
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.tag ? 
+                      detail_data.tag
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
 
-   {
-      addModal &&
-      <AddTask
-      show={addModal}
-      onHide={()=>setAddModal(false)}
-      setToast_show={setToast_show}
-      setToast_msg={setToast_msg}/>
-  }
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Status
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.status ? 
+                      CapitalizeFirstLetter(detail_data.status)
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
 
-  {
-    toast_show &&
-    <MessageToast
-    show={toast_show}
-    setShow={setToast_show}
-    api_msg={toast_msg}
-  />
-  } 
-  </>
- }
-  </>
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Start Date
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.start_date ? 
+                      format(new Date(detail_data.start_date),'dd-MM-yyyy')
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Due Date
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.due_date ? 
+                      format(new Date(detail_data.due_date),'dd-MM-yyyy')
+                      : ''}
+                   </p>
+                   </Col>
+                  </Row>
+
+                  <Row>
+                      <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Description
+                   </p>
+                   </Col>
+                   
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {detail_data.project_description ? detail_data.project_description : ''}
+                   </p>
+                   </Col>
+                  </Row>
+                      </Col>
+                 
+                 {/* Second Col */}
+                  <Col md={6}></Col>
+                  </Row>
+                
+              </div>
+
+      {/* List */}
+    <div className={styles.list_main_div}>
+    <div className={styles.detail_title_add_btn_main_div}>
+          <p className={`${styles.detail_content_main_title} mb-0`}>
+           Task List
+          </p>
+  
+          <button className={styles.detail_add_btn}
+                  onClick={()=>setAddModal(true)}>
+            + Add
+          </button>
+          </div>
+      {
+          data.length !== 0 ?
+    <Table className={styles.list_main_table} responsive>
+    <thead>
+              <tr>
+                  <th></th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Task <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('title')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('title')}/>
+                              </div>
+                      </div>
+                  </th>
+
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                         Parent Task <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                              </div>
+                      </div>
+                  </th>
+
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Priority <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Due Date <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                  Estimated Hours <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Status <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                              </div>
+                      </div>
+                  </th>
+
+              </tr>
+          </thead>
+          <tbody>
+              {data.map((val,index) => (
+                  <tr key={index}>
+                       <td>{index+1}</td>
+                      <td>
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                        onClick={() => detail_fun(val.id)}>
+                         
+                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}
+                          
+                        </div>
+                          
+                      </td>
+                      <td>
+                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : ''}
+                          
+                      </td>
+
+                      <td>
+                      {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : ''}
+                      </td>
+
+                      <td>
+                      {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : ''}
+                      </td>
+
+                      <td>
+                      {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : ''}
+                      </td>
+
+                      <td>
+                        <div className={styles.list_status_div}>
+                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : ''}
+                        </div>
+                      </td>
+
+                      
+                  </tr>
+              ))}
+          </tbody>
+  </Table>
   :
-  <Loader/>
-}
+  <NoDataFound/>
+      }
+    </div>
+    {/* End of List */}
+
+    {/* Modal */}
+    {
+        auto_task &&
+        <CreateAutoTaskModal
+        show={auto_task}
+        onHide={()=>setAuto_task(false)}
+        />
+    }
+
+     {
+        addModal &&
+        <AddTask
+        show={addModal}
+        onHide={()=>setAddModal(false)}
+        project_id={project_id}
+        setToast_show={setToast_show}
+        setToast_msg={setToast_msg}/>
+    }
+
+    {
+      toast_show &&
+      <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={toast_msg}
+    />
+    } 
+    </>
+   }
+    </>
+    :
+    <Loader/>
+  }
 
 
-  {/* {console.log('auto_task:',auto_task)} */}
-  </>
-)
+    {/* {console.log('auto_task:',auto_task)} */}
+    </>
+  )
 }
 
 export default ProjectDetails

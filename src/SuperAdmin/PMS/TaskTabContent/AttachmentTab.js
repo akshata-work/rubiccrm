@@ -1,25 +1,39 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 //Css
 import styles from '../../styles/CommonCSS/AddModal.module.css'
 
 import { Col, Form, Row } from 'react-bootstrap';
 import { FiUpload } from 'react-icons/fi';
+import { useSelector } from 'react-redux';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
-function AttachmentTab({setToast_show,setToast_msg}) {
+function AttachmentTab({setToast_show,setToast_msg,task_id}) {
     //FormData
-     const [formData,setFormData] = useState({
-        file_name: '',
-        link: ''
-   })
+      const [formData,setFormData] = useState({
+       file_name: '',
+        link: '',
+        note: ''
+     })
+    
+    
+     const [errors,setErrors] = useState({
+    
+      file_name: '',
+      link: '',
+      note: '',
+      file_name_link: ''
+     })
 
-   const [errors,setErrors] = useState({})
 
 
            // OnChange
            const handleChange = (e) =>
             {
-                setFile_check(false)
+              setErrors({
+                ...errors,
+                file_name_link: ''
+            })
                const {name,value} = e.target
                const newData = {...formData}
                if(name === 'file_name')
@@ -49,139 +63,261 @@ function AttachmentTab({setToast_show,setToast_msg}) {
             }
             // End of OnChange
 
-            const handleSubmit = (e) =>
-                {
-                   e.preventDefault()
-                   const formerrors = validate()
-     
-                   if(Object.keys(formerrors).length > 0)
-                   {
-                    setErrors(formerrors)
-                   }
-                   else
-                   {
-                     
-     
-                    setFormData({
-                     file_name: '',
-                     link: ''
-                    })
-     
-                    setToast_show(true)
-                    setToast_msg('Added')
-                    
-     
-                   }
-                }
-            
-                //Validate
-                const [file_check,setFile_check] = useState(false)
-                const validate = () =>
-                {
-                    const {
-                     file_name,
-                     link
-                    } = {...formData}
-            
-                    const newErrors = {}
-     
-     
-                    const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-                     
-                    if((file_name === '') && (link === ''))
-                    {
-                        setFile_check(true)
-                    }
-                     if((link !== '') && (!urlPattern.test(formData.link)))
-                     {
-                        newErrors.link = 'Please enter valid the file link'
-                     }
-     
-                    return newErrors
-            
-                }
-            
-                //Close
-                const close_fun = () => 
-                {
-                    setToast_msg('')
-                    setFormData({
-                    file_name: '',
-                    link: ''
-                    })
+            const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const role_id = useSelector((state)=>state.crm_authData.role_id)
+  const [file_check,setFile_check] = useState(false)
+ const handleSubmit = async(e) =>
+ {
+    e.preventDefault()
+    const formerrors = validate()
 
-                    setErrors({
-                        file_name: '',
-                        link: ''
-                        })
-                }
+    if(Object.keys(formerrors).length > 0)
+    {
+     setErrors(formerrors)
+    }
+    else
+    {
+      try
+      {
+        var formdata = new FormData()
+           if(formData.file_name !== '')
+           {
+            formdata.append('files',formData.file_name)
+           }
+           if(formData.link !== '')
+           {
+            formdata.append('file_url',formData.link)
+            formdata.append('file_note',formData.note)
+           }
+           formdata.append('uploaded_by',role_id)
+           
+              
+               // Logging the FormData contents
+            // for (let [key, value] of formdata.entries()) {
+            //     console.log(`${key}:`, value);
+            //  }
+
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/attachments/${task_id}`,{
+          method: 'POST',
+          headers: {
+            'x-auth-token': auth_token
+          },
+          body: formdata
+      })
+      const res_data = await response.json()
+      //console.log('res_data:',res_data)
+      if(res_data.status === '1')
+      {
+        setFormData({
+          file_name: '',
+          link: '',
+          note: ''
+         })
+        
+         setToast_show(true)
+         setToast_msg(res_data.message)
+         setFile_check(true)
+      }
+      else
+      {
+        setToast_show(true)
+        setToast_msg(res_data.error)
+      }
+      }
+      catch(error)
+      {
+        console.error('API error:',error)
+      }
+
+     
+     
+
+    }
+ }
+            
+                
+                //Validate
+ const validate = () =>
+  {
+      const {
+     note
+      } = {...formData}
+ 
+      const newErrors = {}
+ 
+      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+      
+      if((formData.file_name === '') && (formData.link === '')) 
+         {newErrors.file_name_link = 'Please upload the attachment or enter the link'}
+ 
+       if((formData.link !== '') && (!urlPattern.test(formData.link)))
+       {
+          newErrors.link = 'Please enter valid the file link'
+       }
+ 
+       if((formData.link !== '') && (note === ''))
+         {
+            newErrors.note = 'Please enter note'
+         }
+ 
+      return newErrors
+ 
+  }
+            
+              //Close
+ const close_fun = () => 
+  {
+      setFormData({
+      file_name: '',
+       link: '',
+       note: ''
+      })
+      
+ 
+      setErrors({
+ 
+       file_name: '',
+       link: '',
+       note: '',
+       file_name_link: ''
+      })
+  }
 
   //Upload Agreement
         const upload_agreeRef = useRef()
         
        
     
-        const handleButtonClick = (name) => 
+        const handleButtonClick = () => 
         {
           upload_agreeRef.current.click(); // Triggers the file input click  
         };
+
+  
+        //Get Attachment
+        const [attachment_url,setAttachment_url] = useState([])
+        useEffect(()=>{
+          setFile_check(false)
+          getfile()
+        },[task_id,file_check])
+
+        const getfile = async() =>
+        {
+          try
+          {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/attachments/${task_id}`,{
+                method: 'GET',
+                headers: {
+                  'Content-Type' : 'application/json',
+                  'x-auth-token': auth_token
+                }
+               })
+               const res_data = await response.json()
+               console.log('res_data_attach:',res_data)
+               if(res_data.status === '1')
+               {
+                setAttachment_url(res_data.data)
+               }
+               else
+               {
+                setAttachment_url([])
+               }
+              return res_data
+            }
+            catch(error)
+            {
+              console.log('API error:',error)
+            }
+        }
+  
   return (
     <>
       {/* Attachments */}
-       <Row>
-        <Col md={6} className={styles.pms_add_input_col_right}>
-          {/* Upload file */}
-          <Form.Group className={styles.add_form_grp}>
-       <Form.Label className={styles.add_form_label}>
-       Upload Attachment
-        </Form.Label>
-           <div className={styles.upload_doc_div}
-            onClick={()=>handleButtonClick()}>
-               {
-                    formData.file_name === '' ?
-                    <><span>Upload here</span> <FiUpload/></> :
-                    formData.file_name.name
-                }
-           </div>
-        <input
-                type="file"
-                name='file_name'
-                ref={upload_agreeRef}
-                style={{ display: 'none' }}
-                onChange={(e)=>handleChange(e)}
-        />
-       
-        </Form.Group>
-        </Col>
+      <>
+<p className={`${styles.add_form_label} mb-0`}>
+Attachment <span>*</span>
+</p>
 
-        <Col md={6}>
-         {/* Link */}
-   <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Link
-         </Form.Label>
-         <Form.Control type='text'
-                       name='link'
-                       placeholder='Enter attachment link'
-                       className={styles.add_form_input}
-                       value={formData.link}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.link}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.link}
-         </Form.Control.Feedback>
-       </Form.Group>
 
-        </Col>
 
-       </Row>
-       {
-        file_check &&
-        <p className='error_form_msg'>
-            Please Upload file
-        </p>
-       }
-   
+
+<Form.Group className={styles.add_form_grp}>
+<Form.Label className={styles.add_form_label}>
+Upload Attachment
+</Form.Label>
+ <div className={styles.upload_doc_div}
+  onClick={()=>handleButtonClick()}
+  style={{pointerEvents: formData.link !== '' ? 'none' : 'auto'}}>
+     {
+          formData.file_name === '' ?
+          <><span>Upload here</span> <FiUpload/></> :
+          formData.file_name.name
+      }
+ </div>
+<input
+      type="file"
+      name='file_name'
+      ref={upload_agreeRef}
+      style={{ display: 'none' }}
+      onChange={(e)=>handleChange(e)}
+/>
+
+</Form.Group>
+
+
+<p className={`${styles.add_form_label} mb-0  text-center`}>
+OR
+</p>
+{/* Link */}
+<Form.Group className={styles.add_form_grp}>
+<Form.Label className={styles.add_form_label}>
+Link
+</Form.Label>
+<Form.Control type='text'
+             name='link'
+             placeholder='Enter attachment link'
+             className={styles.add_form_input}
+             value={formData.link}
+             onChange={(e)=> handleChange(e)}
+             isInvalid={!!errors.link}
+             style={{pointerEvents: formData.file_name !== '' ? 'none' : 'auto'}}/>
+<Form.Control.Feedback type='invalid'>
+   {errors.link}
+</Form.Control.Feedback>
+</Form.Group>
+{/* </Col>
+</Row> */}
+
+{
+    errors.file_name_link !== '' &&
+    <p className='error_form_msg'>
+        {errors.file_name_link}
+    </p>
+}
+
+{/* Note */}
+{
+    formData.link !== '' &&
+<Form.Group className={styles.add_form_grp}>
+<Form.Label className={styles.add_form_label}>
+Note
+</Form.Label>
+<Form.Control as='textarea'
+              rows={3}
+             name='note'
+             placeholder='Enter Note'
+             className={`${styles.add_form_input} h-auto`}
+             value={formData.note}
+             onChange={(e)=> handleChange(e)}
+             isInvalid={!!errors.note}/>
+<Form.Control.Feedback type='invalid'>
+   {errors.note}
+</Form.Control.Feedback>
+</Form.Group>
+}
+
+</>
 
      <div className={styles.add_btn_main_div}>
      <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
@@ -192,6 +328,31 @@ function AttachmentTab({setToast_show,setToast_msg}) {
         Cancel
      </button> 
      </div>
+
+
+<div className='mt-4'>
+    <p className={styles.comment_attach_subTask_list_title}>
+      Attachment List
+    </p>
+    {
+      attachment_url.length !== 0 ?
+      <>
+      {
+        attachment_url.map((val,index)=>{
+          return <div className='mt-4' key={index}>
+      
+      <a href={val.file_url ? val.file_url : ''} target="_blank" rel="noopener noreferrer" className={styles.commenter_name}>
+        {val.file_url ? val.file_url : ''}
+      </a>
+          </div>
+        })
+      }
+      
+      </>
+      :
+      <NoDataFound/>
+    }
+    </div>
     </>
   )
 }

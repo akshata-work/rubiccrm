@@ -12,8 +12,6 @@ import { useState } from 'react';
 
 //Editor
 import JoditEditor from 'jodit-react';
-import { useNavigate } from 'react-router-dom';
-import { FiUpload } from 'react-icons/fi';
 import { useSelector } from 'react-redux';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import useGetDepartments from '../../CustomHooks/useGetDepartments';
@@ -33,8 +31,6 @@ function EditPMS(props) {
                  project_description: '',
                  tag: '',
                  prority: '',
-                 file_name: '',
-                 link: ''
               })
    
                //Editor
@@ -48,8 +44,6 @@ function EditPMS(props) {
                // content_info: '',//Editor
                // tag: '',
                // prority: '',
-               // file_name: '',
-               // link: ''
    
                project_title: '',
                client_id: '',
@@ -60,8 +54,6 @@ function EditPMS(props) {
                project_description: '',
                tag: '',
                prority: '',
-               file_name: '',
-               link: ''
               })
           
           //API
@@ -76,7 +68,7 @@ function EditPMS(props) {
             try
             {
              const res_data = await GetProjDetails(props.project_id,auth_token)
-              console.log('res_data_details:',res_data)
+              //console.log('res_data_details:',res_data)
              if(res_data.status === '1')
              {
                 const data = res_data.data;
@@ -90,8 +82,6 @@ function EditPMS(props) {
                  project_description: data.project_description ? data.project_description : '',
                  tag: data.tag ? data.tag : '',
                  prority: data.priority ? data.priority : '',
-                 file_name: data.file_name ? data.file_name : '',
-                 link: data.link ? data.link : '',
                 })
 
                 setErrors({
@@ -104,8 +94,6 @@ function EditPMS(props) {
                   project_description: '',
                   tag: '',
                   prority: '',
-                  file_name: '',
-                  link: ''
                 })
              }
              else
@@ -120,8 +108,6 @@ function EditPMS(props) {
                   project_description: '',
                   tag: '',
                   prority: '',
-                  file_name: '',
-                  link: ''
                 })
 
                 setErrors({
@@ -134,8 +120,6 @@ function EditPMS(props) {
                   project_description: '',
                   tag: '',
                   prority: '',
-                  file_name: '',
-                  link: ''
                 })
              }
             }
@@ -149,21 +133,9 @@ function EditPMS(props) {
               {
                  const {name,value} = e.target
                  const newData = {...formData}
-                 if(name === 'file_name')
-                   {
-                    const selectedFile = e.target.files[0];
-                    if (selectedFile) {
-                       setFormData({
-                        ...formData,
-                        [name]: selectedFile
-                       })
-                    }
-                   }
-                   else
-                   {
-                     newData[name] = value;
+
+                newData[name] = value;
                      setFormData(newData) 
-                   }
           
                   //Clearing errors
                   if(!!errors[name])
@@ -177,7 +149,6 @@ function EditPMS(props) {
               // End of OnChange
           
               //On Submit
-              const navigate = useNavigate()
                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
                const role_id = useSelector((state)=>state.crm_authData.role_id)
                const [force_create,setForce_create] = useState(false)
@@ -218,52 +189,44 @@ function EditPMS(props) {
                        //force_create: false //Uncomment later
                      }
                      //console.log('res_body:',res_body)
-
-                     navigate('/pms')
    
-                  //    const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/add`,{
-                  //      method: 'POST',
-                  //      headers: {
-                  //        'Content-Type' : 'application/json',
-                  //        'x-auth-token': auth_token
-                  //      },
-                  //      body: JSON.stringify(res_body)
-                  //  })
-                  //  const res_data = await response.json()
-                  //  //console.log('res_data:',res_data)
-                  //  if(res_data.status === '1')
-                  //  {
-                  //    setFormData({
-                  //      project_title: '',
-                  //      client_id: '',
-                  //      department_id: '',
-                  //      project_manager_id: '',
-                  //      starting_date: '',
-                  //      due_date: '',
-                  //      project_description: '',
-                  //      tag: '',
-                  //      prority: '',
-                  //      file_name: '',
-                  //      link: ''
-                  //     })
+                     const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/edit/${props.project_id}`,{
+                       method: 'PUT',
+                       headers: {
+                         'Content-Type' : 'application/json',
+                         'x-auth-token': auth_token
+                       },
+                       body: JSON.stringify(res_body)
+                   })
+                   const res_data = await response.json()
+                   //console.log('res_data:',res_data)
+                   if(res_data.status === '1')
+                   {
+                     setFormData({
+                       project_title: '',
+                       client_id: '',
+                       department_id: '',
+                       project_manager_id: '',
+                       starting_date: '',
+                       due_date: '',
+                       project_description: '',
+                       tag: '',
+                       prority: '',
+                      })
        
-                  //     //Editor
-                  //    //  setContent('<p><br></p>')
+                      //Editor
+                     //  setContent('<p><br></p>')
                      
-                  //     props.setToast_show(true)
-                  //     props.setApi_del_ter_msg(res_data.message)
-                  //     props.onHide()
-                  //  }
-                  //  else if(res_data.status === '2')
-                  //  {
-                  //    setForce_create(true)
-                  //  }
-                  //  else
-                  //  {
-                  //    props.setToast_show(true)
-                  //    props.setApi_del_ter_msg(res_data.error)
-                  //    props.onHide()
-                  //  }
+                      props.setToast_show(true)
+                      props.setToast_msg(res_data.message)
+                      props.onHide()
+                   }
+                   else
+                   {
+                     props.setToast_show(true)
+                     props.setToast_msg(res_data.error)
+                     props.onHide()
+                   }
                    }
                    catch(error)
                    {
@@ -289,14 +252,11 @@ function EditPMS(props) {
                    project_description,
                    tag,
                    prority,
-                   link
                   } = {...formData}
           
                   const newErrors = {}
    
                  //  const contents = modal_editor.current?.value;
-   
-                  const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
      
                   if(project_title === '') {newErrors.project_title = 'Please enter the project title'}
          
@@ -322,11 +282,6 @@ function EditPMS(props) {
                  //     newErrors.content_info = 'Please enter the content'
                  //   }
    
-                   if((link !== '') && (!urlPattern.test(formData.link)))
-                   {
-                      newErrors.link = 'Please enter valid the file link'
-                   }
-   
                   return newErrors
           
               }
@@ -344,8 +299,6 @@ function EditPMS(props) {
                    project_description: '',
                    tag: '',
                    prority: '',
-                   file_name: '',
-                   link: ''
                   })
                   
                  //Editor
@@ -359,8 +312,6 @@ function EditPMS(props) {
                    // content_info: '',//Editor
                    // tag: '',
                    // prority: '',
-                   // file_name: '',
-                   // link: ''
    
                    project_title: '',
                    client_id: '',
@@ -371,8 +322,6 @@ function EditPMS(props) {
                    project_description: '',
                    tag: '',
                    prority: '',
-                   file_name: '',
-                   link: ''
                   })
                   props.onHide()
               }
@@ -432,12 +381,12 @@ function EditPMS(props) {
    
    
      //Upload Agreement
-         const upload_agreeRef = useRef()
+        //  const upload_agreeRef = useRef()
          
-         const handleButtonClick = () => 
-         {
-           upload_agreeRef.current.click(); // Triggers the file input click  
-         };
+        //  const handleButtonClick = () => 
+        //  {
+        //    upload_agreeRef.current.click(); // Triggers the file input click  
+        //  };
      
         
          //User
@@ -729,61 +678,6 @@ function EditPMS(props) {
    
           </Row>
           
-          {/* Attachments */}
-          <>
-          <p className={`${styles.add_form_label} mb-0`}>
-           Attachment (Optional)
-          </p>
-   
-          <Row>
-           <Col md={6} className={styles.pms_add_input_col_right}>
-             {/* Upload file */}
-             <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Upload Attachment
-           </Form.Label>
-              <div className={styles.upload_doc_div}
-               onClick={()=>handleButtonClick()}>
-                  {
-                       formData.file_name === '' ?
-                       <><span>Upload here</span> <FiUpload/></> :
-                       formData.file_name.name
-                   }
-              </div>
-           <input
-                   type="file"
-                   name='file_name'
-                   ref={upload_agreeRef}
-                   style={{ display: 'none' }}
-                   onChange={(e)=>handleChange(e)}
-           />
-          
-           </Form.Group>
-           </Col>
-   
-           <Col md={6}>
-            {/* Link */}
-      <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Link
-            </Form.Label>
-            <Form.Control type='text'
-                          name='link'
-                          placeholder='Enter attachment link'
-                          className={styles.add_form_input}
-                          value={formData.link}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.link}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.link}
-            </Form.Control.Feedback>
-          </Form.Group>
-           </Col>
-   
-          </Row>
-          </>
-      
-   
         <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
            Save
@@ -799,6 +693,8 @@ function EditPMS(props) {
    
     {/* {console.log('formData:',formData)}
     {console.log('content:', content)} */}
+
+    {/* {console.log('props.project_id:',props.project_id)} */}
     </>
      )
 }

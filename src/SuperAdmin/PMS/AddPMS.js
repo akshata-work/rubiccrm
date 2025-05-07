@@ -14,7 +14,6 @@ import { useState } from 'react';
 
 //Editor
 // import JoditEditor from 'jodit-react';
-import { useNavigate } from 'react-router-dom';
 import { FiUpload } from 'react-icons/fi';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
@@ -34,8 +33,6 @@ function AddPMS(props) {
               project_description: '',
               tag: '',
               prority: '',
-              file_name: '',
-              link: ''
            })
 
             //Editor
@@ -49,8 +46,6 @@ function AddPMS(props) {
             // content_info: '',//Editor
             // tag: '',
             // prority: '',
-            // file_name: '',
-            // link: ''
 
             project_title: '',
             client_id: '',
@@ -61,8 +56,6 @@ function AddPMS(props) {
             project_description: '',
             tag: '',
             prority: '',
-            file_name: '',
-            link: ''
            })
        
        
@@ -71,21 +64,8 @@ function AddPMS(props) {
            {
               const {name,value} = e.target
               const newData = {...formData}
-              if(name === 'file_name')
-                {
-                 const selectedFile = e.target.files[0];
-                 if (selectedFile) {
-                    setFormData({
-                     ...formData,
-                     [name]: selectedFile
-                    })
-                 }
-                }
-                else
-                {
-                  newData[name] = value;
+              newData[name] = value;
                   setFormData(newData) 
-                }
        
                //Clearing errors
                if(!!errors[name])
@@ -163,8 +143,6 @@ function AddPMS(props) {
                     project_description: '',
                     tag: '',
                     prority: '',
-                    file_name: '',
-                    link: ''
                    })
     
                    //Editor
@@ -174,10 +152,10 @@ function AddPMS(props) {
                    props.setApi_del_ter_msg(res_data.message)
                    props.onHide()
                 }
-                else if(res_data.status === '2')
-                {
-                  setForce_create(true)
-                }
+                // else if(res_data.status === '2')
+                // {
+                //   setForce_create(true)
+                // }
                 else
                 {
                   props.setToast_show(true)
@@ -264,8 +242,6 @@ function AddPMS(props) {
                 project_description: '',
                 tag: '',
                 prority: '',
-                file_name: '',
-                link: ''
                })
                
               //Editor
@@ -279,8 +255,6 @@ function AddPMS(props) {
                 // content_info: '',//Editor
                 // tag: '',
                 // prority: '',
-                // file_name: '',
-                // link: ''
 
                 project_title: '',
                 client_id: '',
@@ -291,8 +265,6 @@ function AddPMS(props) {
                 project_description: '',
                 tag: '',
                 prority: '',
-                file_name: '',
-                link: ''
                })
                props.onHide()
            }
@@ -349,15 +321,6 @@ function AddPMS(props) {
 //   };
 
    //End of Text Editor
-
-
-  //Upload Agreement
-      const upload_agreeRef = useRef()
-      
-      const handleButtonClick = () => 
-      {
-        upload_agreeRef.current.click(); // Triggers the file input click  
-      };
   
      
       //User
@@ -649,59 +612,6 @@ function AddPMS(props) {
 
        </Row>
        
-       {/* Attachments */}
-       <>
-       <p className={`${styles.add_form_label} mb-0`}>
-        Attachment (Optional)
-       </p>
-
-       <Row>
-        <Col md={6} className={styles.pms_add_input_col_right}>
-          {/* Upload file */}
-          <Form.Group className={styles.add_form_grp}>
-       <Form.Label className={styles.add_form_label}>
-       Upload Attachment
-        </Form.Label>
-           <div className={styles.upload_doc_div}
-            onClick={()=>handleButtonClick()}>
-               {
-                    formData.file_name === '' ?
-                    <><span>Upload here</span> <FiUpload/></> :
-                    formData.file_name.name
-                }
-           </div>
-        <input
-                type="file"
-                name='file_name'
-                ref={upload_agreeRef}
-                style={{ display: 'none' }}
-                onChange={(e)=>handleChange(e)}
-        />
-       
-        </Form.Group>
-        </Col>
-
-        <Col md={6}>
-         {/* Link */}
-   <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Link
-         </Form.Label>
-         <Form.Control type='text'
-                       name='link'
-                       placeholder='Enter attachment link'
-                       className={styles.add_form_input}
-                       value={formData.link}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.link}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.link}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-
-       </Row>
-       </>
    
 
      <div className={styles.add_btn_main_div}>

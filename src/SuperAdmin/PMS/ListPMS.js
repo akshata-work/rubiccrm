@@ -20,6 +20,7 @@ import { format } from 'date-fns';
 import Loader from '../../CommonComponents/Loader';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import AssignTeamModal from './AssignTeamModal';
+import UploadAttachmentModal from './UploadAttachmentModal';
 
 function ListPMS() {
     
@@ -133,6 +134,15 @@ function ListPMS() {
         setProj_id(id);
         setAssign_modal(true)
       }
+
+      //Upload Attachment
+      const [upload_attachment,setUpload_attachment] = useState(false)
+      const upload_attach = (id) =>
+      {
+        setProj_id(id);
+        setUpload_attachment(true)
+      }
+
   return (
     <>
     {
@@ -184,7 +194,6 @@ function ListPMS() {
                          <PiSlidersHorizontal/> Filter
                 </button>
             </div>
-
 
             {/* Add New Project */}
             <div>
@@ -305,6 +314,7 @@ function ListPMS() {
               
                     <Dropdown.Menu className={styles.list_drp_menu}>
                       <Dropdown.Item onClick={()=>assign_fun(val.id)}>Assign Team</Dropdown.Item>
+                      <Dropdown.Item onClick={()=>upload_attach(val.id)}>Upload Attachment</Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                         </td>
@@ -324,6 +334,16 @@ function ListPMS() {
         <AddPMS
         show={add_modal}
         onHide={()=>setAdd_modal(false)}
+        setToast_show={setToast_show}
+        setApi_del_ter_msg={setApi_del_ter_msg}/>
+      }
+
+      {
+        upload_attachment &&
+        <UploadAttachmentModal
+        show={upload_attachment}
+        onHide={()=>setUpload_attachment(false)}
+        proj_id={proj_id}
         setToast_show={setToast_show}
         setApi_del_ter_msg={setApi_del_ter_msg}/>
       }

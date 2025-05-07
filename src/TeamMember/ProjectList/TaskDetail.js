@@ -19,8 +19,63 @@ import SubTaskTab from './TaskTabContent/SubTaskTab'
 import AttachmentTab from './TaskTabContent/AttachmentTab'
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast'
 import CommentTab from './TaskTabContent/CommentTab'
+import Loader from '../../CommonComponents/Loader'
+import { format } from 'date-fns'
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter'
+import { PMSPriority } from '../../CommonData/PMSPriority'
+import { GetUserList } from '../../CommonFunctions/GetUserList'
+import { GetProjTaskDetails } from './APIDetails/GetProjTaskDetails'
+import { useSelector } from 'react-redux'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 function TaskDetail() {
+
+  //API Details
+  const [editModal,setEditModal] = useState(false)
+  const [task_id,setTask_id] = useState()
+  const navigate = useNavigate()
+
+  const location = useLocation()
+  useEffect(()=>{
+   if(location.state !== null)
+   {
+    const {taskId} = location.state
+    if(taskId !== '')
+    {
+      setTask_id(taskId)
+      getTaskdetails(taskId)
+    }
+    else
+    {
+      navigate('/project-details')
+    }
+   }
+  },[location,editModal])
+  
+  const auth_token = useSelector((state)=>state.crm_authData.token)
+  const [detail_data,setDetail_data] = useState({})
+  const [loading,setLoading] = useState(false)
+  const getTaskdetails = async(id) =>
+  {
+      try
+      {
+         const res_data = await GetProjTaskDetails(id,auth_token)
+              //console.log('res_data_details:',res_data)
+              if(res_data.status === '1')
+              {
+                 setDetail_data(res_data.data)
+                 setLoading(true)
+              }
+              else
+              {
+                setDetail_data({})
+              }
+      }
+      catch(error)
+      {
+        console.error('Api error:',error)
+      }
+  }
     //Parent
 const add_parent_btn_ref = useRef(null)
 const add_parent_option_btn_ref = useRef(null)
@@ -100,124 +155,191 @@ const handleOnclickOutsideParent = (event) =>
      }
 
      //Name
-     const [task_name_check,setTask_name_check] = useState(true)
-    const [task_name,setTask_name] = useState('Design Changed using react js')
-    const [errors,setErrors] = useState({task_names: ''})
+    //  const [task_name_check,setTask_name_check] = useState(true)
+    // const [task_name,setTask_name] = useState('Design Changed using react js')
+    // const [errors,setErrors] = useState({task_names: ''})
     
 
       // OnChange
-      const handleChange = (e) =>
-        {
-           const {name,value} = e.target
-           setTask_name(value) 
+      // const handleChange = (e) =>
+      //   {
+      //      const {name,value} = e.target
+      //      setTask_name(value) 
     
-            //Clearing errors
-            if(!!errors[name])
-            {
-                setErrors({
-                    ...errors,
-                    [name]: ''
-                })
-            }
-        }
+      //       //Clearing errors
+      //       if(!!errors[name])
+      //       {
+      //           setErrors({
+      //               ...errors,
+      //               [name]: ''
+      //           })
+      //       }
+      //   }
         // End of OnChange
     
         //On Submit
-        const handleEnter = (e) =>
-        {
-            if (!e || !e.key) return; // Ensure the event object exists
-            if (e.key === "Enter") 
-            {
-                e.preventDefault(); // Prevents form submission if inside a form
-                const formerrors = validate()
-                if(Object.keys(formerrors).length > 0)
-                {
-                 setErrors(formerrors)
-                }
-               else
-               {
-                setTask_name_check(true)
-               }
-            }
+        // const handleEnter = (e) =>
+        // {
+        //     if (!e || !e.key) return; // Ensure the event object exists
+        //     if (e.key === "Enter") 
+        //     {
+        //         e.preventDefault(); // Prevents form submission if inside a form
+        //         const formerrors = validate()
+        //         if(Object.keys(formerrors).length > 0)
+        //         {
+        //          setErrors(formerrors)
+        //         }
+        //        else
+        //        {
+        //         setTask_name_check(true)
+        //        }
+        //     }
            
-        }
+        // }
     
-        //Validate
-        const validate = () =>
-        {
+        // //Validate
+        // const validate = () =>
+        // {
     
-            const newErrors = {}
+        //     const newErrors = {}
     
-            if(task_name === '') {newErrors.task_names = 'Please enter the task name'}
+        //     if(task_name === '') {newErrors.task_names = 'Please enter the task name'}
    
-            return newErrors
+        //     return newErrors
     
-        }
+        // }
 
 //Text Editor 
-    const [content, setContent] = useState(); // State to store editor content
-const modal_editor = useRef(null);
+//     const [content, setContent] = useState(); // State to store editor content
+// const modal_editor = useRef(null);
 
-const modal_config = {
-readonly: false,
-uploader: {
-insertImageAsBase64URI: true
-},
-buttons: [
-'source', '|',
-'bold', 'italic', 'underline', '|',
-'ul', 'ol', '|',
-'outdent', 'indent', '|',
-'font', 'fontsize', 'brush', 'paragraph', '|',
-'image', 'link', '|',
-'align', 'undo', 'redo', '|',
-],
-toolbarAdaptive: false, // Disable adaptive behavior
-removeButtons: ['table', 'file', 'video', 'preview','print','fullsize', 'eraser','speechRecognize'], // Removes additional unwanted buttons
-events: {
-afterInit: (editorInstance) => {
-  modal_editor.current = editorInstance;
+// const modal_config = {
+// readonly: false,
+// uploader: {
+// insertImageAsBase64URI: true
+// },
+// buttons: [
+// 'source', '|',
+// 'bold', 'italic', 'underline', '|',
+// 'ul', 'ol', '|',
+// 'outdent', 'indent', '|',
+// 'font', 'fontsize', 'brush', 'paragraph', '|',
+// 'image', 'link', '|',
+// 'align', 'undo', 'redo', '|',
+// ],
+// toolbarAdaptive: false, // Disable adaptive behavior
+// removeButtons: ['table', 'file', 'video', 'preview','print','fullsize', 'eraser','speechRecognize'], // Removes additional unwanted buttons
+// events: {
+// afterInit: (editorInstance) => {
+//   modal_editor.current = editorInstance;
 
-  // Custom button logic
-  editorInstance.registerButton({
-    exec: (editor) => {
-      const selectedImage = editor.selection.current();
-      if (selectedImage && selectedImage.nodeName === 'IMG') {
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.onchange = (e) => {
-          const file = e.target.files[0];
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-              selectedImage.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-          }
-        };
-        fileInput.click();
-      } else {
-        alert('Please select an image to replace.');
-      }
-    }
-  });
-}
-}
-};
+//   // Custom button logic
+//   editorInstance.registerButton({
+//     exec: (editor) => {
+//       const selectedImage = editor.selection.current();
+//       if (selectedImage && selectedImage.nodeName === 'IMG') {
+//         const fileInput = document.createElement('input');
+//         fileInput.type = 'file';
+//         fileInput.accept = 'image/*';
+//         fileInput.onchange = (e) => {
+//           const file = e.target.files[0];
+//           if (file) {
+//             const reader = new FileReader();
+//             reader.onload = (e) => {
+//               selectedImage.src = e.target.result;
+//             };
+//             reader.readAsDataURL(file);
+//           }
+//         };
+//         fileInput.click();
+//       } else {
+//         alert('Please select an image to replace.');
+//       }
+//     }
+//   });
+// }
+// }
+// };
 
 
-    
-
- 
   //Toast
-   const [toast_show,setToast_show] = useState(false)
+  
+  const [toast_show,setToast_show] = useState(false)
       const [toast_msg,setToast_msg] = useState('') 
+
+   //List of users
+      const [user,setUser] = useState([])
+      useEffect(()=>{
+        getUser()
+      },[])
+  
+      const getUser = async() =>
+      {
+           try
+                  {
+                    const res_data = await GetUserList(auth_token);
+                    //console.log('user list:',res_data)
+                    if(res_data.status === '1')
+                    {
+                      setUser(res_data.data)
+                    }
+                    else 
+                    {
+                      setUser([])
+                    }
+                  }
+                  catch(error)
+                  {
+                     console.error('API error:',error)
+                  }
+      }
+
+      //Assigned task
+      const getAssigned_fun = (id) =>
+      {
+        if(user.length !== 0)
+        {
+          const result = user.filter((val)=>val.id === id)
+          if(result.length !== 0)
+          {
+            return result[0].first_name
+          }
+          else
+          {
+            return ''
+          }
+        }
+      }
+
+      //Priority
+            const priority_arr = PMSPriority
+            const getpriority = (id) =>
+            {
+              if(priority_arr.length !== 0)
+              {
+                const result = priority_arr.filter((val)=>val.value === id)
+                if(result.length !== 0)
+                {
+                  return result[0].name
+                }
+                else
+                {
+                  return ''
+                }
+              }
+            }
   return (
     <>
+
+    {
+      loading ?
+      <>
+      {
+      Object.keys(detail_data || {}).length > 0 &&
+      <>
       <div className={styles.pms_task_detial_main_div}>
          {/* Add Parent and Add Parent Task*/}
-    <div className={styles.pms_task_top_bar_main_div}>
+    {/* <div className={styles.pms_task_top_bar_main_div}>
     <div className='d-flex gap-4 align-items-center'>
     <div className={styles.pms_add_parent_task_main_div}>
       <button className={styles.add_parent_task_btn}
@@ -271,11 +393,11 @@ afterInit: (editorInstance) => {
     </div>
     </div>
 
-    </div>
+    </div> */}
     {/* End of Add Parent and Add Parent Task */}
 
     {/* Details */}
-    <Form.Control type='text'
+    {/* <Form.Control type='text'
                   name='task_names'
                     value={task_name}
                     className={styles.pms_task_detail_name}
@@ -298,7 +420,15 @@ afterInit: (editorInstance) => {
         <p className='error_form_msg'>
             {errors.task_names}
         </p>
-    }
+    } */}
+   
+   <div className={styles.pms_task_top_bar_main_div}>
+    <p className={`${styles.pms_task_detail_name} mb-0`}>
+    {detail_data.title ? detail_data.title : ''}
+    </p>
+
+     
+    </div>
     
     {/* Info Status,assigned,start,due,prority */}
     <div className='mt-4'>
@@ -313,7 +443,7 @@ afterInit: (editorInstance) => {
                     <p className={styles.task_detail_info_status_prority}
                        style={{color: '#D7A70F',
                                backgroundColor: '#FCF4D9'}}>
-                    In Progress
+                     {detail_data.status ? CapitalizeFirstLetter(detail_data.status) : ''}
                     </p>
                     </Col>
                  </Row>
@@ -326,28 +456,8 @@ afterInit: (editorInstance) => {
                     </Col>
 
                     <Col md={9} xs={9}>
-                    <div className={styles.task_detail_assigned_to_div}>
-                    <p className={styles.task_detail_info_assigned}>
-                    Dea Ananda
-                    </p>
-
-                    <p className={styles.task_detail_info_assigned}>
-                    Akmal Nasrulloh
-                    </p>
-                    </div>
-                    </Col>
-                 </Row>
-
-                 <Row>
-                    <Col md={3} xs={3}>
-                    <p className={styles.task_detail_info_detail}>
-                    Start Date
-                    </p>
-                    </Col>
-
-                    <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    January 8, 2024
+                     {detail_data.assigned_to ? getAssigned_fun(detail_data.assigned_to) : ''}
                     </p>
                     </Col>
                  </Row>
@@ -361,7 +471,21 @@ afterInit: (editorInstance) => {
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    January 13, 2024
+                    {detail_data.due_date ? format(new Date(detail_data.due_date),'MMMM d, yyyy') : ''}
+                    </p>
+                    </Col>
+                 </Row>
+
+                 <Row>
+                    <Col md={3} xs={3}>
+                    <p className={styles.task_detail_info_detail}>
+                    Estimated Hours
+                    </p>
+                    </Col>
+
+                    <Col md={9} xs={9}>
+                    <p className={styles.task_detail_content}>
+                    {detail_data.estimated_hours ? detail_data.estimated_hours : ''}
                     </p>
                     </Col>
                  </Row>
@@ -374,22 +498,21 @@ afterInit: (editorInstance) => {
                     </Col>
 
                     <Col md={9} xs={9}>
-                    <Form.Select name='pitched' className={styles.detials_drp}>
-             <option value='' disabled>Select</option>
-             <option value='low'>High</option>
-             </Form.Select>
+                    <p className={styles.task_detail_content}>
+                    {detail_data.priority ? getpriority(detail_data.priority) : ''}
+                    </p>
                     </Col>
                  </Row>
     </div>
      {/* End of Info Status,assigned,start,due,prority */}
 
      {/* Editor */}
-     <div className='mt-4'>
+     {/* <div className='mt-4'>
      <JoditEditor
       ref={modal_editor}
       value={content}
       config={modal_config}/>
-      </div>
+      </div> */}
 
       {/* Tabs */}
       <Tabs
@@ -397,16 +520,18 @@ afterInit: (editorInstance) => {
       className={`${styles.dash_tab} mt-4`}
     >
       <Tab eventKey="sub_task" title="Subtasks">
-        <SubTaskTab/>
+      <div className={styles.tab_content_main_div}>
+        <SubTaskTab setToast_show={setToast_show} setToast_msg={setToast_msg} task_id={task_id}/>
+        </div>
       </Tab>
       <Tab eventKey="attachments" title="Attachments">
         <div className={styles.tab_content_main_div}>
-       <AttachmentTab setToast_show={setToast_show} setToast_msg={setToast_msg}/>
+       <AttachmentTab setToast_show={setToast_show} setToast_msg={setToast_msg} task_id={task_id}/>
        </div>
       </Tab>
       <Tab eventKey="comments" title="Comments">
       <div className={styles.tab_content_main_div}>
-      <CommentTab/>
+      <CommentTab setToast_show={setToast_show} setToast_msg={setToast_msg} task_id={task_id}/>
       </div>
       </Tab>
     </Tabs>
@@ -417,7 +542,7 @@ afterInit: (editorInstance) => {
       
 
       {/* Modal */}
-      {
+      {/* {
         add_parent_modal &&
       <AddParent
       show={add_parent_modal}
@@ -431,9 +556,8 @@ afterInit: (editorInstance) => {
       show={add_issue_modal}
       onHide={()=>setAdd_issue_modal(false)}
       />
-    }
+    } */}
 
-    
 
     {
           toast_show &&
@@ -443,6 +567,12 @@ afterInit: (editorInstance) => {
           api_msg={toast_msg}
         />
         }
+        </>
+}
+        </>
+        :
+        <Loader/>
+      }
     </>
   )
 }

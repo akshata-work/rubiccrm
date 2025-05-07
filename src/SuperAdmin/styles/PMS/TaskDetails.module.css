@@ -9,6 +9,7 @@
 {
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
 .pms_add_parent_task_main_div
@@ -64,12 +65,12 @@
     line-height: 24px;
     letter-spacing: 1%;
     color: #227F9E;
-    border-color: transparent;
+    /* border-color: transparent;
     width: 500px;
     height: 40px;
     border-radius: 8px;
     border-width: 1px;
-    border-style: solid;
+    border-style: solid; */
     padding-left: 0px;
     /* background-color: transparent;
     border-color: transparent; */
@@ -392,6 +393,25 @@
     padding: 20px;
 }
 /* End of Tab Content */
+
+/* Sub Task Tab */
+.sub_tasktitle_add_btn
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.comment_attach_subTask_list_title
+{
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #227F9E;
+    margin-bottom: 30px;
+}
+/* End of Sub Task Tab */
 
 
 /* Mobile Screen */
