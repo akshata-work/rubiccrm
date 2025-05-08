@@ -52,6 +52,12 @@ import Industries from './SuperAdmin/Master/Industries/Industries';
 import ProjectDetails from './SuperAdmin/PMS/ProjectDetails';
 import TaskList from './SuperAdmin/PMS/TaskPage/TaskList';
 import TaskPageTaskList from './SuperAdmin/PMS/TaskPage/TaskDetail';
+import SalesReport from './SuperAdmin/Reports/SalesReport';
+import ActiveClienteleReport from './SuperAdmin/Reports/ActiveClienteleReport';
+import TeamReport from './SuperAdmin/Reports/TeamReport';
+import TerminationsReport from './SuperAdmin/Reports/TerminationsReport';
+import ServerReport from './SuperAdmin/Reports/ServerReport';
+import RenewalReport from './SuperAdmin/Reports/RenewalReport';
 
 
 //Sales
@@ -109,6 +115,7 @@ import TMPMSTaskDetail from './TeamMember/ProjectList/TaskDetail';
 import TMProjectDetails from './TeamMember/ProjectList/ProjectDetails';
 import TMTaskList from './TeamMember/TaskList/TaskList';
 import TMTaskPageTaskList from './TeamMember/TaskList/TaskDetail';
+
 
 function App() {
   //Redux
@@ -210,6 +217,14 @@ function App() {
           <Route path='master-services' element={<Services/>}/>
           {/* Industry */}
           <Route path='master-industries' element={<Industries/>}/>
+
+          {/* Reports */}
+          <Route path='sales-report' element={<SalesReport/>}/>
+          <Route path='active-clientele-report' element={<ActiveClienteleReport/>}/>
+          <Route path='team-report' element={<TeamReport/>}/>
+          <Route path='terminations-report' element={<TerminationsReport/>}/>
+          <Route path='server-report' element={<ServerReport/>}/>
+          <Route path='renewal-report' element={<RenewalReport/>}/>
          
           </Route>
         }

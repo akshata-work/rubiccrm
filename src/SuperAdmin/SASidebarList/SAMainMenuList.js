@@ -7,6 +7,9 @@ import { FiPieChart } from "react-icons/fi";
 import { CgNotes } from "react-icons/cg";
 import { RiDatabase2Line } from "react-icons/ri";
 import { LuUsers } from "react-icons/lu";
+import { HiOutlineDocumentReport } from "react-icons/hi";
+import { RiSettings5Line } from "react-icons/ri";
+import { FaRegUser } from "react-icons/fa";
 
 export const SAMainMenuList = [
     {
@@ -150,14 +153,14 @@ export const SAMainMenuList = [
         name: 'Users',
         path: '/users',
         submenu: false,
-        icon_val: LuUsers,
+        icon_val: FaRegUser,
     },
     {
         id: 10,
         name: 'General',
         path: '',
         submenu: true,
-        icon_val: FiUsers,
+        icon_val: RiSettings5Line,
         sub_menu_arr: [
         {
             id: 1,
@@ -173,6 +176,45 @@ export const SAMainMenuList = [
             id: 3,
             menu_name: 'Industries',
             menu_path: '/master-industries',
+        }
+        ]
+    },
+    {
+        id: 11,
+        name: 'Reports',
+        path: '',
+        submenu: true,
+        icon_val: HiOutlineDocumentReport,
+        sub_menu_arr: [
+        {
+            id: 1,
+            menu_name: 'Sales Report',
+            menu_path: '/sales-report',
+        },
+        {
+            id: 2,
+            menu_name: 'Active Clientele Report',
+            menu_path: '/active-clientele-report',
+        },
+        {
+            id: 3,
+            menu_name: 'Team Report',
+            menu_path: '/team-report',
+        },
+        {
+            id: 4,
+            menu_name: 'Terminations Report',
+            menu_path: '/terminations-report',
+        },
+        {
+            id: 5,
+            menu_name: 'Server Report',
+            menu_path: '/server-report',
+        },
+        {
+            id: 6,
+            menu_name: 'Renewal Report',
+            menu_path: '/renewal-report',
         }
         ]
     },

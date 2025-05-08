@@ -1,0 +1,642 @@
+import React, { useEffect, useRef, useState } from 'react'
+import Form from 'react-bootstrap/Form';
+import InputGroup from 'react-bootstrap/InputGroup';
+
+//Css
+import styles from "../styles/CommonCSS/TableTopBar.module.css"
+
+//Icons
+import { IoSearch } from "react-icons/io5";
+import { Dropdown, FormSelect, Table } from 'react-bootstrap';
+import { PiSlidersHorizontal } from "react-icons/pi";
+import { FaAngleDown, FaAngleUp, FaCalendarAlt } from "react-icons/fa";
+import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
+import { useNavigate } from 'react-router-dom';
+
+import { useSelector } from 'react-redux';
+import NoDataFound from '../CommonComponent/NoDataFound';
+import useGetIndustries from '../../CustomHooks/useGetIndustries';
+import useGetSources from '../../CustomHooks/useGetSources';
+import useLeadStatus from '../../CustomHooks/useLeadStatus';
+import Loader from '../../CommonComponents/Loader';
+import { useReactToPrint } from 'react-to-print';
+import DateRangePicker from 'react-bootstrap-daterangepicker';
+import { format } from 'date-fns';
+import { ActiveClienteleCSV } from './CSV/ActiveClienteleCSV';
+import ActiveClienteleLayout from './ExportLayout/ActiveClienteleLayout';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
+
+function ActiveClienteleReport() {
+  const [leadsData,setLeadsData] = useState([])
+  const [originalDataLeads,setOriginalDataLeads] = useState([]) //For search store the original data
+  const [total_pages,setTotal_pages] = useState()
+
+ const source_arr = useGetSources()
+
+ const industry_arr = useGetIndustries()
+ const [loading,setLoading] = useState(false)
+
+
+  //Pagination hook
+  const [page_id,setPage_id] = useState(1)
+  //const [total_leads,setTotal_leads] = useState(0)
+ 
+  //Token
+  const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  useEffect(()=>{
+      get_leads()
+  },[page_id])
+
+
+  const get_leads = async () =>
+      {
+          //console.log('page_id:',page_id)
+          //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
+          try
+          {
+          const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
+              method: 'GET',
+              headers: {
+                  'Content-Type': 'application/json',
+                  'x-auth-token' : auth_token
+              }
+          })
+
+          const res_data = await response.json()
+          console.log('res_data_list:',res_data)
+          if(res_data.status === '1')
+          {
+              setLeadsData(res_data.leads)
+              setOriginalDataLeads(res_data.leads) //For search bar
+              setTotal_pages(res_data.total_pages)
+              setLoading(true)
+          }
+          else
+          {
+              setLeadsData([])
+          }
+        }
+        catch(error)
+              {
+                console.error('API error:',error)
+              }
+      }
+ 
+
+  //Sorting
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+
+  const handleSort = (column) => {
+  const sortedLeads = GetTableSortColumn(leadsData,column,sortConfig, setSortConfig)
+  setLeadsData(sortedLeads);
+  };
+
+  const navigate = useNavigate()
+
+  // Detail page
+  const lead_detail_fun = (id) =>
+  {
+     navigate('/lead-details',{
+      state:{
+      lead_id: id
+     }
+  })
+  }
+
+ 
+ //Filter
+  //Filter Option
+  const filter_option_ref = useRef(null)
+  const filter_btn_div_ref = useRef(null)
+  const [filter_drp,setFilter_drp] = useState(false);
+
+  const show_filter_option = () =>
+  { 
+   filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
+   setFilter_drp(!filter_drp)
+
+   filter_btn_div_ref.current.classList.toggle('btn-active'); // bg on cick
+  }
+  
+  //Closing the filter drp when clicked outside the div
+  const handleClickOutside = (event) => 
+   {
+       if(filter_option_ref.current && !filter_option_ref.current.contains(event.target) &&
+       filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
+          {
+           filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+           filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
+          }
+   }
+ 
+   useEffect(()=>{
+     if(filter_drp)
+     {
+       document.addEventListener('mousedown',handleClickOutside)
+     }
+     else
+     {
+       document.removeEventListener('mousedown',handleClickOutside)
+     }
+   },[filter_drp])
+  //End of Closing the filter drp when clicked outside the div
+
+  const [formData,setFormData] = useState({
+      source_id: '',
+      industry_id: '',
+      sales: '',
+      status: ''
+  })
+  const [filters, setFilters] = useState({});
+ const handle_change = async (e) =>
+ {
+   const {name,value} = e.target
+   let updatedFilters = { ...filters };
+
+   updatedFilters[name] = value;
+   setFormData(updatedFilters)
+
+  //console.log("updatedFilters:", updatedFilters);
+  setFilters(updatedFilters);
+
+  // Convert object to query string, ensuring multiple values for the same key
+  const queryString = new URLSearchParams(updatedFilters).toString();
+   //console.log('queryString:',queryString)
+   //API should be called if there is there data in queryString
+   if(queryString)
+   {
+      const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
+      //console.log(url); // This will update dynamically based on checkboxes
+     
+      const response = await fetch(url,{
+          method: 'GET',
+          headers: {
+              'Content-Type': 'application/json',
+              'x-auth-token': auth_token
+          }
+      })
+      const res_data = await response.json()
+      //console.log('res_data_filter:',res_data)
+      if(res_data.status === '1')
+      {
+          setLeadsData(res_data.leads)
+          setOriginalDataLeads(res_data.leads) //For search bar
+          //setTotal_pages(res_data.total_pages) //Set the total pages
+
+          //Hide the box
+          filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+          filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
+      }
+      else
+      {
+          setLeadsData([])
+          setOriginalDataLeads([])
+          //Hide the box
+          filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+          filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
+      }
+
+   }
+  
+ }
+
+ //No filter
+ const no_filter_fun = () =>
+ {
+  //Call get_lead function and the page_id is set to 1
+  setPage_id(1)
+  get_leads()
+  //Clearing the filters
+  setFormData({
+      source_id: '',
+      industry_id: '',
+      sales: '',
+      status: ''
+  })
+  
+   //Hide the box
+   filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+   filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
+ }
+
+  //Search bar
+     const [search_val,setSearch_val] = useState('')
+ 
+     const onHandle_fun = (e) =>
+     {
+         setSearch_val(e.target.value)
+         
+         if(e.target.value !== '')
+         {
+          //Filtering
+          const filtered_data = originalDataLeads.filter((val)=>
+           val.lead_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+           val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+           val.source?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+           val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
+           val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase())
+          )
+           
+          //console.log('filtered_data:',filtered_data)
+          setLeadsData(filtered_data) //updating the leads data
+         }
+         else //When searchbar is empty
+         {
+          setLeadsData(originalDataLeads) //updating the leads data
+         }
+     }
+
+     
+//Lead Status
+const lead_status = useLeadStatus()
+//console.log('lead_status:',lead_status)
+ 
+
+//Pagination
+const handle_pagination_change = (e) =>
+{
+  setPage_id(e.target.value)
+}
+
+
+
+ //Export
+    const contentRef = useRef(null)
+    const export_tbl = useReactToPrint({
+      contentRef: contentRef,
+      documentTitle: 'Leads List'
+    })
+
+    //CSV
+    const headers = [
+      { label: 'Lead Name', key: 'lead_name' },
+      { label: 'Industry', key: 'industry' },
+      { label: 'Company Name', key: 'company_name' },
+      { label: 'Handled By', key: 'sales_representative' },
+      { label: 'Source', key: 'source' },
+      { label: 'Status', key: 'status' }
+    ];
+
+   //Date Range
+         const [dateRange, setDateRange] = useState({ start: '', end: '' });
+        
+          // Function to handle date selection
+          const handleEvent = (event, picker) => {
+            setDateRange({
+              start: picker.startDate,
+              end: picker.endDate
+            });
+          }
+
+           //List of users
+    const [user,setUser] = useState([])
+    useEffect(()=>{
+      getUser()
+    },[])
+
+    const getUser = async() =>
+    {
+         try
+                {
+                  const res_data = await GetUserList(auth_token);
+                  //console.log('user list:',res_data)
+                  if(res_data.status === '1')
+                  {
+                    setUser(res_data.data)
+                  }
+                  else 
+                  {
+                    setUser([])
+                  }
+                }
+                catch(error)
+                {
+                   console.error('API error:',error)
+                }
+    }
+return (
+  <>
+   {
+      (loading ) ?
+      <>
+
+    {/* Top Bar */}
+    <div className={styles.top_bar_main_div}>
+       {/* Seacrh bar & List */}
+       <div className={styles.topbar_search_list}>
+       <InputGroup className={styles.top_search_bar}>
+      <InputGroup.Text>
+      <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
+      </InputGroup.Text>
+      <Form.Control
+      name='search_val'
+      value={search_val}
+      onChange={(e)=>onHandle_fun(e)}
+      style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
+        placeholder="Search Leads"
+        />
+    </InputGroup>
+
+
+      {/* Pagination */}
+      <div className='d-flex gap-2 align-items-center'>
+       <Form.Group className='d-flex align-items-center gap-2'>
+          <Form.Label className={styles.top_pag_drp_label}>
+              Showing
+          </Form.Label>
+          <FormSelect name='page_num'
+                      className={styles.top_pag_drp}
+                      onChange={(e)=>handle_pagination_change(e)}>
+                          {
+                              total_pages > 0 &&
+                              Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                return <option value={val} key={index}>{val}</option>
+                              })
+                          }
+          </FormSelect>
+       </Form.Group>
+
+       <p className={styles.top_pag_remain_val}>
+          of <span>{total_pages}</span> result
+       </p>
+      </div>
+       </div>
+
+       {/* Filter,Add,Action */}
+       <div className={`${styles.topbar_filt_add_action_div} ${styles.lead_topbar_filt_add_action_div}`}>
+          <div className={`${styles.topbar_filt_add_div} ${styles.lead_topbar_filt_add_div}`}>
+              <DateRangePicker onApply={handleEvent} 
+                                         initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+                        <div className='dash_date_range_main_div'>
+                         <Form.Control type="text" className='dash_date'
+                                       placeholder='Selecct Date Range'
+                                        value={(dateRange.start !== '' && dateRange.end !== '') ?
+                                          `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
+                                          : ''
+                                        }
+                                       />
+                        <FaCalendarAlt className='dash_cal_icon'/>
+              
+                    </div>
+                        </DateRangePicker>
+
+            {/* Export */}
+          <div>
+             <Dropdown align="end">
+                  <Dropdown.Toggle className={styles.list_drp}>
+                  Export As
+                  </Dropdown.Toggle>
+            
+                  <Dropdown.Menu className={styles.list_drp_menu}>
+                    <Dropdown.Item onClick={()=>ActiveClienteleCSV(leadsData,headers)}>CSV</Dropdown.Item>
+                    <Dropdown.Item onClick={()=>export_tbl()}>PDF</Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+          </div>
+          {/* Filter */}
+          <div className='tbl_filter_btn_main_div'>
+              <button className='tbl_filter_btn'
+                      onClick={()=> show_filter_option()}
+                      ref={filter_btn_div_ref}>
+                       <PiSlidersHorizontal/> Filter
+              </button>
+          {/* Filter_drp_content */}
+      <div className={styles.tbl_filter_content} ref={filter_option_ref}>
+        {/* Source */}
+         <Form.Group className={styles.add_form_grp}>
+          <Form.Label className={styles.add_form_label}>
+          Source
+          </Form.Label>
+          <Form.Select name='source_id'
+                       className={styles.add_form_input}
+                       value={formData.source_id}
+                       style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.source_id === "" ? "13px" : "16px",
+                          fontWeight: formData.source_id === "" ? "300px" : "400", }} 
+                        onChange={(e)=> handle_change(e)}>
+                      <option value='' disabled>Select</option>
+                      {
+                          source_arr.length !== 0 &&
+                          source_arr.map((val,index)=>{
+                              return <option value={val.id} key={index}>{val.source_name}</option>
+                          })
+                      }
+                      
+          </Form.Select>
+        </Form.Group>
+
+        {/* Industry */}
+        <Form.Group className={styles.add_form_grp}>
+          <Form.Label className={styles.add_form_label}>
+          Industry
+          </Form.Label>
+          <Form.Select name='industry_id'
+                       className={styles.add_form_input}
+                       value={formData.industry_id}
+                       style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.industry_id === "" ? "13px" : "16px",
+                          fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
+                        onChange={(e)=> handle_change(e)}>
+                      <option value='' disabled>Select</option>
+                      {
+                          industry_arr.length !== 0 &&
+                          industry_arr.map((val,index)=>{
+                              return <option value={val.id} key={index}>{val.industry_name}</option>
+                          })
+                      }
+                      
+          </Form.Select>
+        </Form.Group>
+
+        {/* Handled By */}
+        <Form.Group className={styles.add_form_grp}>
+          <Form.Label className={styles.add_form_label}>
+          Handled By
+          </Form.Label>
+          <Form.Select name='sales'
+                       className={styles.add_form_input}
+                       value={formData.sales}
+                       style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.sales === "" ? "13px" : "16px",
+                          fontWeight: formData.sales === "" ? "300px" : "400", }} 
+                        onChange={(e)=> handle_change(e)}>
+                      <option value='' disabled>Select</option>
+                      {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
+                      
+          </Form.Select>
+        </Form.Group>
+
+         {/* Status */}
+         <Form.Group className={styles.add_form_grp}>
+          <Form.Label className={styles.add_form_label}>
+          Status
+          </Form.Label>
+          <Form.Select name='status'
+                       className={styles.add_form_input}
+                       value={formData.status}
+                       style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.status === "" ? "13px" : "16px",
+                          fontWeight: formData.status === "" ? "300px" : "400", }} 
+                        onChange={(e)=> handle_change(e)}>
+                      <option value='' disabled>Select</option>
+                      {
+                          lead_status.length !== 0 &&
+                          lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+                              return <option value={val.id} key={index}>{val.status_name}</option>
+                          })
+                      }
+                      
+          </Form.Select>
+        </Form.Group>
+
+        {/* Clear */}
+        <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
+          Clear
+        </button>
+      </div>
+          </div>
+
+         
+          </div>
+      
+       </div>
+
+    </div>
+    {/* End of Top Bar */}
+
+    {/* List */}
+    <div className={styles.list_main_div}>
+      {
+          leadsData.length !== 0 ?
+    <Table className={styles.list_main_table} responsive>
+    <thead>
+              <tr>
+                  <th></th>
+                  <th>
+                      <div className='d-flex gap-2 align-items-center'>
+                          Lead Name <div className='d-flex gap-0 flex-column'>
+                               {/* 'name' This name the name coming from the api should be same */}
+                              <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('lead_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_name')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Company Name <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Lead Source <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Status <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Handled By <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} 
+                              onClick={() => handleSort('sales_representative')}
+                              />
+                              <FaAngleDown className={styles.list_angle} 
+                              onClick={() => handleSort('sales_representative')}
+                              />
+                              </div>
+                      </div>
+                  </th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              {leadsData.map((lead,index) => (
+                  <tr key={index}>
+                       <td>{index+1}</td>
+                      <td>
+                          <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                               onClick={() => lead_detail_fun(lead.lead_id)}>
+                              
+                              <p>
+                          {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
+                          </p>
+                          </div>
+                          
+                      </td>
+
+                      <td>
+                          <div className={styles.list_info_img_div}>
+                             
+                              <p>
+                          {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
+                          </p>
+                          </div>
+                          
+                      </td>
+                      <td>
+                      {
+                      lead.source !== 'undefined' && lead.source !== null ? 
+                      <div
+                      className={styles.list_status_div}
+                      style={{ backgroundColor: 'transparent' }}
+                  >
+                      {lead.source}
+                  </div> 
+                  : ''}
+                          
+                      </td>
+                      <td style={{color: lead.color_code
+                      }}>
+                      {lead.status !== 'undefined' && lead.status !== null ? lead.status : ''}
+                      </td>
+
+                      <td>
+                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
+                          
+                      </td>
+                     
+
+                      
+                  </tr>
+              ))}
+          </tbody>
+  </Table>
+  :
+  <NoDataFound/>
+      }
+    </div>
+    
+    {/* End of List */}
+
+    {/* {console.log('leads:',leads)} */}
+
+       {/* Export */}
+            <div className={styles.print_content} ref={contentRef}>
+             <ActiveClienteleLayout/>
+            </div>
+      </>
+      :
+      <Loader/>
+   }
+  </>
+)
+}
+
+export default ActiveClienteleReport

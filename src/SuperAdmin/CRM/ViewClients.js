@@ -23,6 +23,7 @@ import Loader from '../../CommonComponents/Loader';
 import ExportLayout from './ExportLayout/ExportLayout';
 import useGetSources from '../../CustomHooks/useGetSources';
 import MessageToast from '../CommonComponent/MessageToast';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
 const Archieve = lazy(() => import('./Archieve'));
 const Onboarding = lazy(() => import('./Onboarding'));
 
@@ -250,6 +251,7 @@ function ViewClients() {
 
       //Hide the box
       filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
+      filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
     }
 
     //Delete Lead
@@ -372,6 +374,33 @@ function ViewClients() {
     }
   };
 
+   //List of users
+      const [user,setUser] = useState([])
+      useEffect(()=>{
+        getUser()
+      },[])
+  
+      const getUser = async() =>
+      {
+           try
+                  {
+                    const res_data = await GetUserList(auth_token);
+                    //console.log('user list:',res_data)
+                    if(res_data.status === '1')
+                    {
+                      setUser(res_data.data)
+                    }
+                    else 
+                    {
+                      setUser([])
+                    }
+                  }
+                  catch(error)
+                  {
+                     console.error('API error:',error)
+                  }
+      }
+
   return (
     <>
     {
@@ -481,9 +510,12 @@ function ViewClients() {
                                       fontWeight: formData.assigned_to === "" ? "300px" : "400", }} 
                                       onChange={(e)=> handle_change(e)}>
                                     <option value='' disabled>Select</option>
-                                    <option value='1'>Vikash Kumar</option>
-                                    <option value='2'>Preeti Savant</option>
-                                    <option value='3'>Amit</option>
+                                    {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name}</option>
+                      })
+                     }
                                     
                         </Form.Select>
                       </Form.Group>
