@@ -48,6 +48,42 @@ function CommentTab({setToast_show,setToast_msg,task_id}) {
 
 
  
+  // const handleTextChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData((prev) => ({ ...prev, [name]: value }));
+  
+  //   const match = value.match(/@(\w*)$/);
+  //   if (match && user.length !== 0) {
+  //     const searchTerm = match[1].toLowerCase();
+  //     const filtered = user.filter((user) =>
+  //       user.first_name.toLowerCase().startsWith(searchTerm)
+  //     );
+  //     setFilteredUsers(filtered);
+  //     setShowDropdown(true);
+  
+  //     // Get the caret position
+  //     const textarea = textareaRef.current;
+  //     const { top, left } = textarea.getBoundingClientRect();
+  //     const caretOffset = textarea.selectionEnd;
+  
+  //     // Calculate line height
+  //     const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 20;
+  
+  //     // Calculate dropdown position
+  //     setDropdownPosition({
+  //       top: top + (Math.floor(caretOffset / textarea.cols) + 1) * lineHeight +10,
+  //       left: left,
+  //     });
+  //   } else {
+  //     setShowDropdown(false);
+  //   }
+  
+  //   if (!!errors[name]) {
+  //     setErrors((prev) => ({ ...prev, [name]: '' }));
+  //   }
+  // };
+ 
+  //Better version
   const handleTextChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -61,19 +97,60 @@ function CommentTab({setToast_show,setToast_msg,task_id}) {
       setFilteredUsers(filtered);
       setShowDropdown(true);
   
-      // Get the caret position
+      // Get the textarea and caret position
       const textarea = textareaRef.current;
       const { top, left } = textarea.getBoundingClientRect();
-      const caretOffset = textarea.selectionEnd;
+      const caretPosition = textarea.selectionEnd;
   
-      // Calculate line height
-      const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 20;
-  
-      // Calculate dropdown position
-      setDropdownPosition({
-        top: top + (Math.floor(caretOffset / textarea.cols) + 1) * lineHeight +10,
-        left: left,
+      // Create a temporary div to calculate the position of the @
+      const tempDiv = document.createElement("div");
+      const style = window.getComputedStyle(textarea);
+      Object.assign(tempDiv.style, {
+        position: "absolute",
+        whiteSpace: "pre-wrap",
+        wordWrap: "break-word",
+        visibility: "hidden",
+        top: 0,
+        left: 0,
+        font: style.font,
+        padding: style.padding,
+        border: style.border,
+        lineHeight: style.lineHeight,
+        width: `${textarea.clientWidth}px`,
       });
+  
+      tempDiv.textContent = value.slice(0, caretPosition);
+      document.body.appendChild(tempDiv);
+  
+      // Improved dropdown position calculation
+      const { height, width } = tempDiv.getBoundingClientRect();
+      const lineHeight = parseFloat(style.lineHeight) || 20;
+  
+      // Get scroll offset to handle scrolling correctly
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+  
+      // Calculate the top and left positions with fine-tuned spacing
+      let calculatedLeft = left + width + scrollLeft;
+      let calculatedTop = top + height + 5 + scrollTop;  // Fine-tuned gap between @ and dropdown
+  
+      // Check for horizontal overflow
+      if (calculatedLeft + 200 > window.innerWidth + scrollLeft) {
+        calculatedLeft = window.innerWidth + scrollLeft - 210;
+      }
+  
+      // Check for vertical overflow
+      if (calculatedTop + 150 > window.innerHeight + scrollTop) {
+        calculatedTop = top + scrollTop - 150;
+      }
+  
+      setDropdownPosition({
+        top: calculatedTop,
+        //left: calculatedLeft ,
+      });
+  
+      // Clean up the temporary div
+      document.body.removeChild(tempDiv);
     } else {
       setShowDropdown(false);
     }
@@ -82,7 +159,8 @@ function CommentTab({setToast_show,setToast_msg,task_id}) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
   };
- 
+
+
 
   const handleUserClick = (user) => {
     const match = formData.text.match(/@(\w*)$/);

@@ -19,6 +19,7 @@ import { GetClientDetailAPI } from './GetClientDetailAPI'
 import MessageToast from '../CommonComponent/MessageToast'
 import Loader from '../../CommonComponents/Loader'
 import { CheckFeild } from './CommonFunction/CheckFeild'
+import { GetUserList } from '../../CommonFunctions/GetUserList'
 
 
 
@@ -52,11 +53,36 @@ function EditClient() {
       })
 
       const [selectedOptions, setSelectedOptions] = useState([]);
-              const service_data = [
-                  { value: '1', label: 'Vikash Kumar' },
-                  { value: '2', label: 'Preeti Savant' },
-                  { value: '3', label: 'Amit' },
-              ];
+                //List of users
+                                    const [user,setUser] = useState([])
+                                    useEffect(()=>{
+                                      getUser()
+                                    },[])
+                                   
+                                    const getUser = async() =>
+                                    {
+                                         try
+                                                {
+                                                  const res_data = await GetUserList(auth_token);
+                                                  //console.log('user list:',res_data)
+                                                  if(res_data.status === '1')
+                                                  {
+                                                   const data = res_data.data.map((val)=>({
+                                                     value: val.id,
+                                                     label: val.first_name
+                                                   }))
+                                                    setUser(data)
+                                                  }
+                                                  else 
+                                                  {
+                                                    setUser([])
+                                                  }
+                                                }
+                                                catch(error)
+                                                {
+                                                   console.error('API error:',error)
+                                                }
+                                    }
 
   const [errors,setErrors] = useState({
       company_name: '',
@@ -98,7 +124,7 @@ function EditClient() {
            navigate('/view-clients')
         }
       }
-    },[location])
+    },[location,user])
    
     const auth_token = useSelector((state) => state.crm_authData.token)
     const [loading,setLoading] = useState(false)
@@ -108,7 +134,7 @@ function EditClient() {
        if(res_data.status === '1')
        {
            const data = res_data.data
-           //console.log('data:',data)
+           console.log('data:',data)
            setFormData({
             company_name: data.company_name !== 'undefined' && data.company_name !== null ? data.company_name : '',
             industry_type: data.industry_type !== 'undefined' && data.industry_type !== null ? data.industry_type : '',
@@ -133,10 +159,11 @@ function EditClient() {
           
            //Assign this once assigned to is fxed from backend
            //Setting multiselect
-      const service_arr = data.assigned_to.split(',')
-      const serv_final_arr = service_data.length !== 0 ?
+      const service_arr = data.assigned_to.split(',').map(Number);//After converting the string to array if the values inside the array should be number than use .map(Number)
+      //console.log('service_arr:',service_arr)
+      const serv_final_arr = user.length !== 0 ?
       // Filter service_api_data where id matches an element in array1
-      service_data.filter(item => service_arr.includes(item.value)).map((val)=>({
+      user.filter(item => service_arr.includes(item.value)).map((val)=>({
         value: val.value,
       label: val.label
       }))
@@ -760,7 +787,7 @@ function EditClient() {
             </Form.Label>
             <Select
                 isMulti
-                options={service_data}
+                options={user}
                 value={selectedOptions}
                 onChange={setSelectedOptions}
                 placeholder="Select"

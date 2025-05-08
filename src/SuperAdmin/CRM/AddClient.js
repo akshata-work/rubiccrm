@@ -28,6 +28,7 @@ import GetPackageAPI from '../../CommonFunctions/GetPackageAPI'
 import Loader from '../../CommonComponents/Loader'
 import { FaCheck } from "react-icons/fa6";
 import { GetLeadsAPIData } from '../Leads/GetLeadsAPIData'
+import { GetUserList } from '../../CommonFunctions/GetUserList'
 
 
 
@@ -114,11 +115,37 @@ function AddClient() {
         }
 
         const [selectedOptions, setSelectedOptions] = useState([]);
-                const service_data = [
-                    { value: '1', label: 'Vikash Kumar' },
-                    { value: '2', label: 'Preeti Savant' },
-                    { value: '3', label: 'Amit' },
-                ];
+
+                //List of users
+                       const [user,setUser] = useState([])
+                       useEffect(()=>{
+                         getUser()
+                       },[])
+                      
+                       const getUser = async() =>
+                       {
+                            try
+                                   {
+                                     const res_data = await GetUserList(auth_token);
+                                     //console.log('user list:',res_data)
+                                     if(res_data.status === '1')
+                                     {
+                                      const data = res_data.data.map((val)=>({
+                                        value: val.id,
+                                        label: val.first_name
+                                      }))
+                                       setUser(data)
+                                     }
+                                     else 
+                                     {
+                                       setUser([])
+                                     }
+                                   }
+                                   catch(error)
+                                   {
+                                      console.error('API error:',error)
+                                   }
+                       }
 
     const [errors,setErrors] = useState({
         company_name: '',
@@ -1469,7 +1496,7 @@ function AddClient() {
             </Form.Label>
             <Select
                 isMulti
-                options={service_data}
+                options={user}
                 value={selectedOptions}
                 onChange={setSelectedOptions}
                 placeholder="Select"

@@ -289,16 +289,37 @@
 .comment_tag_name_main_div
 {
     width: 220px;
+    height: 220px;
     box-shadow: 0px 4px 4px 0px #00000040;
     background: #FFFFFF;
     padding: 20px;
     border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     position: absolute;
-    max-width: calc(100vw - 20px); 
+    /* max-width: calc(100vw - 20px); */
+    overflow-y: auto; 
     /* position: absolute;
     top: 32px;
     z-index: 10; */
 }
+
+/* Custom Scrollbar */
+/* width */
+.comment_tag_name_main_div::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  /* Track */
+   
+  /* Handle */
+ .comment_tag_name_main_div::-webkit-scrollbar-thumb {
+    background: #EDF1F5; 
+    border-radius: var(--border-radius);
+  }
+
+/* End of Custom Scroll bar */
 
 .comment_tag_name
 {
