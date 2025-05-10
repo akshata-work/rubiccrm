@@ -126,12 +126,14 @@ function UploadAttachmentModal(props) {
         
          props.setToast_show(true)
          props.setApi_del_ter_msg(res_data.message)
+         props.setColor('green')
          props.onHide()
       }
       else
       {
         props.setToast_show(true)
         props.setApi_del_ter_msg(res_data.error)
+        props.setColor('red')
         props.onHide()
       }
       }
@@ -233,9 +235,7 @@ Attachment <span>*</span>
 
 
 
-{/* <Row>
-<Col md={6} className={styles.pms_add_input_col_right}> */}
-{/* Upload file */}
+
 <Form.Group className={styles.add_form_grp}>
 <Form.Label className={styles.add_form_label}>
 Upload Attachment
@@ -258,9 +258,7 @@ Upload Attachment
 />
 
 </Form.Group>
-{/* </Col>
 
-<Col md={6}> */}
 
 <p className={`${styles.add_form_label} mb-0  text-center`}>
 OR

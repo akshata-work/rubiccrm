@@ -29,12 +29,14 @@ function DeleteModal(props) {
                   {
                     props.setToast_show(true)
                     props.setApi_del_msg(res_data.message)
+                    props.setColor('green')
                       props.onHide()
                   }
                   else
                   {
                     props.setToast_show(true)
                     props.setApi_del_msg(res_data.error)
+                    props.setColor('red')
                       props.onHide()
                   }
               }

@@ -10,6 +10,7 @@ import { Table } from 'react-bootstrap'
 
 import {format} from 'date-fns'
 import GetProformaDetailAPI from '../GetProformaDetailAPI'
+import { GetClientDetailAPI } from '../../CRM/GetClientDetailAPI'
 
 function PrintProforma({download_id,trigger,onReadyToPrint}) {
       const auth_token = useSelector((state) => state.crm_authData.token)
@@ -30,12 +31,38 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
            if(res_data.status === '1')
            {
              setDetail(res_data.data)
+             
+            //  if(Object.keys(res_data.data || {}).length > 0)
+            //  {
+            //   if(res_data.data.quotation.client_id)
+            //   {
+            //     get_client_details(res_data.data.quotation.client_id)
+            //   }
+            //  }
            }
            else
            {
             setDetail({})
            }
         }
+
+        const [clientData,setClientData] = useState({})
+            const get_client_details = async (id) =>
+            {
+                const res_data = await GetClientDetailAPI(id,auth_token)
+                console.log('res_data_detail:',res_data)
+                if(res_data.status === '1')
+                {
+                  if(Object.keys(res_data.data || {}).length > 0)
+                  {
+                   return ''
+                  }
+                }
+                else
+                {
+                 return ''
+                }
+            }
     
         useEffect(() => {
             if (detail && Object.keys(detail).length > 0) {
@@ -45,7 +72,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
   return (
     <>
     {
-        Object.keys(detail).length > 0 &&
+        Object.keys(detail || {}).length > 0 &&
     <div className={styles.print_layout_main_div}>
       {/* Company details */}
       <div className='d-flex justify-content-between'>
@@ -92,6 +119,15 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             </p>
 
             <p className={styles.print_addr}>
+            {
+               detail.quotation ?
+                detail.quotation.client_name !== 'undefined' && 
+                detail.quotation.client_name !== null ? detail.quotation.client_name : '' : ''
+            },
+            {/* {
+               detail.quotation ?
+               get_client_details(detail.quotation.client_id): ''
+            },  */}
             {
                detail.quotation ?
                 detail.quotation.address !== 'undefined' && 
@@ -222,7 +258,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
         </div>
     </div>
     }
-
+    {/* {console.log(clientData.company_name)} */}
     </>
   )
 }

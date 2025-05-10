@@ -248,6 +248,7 @@ function ClientDetails() {
          //Toast
          const [toast_show,setToast_show] = useState(false)
          const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+         const [color,setColor] = useState('')
          const [service_id,setService_id] = useState()
          const termination_fun = (id) =>
          {
@@ -400,7 +401,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.status !== 'undefined' && clientData.status !== null ?
-              clientData.status === 1 ? 'Active' : 'Inactive' : ''
+              clientData.status === 1 ? 'Active' : 'In Active' : ''
             }
             </p>
            </Col>
@@ -1065,7 +1066,7 @@ function ClientDetails() {
       show={service_modal}
       onHide={() => setService_modal(false)}
       service_id={edit_service_id}
-      />
+      setColor={setColor}/>
     }
     
 
@@ -1076,7 +1077,7 @@ function ClientDetails() {
       onHide={()=>setHosting_modal(false)}
       edit_id={edit_hosting_id}
       hosting_data={my_hosting_arr}
-      />
+      setColor={setColor}/>
      }
      
      {/* Contact */}
@@ -1088,7 +1089,9 @@ function ClientDetails() {
       edit_id={edit_contact_id}
       contact_data={clientData}
       clientId={clientId}//This is company id passed in edit
-      />
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}
+      setColor={setColor}/>
      }
 
      {
@@ -1098,7 +1101,7 @@ function ClientDetails() {
       onHide={()=>setContact_add_modal(false)}
       setApi_del_ter_msg={setApi_del_ter_msg}
       setToast_show={setToast_show}
-      />
+      setColor={setColor}/>
      }
 
      {
@@ -1109,7 +1112,7 @@ function ClientDetails() {
       edit_id={edit_contact_id}
       setApi_del_ter_msg={setApi_del_ter_msg}
       setToast_show={setToast_show}
-      />
+      setColor={setColor}/>
      }
      {/* End of Contact */}
 
@@ -1120,7 +1123,8 @@ function ClientDetails() {
       onHide={() => setTermination_modal(false)}
       service_id={service_id}
       setApi_del_ter_msg={setApi_del_ter_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
     }
 
      {/* Toast */}
@@ -1130,7 +1134,7 @@ function ClientDetails() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_ter_msg}
-    />
+    color={color}/>
     }
       {/* End of Modal */}
 

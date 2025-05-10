@@ -266,49 +266,60 @@ function EditQuotation() {
             }
             else
             {
-          if((name === 'rate') || (name === 'amount'))
-          {
-              if(value === '')
+              if((name === 'rate'))
+                {
+                    if(value === '')
+                        {
+                            //newData[name] = '';
+                            setFormData({
+                                ...formData,
+                                item: formData.item.map((form_val,index)=>
+                                    id === index ? {...form_val,[name]: ''} : form_val
+                                )
+                            })
+                          return
+                        }
+                        else
+                        {
+                          const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+                          if ((numericValue.match(/\./g) || []).length > 1) {
+                            e.target.value = ''
+                            return; // Prevent the change if there's more than one dot
+                          }
+                          else
+                          {
+                            setFormData({
+                                ...formData,
+                                item: formData.item.map((form_val,index)=>
+                                    id === index ? {...form_val,
+                                                     [name]: numericValue,
+                                                      amount: (form_val.quantity * numericValue).toFixed(2)} : form_val
+                                )
+                            })
+                          }
+            
+                        }
+                }
+                else if(name === 'quantity')
                   {
-                      //newData[name] = '';
-                      setFormData({
-                          ...formData,
-                          item: formData.item.map((form_val,index)=>
-                              id === index ? {...form_val,[name]: ''} : form_val
-                          )
-                      })
-                    return
+                      const val = e.target.value.replace(/[^0-9.]/g,'')
+                      //newData[name] = val;
+                      if ((val.match(/\./g) || []).length > 1) {
+                       e.target.value = ''
+                       return; // Prevent the change if there's more than one dot
+                     }
+                     else
+                     {
+                       setFormData({
+                         ...formData,
+                         item: formData.item.map((form_val,index)=>
+                             id === index ? {...form_val,
+                                             [name]: val,
+                                             amount: (val * form_val.rate).toFixed(2)} : form_val
+                         )
+                     })
                   }
-                  else
-                  {
-                    const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                    if ((numericValue.match(/\./g) || []).length > 1) {
-                      e.target.value = ''
-                      return; // Prevent the change if there's more than one dot
-                    }
-                    else
-                    {
-                      setFormData({
-                          ...formData,
-                          item: formData.item.map((form_val,index)=>
-                              id === index ? {...form_val,[name]: numericValue} : form_val
-                          )
-                      })
-                    }
-      
-                  }
-          }
-          else if(name === 'quantity')
-           {
-               const val = e.target.value.replace(/[^0-9]/g,'')
-               //newData[name] = val;
-               setFormData({
-                  ...formData,
-                  item: formData.item.map((form_val,index)=>
-                      id === index ? {...form_val,[name]: val} : form_val
-                  )
-              })
-           }
+                     }
            else
            {
               setFormData({
@@ -377,6 +388,7 @@ function EditQuotation() {
       const [api_err,setApi_err] = useState('')
       //Toast
       const [toast_show,setToast_show] = useState(false)
+      const [color,setColor] = useState('')
       const reg_id = useSelector((state)=>state.crm_authData.reg_id)
       const save_fun = async () =>
       {
@@ -425,6 +437,7 @@ function EditQuotation() {
           {
             setToast_show(true);
             setApi_err(res_data.message)
+            setColor('red')
           }
         }
       }
@@ -440,10 +453,9 @@ function EditQuotation() {
               validity_date: formData.validity_date ? '' : 'Select the validity date',
               item:formData.item.map((val)=>({
                   service: val.service ? '' : 'Select the service',
-                  quantity: val.quantity ? '' : 'Enter the quantity',
+                  quantity: val.quantity === '' || val.quantity === '.' ? 'Enter the quantity' : '',
                   unit: val.unit ? '' : 'Enter the unit',
                   rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : '',
-                  amount: val.amount === '' || val.amount === '.' ? 'Enter the amount' : '',
   
               })),
               estimate: formData.estimate ? '' : 'Select above options',
@@ -736,16 +748,11 @@ function EditQuotation() {
                     <div className='d-flex gap-3 align-items-center'>
                 <Form.Group  className={styles.create_item_rate_amt_grp}>
                   <Form.Control type='text'
+                                readOnly
                                 name='amount'
                                 placeholder='0.00'
                                 className={`${styles.add_form_input} text-end`}
-                                value={val.amount}
-                                onChange={(e)=> handleChange_multiForms(e,index)}
-                                 isInvalid={!!errors.item[index].amount}
-                                 />
-                  <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].amount}
-                  </Form.Control.Feedback>
+                                value={val.amount}/>
                   <MdCurrencyRupee className={styles.create_item_rupee}/>
                 </Form.Group>
 
@@ -930,7 +937,7 @@ function EditQuotation() {
               show={toast_show}
               setShow={setToast_show}
               api_msg={api_err}
-        />
+        color={color}/>
      
 {/* {console.log('formData:',formData)}
 {console.log('errors:',errors)} */}

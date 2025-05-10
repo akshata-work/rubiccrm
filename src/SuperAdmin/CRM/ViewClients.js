@@ -60,7 +60,7 @@ function ViewClients() {
         {
             const data = res_data.clients.filter((val)=>val.status === 1).map((val)=>({
                 ...val,
-                status_name: val.status === 1 ? 'Active' : 'InActive'
+                status_name: val.status === 1 ? 'Active' : 'In Active'
             }))
             //console.log('res_data_list:',data)
           setClients(data)
@@ -258,6 +258,7 @@ function ViewClients() {
      //Toast
       const [toast_show,setToast_show] = useState(false)
                 const [api_del_msg,setApi_del_msg] = useState('')
+                const [color,setColor] = useState('')
     const [client_id,setClient_id] = useState()
     const delete_lead = async (id) =>
     {
@@ -513,7 +514,7 @@ function ViewClients() {
                                     {
                       user.length !== 0 &&
                       user.map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name}</option>
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
                      }
                                     
@@ -676,7 +677,8 @@ function ViewClients() {
         onHide={()=> setArchive_modal(false)}
         client_id={client_id}
         setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
       }
 
 {
@@ -685,7 +687,7 @@ function ViewClients() {
         show={toast_show}
         setShow={setToast_show}
         api_msg={api_del_msg}
-      />
+        color={color}/>
     }
       {/* Export */}
       <div className={styles.print_content} ref={contentRef}>

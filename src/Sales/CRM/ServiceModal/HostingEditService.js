@@ -124,6 +124,15 @@ function HostingEditService({props}) {
                  
                              }
                      }
+                     else if(name === 'timelines')
+                      {
+                        const numericValue = e.target.value.replace(/[^0-9]/g, "");
+                        setLocaldata({
+                          ...localData,
+                          service_id: props.edit_service_id,
+                          [name]: numericValue
+                         })
+                      }
                      else
                      {
                         setLocaldata({
@@ -361,6 +370,7 @@ function HostingEditService({props}) {
                           Starting Date <span>*</span>
                           </Form.Label>
                           <Form.Control type='date'
+                                        min="2024-01-01"
                                         name='starting_date'
                                         className={styles.add_form_input}
                                         value={localData.starting_date}
@@ -378,7 +388,7 @@ function HostingEditService({props}) {
                         <div>
                             <Form.Group className={styles.add_form_grp}>
                               <Form.Label className={styles.add_form_label}>
-                              Timelines <span>*</span>
+                              Timelines (in days) <span>*</span>
                               </Form.Label>
                               <Form.Control type='text'
                                             name='timelines'

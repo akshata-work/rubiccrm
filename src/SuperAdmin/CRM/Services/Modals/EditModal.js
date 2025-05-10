@@ -242,11 +242,15 @@ function EditModal(props) {
                      })
                      props.setApi_del_ter_msg(res_data.message)
                      props.setToast_show(true)
+                     props.setColor('green')
                   props.onHide()
                   }
                   else
                   {
-                    setApi_msg('Something went wrong!!')
+                    props.setApi_del_ter_msg(res_data.error)
+                    props.setToast_show(true)
+                    props.setColor('green')
+                    props.onHide()
                   }
                 }
                 catch(error)

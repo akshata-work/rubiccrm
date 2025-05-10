@@ -125,6 +125,7 @@ function Users() {
       //Toast
                  const [toast_show,setToast_show] = useState(false)
                  const [api_del_msg,setApi_del_msg] = useState('')
+                 const [color,setColor] = useState('')
     const [edit_id,setEdit_id] = useState()
     const edit_modal_fun = (id) =>
     {
@@ -314,7 +315,8 @@ function Users() {
          show={add_modal}
          onHide={()=>setAdd_modal(false)}
          setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
       }
      
      {
@@ -324,7 +326,8 @@ function Users() {
          onHide={()=>setEditModal(false)}
          edit_id={edit_id}
          setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
      }
 
      {
@@ -333,7 +336,7 @@ function Users() {
               show={toast_show}
               setShow={setToast_show}
               api_msg={api_del_msg}
-            />
+            color={color}/>
             }
 
     

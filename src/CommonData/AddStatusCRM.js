@@ -6,7 +6,7 @@ export const AddStatusCRM = [
     },
     {
         id: 2,
-        name: 'InActive',
+        name: 'In Active',
         value: 0
     },
 ]

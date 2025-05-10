@@ -155,12 +155,14 @@ function EditTask(props) {
                     
                 //    props.setToast_show(true)
                 //    props.setToast_msg(res_data.message)
+                //    props.setColor('green')
                 //    props.onHide()
                 // }
                 // else
                 // {
                 //   props.setToast_show(true)
                 //   props.setToast_msg(res_data.error)
+                //   props.setColor('red')
                 //   props.onHide()
                 // }
                 }
@@ -389,7 +391,7 @@ const handleOnclickOutsideParent = (event) =>
                      {
                       user.length !== 0 &&
                       user.map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name}</option>
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
                      }
          </Form.Select>

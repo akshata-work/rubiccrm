@@ -8,7 +8,7 @@ import { FiUpload } from 'react-icons/fi';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 
-function AttachmentTab({setToast_show,setToast_msg,task_id}) {
+function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
     //FormData
       const [formData,setFormData] = useState({
        file_name: '',
@@ -117,12 +117,14 @@ function AttachmentTab({setToast_show,setToast_msg,task_id}) {
         
          setToast_show(true)
          setToast_msg(res_data.message)
+         setColor('green')
          setFile_check(true)
       }
       else
       {
         setToast_show(true)
         setToast_msg(res_data.error)
+        setColor('red')
       }
       }
       catch(error)

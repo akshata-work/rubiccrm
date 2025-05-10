@@ -12,7 +12,7 @@ import { RiDeleteBinLine } from "react-icons/ri";
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../../SuperAdmin/CommonComponent/NoDataFound';
 
-function SubTaskTab({setToast_show,setToast_msg,task_id}) {
+function SubTaskTab({setToast_show,setToast_msg,setColor,task_id}) {
   //Tabs
    const [addSubTask,setAddSubTask] = useState(false)
      const [editSubTask,setEditSubTask] = useState(false)
@@ -107,7 +107,8 @@ function SubTaskTab({setToast_show,setToast_msg,task_id}) {
         onHide={()=>setAddSubTask(false)}
         task_id={task_id}
         setToast_show={setToast_show}
-        setToast_msg={setToast_msg}/>
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
       }
   
   

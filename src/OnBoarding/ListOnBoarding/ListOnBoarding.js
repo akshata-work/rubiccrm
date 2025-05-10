@@ -55,7 +55,7 @@ function ListOnBoarding() {
                      onboarding_date_format: val.onboarding_date !== 'undefined' && val.onboarding_date !== null ?
                                               format(new Date(val.onboarding_date),'dd-MM-yyyy'): '', 
                       status_str: val.status !== 'undefined' && val.status !== null ?
-                                  val.status === 1 ? 'Active' : 'InActive': '', 
+                                  val.status === 1 ? 'Active' : 'In Active': '', 
                    }))
    
                    //console.log('data:',data)

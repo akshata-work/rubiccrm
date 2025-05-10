@@ -91,6 +91,11 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
             <p className={styles.print_addr}>
             {
                detail.quotation ?
+                detail.quotation.client_name !== 'undefined' && 
+                detail.quotation.client_name !== null ? detail.quotation.client_name : '' : ''
+            }, 
+            {
+               detail.quotation ?
                 detail.quotation.address !== 'undefined' && 
                 detail.quotation.address !== null ? detail.quotation.address : '' : ''
             }

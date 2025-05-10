@@ -151,6 +151,7 @@ function AddPMS(props) {
                   
                    props.setToast_show(true)
                    props.setApi_del_ter_msg(res_data.message)
+                   props.setColor('green')
                    props.onHide()
                 }
                 // else if(res_data.status === '2')
@@ -161,6 +162,7 @@ function AddPMS(props) {
                 {
                   props.setToast_show(true)
                   props.setApi_del_ter_msg(res_data.error)
+                  props.setColor('red')
                   props.onHide()
                 }
                 }
@@ -188,7 +190,6 @@ function AddPMS(props) {
                 project_description,
                 tag,
                 prority,
-                link
                } = {...formData}
        
                const newErrors = {}
@@ -215,16 +216,16 @@ function AddPMS(props) {
   
                if(prority === '') {newErrors.prority = 'Please enter the prority'}
                
+               if(starting_date === due_date)
+               {
+                newErrors.due_date = 'Please select different due date'
+               }
                //Editor
               //  if(contents === '<p><br></p>') 
               //   {
               //     newErrors.content_info = 'Please enter the content'
               //   }
 
-                if((link !== '') && (!urlPattern.test(formData.link)))
-                {
-                   newErrors.link = 'Please enter valid the file link'
-                }
 
                return newErrors
        
@@ -469,7 +470,7 @@ function AddPMS(props) {
                      {
                       user.length !== 0 &&
                       user.filter((val)=>val.user_role === 'manager').map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name}</option>
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
                      }
          </Form.Select>

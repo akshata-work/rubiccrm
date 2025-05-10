@@ -601,6 +601,8 @@ const options3 = {
       //Reallocation of lead
        const [toast_show,setToast_show] = useState(false)
            const [api_del_msg,setApi_del_msg] = useState('')
+           const [color,setColor] = useState('')
+
       const reallocate_lead = (id) =>
       {
         setLead_id(id)
@@ -1042,7 +1044,8 @@ const options3 = {
              lead_id={lead_id}
              setStatus_update_check={setStatus_update_check}
              setApi_del_msg={setApi_del_msg}
-             setToast_show={setToast_show}/>
+             setToast_show={setToast_show}
+             setColor={setColor}/>
       }
 
       {
@@ -1052,7 +1055,8 @@ const options3 = {
         onHide={()=>setReallocateLead_modal(false)}
         lead_id={lead_id}
         setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
       }
           
         {
@@ -1061,7 +1065,7 @@ const options3 = {
         show={toast_show}
         setShow={setToast_show}
         api_msg={api_del_msg}
-      />
+       color={color}/>
     }
          {/* Export */}
               <div className={styles.print_content} ref={contentRef}>

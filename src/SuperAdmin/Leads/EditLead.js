@@ -250,6 +250,7 @@ function EditLead() {
         const reg_id = useSelector((state)=>state.crm_authData.reg_id)
         //Toast
         const [toast_show,setToast_show] = useState(false)
+        const [color,setColor] = useState('')
         const isValidUrl = urlPattern.test(formData.website_url);
 
         const handleSubmit = async (e) =>
@@ -324,6 +325,7 @@ function EditLead() {
             {
               setToast_show(true);
               setApi_msg(res_data.message)
+              setColor('red')
             }
             }
             catch(error)
@@ -911,7 +913,7 @@ function EditLead() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_msg}
-      />
+      color={color}/>
       </>
       :
       <Loader/>

@@ -338,7 +338,7 @@ button
 {
    border-width: 0px 0px 0px 2px !important;
    border-style: solid;
-   border-color: #dc3545;
+   /* border-color: #dc3545; */
    border-radius: 10px;
    background-color: #FFFFFF!important;
 }

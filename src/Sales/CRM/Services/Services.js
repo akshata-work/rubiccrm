@@ -26,6 +26,7 @@ function Services() {
    //Toast
       const [toast_show,setToast_show] = useState(false)
       const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+      const [color,setColor] = useState('')
   return (
     <>
       <p className={styles.title}>
@@ -41,7 +42,8 @@ function Services() {
         <AddForm setAdd_check={setAdd_check} 
                 client_Id={client_Id} 
                 setToast_show={setToast_show}
-                setApi_del_ter_msg={setApi_del_ter_msg}/>
+                setApi_del_ter_msg={setApi_del_ter_msg}
+                setColor={setColor}/>
         </div>
         </Col>
 
@@ -62,7 +64,7 @@ function Services() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_ter_msg}
-    />
+      color={color}/>
     }
     </>
   )

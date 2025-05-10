@@ -219,12 +219,14 @@ function EditPMS(props) {
                      
                       props.setToast_show(true)
                       props.setToast_msg(res_data.message)
+                      props.setColor('green')
                       props.onHide()
                    }
                    else
                    {
                      props.setToast_show(true)
                      props.setToast_msg(res_data.error)
+                     props.setColor('red')
                      props.onHide()
                    }
                    }
@@ -241,50 +243,57 @@ function EditPMS(props) {
           
               //Validate
               const validate = () =>
-              {
-                  const {
-                   project_title,
-                   client_id,
-                   department_id,
-                   project_manager_id,
-                   starting_date,
-                   due_date,
-                   project_description,
-                   tag,
-                   prority,
-                  } = {...formData}
-          
-                  const newErrors = {}
-   
-                 //  const contents = modal_editor.current?.value;
+                {
+                    const {
+                     project_title,
+                     client_id,
+                     department_id,
+                     project_manager_id,
+                     starting_date,
+                     due_date,
+                     project_description,
+                     tag,
+                     prority,
+                    } = {...formData}
+            
+                    const newErrors = {}
      
-                  if(project_title === '') {newErrors.project_title = 'Please enter the project title'}
-         
-                  if(client_id === '') {newErrors.client_id = 'Please select client'}
-   
-                  if(department_id === '') {newErrors.department_id = 'Please select department'}
-   
-                  if(project_manager_id === '') {newErrors.project_manager_id = 'Please select user'}
-         
-                  if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
-         
-                  if(due_date === '') {newErrors.due_date = 'Please select the due date'}
-                  
-                  if(project_description === '') {newErrors.project_description = 'Please enter the project description'}
-   
-                  if(tag === '') {newErrors.tag = 'Please enter the tag'}
+                   //  const contents = modal_editor.current?.value;
      
-                  if(prority === '') {newErrors.prority = 'Please enter the prority'}
-                  
-                  //Editor
-                 //  if(contents === '<p><br></p>') 
-                 //   {
-                 //     newErrors.content_info = 'Please enter the content'
-                 //   }
-   
-                  return newErrors
-          
-              }
+                    const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+       
+                    if(project_title === '') {newErrors.project_title = 'Please enter the project title'}
+           
+                    if(client_id === '') {newErrors.client_id = 'Please select client'}
+     
+                    if(department_id === '') {newErrors.department_id = 'Please select department'}
+     
+                    if(project_manager_id === '') {newErrors.project_manager_id = 'Please select user'}
+           
+                    if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+           
+                    if(due_date === '') {newErrors.due_date = 'Please select the due date'}
+                    
+                    if(project_description === '') {newErrors.project_description = 'Please enter the project description'}
+     
+                    if(tag === '') {newErrors.tag = 'Please enter the tag'}
+       
+                    if(prority === '') {newErrors.prority = 'Please enter the prority'}
+                    
+                    if(starting_date === due_date)
+                    {
+                     newErrors.due_date = 'Please select different due date'
+                    }
+                    //Editor
+                   //  if(contents === '<p><br></p>') 
+                   //   {
+                   //     newErrors.content_info = 'Please enter the content'
+                   //   }
+     
+     
+                    return newErrors
+            
+                }
           
               //Close
               const close_fun = () => 
@@ -534,7 +543,7 @@ function EditPMS(props) {
                         {
                          user.length !== 0 &&
                          user.filter((val)=>val.user_role === 'manager').map((val,index)=>{
-                           return <option value={val.id} key={index}>{val.first_name}</option>
+                           return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                          })
                         }
             </Form.Select>

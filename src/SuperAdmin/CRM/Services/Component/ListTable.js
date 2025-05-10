@@ -141,6 +141,8 @@ function ListTable({add_check,setAdd_check}) {
     //Toast
     const [toast_show,setToast_show] = useState(false)
     const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+    const [color,setColor] = useState('')
+
     const termination_fun = (id) =>
     {
       setService_id(id);
@@ -333,7 +335,8 @@ function ListTable({add_check,setAdd_check}) {
       onHide={() => setEdit_modal(false)}
       service_id={service_id}
       setApi_del_ter_msg={setApi_del_ter_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
     }
 
     {
@@ -343,7 +346,8 @@ function ListTable({add_check,setAdd_check}) {
       onHide={() => setTermination_modal(false)}
       service_id={service_id}
       setApi_del_ter_msg={setApi_del_ter_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
     }
 
     {
@@ -353,7 +357,8 @@ function ListTable({add_check,setAdd_check}) {
       onHide={() => setDel_modal(false)}
       service_id={service_id}
       setApi_del_ter_msg={setApi_del_ter_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
     }
 
     {/* Toast */}
@@ -363,7 +368,7 @@ function ListTable({add_check,setAdd_check}) {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_ter_msg}
-    />
+     color={color}/>
     }
     </>
   )

@@ -239,6 +239,7 @@ function FollowUp() {
   //Lead Status
   const [toast_show,setToast_show] = useState(false)
              const [api_del_msg,setApi_del_msg] = useState('')
+             const [color,setColor] = useState('')
     const lead_status = useLeadStatus()
     //console.log('lead_status:',lead_status)
       //Open Update modal
@@ -521,7 +522,8 @@ function FollowUp() {
                  lead_id={lead_id}
                  setStatus_update_check={setStatus_update_check}
                  setApi_del_msg={setApi_del_msg}
-             setToast_show={setToast_show}/>
+             setToast_show={setToast_show}
+             setColor={setColor}/>
 
              {
                      toast_show &&
@@ -529,7 +531,7 @@ function FollowUp() {
                      show={toast_show}
                      setShow={setToast_show}
                      api_msg={api_del_msg}
-                   />
+                   color={color}/>
                  }
   </>
   )

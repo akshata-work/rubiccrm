@@ -29,11 +29,15 @@ function DeleteContactModal(props) {
                         {
                             props.setApi_del_ter_msg(res_data.message)
                             props.setToast_show(true)
+                            props.setColor('green')
                             props.onHide()
                         }
                         else
                         {   
-                            setApi_local_msg('Something went wrong') //This is when api error: 'Message' comes
+                          props.setApi_del_ter_msg(res_data.message)
+                          props.setToast_show(true)
+                          props.setColor('red')
+                          props.onHide()
                         }
                     }
                     const no_fun = () =>

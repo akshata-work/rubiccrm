@@ -137,7 +137,7 @@ function ExportLayout() {
                         
                         <td>
                         {val.status !== 'undefined' && val.status !== null ? 
-                         val.status === 1 ? 'Active' : 'InActive' : ''}
+                         val.status === 1 ? 'Active' : 'In Active' : ''}
                         </td>
                     </tr>
                 ))}

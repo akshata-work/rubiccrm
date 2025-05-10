@@ -136,6 +136,7 @@ function ProjectDetails() {
     //Add Task
     const [toast_show,setToast_show] = useState(false)
     const [toast_msg,setToast_msg] = useState('')
+    const [color,setColor] = useState('')
     
      
       //Priority
@@ -595,7 +596,8 @@ function ProjectDetails() {
         onHide={()=>setEdit_modal(false)}
         project_id={project_id}
         setToast_show={setToast_show}
-        setToast_msg={setToast_msg}/>
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
     }
 
      {
@@ -605,7 +607,8 @@ function ProjectDetails() {
         onHide={()=>setAddModal(false)}
         project_id={project_id}
         setToast_show={setToast_show}
-        setToast_msg={setToast_msg}/>
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
     }
 
     {
@@ -614,7 +617,7 @@ function ProjectDetails() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={toast_msg}
-    />
+    color={color} />
     } 
     </>
    }

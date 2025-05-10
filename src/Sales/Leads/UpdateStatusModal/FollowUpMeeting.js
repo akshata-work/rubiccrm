@@ -76,6 +76,7 @@ function FollowUpMeeting({props}) {
              //Token
              const auth_token = useSelector((state)=>state.crm_authData.token)
              const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+             const [api_err,setApi_err] = useState('')
              const handleSubmit = async (e) =>
              {
                 e.preventDefault()
@@ -112,13 +113,15 @@ function FollowUpMeeting({props}) {
                      })
                      props.setToast_show(true)
                      props.setApi_del_msg(res_data.message)
-                        props.onHide()
+                     props.setColor('green')
+                     props.onHide()
                      }
                      else
                      {
                         props.setToast_show(true)
-                        props.setApi_del_msg(res_data.error)
-                        props.onHide()
+                     props.setApi_del_msg(res_data.error)
+                     props.setColor('red')
+                     props.onHide()
                     }
                 }
              }

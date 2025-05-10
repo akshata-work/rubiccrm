@@ -125,6 +125,7 @@ function ListPMS() {
     //Toast
       const [toast_show,setToast_show] = useState(false)
       const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+      const [color,setColor] = useState('')
 
       //Assign Team
       const [assign_modal,setAssign_modal] = useState(false)
@@ -335,7 +336,8 @@ function ListPMS() {
         show={add_modal}
         onHide={()=>setAdd_modal(false)}
         setToast_show={setToast_show}
-        setApi_del_ter_msg={setApi_del_ter_msg}/>
+        setApi_del_ter_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
       }
 
       {
@@ -345,7 +347,8 @@ function ListPMS() {
         onHide={()=>setUpload_attachment(false)}
         proj_id={proj_id}
         setToast_show={setToast_show}
-        setApi_del_ter_msg={setApi_del_ter_msg}/>
+        setApi_del_ter_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
       }
 
       {
@@ -355,7 +358,8 @@ function ListPMS() {
         onHide={()=>setAssign_modal(false)}
         proj_id={proj_id}
         setToast_show={setToast_show}
-        setApi_del_msg={setApi_del_ter_msg}/>
+        setApi_del_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
       }
 
     {
@@ -364,7 +368,7 @@ function ListPMS() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_ter_msg}
-    />
+    color={color}/>
     }
     </>
     :

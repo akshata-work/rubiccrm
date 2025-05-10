@@ -130,12 +130,12 @@ function ProjectDetails() {
          })
       }
 
-    
+      
 
     //Add Task
-    const [task_id,setTask_id] = useState()
     const [toast_show,setToast_show] = useState(false)
     const [toast_msg,setToast_msg] = useState('')
+    const [color,setColor] = useState('')
     
      
       //Priority
@@ -534,7 +534,7 @@ function ProjectDetails() {
                        <td>{index+1}</td>
                       <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
-                        onClick={() => detail_fun(val.id)}>
+                             onClick={() => detail_fun(val.id)}>
                          
                          {val.title !== 'undefined' && val.title !== null ? val.title : ''}
                           
@@ -583,6 +583,8 @@ function ProjectDetails() {
         onHide={()=>setAuto_task(false)}
         />
     }
+    
+    
 
      {
         addModal &&
@@ -591,7 +593,8 @@ function ProjectDetails() {
         onHide={()=>setAddModal(false)}
         project_id={project_id}
         setToast_show={setToast_show}
-        setToast_msg={setToast_msg}/>
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
     }
 
     {
@@ -600,7 +603,7 @@ function ProjectDetails() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={toast_msg}
-    />
+    color={color} />
     } 
     </>
    }

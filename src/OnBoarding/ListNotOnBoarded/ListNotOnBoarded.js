@@ -60,7 +60,7 @@ function ListNotOnBoarded() {
                   service_code_str: val.services !== 'undefined' && val.services !== null && val.services.length !== 0 ?
                                      val.services.map((val)=>val.serviceDetail.service_code).toString() : '',
                   status_name: val.status !== 'undefined' && val.status !== null ?
-                               val.status === 1 ? 'Active' : 'InActive' : '',
+                               val.status === 1 ? 'Active' : 'In Active' : '',
                   assigned_to_name: val.assigned_to !== 'undefined' && val.assigned_to !== null ?
                                      getUserName(val.assigned_to,res_data_user) : ''
                 }))

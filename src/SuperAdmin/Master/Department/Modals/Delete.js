@@ -29,10 +29,14 @@ function Delete(props) {
                             props.onHide()
                             props.setApi_del_msg(res_data.message)
                             props.setToast_show(true)
+                            props.setColor('green')
                         }
                         else
                         {   
-                            setApi_local_msg('Something went wrong') //This is when api error: 'Message' comes
+                          props.setApi_del_msg(res_data.error)
+                          props.setToast_show(true)
+                          props.setColor('red')
+                          props.onHide()
                         }
                     }
                     const no_fun = () =>

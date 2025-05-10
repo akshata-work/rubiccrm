@@ -267,6 +267,7 @@ const handleOnclickOutsideParent = (event) =>
   
   const [toast_show,setToast_show] = useState(false)
       const [toast_msg,setToast_msg] = useState('') 
+      const [color,setColor] = useState('')
 
    //List of users
       const [user,setUser] = useState([])
@@ -530,17 +531,17 @@ const handleOnclickOutsideParent = (event) =>
     >
       <Tab eventKey="sub_task" title="Subtasks">
       <div className={styles.tab_content_main_div}>
-        <SubTaskTab setToast_show={setToast_show} setToast_msg={setToast_msg} task_id={task_id}/>
+        <SubTaskTab setToast_show={setToast_show} setToast_msg={setToast_msg} setColor={setColor} task_id={task_id}/>
         </div>
       </Tab>
       <Tab eventKey="attachments" title="Attachments">
         <div className={styles.tab_content_main_div}>
-       <AttachmentTab setToast_show={setToast_show} setToast_msg={setToast_msg} task_id={task_id}/>
+       <AttachmentTab setToast_show={setToast_show} setToast_msg={setToast_msg} setColor={setColor} task_id={task_id}/>
        </div>
       </Tab>
       <Tab eventKey="comments" title="Comments">
       <div className={styles.tab_content_main_div}>
-      <CommentTab setToast_show={setToast_show} setToast_msg={setToast_msg} task_id={task_id}/>
+      <CommentTab setToast_show={setToast_show} setToast_msg={setToast_msg} setColor={setColor} task_id={task_id}/>
       </div>
       </Tab>
     </Tabs>
@@ -574,7 +575,8 @@ const handleOnclickOutsideParent = (event) =>
      onHide={()=>setEditModal(false)}
      task_id={task_id}
      setToast_show={setToast_show}
-        setToast_msg={setToast_msg}/>
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
     }
 
     {
@@ -583,7 +585,7 @@ const handleOnclickOutsideParent = (event) =>
           show={toast_show}
           setShow={setToast_show}
           api_msg={toast_msg}
-        />
+        color={color}/>
         }
         </>
 }

@@ -60,7 +60,7 @@ function ViewClients() {
     {
         const data = res_data.clients.filter((val)=>val.status === 1).map((val)=>({
             ...val,
-            status_name: val.status === 1 ? 'Active' : 'InActive'
+            status_name: val.status === 1 ? 'Active' : 'In Active'
         }))
         //console.log('res_data_list:',data)
       setClients(data)
@@ -258,6 +258,7 @@ const no_filter_fun = () =>
  //Toast
   const [toast_show,setToast_show] = useState(false)
             const [api_del_msg,setApi_del_msg] = useState('')
+            const [color,setColor] = useState('')
 const [client_id,setClient_id] = useState()
 const delete_lead = async (id) =>
 {
@@ -374,32 +375,33 @@ document.body.removeChild(link);
 }
 };
 
- //List of users
- const [user,setUser] = useState([])
- useEffect(()=>{
-   getUser()
- },[])
+//List of users
+  const [user,setUser] = useState([])
+  useEffect(()=>{
+    getUser()
+  },[])
 
- const getUser = async() =>
- {
-      try
-             {
-               const res_data = await GetUserList(auth_token);
-               //console.log('user list:',res_data)
-               if(res_data.status === '1')
-               {
-                 setUser(res_data.data)
-               }
-               else 
-               {
-                 setUser([])
-               }
-             }
-             catch(error)
-             {
-                console.error('API error:',error)
-             }
- }
+  const getUser = async() =>
+  {
+       try
+              {
+                const res_data = await GetUserList(auth_token);
+                //console.log('user list:',res_data)
+                if(res_data.status === '1')
+                {
+                  setUser(res_data.data)
+                }
+                else 
+                {
+                  setUser([])
+                }
+              }
+              catch(error)
+              {
+                 console.error('API error:',error)
+              }
+  }
+
 return (
 <>
 {
@@ -510,11 +512,11 @@ return (
                                   onChange={(e)=> handle_change(e)}>
                                 <option value='' disabled>Select</option>
                                 {
-                      user.length !== 0 &&
-                      user.map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name}</option>
-                      })
-                     }
+                  user.length !== 0 &&
+                  user.map((val,index)=>{
+                    return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                  })
+                 }
                                 
                     </Form.Select>
                   </Form.Group>
@@ -675,7 +677,8 @@ return (
     onHide={()=> setArchive_modal(false)}
     client_id={client_id}
     setApi_del_msg={setApi_del_msg}
-    setToast_show={setToast_show}/>
+    setToast_show={setToast_show}
+    setColor={setColor}/>
   }
 
 {
@@ -684,7 +687,7 @@ return (
     show={toast_show}
     setShow={setToast_show}
     api_msg={api_del_msg}
-  />
+    color={color}/>
 }
   {/* Export */}
   <div className={styles.print_content} ref={contentRef}>

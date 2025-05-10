@@ -78,7 +78,7 @@ function ViewLeads() {
           })
 
           const res_data = await response.json()
-          console.log('res_data_list:',res_data)
+          //console.log('res_data_list:',res_data)
           if(res_data.status === '1')
           {
               setLeadsData(res_data.leads)
@@ -601,6 +601,8 @@ const convert_client = (id) =>
     //Reallocation of lead
      const [toast_show,setToast_show] = useState(false)
          const [api_del_msg,setApi_del_msg] = useState('')
+         const [color,setColor] = useState('')
+
     const reallocate_lead = (id) =>
     {
       setLead_id(id)
@@ -608,32 +610,31 @@ const convert_client = (id) =>
     }
 
      //List of users
-     const [user,setUser] = useState([])
-     useEffect(()=>{
-       getUser()
-     },[])
- 
-     const getUser = async() =>
-     {
-          try
-                 {
-                   const res_data = await GetUserList(auth_token);
-                   //console.log('user list:',res_data)
-                   if(res_data.status === '1')
-                   {
-                     setUser(res_data.data)
-                   }
-                   else 
-                   {
-                     setUser([])
-                   }
-                 }
-                 catch(error)
-                 {
-                    console.error('API error:',error)
-                 }
-     }
-     
+  const [user,setUser] = useState([])
+  useEffect(()=>{
+    getUser()
+  },[])
+
+  const getUser = async() =>
+  {
+       try
+              {
+                const res_data = await GetUserList(auth_token);
+                //console.log('user list:',res_data)
+                if(res_data.status === '1')
+                {
+                  setUser(res_data.data)
+                }
+                else 
+                {
+                  setUser([])
+                }
+              }
+              catch(error)
+              {
+                 console.error('API error:',error)
+              }
+  }
 return (
   <>
    {
@@ -825,11 +826,11 @@ return (
                         onChange={(e)=> handle_change(e)}>
                       <option value='' disabled>Select</option>
                       {
-                      user.length !== 0 &&
-                      user.map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
-                      })
-                     }
+                    user.length !== 0 &&
+                    user.map((val,index)=>{
+                      return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                    })
+                   }
                       
           </Form.Select>
         </Form.Group>
@@ -1043,7 +1044,8 @@ return (
            lead_id={lead_id}
            setStatus_update_check={setStatus_update_check}
            setApi_del_msg={setApi_del_msg}
-           setToast_show={setToast_show}/>
+           setToast_show={setToast_show}
+           setColor={setColor}/>
     }
 
     {
@@ -1053,7 +1055,8 @@ return (
       onHide={()=>setReallocateLead_modal(false)}
       lead_id={lead_id}
       setApi_del_msg={setApi_del_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
     }
         
       {
@@ -1062,7 +1065,7 @@ return (
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_msg}
-    />
+     color={color}/>
   }
        {/* Export */}
             <div className={styles.print_content} ref={contentRef}>

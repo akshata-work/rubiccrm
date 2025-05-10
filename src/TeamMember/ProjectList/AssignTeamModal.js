@@ -31,7 +31,7 @@ function AssignTeamModal(props) {
          {
             const data = res_data.data.map((val)=>({
                 value: val.id,
-                label: val.first_name
+                label: `${val.first_name} ${val.last_name}`
             }))
             setUserData(data)
             setOriginalUserData(res_data.data)
@@ -111,12 +111,14 @@ const [errors,setErrors] = useState({
               })
         props.setToast_show(true)
         props.setApi_del_msg(res_data.message)
+        props.setColor('green')
         props.onHide()
         }
         else
         {
           props.setToast_show(true)
         props.setApi_del_msg(res_data.error)
+        props.setColor('red')
         props.onHide()
         }
       }

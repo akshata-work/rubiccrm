@@ -176,6 +176,7 @@ function AddLead() {
     const [api_err,setApi_err] = useState('')
     //Toast
     const [toast_show,setToast_show] = useState(false)
+    const [color,setColor] = useState('')
     const isValidUrl = urlPattern.test(formData.website_url);
     const handleSubmit = async (e) =>
     {
@@ -249,6 +250,7 @@ function AddLead() {
         {
           setToast_show(true);
           setApi_err(res_data.message)
+          setColor('red')
         }
        }
        catch(error)
@@ -840,7 +842,7 @@ function AddLead() {
               show={toast_show}
               setShow={setToast_show}
               api_msg={api_err}
-        />
+        color={color}/>
     </>
   )
 }

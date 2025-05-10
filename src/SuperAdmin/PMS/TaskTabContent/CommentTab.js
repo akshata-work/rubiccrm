@@ -8,7 +8,7 @@ import { GetUserList } from '../../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 
-function CommentTab({setToast_show,setToast_msg,task_id}) {
+function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
  //User
  const auth_token = useSelector((state)=>state.crm_authData.token)
        const [user,setUser] = useState([])
@@ -167,7 +167,7 @@ function CommentTab({setToast_show,setToast_msg,task_id}) {
     if (match && user) {
       const before = formData.text.substring(0, match.index);
       const after = formData.text.substring(match.index + match[0].length);
-      const newText = `${before}@${user.first_name} ${after}`;
+      const newText = `${before}@${user.first_name} ${user.last_name} ${after}`;
       setFormData({ ...formData, text: newText });
       if (!mentions.some((u) => u.id === user.id)) {
         setMentions([...mentions, user.id]);
@@ -224,12 +224,14 @@ function CommentTab({setToast_show,setToast_msg,task_id}) {
       
        setToast_show(true)
        setToast_msg(res_data.message)
+       setColor('green')
        setComment_check(true)
     }
     else
     {
       setToast_show(true)
       setToast_msg(res_data.error)
+      setColor('red')
     }
     }
     catch(error)
@@ -334,7 +336,7 @@ function CommentTab({setToast_show,setToast_msg,task_id}) {
             key={user.id}
             onClick={() => handleUserClick(user ? user : '')}
             className={styles.comment_tag_name}>
-           {user.first_name ? `@ ${user.first_name}` : ''}
+           {user.first_name ? `@ ${user.first_name} ${user.last_name}` : ''}
           </div>
         ))}
       </div>

@@ -94,7 +94,7 @@ function ServerRenewal() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Space <div className='d-flex gap-0 flex-column'>
+                    Space (in GB) <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
                                 </div>
@@ -102,7 +102,7 @@ function ServerRenewal() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Bandwidth <div className='d-flex gap-0 flex-column'>
+                    Bandwidth (in GB) <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
                                 </div>

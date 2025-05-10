@@ -10,7 +10,7 @@ import { AddPayScale } from '../../../../CommonData/AddPayScale'
 import useGetServerList from '../../../../CustomHooks/useGetServerList'
 import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI'
 
-function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg}) {
+function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
   const [formData,setFormData] = useState({
     client_id:'',
@@ -224,12 +224,14 @@ const server_arr = useGetServerList()
          })
          setToast_show(true)
          setApi_del_ter_msg(res_data.message)
+         setColor('green')
          setAdd_check(true) //list gets updated
       }
       else
       {
         setToast_show(true)
          setApi_del_ter_msg(res_data.error)
+         setColor('red')
       }
     }
     catch(error)

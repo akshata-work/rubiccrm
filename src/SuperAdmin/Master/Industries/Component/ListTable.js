@@ -105,6 +105,7 @@ function ListTable({add_check,setAdd_check}) {
    //Toast
        const [toast_show,setToast_show] = useState(false)
        const [api_del_msg,setApi_del_msg] = useState('')
+       const [color,setColor] = useState('')
    const delete_fun = (id) =>
    {
     setDept_id(id)
@@ -219,7 +220,8 @@ function ListTable({add_check,setAdd_check}) {
      onHide={()=>setEditModal(false)}
      dept_id={dept_id}
      setApi_del_msg={setApi_del_msg}
-     setToast_show={setToast_show}/>
+     setToast_show={setToast_show}
+     setColor={setColor}/>
   }  
 
       {
@@ -229,7 +231,8 @@ function ListTable({add_check,setAdd_check}) {
      onHide={()=>setDeleteModal(false)}
      dept_id={dept_id}
      setApi_del_msg={setApi_del_msg}
-     setToast_show={setToast_show}/>
+     setToast_show={setToast_show}
+     setColor={setColor}/>
   }
 
 
@@ -240,7 +243,7 @@ function ListTable({add_check,setAdd_check}) {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_msg}
-    />
+    color={color}/>
     }
 
     </>

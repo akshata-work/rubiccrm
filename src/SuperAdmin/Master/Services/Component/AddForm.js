@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux'
 import useGetDepartments from '../../../../CustomHooks/useGetDepartments'
 import useGetServices from '../../../../CustomHooks/useGetServices'
 
-function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg}) {
+function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
            const [formData,setFormData] = useState({
             department_ids: '',
@@ -134,12 +134,14 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg}) {
                    })
                    setToast_show(true)
                    setApi_del_ter_msg(res_data.message)
+                   setColor('green')
                   setAdd_check(true)
                 }
                 else
                 {
                   setToast_show(true)
                    setApi_del_ter_msg(res_data.error)
+                   setColor('red')
                 }
               }
               catch(error)

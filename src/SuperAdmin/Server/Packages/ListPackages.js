@@ -108,6 +108,7 @@ function ListPackages()
          //Toast
             const [toast_show,setToast_show] = useState(false)
             const [api_del_msg,setApi_del_msg] = useState('')
+            const [color,setColor] = useState('')
         const [edit_id,setEdit_id] = useState()
         
         const edit_fun = (id) =>
@@ -191,7 +192,7 @@ function ListPackages()
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Space <div className='d-flex gap-0 flex-column'>
+                    Space (in GB) <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('space_gb')}/>
                                 </div>
@@ -200,7 +201,7 @@ function ListPackages()
 
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Bandwidth <div className='d-flex gap-0 flex-column'>
+                    Bandwidth (in GB) <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('bandwidth_gb')}/>
                                 </div>
@@ -276,7 +277,8 @@ function ListPackages()
         show={add_modal}
         onHide={()=>setAdd_modal(false)}
         setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
       }
 
       {
@@ -286,7 +288,8 @@ function ListPackages()
         onHide={()=>setEdit_modal(false)}
         edit_id = {edit_id}
         setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
       }
 
       {
@@ -296,7 +299,8 @@ function ListPackages()
         onHide={()=>setDelete_modal(false)}
         delete_id={delete_id}
         setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
       }
 
       {
@@ -305,7 +309,7 @@ function ListPackages()
               show={toast_show}
               setShow={setToast_show}
               api_msg={api_del_msg}
-            />
+            color={color}/>
             }
       </>
       :

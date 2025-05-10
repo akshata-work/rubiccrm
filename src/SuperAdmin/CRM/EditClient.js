@@ -69,7 +69,7 @@ function EditClient() {
                                                   {
                                                    const data = res_data.data.map((val)=>({
                                                      value: val.id,
-                                                     label: val.first_name
+                                                     label: `${val.first_name} ${val.last_name}`
                                                    }))
                                                     setUser(data)
                                                   }
@@ -346,10 +346,9 @@ function EditClient() {
           phone_no: formData.phone_no === '' ? 'Phone is required' : 
                     formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
           number_employee: formData.number_employee ? '' : 'Number of employees is required',
-          annual_revenue: formData.annual_revenue === '' 
-                          || formData.annual_revenue === '.' || 
+          annual_revenue: formData.annual_revenue === '.' || 
                           formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
-                          'Annual revenue is required' : '',
+                          'Valid Annual revenue is required' : '',
           gst_no: formData.gst_no ? '' : 'GST number is required',
           source: formData.source ?  '' : 'Sorce is required',
           // coordination_info: formData.coordination_info.map((info) => ({
@@ -594,7 +593,7 @@ function EditClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Annual Revenue <span>*</span>
+            Annual Revenue
             </Form.Label>
             <Form.Control type='text'
                           name='annual_revenue'

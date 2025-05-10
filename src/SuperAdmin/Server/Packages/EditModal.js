@@ -151,12 +151,14 @@ function EditModal(props) {
                })
                props.setToast_show(true)
                props.setApi_del_msg('Updated Successfully')
+               props.setColor('green')
                props.onHide()
                 }
                 else
                 {
                   props.setToast_show(true)
                props.setApi_del_msg(res_data.error)
+               props.setColor('red')
                props.onHide()
                 }
               }
@@ -298,7 +300,7 @@ function EditModal(props) {
       
                     <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Space <span>*</span>
+            Space (in GB) <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                          name='space_gb'
@@ -313,7 +315,7 @@ function EditModal(props) {
 
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Bandwidth <span>*</span>
+            Bandwidth (in GB) <span>*</span>
             </Form.Label>
             <Form.Control type='text'
                          name='bandwidth_gb'

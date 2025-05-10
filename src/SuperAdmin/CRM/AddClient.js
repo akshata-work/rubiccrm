@@ -132,7 +132,7 @@ function AddClient() {
                                      {
                                       const data = res_data.data.map((val)=>({
                                         value: val.id,
-                                        label: val.first_name
+                                        label: `${val.first_name} ${val.last_name}`
                                       }))
                                        setUser(data)
                                      }
@@ -377,6 +377,7 @@ function AddClient() {
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const navigate = useNavigate()
     const [api_err,setApi_err] = useState('')
+    const [color,setColor] = useState('')
     //Toast
     const [toast_show,setToast_show] = useState(false)
     const [service_check,setService_check] = useState(false)
@@ -409,7 +410,7 @@ function AddClient() {
               lead_id: lead_id !== '' ? lead_id : 0,
               minutes_of_meeting: formData.meeting_of_minutes,
               remarks: formData.remarks,
-              current_revenue: get_total_cost(),
+              current_revenue: get_total_cost('total'),
               contact_persons: formData.coordination_info,
               services: formData.service_info.map((val)=>({ //Time been pass this way later need to change
                   service_name: val.service_name,
@@ -451,6 +452,7 @@ function AddClient() {
             {
               setToast_show(true);
               setApi_err(res_data.message)
+              setColor('red')
             }
           }
           catch(error)
@@ -481,10 +483,9 @@ function AddClient() {
             phone_no: formData.phone_no === '' ? 'Phone is required' : 
                       formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
             number_employee: formData.number_employee ? '' : 'Number of employees is required',
-            annual_revenue: formData.annual_revenue === '' 
-                            || formData.annual_revenue === '.' || 
+            annual_revenue: formData.annual_revenue === '.' || 
                             formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
-                            'Annual revenue is required' : '',
+                            'Valid Annual revenue is required' : '',
             gst_no: formData.gst_no ? '' : 'GST number is required',
             source: formData.source ?  '' : 'Sorce is required',
             coordination_info: formData.coordination_info.map((info) => ({
@@ -504,7 +505,6 @@ function AddClient() {
             state: formData.state ? '' : 'State is required',
             assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
             status: formData.status ? '' : 'Status is required',
-            meeting_of_minutes: formData.meeting_of_minutes ? '' : 'Meeting of Minutes is required',
             remarks: formData.remarks ? '' : 'Remarks are required',
         };
     
@@ -521,9 +521,24 @@ function AddClient() {
     };
 
     //Total Cost
-    const get_total_cost = () =>
+    const get_total_cost = (name) =>
     {
-      
+       if(name === 'service')
+       { 
+        const total_service = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
+        sum + parseFloat(amt.cost.replace('₹','')) : 
+        sum, 0).toFixed(2);
+        return total_service
+       }
+       else if(name === 'hosting')
+       {
+        const total_host = formData.hosting_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
+        sum + parseFloat(amt.cost.replace('₹','')) : 
+        sum, 0).toFixed(2);
+        return total_host
+       }
+       else
+       {
         const total_service = formData.service_info.reduce((sum, amt) => amt.cost !== '' && amt.cost !== '.' && amt.cost !== '₹.' && amt.cost !== '₹' ? 
         sum + parseFloat(amt.cost.replace('₹','')) : 
         sum, 0).toFixed(2);
@@ -534,6 +549,8 @@ function AddClient() {
         
         const total = parseFloat(total_service) + parseFloat(total_host)
         return total
+       }
+        
     }
 
     //Close Modal
@@ -903,7 +920,7 @@ function AddClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Annual Revenue <span>*</span>
+            Annual Revenue
             </Form.Label>
             <Form.Control type='text'
                           name='annual_revenue'
@@ -1263,6 +1280,14 @@ function AddClient() {
           </tr>
           })
            }
+
+           <tr>
+                   <td colSpan={6} className={styles.detail_service_total}>
+                  
+                   Total Business Worth : ₹{get_total_cost('service')}
+                   
+                   </td>
+                  </tr>
                        </tbody>
                </Table>
         
@@ -1371,6 +1396,14 @@ function AddClient() {
           </tr>
           })
            }
+
+         <tr>
+                   <td colSpan={7} className={styles.detail_service_total}>
+                  
+                   Total Business Worth : ₹{get_total_cost('hosting')}
+                   
+                   </td>
+                  </tr>
                        </tbody>
                </Table>
         
@@ -1379,9 +1412,9 @@ function AddClient() {
         </>
         }
         
-        <p className={styles.add_service_total}>
+        {/* <p className={styles.add_service_total}>
         Total Business Worth : ₹{get_total_cost()}
-        </p>
+        </p> */}
         </>
         }
         </>
@@ -1549,7 +1582,7 @@ function AddClient() {
           <Col lg={12}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Meeting of Minutes <span>*</span>
+            Meeting of Minutes
             </Form.Label>
             <Form.Control as='textarea'
                           rows={3}
@@ -1557,11 +1590,8 @@ function AddClient() {
                           placeholder='Enter Meeting of Minutes'
                           className={`${styles.add_form_input} h-auto`}
                           value={formData.meeting_of_minutes}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.meeting_of_minutes}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.meeting_of_minutes}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
+                          
           </Form.Group>
           </Col>
 
@@ -1617,7 +1647,7 @@ function AddClient() {
         setFormData={setFormData}
         service_id={service_id}
         setService_save={setService_save}
-        />
+        setColor={setColor}/>
       }
 
       {
@@ -1628,8 +1658,7 @@ function AddClient() {
         formData={formData}
         setFormData={setFormData}
         edit_id={edit_id}
-        edit_service_id={edit_service_id}
-        />
+        edit_service_id={edit_service_id}/>
       }
 
        {/* Toast */}
@@ -1637,7 +1666,7 @@ function AddClient() {
                     show={toast_show}
                     setShow={setToast_show}
                     api_msg={api_err}
-              />
+              color={color}/>
       {/* End of Modal */}
       {console.log('formData:',formData)}
           {/* {console.log('errors:',errors)} */}

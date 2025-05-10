@@ -101,7 +101,7 @@ function StatusModal(props) {
 
       const res_data = await response.json()
       //console.log('res_data:',res_data)
-      if(res_data.status === '1') //informed about adding status '1' in response
+      if(res_data.status === 1) //informed about adding status '1' in response
       {
         setFormData({
             renewal_status: '',
@@ -110,12 +110,14 @@ function StatusModal(props) {
          })
       props.setToast_show(true)
       props.setApi_del_msg(res_data.message)
+      props.setColor('green')
       props.onHide()
       }
       else
       {
         props.setToast_show(true)
         props.setApi_del_msg(res_data.error)
+        props.setColor('red')
         props.onHide()
       }
     }

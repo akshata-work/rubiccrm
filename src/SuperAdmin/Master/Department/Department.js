@@ -11,6 +11,7 @@ function Department() {
   //Toast
   const [toast_show,setToast_show] = useState(false)
   const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+  const [color,setColor] = useState('')
   return (
     <>
       <p className={styles.title}>
@@ -25,7 +26,8 @@ function Department() {
         </p>
         <AddForm setDept_check={setDept_check}
                  setToast_show={setToast_show}
-                 setApi_del_ter_msg={setApi_del_ter_msg}/>
+                 setApi_del_ter_msg={setApi_del_ter_msg}
+                 setColor={setColor}/>
         </div>
         </Col>
 
@@ -45,7 +47,7 @@ function Department() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_ter_msg}
-    />
+    color={color}/>
     }
     </>
   )

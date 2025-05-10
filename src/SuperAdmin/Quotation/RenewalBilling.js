@@ -143,6 +143,7 @@ function RenewalBilling() {
     //Renewal status
      const [toast_show,setToast_show] = useState(false)
      const [api_del_msg,setApi_del_msg] = useState('')
+     const [color,setColor] = useState('')
      const [client_id,setClient_id] = useState()
     const renewalStatus = (id) =>
     {
@@ -418,7 +419,8 @@ function RenewalBilling() {
         onHide={()=>setRenewal_status_modal(false)}
         client_id={client_id}
         setApi_del_msg={setApi_del_msg}
-        setToast_show={setToast_show}/>
+        setToast_show={setToast_show}
+        setColor={setColor}/>
     }
 
     {
@@ -427,7 +429,7 @@ function RenewalBilling() {
         show={toast_show}
         setShow={setToast_show}
         api_msg={api_del_msg}
-      />
+      color={color}/>
     }
     {/* {console.log(toast_show)} */}
   </>

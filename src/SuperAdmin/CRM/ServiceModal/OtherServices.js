@@ -177,6 +177,19 @@ function OtherServices({props}) {
                 
                             }
                     }
+                else if(name === 'timelines')
+                {
+                  const numericValue = e.target.value.replace(/[^0-9]/g, "");
+                  setLocalServiceInfo((prevData)=>({
+                    ...prevData,
+                    service_info: prevData.service_info.map((form_val,index)=>
+                        id === index ? 
+                        {...form_val,
+                         service_id: props.formData.services,
+                         [name]: numericValue} : form_val
+                    )
+                    }))
+                }
                 else if(name === 'service_name')
                 {
                   setLocalServiceInfo((prevData)=>({
@@ -441,6 +454,7 @@ function OtherServices({props}) {
                                 Starting Date <span>*</span>
                                 </Form.Label>
                                 <Form.Control type='date'
+                                              min="2024-01-01"
                                               name='starting_date'
                                               className={styles.add_form_input}
                                               value={val_ser.starting_date}
@@ -458,7 +472,7 @@ function OtherServices({props}) {
                               <div>
                                   <Form.Group className={styles.add_form_grp}>
                                     <Form.Label className={styles.add_form_label}>
-                                    Timelines <span>*</span>
+                                    Timelines (in days) <span>*</span>
                                     </Form.Label>
                                     <Form.Control type='text'
                                                   name='timelines'

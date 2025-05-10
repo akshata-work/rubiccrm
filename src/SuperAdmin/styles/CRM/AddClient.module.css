@@ -531,6 +531,17 @@
     text-decoration: underline;
     text-underline-offset: 5px;
 }
+
+.detail_service_total
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #808080;
+    margin-bottom: 0px;
+    text-align: right;
+}
 /* End of Add Services Modal */
 
 

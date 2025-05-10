@@ -145,7 +145,7 @@ function ServerDetails() {
          <Row>
          <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           Space
+           Space (in GB)
            </p>
            </Col>
             
@@ -162,7 +162,7 @@ function ServerDetails() {
           <Row>
           <Col md={5} xs={5} className='pe-0'>
            <p className={styles.server_info_name}>
-           Bandwidth
+           Bandwidth (in GB)
            </p>
            </Col>
             
