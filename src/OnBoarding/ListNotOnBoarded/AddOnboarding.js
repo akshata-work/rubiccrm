@@ -140,6 +140,7 @@ function AddOnboarding(props) {
               {
                 props.setToast_show(true)
                 props.setApi_del_msg(res_data.error)
+                props.setColor('red')
                 props.onHide()
               }
             }

@@ -12,7 +12,7 @@ function AttachmentModal(props) {
     <>
        <Modal
       {...props}
-      size="md"
+      size="lg"
       aria-labelledby="contained-modal-title-vcenter"
       centered
       className={styles.timeline_modal}>
@@ -31,9 +31,10 @@ function AttachmentModal(props) {
        1.
       </p>
 
-      <p className={styles.add_form_label}>
-       Attachment name
-      </p>
+      <a href={props.attachment_name} target='_blank' rel="noopener noreferrer" 
+          className={`${styles.add_form_label} text-decoration-none`}>
+       {props.attachment_name}
+      </a>
       </div>
       </Modal.Body>
       

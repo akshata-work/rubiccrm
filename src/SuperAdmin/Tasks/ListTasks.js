@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../styles/Tasks/ListTask.module.css'
-import { Col, Form, Row, Table } from 'react-bootstrap'
+import { Col, Dropdown, Form, Row, Table } from 'react-bootstrap'
 
 
 //Icons
@@ -11,26 +11,63 @@ import { GrAttachment } from "react-icons/gr";
 import AttachmentModal from './AttachmentModal';
 import CreateTask from './CreateTask';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { PMSPriority } from '../../CommonData/PMSPriority';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
+import MessageToast from '../CommonComponent/MessageToast';
+import Loader from '../../CommonComponents/Loader';
+import DeleteModal from './DeleteModal';
 
 function ListTasks() {
-    const dummy_task = [
-        { id: 1, title: 'UI/UX Designer', assigned_by: "-", date: '23 March 2025',attachment: '1', prority: 'Important'},
-        { id: 2, title: 'UI/UX Designer', assigned_by: "-", date: '23 March 2025',attachment: '2', prority: 'Important'},
-    ];
+   
 
     const [task,setTask] = useState([])
+    const [addTask,setAddTask] = useState(false)
+     const [delete_modal,setDelete_modal] = useState(false)
     
         useEffect(()=>{
-            setTask(dummy_task)
-        },[])
+            getTask()
+        },[addTask,delete_modal])
+        
+         const auth_token = useSelector((state)=>state.crm_authData.token)
+        const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+        const [loading,setLoading] = useState(false)
+        const getTask = async() =>
+        {
+            try
+            {
+              const response = await fetch(`${process.env.REACT_APP_BASE_URL}internal_tasks/list/${reg_id}`,{
+                method: 'GET',
+                headers: {
+                    'x-secret-key': process.env.REACT_APP_SECRET_KEY
+                }
+              })
+
+              const res_data = await response.json()
+              //console.log('res_data_task_list:',res_data)
+              if(res_data.success)
+              {
+                setTask(res_data.tasks)
+                setLoading(true)
+              }
+              else
+              {
+                setTask([])
+              }
+            }
+            catch(error)
+            {
+                console.error('Application errors:',error)
+            }
+        }
        
 
-    //Attachment Task
-    const [attachment_task,setAttachment_task] = useState(false)
 
 
     //Add Task
-    const [addTask,setAddTask] = useState(false)
+        const [toast_show,setToast_show] = useState(false)
+        const [api_del_msg,setApi_del_msg] = useState('')
+         const [color,setColor] = useState('')
     
     //Detail page
     const navigate = useNavigate()
@@ -42,11 +79,100 @@ function ListTasks() {
             }
         })
     }
+
+    //Get User
+
+    const [user,setUser] = useState([])
+    useEffect(()=>{
+
+        getUser()
+    },[])
+   const getUser = async() =>
+   {
+    try
+    {
+      const res_data = await GetUserList(auth_token);
+      //console.log('user list:',res_data)
+      if(res_data.status === '1')
+        {
+          setUser(res_data.data)
+        }
+        else 
+        {
+          setUser([])
+        }
+    }
+    catch(error)
+    {
+       console.error('API error:',error)
+    }
+   }
+    const getassigned_by = (id) =>
+    {
+       if(user.length !== 0)
+       {
+        const result = user.filter((val)=>val.id === id)
+        if(result.length !== 0)
+        {
+            return `${result[0].first_name} ${result[0].last_name}`
+        }
+        else
+        {
+            return ''
+        }
+       }
+    }
+
+    //Get Prority
+    const priority_arr = PMSPriority
+    const getPriority = (value) =>
+    {
+        if(priority_arr.length !== 0)
+        {
+            const result = priority_arr.filter((val)=>val.value === value)
+            if(result.length !== 0)
+            {
+                return result[0].name
+            }
+            else
+            {
+                return ''
+            }
+        }
+    }
+
+    //Attachment
+    const [attachment_task,setAttachment_task] = useState(false)
+    const [attachment_name,setAttachment_name] = useState('')
+    const open_attachment = (name) =>
+    {
+        setAttachment_task(true)
+        setAttachment_name(name)
+    }
+
+     //Delete
+     const [task_id,setTask_id] = useState()
+     const delete_fun = (id) =>
+    {
+        setTask_id(id)
+        setDelete_modal(true)
+    }
+
+    //Update Status
+    const [update_status,setUpdate_status] = useState(false)
+    const update_fun = (id) =>
+    {
+        setUpdate_status(true)
+        setTask_id(id)
+    }
   return (
     <>
+    {
+      loading ?
+      <>
     {/* Top Bar */}
       <div className={styles.task_top_bar_main_div}>
-         <div>
+         {/* <div>
             <p className={styles.task_name}>
             Welcome, Amanda
             </p>
@@ -54,7 +180,10 @@ function ListTasks() {
             <p className={styles.task_date}>
             Tue, 07 June 2022
             </p>
-         </div>
+         </div> */}
+         <p className={styles.task_tbl_name}>
+        All Task
+        </p>
 
          <button className={`${styles.task_add_btn} tbl_add_btn`} onClick={()=>setAddTask(true)}>
             + Add
@@ -64,10 +193,10 @@ function ListTasks() {
 
     {/* Task Details */}
     <Row className='m-0'>
-        <Col lg={8}>
-        <p className={styles.task_tbl_name}>
+        <Col lg={12}>
+        {/* <p className={styles.task_tbl_name}>
         All Task
-        </p>
+        </p> */}
 
         <div className={styles.task_tbl_div}>
         {
@@ -84,7 +213,7 @@ function ListTasks() {
                       
                     </th>
                     <th>
-                            Date 
+                            Due Date 
                      
                     </th>
 
@@ -95,6 +224,8 @@ function ListTasks() {
                     <th>
                       Priority
                     </th>
+
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -106,14 +237,14 @@ function ListTasks() {
                         </td>
 
                         <td>
-                        {val.assigned_by !== 'undefined' && val.assigned_by !== null ? val.assigned_by : ''}
+                        {val.assigned_by !== 'undefined' && val.assigned_by !== null ? getassigned_by(val.assigned_by ): ''}
                             
                         </td>
 
                         <td>
-                        {val.date !== 'undefined' && val.date !== null ? 
+                        {val.due_date !== 'undefined' && val.due_date !== null ? 
                           <div className={styles.task_tbl_date_attahment_main_div}>
-                            <FaCalendarAlt/>  {val.date}
+                            <FaCalendarAlt/>  {val.due_date}
                           </div>
                          : 
                          ''}
@@ -121,10 +252,12 @@ function ListTasks() {
                         </td>
 
                         <td>
-                        {val.attachment !== 'undefined' && val.attachment !== null ? 
+                        {val.upload_files !== 'undefined' && val.upload_files !== null ? 
                           <div className={styles.task_tbl_date_attahment_main_div} 
-                               style={{cursor: 'pointer'}} onClick={()=>setAttachment_task(true)}>
-                            <GrAttachment/>  {val.attachment}
+                               style={{cursor: 'pointer'}} 
+                               onClick={()=>open_attachment(val.upload_files)}
+                               >
+                            <GrAttachment/>  View Attachment
                           </div>
                          : 
                          ''}
@@ -132,16 +265,29 @@ function ListTasks() {
                         </td>
                         <td>
                         {
-                        val.prority !== 'undefined' && val.prority !== null ? 
+                        val.priority !== 'undefined' && val.priority !== null ? 
                         <div
                         className={styles.task_prority_div}
                         style={{ backgroundColor: '#1e94bd36', color: "#1E94BD" }}
                     >
-                        {val.prority}
+                        {getPriority(val.priority)}
                     </div> 
                     : ''}
                             
                         </td>
+
+                        <td>
+                              <Dropdown align="end">
+                              <Dropdown.Toggle className={styles.list_drp}>
+                              Action
+                              </Dropdown.Toggle>
+                        
+                              <Dropdown.Menu className={styles.list_drp_menu}>
+                               <Dropdown.Item onClick={()=>update_fun(val.id)}>Update Status</Dropdown.Item>
+                                <Dropdown.Item onClick={()=>delete_fun(val.id)}>Delete</Dropdown.Item>
+                              </Dropdown.Menu>
+                            </Dropdown>
+                            </td>
 
                     </tr>
                 ))}
@@ -151,12 +297,12 @@ function ListTasks() {
         </div>
         </Col>
 
-        <Col lg={4}>
+        {/* <Col lg={4}>
         <p className={styles.task_tbl_name}>
         Latest Activity
         </p>
 
-        {/* Div 1 */}
+       
         <div className={styles.task_latest_act_main_div}>
             <div className={styles.task_latest_act_div}>
                 <div className={styles.task_latest_act_name}>
@@ -179,10 +325,10 @@ function ListTasks() {
                 </div>
             </div>
 
-            {/* Divider */}
+           
             <div className={styles.task_latest_divider}></div>
 
-            {/* Date */}
+            
             <div className={styles.task_latest_date_div}>
             <div className='d-flex gap-3 align-items-center'>
                 <FaCalendarAlt className={styles.task_latest_cal_icon}/>
@@ -193,56 +339,54 @@ function ListTasks() {
             </div>
         </div>
 
-        {/* Div 2 */}
-        <div className={styles.task_latest_act_main_div}>
-            <div className={styles.task_latest_act_div}>
-                <div className={styles.task_latest_act_name}>
-                UI/UX Designer  
-                </div>
+        
 
-                <p className={styles.task_latest_act_title}>
-                Create E-Learning  Landing Page
-                </p>
-
-                <p className={styles.task_latest_desc}>
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an.
-                </p>
-
-                <div className='d-flex gap-3 align-items-center'>
-                    <div className={styles.task_latest_img_div}></div>
-                    <p className={styles.task_latest_act_img_name}>
-                    Reza Hory
-                    </p>
-                </div>
-            </div>
-
-            {/* Divider */}
-            <div className={styles.task_latest_divider}></div>
-
-            {/* Date */}
-            <div className={styles.task_latest_date_div}>
-            <div className='d-flex gap-3 align-items-center'>
-                <FaCalendarAlt className={styles.task_latest_cal_icon}/>
-                <p className={styles.task_latest_date}>
-                Due to: <span>25 July 2022</span>
-                </p>
-            </div>
-            </div>
-        </div>
-
-        </Col>
+        </Col> */}
     </Row>
 
     {/* Modal */}
+    {
+        attachment_task &&
     <AttachmentModal
      show={attachment_task}
      onHide={()=>setAttachment_task(false)}
-     />
-
+     attachment_name={attachment_name}/>
+    }
+    
+    {
+        addTask &&
      <CreateTask
       show={addTask}
       onHide={()=>setAddTask(false)}
-      />
+      setApi_del_msg={setApi_del_msg}
+      setToast_show={setToast_show}
+      setColor={setColor}/>
+        
+    }
+     
+     {
+        delete_modal &&
+        <DeleteModal 
+        show={delete_modal}
+        onHide={()=>setDelete_modal(false)}
+        delete_id={task_id}
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}
+        setColor={setColor}/>
+      }
+
+      {
+        toast_show &&
+        <MessageToast
+       show={toast_show}
+       setShow={setToast_show}
+       api_msg={api_del_msg}
+       color={color}/>
+      }
+      </>
+      :
+      <Loader/>
+    }
     </>
   )
 }

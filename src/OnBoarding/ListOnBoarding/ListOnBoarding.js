@@ -113,6 +113,7 @@ function ListOnBoarding() {
      const [edit_id,setEdit_id] = useState()
        const [toast_show,setToast_show] = useState(false)
             const [api_del_msg,setApi_del_msg] = useState('')
+            const [color,setColor] = useState('')
      const edit_onboarding = (id) =>
      {
        // console.log('client_id:',id)
@@ -293,7 +294,8 @@ function ListOnBoarding() {
          onHide={()=>setEdit_modal(false)}
          edit_id={edit_id}
          setApi_del_msg={setApi_del_msg}
-         setToast_show={setToast_show}/>
+         setToast_show={setToast_show}
+         setColor={setColor}/>
        }
 
        {/* Toast */}
@@ -303,7 +305,7 @@ function ListOnBoarding() {
       show={toast_show}
       setShow={setToast_show}
       api_msg={api_del_msg}
-    />
+      color={color}/>
     }
            </>
            :

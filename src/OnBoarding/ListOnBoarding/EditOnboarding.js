@@ -151,12 +151,14 @@ function EditOnboarding(props) {
                  })
                  props.setApi_del_msg(res_data.message)
                  props.setToast_show(true)
+                 props.setColor('green')
               props.onHide()
               }
               else
               {
                 props.setApi_del_msg(res_data.error)
                  props.setToast_show(true)
+                 props.setColor('red')
               props.onHide()
               }
             }

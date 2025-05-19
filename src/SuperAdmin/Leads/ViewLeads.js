@@ -166,7 +166,8 @@ function ViewLeads() {
                     const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
                     //Adding another div to the innerHTML
                     innerHtml += `
-                        <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase">
+                        <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase;
+                                      word-break: break-word;">
                         ${label}
                         </span>
                         <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">

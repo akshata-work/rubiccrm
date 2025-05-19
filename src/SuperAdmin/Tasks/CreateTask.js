@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 //Css
 import styles from '../styles/CommonCSS/AddModal.module.css'
@@ -7,24 +7,32 @@ import Modal from 'react-bootstrap/Modal';
 
 //Icons
 import { IoClose } from "react-icons/io5";
+import { FiUpload } from "react-icons/fi";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
+import { useSelector } from 'react-redux';
+import { PMSPriority } from '../../CommonData/PMSPriority';
 
 function CreateTask(props) {
     //FormData
              const [formData,setFormData] = useState({
                 subject: '',
                 due_date: '',
-                timeline: '',
                 priority: '',
-                status: '',
                 assigned_to: '',
-                category: '',
                 attachment_url: '',
                 desc: ''
              })
          
-             const [errors,setErrors] = useState({})
+             const [errors,setErrors] = useState({
+              subject: '',
+              due_date: '',
+              priority: '',
+              assigned_to: '',
+              attachment_url: '',
+              desc: ''
+             })
          
          
              // OnChange
@@ -32,23 +40,38 @@ function CreateTask(props) {
              {
                 const {name,value} = e.target
                 const newData = {...formData}
-               
-                        newData[name] = value;
-                        setFormData(newData) 
+                if(name === 'attachment_url')
+                  {
+                   const selectedFile = e.target.files[0];
+                   if (selectedFile) {
+                      setFormData({
+                       ...formData,
+                       [name]: selectedFile
+                      })
+                   }
+                  }
+                  else
+                  {
+                    newData[name] = value;
+                    setFormData(newData)
+                  }
+                       
          
                  //Clearing errors
                  if(!!errors[name])
                  {
                      setErrors({
                          ...errors,
-                         [name]: null
+                         [name]: ''
                      })
                  }
              }
              // End of OnChange
          
              //On Submit
-             const handleSubmit = (e) =>
+             const auth_token = useSelector((state)=>state.crm_authData.token)
+             const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+             const handleSubmit = async(e) =>
              {
                 e.preventDefault()
                 const formerrors = validate()
@@ -58,59 +81,87 @@ function CreateTask(props) {
                 }
                 else
                 {
-                 setFormData({
-                    subject: '',
-                    due_date: '',
-                    timeline: '',
-                    priority: '',
-                    status: '',
-                    assigned_to: '',
-                    category: '',
-                    attachment_url: '',
-                    desc: ''
-                 })
-         
-                 props.onHide()
-                }
+                  try
+                  {
+                    const formdata = new FormData()
+                    formdata.append('title',formData.subject)
+                    formdata.append('description',formData.desc)
+                    formdata.append('assigned_by',reg_id)
+                    formdata.append('assigned_to',formData.assigned_to)
+                    formdata.append('priority',formData.priority)
+                    formdata.append('due_date',formData.due_date)
+                    formdata.append('upload_file',formData.attachment_url)
+
+                    // Logging the FormData contents
+            // for (let [key, value] of formdata.entries()) {
+            //     console.log(`${key}:`, value);
+            //  }
+
+             const response = await fetch(`${process.env.REACT_APP_BASE_URL}internal_tasks/add`,{
+              method: 'POST',
+              headers: {
+                'x-auth-token' : auth_token
+              },
+              body: formdata
+            })
+
+            const res_data = await response.json()
+            //console.log('res_data:',res_data)
+            if(res_data.success)
+            {
+              setFormData({
+                subject: '',
+                due_date: '',
+                priority: '',
+                assigned_to: '',
+                attachment_url: '',
+                desc: ''
+               })
+            
+               props.setToast_show(true)
+               props.setApi_del_msg('Added Successfully')
+               props.setColor('green')
+               props.onHide()
+            }
+            else
+            {
+              props.setToast_show(true)
+              props.setApi_del_msg(res_data.error)
+              props.setColor('red')
+              props.onHide()
+            }
+            }
+            catch(error)
+            {
+              console.error('API error:',error)
+            }
+                
+             }
              }
          
              //Validate
              const validate = () =>
              {
                  const {
-                    subject,
-                    due_date,
-                    timeline,
-                    priority,
-                    status,
-                    assigned_to,
-                    category,
-                    attachment_url,
-                    desc
+                  subject,
+                  due_date,
+                  priority,
+                  assigned_to,
+                  attachment_url,
+                  desc
                  } = {...formData}
-                
-                 const urlPattern = /https?:\/\/[^\s]+/gi;
 
                  const newErrors = {}
          
-                 if(subject === '') {newErrors.subject = 'Please enter the subject'}
+                 if(subject === '') {newErrors.subject = 'Please enter the title'}
         
                  if(due_date === '') {newErrors.due_date = 'Please select the due date'}
         
-                 if(timeline === '') {newErrors.timeline = 'Please enter the timeline'}
-        
                  if(priority === '') {newErrors.priority = 'Please select the priority'}
-
-                 if(status === '') {newErrors.status = 'Please select the status'}
     
                  if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
     
-                 if(category === '') {newErrors.category = 'Please select the category'}
-    
                  if(attachment_url === '') {newErrors.attachment_url = 'Please enter the attachment url'}
-
-                 if(attachment_url !== '' && !urlPattern.test(attachment_url)) 
-                {newErrors.attachment_url = 'Please enter the valid attachment url'}
     
                  if(desc === '') {newErrors.desc = 'Please enter the description'}
     
@@ -122,30 +173,64 @@ function CreateTask(props) {
              const close_fun = () => 
              {
                  setFormData({
-                    subject: '',
-                    due_date: '',
-                    timeline: '',
-                    priority: '',
-                    status: '',
-                    assigned_to: '',
-                    category: '',
-                    attachment_url: '',
-                    desc: ''
+                  subject: '',
+                  due_date: '',
+                  priority: '',
+                  assigned_to: '',
+                  attachment_url: '',
+                  desc: ''
                  })
          
                  setErrors({
-                    subject: '',
-                    due_date: '',
-                    timeline: '',
-                    priority: '',
-                    status: '',
-                    assigned_to: '',
-                    category: '',
-                    attachment_url: '',
-                    desc: ''
+                  subject: '',
+                  due_date: '',
+                  priority: '',
+                  assigned_to: '',
+                  attachment_url: '',
+                  desc: ''
                  })
                  props.onHide()
              }
+
+              //Other Document
+                 const attachment_documentRef = useRef()
+                
+             
+                 const handleButtonClick = (name) => 
+                 {
+                  attachment_documentRef.current.click(); // Triggers the file input click
+                 };
+
+    //Get User
+    
+        const [user,setUser] = useState([])
+        useEffect(()=>{
+    
+            getUser()
+        },[])
+       const getUser = async() =>
+       {
+        try
+        {
+          const res_data = await GetUserList(auth_token);
+          //console.log('user list:',res_data)
+          if(res_data.status === '1')
+            {
+              setUser(res_data.data)
+            }
+            else 
+            {
+              setUser([])
+            }
+        }
+        catch(error)
+        {
+           console.error('API error:',error)
+        }
+       }
+
+       //Priority
+       const  priority_arr = PMSPriority
   return (
     <>
     <Modal
@@ -163,10 +248,10 @@ function CreateTask(props) {
        
    </Modal.Header>
    <Modal.Body>
-    {/* Subject */}
+    {/* Title */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
-         Subject <span>*</span>
+         Title <span>*</span>
          </Form.Label>
          <Form.Control type='text'
                        name='subject'
@@ -180,14 +265,13 @@ function CreateTask(props) {
          </Form.Control.Feedback>
        </Form.Group>
 
-     {/* Due Date & Timeline */}
-     <Row>
-        <Col md={6}>
-        <Form.Group className={styles.add_form_grp}>
+     {/* Due Date */}
+     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Due Date <span>*</span>
          </Form.Label>
          <Form.Control type='date'
+                       min="2024-01-01"
                        name='due_date'
                        className={styles.add_form_input}
                        value={formData.due_date}
@@ -200,31 +284,9 @@ function CreateTask(props) {
              {errors.due_date}
          </Form.Control.Feedback>
        </Form.Group>
-        </Col>
 
-        <Col md={6}>
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Timeline <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
-                       name='timeline'
-                       placeholder='Enter Timeline'
-                       className={styles.add_form_input}
-                       value={formData.timeline}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.timeline}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.timeline}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-     </Row>
-    
-     {/* Priority & Status */}
-     <Row>
-        <Col md={6}>
-        <Form.Group className={styles.add_form_grp}>
+     {/* Priority */}
+     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Priority <span>*</span>
          </Form.Label>
@@ -237,39 +299,20 @@ function CreateTask(props) {
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
-                     <option value='High'>High</option>
+                     {
+                      priority_arr.length !== 0 &&
+                      priority_arr.map((val,index)=>{
+                        return <option value={val.value} key={index}>{val.name}</option>
+                      })
+                     }
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.priority}
          </Form.Control.Feedback>
        </Form.Group>
-        </Col>
-
-        <Col md={6}>
-        <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Status <span>*</span>
-         </Form.Label>
-         <Form.Select name='status'
-                      className={styles.add_form_input}
-                      value={formData.status}
-                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.status === "" ? "13px" : "16px",
-                        fontWeight: formData.status === "" ? "300px" : "400", }}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.status}>
-                     <option value='' disabled>Select</option>
-                     <option value='New'>New</option>
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.status}
-         </Form.Control.Feedback>
-       </Form.Group>
-        </Col>
-     </Row>
 
       
-      {/* Assigned To */}
+      {/* Assigned To*/}
       <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Assigned to <span>*</span>
@@ -283,50 +326,50 @@ function CreateTask(props) {
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.assigned_to}>
                      <option value='' disabled>Select</option>
-                     <option value='Vikash Kumar'>Vikash Kumar</option>
+                     {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.assigned_to}
          </Form.Control.Feedback>
        </Form.Group>
-
-       {/* Category */}
-       <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Category <span>*</span>
-         </Form.Label>
-         <Form.Select name='category'
-                      className={styles.add_form_input}
-                      value={formData.category}
-                      style={{ color: formData.category === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.category === "" ? "13px" : "16px",
-                        fontWeight: formData.category === "" ? "300px" : "400",  }}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.category}>
-                     <option value='' disabled>Select</option>
-                     <option value='Development'>Development</option>
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.category}
-         </Form.Control.Feedback>
-       </Form.Group>
+     
 
         {/* Attachment URL  */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Attachment URL  <span>*</span>
-         </Form.Label>
-         <Form.Control type='text'
+        <Form.Group className={styles.add_form_grp}>
+              <Form.Label className={styles.add_form_label}>
+              Attachment URL <span>*</span>
+               </Form.Label>
+                  <div className={styles.upload_doc_div}
+                        style={{borderColor: errors.attachment_url !== '' ? '#dc3545' : '#DCE0E4',
+                           color: errors.attachment_url !== '' ? '#dc3545' : '#2D2E2E'
+                   }}
+                   onClick={()=>handleButtonClick()}>
+                      {
+                           formData.attachment_url === '' ?
+                           <><span>Upload here</span> <FiUpload/></> :
+                           formData.attachment_url.name
+                       }
+                  </div>
+               <input
+                       type="file"
+                       accept="image/*,application/pdf"
                        name='attachment_url'
-                       placeholder='Enter Attachment URL'
-                       className={styles.add_form_input}
-                       value={formData.attachment_url}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.attachment_url}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.attachment_url}
-         </Form.Control.Feedback>
-       </Form.Group>
+                       ref={attachment_documentRef}
+                       style={{ display: 'none' }}
+                       onChange={(e)=>handleChange(e)}
+               />
+               {
+                   errors.attachment_url !== '' &&
+                   <p className='error_form_msg'>
+                       {errors.attachment_url}
+                   </p>
+               }
+               </Form.Group>
 
          {/* Description */}
     <Form.Group className={styles.add_form_grp}>
@@ -356,7 +399,6 @@ function CreateTask(props) {
      </button>
      </div>
    </Modal.Body>
-   
  </Modal>
  </>
   )

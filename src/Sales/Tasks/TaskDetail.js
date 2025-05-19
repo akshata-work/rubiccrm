@@ -28,55 +28,55 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
+import Loader from '../../CommonComponents/Loader';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import { format } from 'date-fns';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
+import { PMSPriority } from '../../CommonData/PMSPriority';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
+import GetTaskDetails from './GetTaskDetails';
+import { useSelector } from 'react-redux';
 
 function TaskDetail() {
   
   const location = useLocation()
   const navigate = useNavigate()
+  const [taskId,setTaskId] = useState()
   useEffect(()=>{
    if(location.state !== null)
    {
     const {task_id} = location.state
+    if(task_id !== '')
+    {
+      setTaskId(task_id)
+      getDetails(task_id)
+    }
    }
    else
    {
-    navigate('/tasks')
+    navigate('/internal-tasks')
    }
   },[])
 
-    //Option ref
-    const option_dot_main_ref =useRef(null)
-    const option_dot_ref = useRef(null)
-    const [option_drp,setOption_drp] = useState(false);
-
-    const display_option_div = () =>
+  //Details
+   const auth_token = useSelector((state)=>state.crm_authData.token)
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const [data_detail,setData_detail] = useState({})
+  const [loading,setLoading] = useState(false)
+  const getDetails = async(id) =>
+  {
+    const res_data = await GetTaskDetails(id,auth_token,reg_id)
+    console.log('res_data:',res_data)
+    if(res_data.success)
     {
-        option_dot_ref.current.classList.toggle(styles.show_option)
-        setOption_drp(!option_drp)
+      setData_detail(res_data.task)
+      setLoading(true)
     }
-
-       //Closing the filter drp when clicked outside the div
-   const handleClickOutside = (event) => 
+    else
     {
-        if(option_dot_ref.current && !option_dot_ref.current.contains(event.target) &&
-        option_dot_main_ref.current && !option_dot_main_ref.current.contains(event.target))
-           {
-            option_dot_ref.current.classList.remove(styles.show_option)
-           }
+      setData_detail({})
     }
-  
-    useEffect(()=>{
-      if(option_drp)
-      {
-        document.addEventListener('mousedown',handleClickOutside)
-      }
-      else
-      {
-        document.removeEventListener('mousedown',handleClickOutside)
-      }
-    },[option_drp])
-   //End of Closing the filter drp when clicked outside the div
-
+  }
 
 
    //Open the subtask
@@ -106,6 +106,10 @@ function TaskDetail() {
 
    //OnClick
    const [edit_modal,setEdit_modal] = useState(false)
+   const [toast_show,setToast_show] = useState(false)
+           const [api_del_msg,setApi_del_msg] = useState('')
+            const [color,setColor] = useState('')
+
    const [addSubTask,setAddSubTask] = useState(false)
    const [editSubTask,setEditSubTask] = useState(false)
 
@@ -126,39 +130,86 @@ function TaskDetail() {
     {
      setEditSubTask(true)
     }
+
+    //Get User
+    
+        const [user,setUser] = useState([])
+        useEffect(()=>{
+    
+            getUser()
+        },[])
+       const getUser = async() =>
+       {
+        try
+        {
+          const res_data = await GetUserList(auth_token);
+          //console.log('user list:',res_data)
+          if(res_data.status === '1')
+            {
+              setUser(res_data.data)
+            }
+            else 
+            {
+              setUser([])
+            }
+        }
+        catch(error)
+        {
+           console.error('API error:',error)
+        }
+       }
+        const getassigned_to = (id) =>
+        {
+           if(user.length !== 0)
+           {
+            const result = user.filter((val)=>val.id === id)
+            if(result.length !== 0)
+            {
+                return `${result[0].first_name} ${result[0].last_name}`
+            }
+            else
+            {
+                return ''
+            }
+           }
+        }
+
+        //Get Prority
+            const priority_arr = PMSPriority
+            const getPriority = (value) =>
+            {
+                if(priority_arr.length !== 0)
+                {
+                    const result = priority_arr.filter((val)=>val.value === value)
+                    if(result.length !== 0)
+                    {
+                        return result[0].name
+                    }
+                    else
+                    {
+                        return ''
+                    }
+                }
+            }
   return (
     <>
-       
+       {
+        loading ?
+        <>
+        {
+          Object.keys(data_detail || {}).length > 0 ?
+          <>
     <div className={styles.task_detail_div}>
      <p className={styles.task_modal_title}>
-     <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/> Task Details
+     <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/> {data_detail.title ? data_detail.title : ''}
       </p>
       
       <div className='d-flex gap-3 align-items-center'>
-      {/* View */}
-      <div className={styles.task_detail_view_div}>
-         <MdOutlineRemoveRedEye /> 6
-      </div>
-      <div className={styles.task_detail_dot_main_div} ref={option_dot_main_ref}
-           onClick={()=> display_option_div()}>
-          <HiDotsHorizontal className={styles.task_detail_dot_icon}/>
-
-          <div className={styles.task_dot_option_div} ref={option_dot_ref}>
-            <ul className={styles.task_dot_option_ul}>
-              <li onClick={()=>edit_fun()}>
+         <button className={styles.top_bar_edit_btn}
+                         onClick={()=>edit_fun()}>
                   Edit
-              </li>
-
-              <li>
-                  Delete
-              </li>
-
-              <li>
-                  Move
-              </li>
-            </ul>
-          </div>
-      </div>
+                 </button>
+      
       </div>
         
     </div>
@@ -167,11 +218,11 @@ function TaskDetail() {
           <Col lg={7} className={styles.task_detail_info_col}>
              <div className={styles.task_detail_info_main_div}>
                <p className={styles.task_detail_title}>
-               Design System
+               {data_detail.title ? data_detail.title : ''}
                </p>
 
                <p className={styles.task_detail_info}>
-               The design system in the web version currently needs improvement and includes the addition of several other components.
+               {data_detail.description ? data_detail.description : ''}
                </p>
 
                <Row>
@@ -185,7 +236,7 @@ function TaskDetail() {
                   <p className={styles.task_detail_info_status_prority}
                      style={{color: '#D7A70F',
                              backgroundColor: '#FCF4D9'}}>
-                  In Progress
+                  {data_detail.status ? CapitalizeFirstLetter(data_detail.status) : ''}
                   </p>
                   </Col>
                </Row>
@@ -200,29 +251,13 @@ function TaskDetail() {
                   <Col md={9} xs={9}>
                   <div className={styles.task_detail_assigned_to_div}>
                   <p className={styles.task_detail_info_assigned}>
-                  Dea Ananda
-                  </p>
-
-                  <p className={styles.task_detail_info_assigned}>
-                  Akmal Nasrulloh
+                  {data_detail.assigned_to ? getassigned_to(data_detail.assigned_to) : ''}
                   </p>
                   </div>
                   </Col>
                </Row>
 
-               <Row>
-                  <Col md={3} xs={3}>
-                  <p className={styles.task_detail_info_detail}>
-                  Start Date
-                  </p>
-                  </Col>
-
-                  <Col md={9} xs={9}>
-                  <p className={styles.task_detail_content}>
-                  January 8, 2024
-                  </p>
-                  </Col>
-               </Row>
+               
 
                <Row>
                   <Col md={3} xs={3}>
@@ -233,7 +268,7 @@ function TaskDetail() {
 
                   <Col md={9} xs={9}>
                   <p className={styles.task_detail_content}>
-                  January 13, 2024
+                  {data_detail.due_date ? format(new Date(data_detail.due_date),'MMMM dd, yyyy') : ''}
                   </p>
                   </Col>
                </Row>
@@ -246,26 +281,12 @@ function TaskDetail() {
                   </Col>
 
                   <Col md={9} xs={9}>
-                  <Form.Select name='pitched' className={styles.detials_drp}>
-           <option value='' disabled>Select</option>
-           <option value='low'>High</option>
-           </Form.Select>
-                  </Col>
-               </Row>
-
-               <Row>
-                  <Col md={3} xs={3}>
-                  <p className={styles.task_detail_info_detail}>
-                  Category
-                  </p>
-                  </Col>
-
-                  <Col md={9} xs={9}>
                   <p className={styles.task_detail_content}>
-                  Development
+                  {data_detail.priority ? getPriority(data_detail.priority) : ''}
                   </p>
                   </Col>
                </Row>
+
 
              </div>
 
@@ -646,20 +667,49 @@ function TaskDetail() {
     
 
   {/* Modal */}
+  {
+    edit_modal &&
   <EditTask 
   show={edit_modal}
   onHide={()=>setEdit_modal(false)}
-  />
+  taskId={taskId}
+  setApi_del_msg={setApi_del_msg}
+  setToast_show={setToast_show}
+  setColor={setColor}/>
+}
 
+{
+  addSubTask &&
   <AddSubTask
    show={addSubTask}
    onHide={()=>setAddSubTask(false)}
    />
+}
 
+{
+  editSubTask &&
    <EditSubTask
    show={editSubTask}
    onHide={()=>setEditSubTask(false)}
    />
+}
+
+   {
+           toast_show &&
+           <MessageToast
+          show={toast_show}
+          setShow={setToast_show}
+          api_msg={api_del_msg}
+          color={color}/>
+         }
+   </>
+   :
+   <NoDataFound/>
+ }
+   </>
+   :
+   <Loader/>
+  }
   </>
   )
 }

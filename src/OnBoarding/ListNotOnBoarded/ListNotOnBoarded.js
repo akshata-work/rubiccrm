@@ -148,6 +148,7 @@ function ListNotOnBoarded() {
    //Toast
     const [toast_show,setToast_show] = useState(false)
     const [api_del_msg,setApi_del_msg] = useState('')
+     const [color,setColor] = useState('')
   const start_onboarding = (id,serv_arr_val) =>
   {
     // console.log('client_id:',id)
@@ -311,7 +312,8 @@ function ListNotOnBoarded() {
       client_id={client_id}
       serv_arr={serv_arr}
       setApi_del_msg={setApi_del_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
    }
  
  
@@ -322,7 +324,7 @@ function ListNotOnBoarded() {
        show={toast_show}
        setShow={setToast_show}
        api_msg={api_del_msg}
-     />
+       color={color}/>
      }
         </>
         :
