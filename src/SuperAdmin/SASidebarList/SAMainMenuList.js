@@ -115,11 +115,11 @@ export const SAMainMenuList = [
                 menu_name: 'Projects',
                 menu_path: '/pms',
             },
-            // {
-            //     id: 2,
-            //     menu_name: 'Task',
-            //     menu_path: '/task-list',
-            // },
+            {
+                id: 2,
+                menu_name: 'Task',
+                menu_path: '/task-list',
+            },
             ]
     },
     {

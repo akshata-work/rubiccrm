@@ -15,28 +15,12 @@ import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import AddTask from './AddTask';
+import { PMSPriority } from '../../CommonData/PMSPriority';
+import { format } from 'date-fns';
+import { useSelector } from 'react-redux';
+import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 
 function TaskList() {
-    const dummy_pms = [
-        {
-            id: 1,
-            task: 'PSD to HTML Conversion for the screens',
-            reporter: 'Rashmi',
-            status: 'In Progress',
-            priority: 'High',
-            subtask: '0/3',
-            due_date: '20/04/2025'
-        },
-        {
-            id: 2,
-            task: 'PSD to HTML',
-            reporter: 'Rashmi',
-            status: 'In Progress',
-            priority: 'High',
-            subtask: '0/3',
-            due_date: '20/04/2025'
-        },
-    ]
 
     const [data,setData] = useState([])
     const [orignalPms,setOrignalPms] = useState([])  
@@ -44,9 +28,45 @@ function TaskList() {
     const [add_modal,setAdd_modal] = useState(false)
 
     useEffect(()=>{
-        setData(dummy_pms)
-        setOrignalPms(dummy_pms)
+        getTaskData()
     },[add_modal])
+
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+     const getTaskData = async() =>
+        {
+          try
+        {
+          
+          const response = await fetch(`${process.env.REACT_APP_PMS_TASK_LIST_BASE_URL}projects/tasklist`,{
+              method: 'GET',
+              headers: {
+                'Content-Type' : 'application/json',
+                'x-auth-token': auth_token
+              }
+             })
+             const res_data = await response.json()
+             console.log('res_data_task_list:',res_data)
+             if(res_data.status === '1')
+             {
+              const data = res_data.data.map((val)=>({
+                ...val,
+                parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
+                due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '' 
+              }))
+               
+             setData(data)
+             setOrignalPms(data)
+             }
+             else
+             {
+              setData([])
+             }
+          }
+          catch(error)
+          {
+            console.log('API error:',error)
+          }
+        }
    
 
     //Sorting
@@ -62,7 +82,7 @@ function TaskList() {
     // Detail page
     const detail_fun = (id) =>
     {
-       navigate('/task-details')
+      //  navigate('/task-details')
     }
 
   
@@ -77,12 +97,12 @@ function TaskList() {
            if(e.target.value !== '')
            {
             const filteredData = orignalPms.filter((val)=>
-                val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.reporter?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.title?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.parentTaskName?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.priority?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.subtask?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.due_date?.toLowerCase().includes(e.target.value.toLowerCase())
+                val.due_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.estimated_hours?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.status?.toLowerCase().includes(e.target.value.toLowerCase())
             )
             setData(filteredData)
            }
@@ -95,6 +115,25 @@ function TaskList() {
 //Toast
   const [toast_show,setToast_show] = useState(false)
   const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+  const [color,setColor] = useState('')
+
+   //Priority
+        const priority_arr = PMSPriority
+        const getpriority = (id) =>
+        {
+          if(priority_arr.length !== 0)
+          {
+            const result = priority_arr.filter((val)=>val.value === id)
+            if(result.length !== 0)
+            {
+              return result[0].name
+            }
+            else
+            {
+              return ''
+            }
+          }
+        }
 return (
 <>
    {/* Top Bar */}
@@ -135,9 +174,8 @@ return (
      </div>
 
      {/* Filter,Add,Action */}
-     <div className={styles.topbar_filt_add_action_div}>
+     {/* <div className={styles.topbar_filt_add_action_div}>
         <div className={styles.topbar_filt_add_div}>
-        {/* Filter */}
         <div>
             <button className='tbl_filter_btn'>
                      <PiSlidersHorizontal/> Filter
@@ -145,7 +183,6 @@ return (
         </div>
 
 
-        {/* Add New Project */}
         <div>
             <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
              + Add
@@ -153,7 +190,7 @@ return (
         </div>
         </div>
 
-     </div>
+     </div> */}
 
   </div>
   {/* End of Top Bar */}
@@ -168,19 +205,45 @@ return (
                 <th></th>
                 <th>
                     <div className='d-flex gap-2 align-items-center'>
-                        Task <div className='d-flex gap-0 flex-column'>
+                    Task <div className='d-flex gap-0 flex-column'>
                              {/* 'name' This name the name coming from the api should be same */}
-                            <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('task')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
+                            <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('title')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('title')}/>
                             </div>
                     </div>
                 </th>
                 
                 <th>
                 <div className='d-flex gap-2 align-items-center'>
-                        Reporter <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reporter')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reporter')}/>
+                Parent Task <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Priority <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                            </div>
+                    </div>
+                </th>
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Due Date <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Estimated Hours <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
                             </div>
                     </div>
                 </th>
@@ -190,32 +253,6 @@ return (
                 Status <div className='d-flex gap-0 flex-column'>
                             <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
                             <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            </div>
-                    </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Priority <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                            </div>
-                    </div>
-                </th>
-
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Subtask <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('subtask')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('subtask')}/>
-                            </div>
-                    </div>
-                </th>
-
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Due Date <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date')}/>
                             </div>
                     </div>
                 </th>
@@ -235,22 +272,26 @@ return (
                           
                       </td>
                       <td>
-                      {val.reporter !== 'undefined' && val.reporter !== null ? val.reporter : ''}
+                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : ''}
                           
                       </td>
                       <td>
-                        <div className={styles.list_status_div}>
-                        {val.status !== 'undefined' && val.status !== null ? val.status : ''}
-                        </div>
+                      {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : ''}
                       </td>
                       <td>
                       {val.priority !== 'undefined' && val.priority !== null ? val.priority : ''}
                       </td>
                       <td>
-                      {val.subtask !== 'undefined' && val.subtask !== null ? val.subtask : ''}
+                      {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : ''}
                       </td>
                       <td>
-                      {val.due_date !== 'undefined' && val.due_date !== null ? val.due_date : ''}
+                      {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : ''}
+                      </td>
+
+                      <td>
+                        <div className={styles.list_status_div}>
+                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : ''}
+                       </div>
                       </td>
 
                       
