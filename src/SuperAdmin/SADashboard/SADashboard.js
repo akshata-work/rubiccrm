@@ -45,7 +45,11 @@ function SADashboard() {
 
   //Date Range
   // const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
-  const [dateRange, setDateRange] = useState({ start: '', end: '' });
+ // const [dateRange, setDateRange] = useState({ start: '', end: '' });
+ const [dateRange, setDateRange] = useState({ 
+  start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+ end: new Date(),
+});
 
   // Function to handle date selection
   const handleEvent = (event, picker) => {
@@ -177,11 +181,12 @@ function SADashboard() {
            <Form.Control type="text" 
                         className='dash_date'
                         placeholder='Select the Date Range'
-                          value={
-                            (dateRange.start !== '' && dateRange.end !== '') ?
-                            `${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`
-                            : ''
-                          }
+                          // value={
+                          //   (dateRange.start !== '' && dateRange.end !== '') ?
+                          //   `${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`
+                          //   : ''
+                          // }
+                          value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
                          />
           <FaCalendarAlt className='dash_cal_icon'/>
 
@@ -312,8 +317,7 @@ function SADashboard() {
      </Row>
 
      {/* Bar Graph */}
-     <RevenueDeptVertBarGraph from_year={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy') : ''} 
-                          to_year={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy') : ''}/>
+     <RevenueDeptVertBarGraph/>
     
 
     {/* Table and Funnel */}
@@ -333,19 +337,28 @@ function SADashboard() {
         
       </Tab>
       <Tab eventKey="renewals" title="Renewals">
-      <Renewal from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
-                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+      <Renewal 
+              //from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+              //to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+              from_date={format(new Date(dateRange.start), 'yyyy-MM-dd')} 
+              to_date={format(new Date(dateRange.end), 'yyyy-MM-dd')}
                           />
         
       </Tab>
       <Tab eventKey="upcoming_terminations" title="Upcoming Terminations">
-      <UpcomingTerminated from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
-                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+      <UpcomingTerminated 
+                          //from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                          //to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+                          from_date={format(new Date(dateRange.start), 'yyyy-MM-dd')} 
+                          to_date={format(new Date(dateRange.end), 'yyyy-MM-dd')}
                           />
       </Tab>
       <Tab eventKey="terminated_services" title="Terminated Services">
-      <TerminatedServices from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
-                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+      <TerminatedServices 
+                          //from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                          //to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+                          from_date={format(new Date(dateRange.start), 'yyyy-MM-dd')} 
+                          to_date={format(new Date(dateRange.end), 'yyyy-MM-dd')}
                           />
       </Tab>
     </Tabs>
@@ -415,8 +428,12 @@ className={`${styles.dash_tab} ${styles.meeting_tab}`}
 
       <Col lg={4} className={styles.funnel_col}>
       {/* Funnel */}
-      <FunnelGraph from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
-                          to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}/>
+      <FunnelGraph 
+                    //from_date={dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : ''} 
+                    //to_date={dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''}
+                    from_date={format(new Date(dateRange.start), 'yyyy-MM-dd')} 
+                    to_date={format(new Date(dateRange.end), 'yyyy-MM-dd')}
+                    />
 
       
 
@@ -424,7 +441,7 @@ className={`${styles.dash_tab} ${styles.meeting_tab}`}
       </Col>
      </Row>
     </div>
-        {/* {console.log('currentDate_meeting:',currentDate_meeting)} */}
+        {/* {console.log('dateRange:',dateRange)} */}
     </>
   )
 }

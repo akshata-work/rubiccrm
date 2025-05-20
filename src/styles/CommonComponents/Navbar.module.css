@@ -112,10 +112,11 @@
     position: absolute;
     top: 34px;
     left: -50px;
-    font-size: 14px;
-    background-color: #FFFFFF;
+    font-size: 11px;
+    background-color: #484545;
     padding: 2px 5px;
-    color: #1992BC;
+    color: #FFFFFF;
+    border-radius: 5px;
     display: none;
 }
 

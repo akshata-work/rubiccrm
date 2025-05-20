@@ -76,7 +76,11 @@ function OverView() {
 
 
     //Date Range
-       const [dateRange, setDateRange] = useState({ start: '', end: '' });
+       //const [dateRange, setDateRange] = useState({ start: '', end: '' });
+       const [dateRange, setDateRange] = useState({ 
+         start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+        end: new Date(),
+       });
       
         // Function to handle date selection
         const handleEvent = (event, picker) => {
@@ -104,14 +108,17 @@ function OverView() {
 
   const getStats_fun = async() =>
   {
-   const from_date = dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : '' 
-    const to_date = dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''
+  //  const from_date = dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : '' 
+  //   const to_date = dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''
+  const from_date = format(new Date(dateRange.start), 'yyyy-MM-dd') 
+    const to_date = format(new Date(dateRange.end), 'yyyy-MM-dd')
     let apiUrl = `${process.env.REACT_APP_BASE_URL}leads/dashboard/summary/${reg_id}`;
 
     if (from_date && to_date) //This handles empty,undefined aand null
     {
       apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
     }
+
 
     try
     {
@@ -124,7 +131,7 @@ function OverView() {
       })
 
       const res_data = await response.json()
-      // console.log('url_stats:',apiUrl)
+      //console.log('apiUrl_Stats:',apiUrl)
       //console.log('res_data_stats:',res_data)
       if(res_data.status === '1')
       {
@@ -153,8 +160,10 @@ function OverView() {
 
   const getOverviewData = async () =>
   {
-    const from_date = dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : '' 
-    const to_date = dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''
+    // const from_date = dateRange.start !== '' ? format(new Date(dateRange.start), 'yyyy-MM-dd') : '' 
+    // const to_date = dateRange.end !== '' ? format(new Date(dateRange.end), 'yyyy-MM-dd') : ''
+    const from_date = format(new Date(dateRange.start), 'yyyy-MM-dd') 
+    const to_date = format(new Date(dateRange.end), 'yyyy-MM-dd')
     let apiUrl = `${process.env.REACT_APP_BASE_URL}leads/dashboard/table/${reg_id}`;
 
     if (from_date && to_date) //This handles empty,undefined aand null
@@ -171,7 +180,7 @@ function OverView() {
       }
   })
   const res_data = await response.json()
-  // console.log('url_overview:',apiUrl)
+  //console.log('url_overview:',apiUrl)
        //console.log('res_data_overview:',res_data)
       if(res_data.status === '1')
       {
@@ -212,10 +221,11 @@ function OverView() {
           <div className='dash_date_range_main_div'>
            <Form.Control type="text" className='dash_date'
                          placeholder='Selecct Date Range'
-                          value={(dateRange.start !== '' && dateRange.end !== '') ?
-                            `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
-                            : ''
-                          }
+                          // value={(dateRange.start !== '' && dateRange.end !== '') ?
+                          //   `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
+                          //   : ''
+                          // }
+                          value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
                          />
           <FaCalendarAlt className='dash_cal_icon'/>
 

@@ -17,6 +17,7 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import MessageToast from '../CommonComponent/MessageToast';
 import Loader from '../../CommonComponents/Loader';
 import DeleteModal from './DeleteModal';
+import UpdateStatus from './UpdateStatus';
 
 function ListTasks() {
    
@@ -24,10 +25,11 @@ function ListTasks() {
     const [task,setTask] = useState([])
     const [addTask,setAddTask] = useState(false)
      const [delete_modal,setDelete_modal] = useState(false)
+     const [update_status_modal,setUpdate_status_modal] = useState(false)
     
         useEffect(()=>{
             getTask()
-        },[addTask,delete_modal])
+        },[addTask,delete_modal,update_status_modal])
         
          const auth_token = useSelector((state)=>state.crm_authData.token)
         const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -159,10 +161,11 @@ function ListTasks() {
     }
 
     //Update Status
-    const [update_status,setUpdate_status] = useState(false)
-    const update_fun = (id) =>
+    const [update_status,setUpdate_status] = useState('')
+    const update_fun = (id,task_val) =>
     {
-        setUpdate_status(true)
+      setUpdate_status(task_val)
+      setUpdate_status_modal(true)
         setTask_id(id)
     }
   return (
@@ -277,13 +280,13 @@ function ListTasks() {
                         </td>
 
                         <td>
-                              <Dropdown align="end">
+                              <Dropdown align="end" className='d-flex justify-content-center'>
                               <Dropdown.Toggle className={styles.list_drp}>
                               Action
                               </Dropdown.Toggle>
                         
                               <Dropdown.Menu className={styles.list_drp_menu}>
-                               <Dropdown.Item onClick={()=>update_fun(val.id)}>Update Status</Dropdown.Item>
+                               <Dropdown.Item onClick={()=>update_fun(val.id,val.status)}>Update Status</Dropdown.Item>
                                 <Dropdown.Item onClick={()=>delete_fun(val.id)}>Delete</Dropdown.Item>
                               </Dropdown.Menu>
                             </Dropdown>
@@ -358,6 +361,19 @@ function ListTasks() {
      <CreateTask
       show={addTask}
       onHide={()=>setAddTask(false)}
+      setApi_del_msg={setApi_del_msg}
+      setToast_show={setToast_show}
+      setColor={setColor}/>
+        
+    }
+
+    {
+        update_status_modal &&
+     <UpdateStatus
+      show={update_status_modal}
+      onHide={()=>setUpdate_status_modal(false)}
+      task_id={task_id}
+      update_status={update_status}
       setApi_del_msg={setApi_del_msg}
       setToast_show={setToast_show}
       setColor={setColor}/>

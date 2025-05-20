@@ -36,7 +36,7 @@ ChartJS.register(
     BarElement,
 );
 
-function RevenueDeptVertBarGraph({from_year,to_year}) {
+function RevenueDeptVertBarGraph() {
   //API Reveune
   const [revenue_data,setRevenue_data] = useState({})
   const [revenueSelected, setRevenueSelected] = useState([
@@ -327,7 +327,7 @@ function RevenueDeptVertBarGraph({from_year,to_year}) {
                 value={revenueSelected}
                 onChange={setRevenueSelected}
                 placeholder="Select Years"
-                className={styles.add_form_multiselect}/>
+                className={`${styles.add_form_multiselect} ${styles.add_form_multiselect_revenue_wise}`}/>
       {
         Object.keys(revenue_data || {}).length !== 0 && Array.isArray(revenue_data.datasets) && revenue_data.datasets.length > 0 ?
         <>

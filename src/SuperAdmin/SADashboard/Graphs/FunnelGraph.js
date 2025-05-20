@@ -17,6 +17,8 @@ function FunnelGraph({from_date,to_date}) {
 
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  // console.log('from_date_funnel:',from_date)
+  // console.log('to_date_funnel:',to_date)
   const getGraphData = async() =>
     {
         let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/funnel-graph/${reg_id}`;
@@ -25,6 +27,7 @@ function FunnelGraph({from_date,to_date}) {
           {
           apiUrl += `?from_date=${from_date}&to_date=${to_date}`;
         }
+        // console.log('apiUrl_up_funnel:',apiUrl)
         try
         {
             const response = await fetch(apiUrl,{

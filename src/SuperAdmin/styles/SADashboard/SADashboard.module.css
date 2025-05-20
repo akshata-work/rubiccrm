@@ -677,6 +677,11 @@
     margin-bottom: 10px;
 }
 
+.add_form_multiselect_revenue_wise
+{
+    margin-bottom: 73px;
+}
+
 .add_form_multiselect :global(.css-13cymwt-control)
 {
     width: 100%;
@@ -810,6 +815,12 @@
     {
         margin-top: 10px;
     }
+
+    /* Revenue & Service */
+    .add_form_multiselect_revenue_wise
+    {
+        margin-bottom: 10px;
+    }
  
 }
 /* End of Mobile View */
@@ -845,6 +856,17 @@
     .funnel_info_graph_main_div
     {
         justify-content: flex-start;
+    }
+
+    /* Revenue & Service */
+    .dash_line_graph_left_col
+    {
+        margin-bottom: 20px;
+    }
+
+    .add_form_multiselect_revenue_wise
+    {
+        margin-bottom: 10px;
     }
 
 }

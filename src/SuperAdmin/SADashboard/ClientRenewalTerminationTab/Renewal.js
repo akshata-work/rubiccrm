@@ -18,6 +18,9 @@ import { format } from 'date-fns';
 function Renewal({from_date,to_date}) {
 
                 const [data,setData] = useState([])
+
+                // console.log('from_date_renewal:',from_date)
+                // console.log('to_date_renewal:',to_date)
             
                 useEffect(()=>{
                     getRenewal()
@@ -33,6 +36,7 @@ function Renewal({from_date,to_date}) {
                       {
                       apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
                     }
+                    //console.log('apiUrl_renewal:',apiUrl)
                     try
                     {
                         const response = await fetch(apiUrl,{
@@ -43,7 +47,7 @@ function Renewal({from_date,to_date}) {
                         })
     
                         const res_data = await response.json()
-                        //console.log('res_data:',res_data)
+                        //console.log('res_data_renewal:',res_data)
                         if(res_data.status === '1')
                         {
                             const data_changed = res_data.data.map((val)=>({

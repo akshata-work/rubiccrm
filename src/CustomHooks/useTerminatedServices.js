@@ -7,6 +7,9 @@ function useTerminatedServices(from_date = '', to_date = '') {
     const auth_token = useSelector((state)=>state.crm_authData.token)
     //console.log(auth_token)
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+
+    //console.log('from_date_term:',from_date)
+    //console.log('to_date_term:',to_date)
        useEffect(()=>{
            const get_up_ter_fun = async () =>
            {
@@ -16,6 +19,8 @@ function useTerminatedServices(from_date = '', to_date = '') {
               {
               apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
             }
+
+            //console.log('apiUrl_trem:',apiUrl)
                try
                {
                  const response = await fetch(apiUrl,
@@ -27,7 +32,7 @@ function useTerminatedServices(from_date = '', to_date = '') {
                  })
    
                  const res_data = await response.json()
-                 //console.log('url:',apiUrl)
+                 //console.log('res_data_terminated:',res_data)
                  if(res_data.status === '1')
                  {
                     setTermination(res_data.data)

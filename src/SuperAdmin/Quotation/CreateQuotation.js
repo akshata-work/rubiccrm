@@ -345,6 +345,9 @@ function CreateQuotation() {
             date: formData.date ? '' : 'Select the date',
             addr: formData.addr ? '' : 'Enter the address',
             validity_date: formData.validity_date ? '' : 'Select the validity date',
+            ...((formData.validity_date !== '') && (formData.date === formData.validity_date) && {
+              validity_date : 'Quotation Date and Validity Date cannot be same.Please choose different date'
+            }),
             item:formData.item.map((val)=>({
                 service: val.service ? '' : 'Select the service',
                 quantity: val.quantity === '' || val.quantity === '.' ? 'Enter the quantity' : '',
@@ -493,6 +496,7 @@ function CreateQuotation() {
             Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
+                          min='2024-01-01'
                           name='date'
                           className={styles.add_form_input}
                           value={formData.date}
@@ -534,6 +538,7 @@ function CreateQuotation() {
             Validity Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
+                          min='2024-01-01'
                           name='validity_date'
                           className={styles.add_form_input}
                           value={formData.validity_date}
@@ -572,21 +577,22 @@ function CreateQuotation() {
                 <Form.Group className={styles.item_tbl_form_grp}>
             <Form.Select name='service'
                          className={styles.add_form_input}
-                         style={{ color: val.c === "" ? "#CBCBCB" : "#000000",
+                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000",
                           fontSize: val.service === "" ? "13px" : "16px",
-                          fontWeight: val.service === "" ? "300px" : "400",  }} 
+                          fontWeight: val.service === "" ? "300px" : "400",}} 
                          value={val.service}
                          onChange={(e)=> handleChange_multiForms(e,index)}
-                          isInvalid={!!errors.item[index].service}>
+                          isInvalid={!!errors.item[index].service}
+                          >
                         <option value='' disabled>Select</option>
                         {
                           service_arr.length !== 0 &&
-                          service_arr.map((val,index)=>{
+                          service_arr.map((val,index_arr)=>{
                             const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
                                                             .map(item => parseInt(item.service));//getting service name
                                                   
                                                           const isDisabled = selectedIds.includes(val.id);
-                            return <option value={val.id} key={index}
+                            return <option value={val.id} key={index_arr}
                              disabled={isDisabled}
                             style={{color: isDisabled ? '#CBCBCB' : '#000000'}}>
                                       {val.service_name}
@@ -819,6 +825,8 @@ function CreateQuotation() {
         </div>
       </div>
 
+      {console.log('formData:',formData)}
+
       {/* footer */}
       <Scrolltop/>
      
@@ -835,7 +843,7 @@ function CreateQuotation() {
                    setShow={setToast_show}
                    api_msg={api_err}
              color={color}/>
-      {/* {console.log('formData:',formData)} */}
+      
     </>
   )
 }

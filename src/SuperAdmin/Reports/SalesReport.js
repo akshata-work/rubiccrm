@@ -545,7 +545,12 @@ const options3 = {
       ];
 
      //Date Range
-           const [dateRange, setDateRange] = useState({ start: '', end: '' });
+           //const [dateRange, setDateRange] = useState({ start: '', end: '' });
+           
+           const [dateRange, setDateRange] = useState({ 
+            start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+           end: new Date(),
+          });
           
             // Function to handle date selection
             const handleEvent = (event, picker) => {
@@ -695,10 +700,11 @@ const options3 = {
                           <div className='dash_date_range_main_div'>
                            <Form.Control type="text" className='dash_date'
                                          placeholder='Selecct Date Range'
-                                          value={(dateRange.start !== '' && dateRange.end !== '') ?
-                                            `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
-                                            : ''
-                                          }
+                                          // value={(dateRange.start !== '' && dateRange.end !== '') ?
+                                          //   `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
+                                          //   : ''
+                                          // }
+                                          value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
                                          />
                           <FaCalendarAlt className='dash_cal_icon'/>
                 

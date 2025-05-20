@@ -229,7 +229,10 @@ function Section1({getDoughnutData,getProgressBar}) {
    };
 
 //Date Range
-const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
+const [dateRange, setDateRange] = useState({ 
+  start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+ end: new Date(),
+});
 
 // Function to handle date selection
 const handleEvent = (event, picker) => {
