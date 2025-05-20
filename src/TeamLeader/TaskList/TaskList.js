@@ -37,7 +37,7 @@ function TaskList() {
           try
         {
           
-          const response = await fetch(`${process.env.REACT_APP_PMS_TASK_LIST_BASE_URL}projects/tasklist`,{
+          const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/tasklist`,{
               method: 'GET',
               headers: {
                 'Content-Type' : 'application/json',
