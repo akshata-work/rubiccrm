@@ -289,7 +289,9 @@ return (
                       </td>
 
                       <td>
-                        <div className={styles.list_status_div}>
+                        <div className={styles.list_status_div}
+                             style={{backgroundColor: '#EDF1F5'}}
+                             >
                         {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : ''}
                        </div>
                       </td>
