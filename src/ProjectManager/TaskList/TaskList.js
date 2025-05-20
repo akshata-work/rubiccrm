@@ -82,7 +82,11 @@ function TaskList() {
     // Detail page
     const detail_fun = (id) =>
     {
-      //  navigate('/task-details')
+      navigate('/pms-task-details',{
+        state: {
+          taskId: id
+        }
+       })
     }
 
   
