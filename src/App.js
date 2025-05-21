@@ -51,7 +51,6 @@ import Services from './SuperAdmin/Master/Services/Services';
 import Industries from './SuperAdmin/Master/Industries/Industries';
 import ProjectDetails from './SuperAdmin/PMS/ProjectDetails';
 import TaskList from './SuperAdmin/PMS/TaskPage/TaskList';
-import TaskPageTaskList from './SuperAdmin/PMS/TaskPage/TaskDetail';
 import SalesReport from './SuperAdmin/Reports/SalesReport';
 import ActiveClienteleReport from './SuperAdmin/Reports/ActiveClienteleReport';
 import TeamReport from './SuperAdmin/Reports/TeamReport';
@@ -96,7 +95,6 @@ import PMListPMS from './ProjectManager/ProjectList/ListPMS';
 import PMPMSTaskDetail from './ProjectManager/ProjectList/TaskDetail';
 import PMProjectDetails from './ProjectManager/ProjectList/ProjectDetails';
 import PMTaskList from './ProjectManager/TaskList/TaskList';
-import PMTaskPageTaskList from './ProjectManager/TaskList/TaskDetail';
 
 //Team Leader
 import { TLSidebarList } from './TeamLeader/SidebarList/TLSidebarList';
@@ -105,7 +103,6 @@ import TLListPMS from './TeamLeader/ProjectList/ListPMS';
 import TLPMSTaskDetail from './TeamLeader/ProjectList/TaskDetail';
 import TLProjectDetails from './TeamLeader/ProjectList/ProjectDetails';
 import TLTaskList from './TeamLeader/TaskList/TaskList';
-import TLTaskPageTaskList from './TeamLeader/TaskList/TaskDetail';
 
 //Team Members
 import { TMSidebarList } from './TeamMember/SidebarList/TMSidebarList';
@@ -114,7 +111,6 @@ import TMListPMS from './TeamMember/ProjectList/ListPMS';
 import TMPMSTaskDetail from './TeamMember/ProjectList/TaskDetail';
 import TMProjectDetails from './TeamMember/ProjectList/ProjectDetails';
 import TMTaskList from './TeamMember/TaskList/TaskList';
-import TMTaskPageTaskList from './TeamMember/TaskList/TaskDetail';
 
 
 function App() {
@@ -208,7 +204,6 @@ function App() {
           <Route path='pms-task-details' element={<PMSTaskDetail/>}/>
           <Route path='project-details' element={<ProjectDetails/>}/>
           <Route path='task-list' element={<TaskList/>}/>
-          <Route path='task-details' element={<TaskPageTaskList/>}/>
 
           {/* Master */}
           {/* Departments */}
@@ -349,7 +344,6 @@ function App() {
           <Route path='pms-task-details' element={<PMPMSTaskDetail/>}/>
           <Route path='project-details' element={<PMProjectDetails/>}/>
           <Route path='task-list' element={<PMTaskList/>}/>
-          <Route path='task-details' element={<PMTaskPageTaskList/>}/>
 
           </Route>
         }
@@ -386,7 +380,6 @@ function App() {
           <Route path='pms-task-details' element={<TLPMSTaskDetail/>}/>
           <Route path='project-details' element={<TLProjectDetails/>}/>
           <Route path='task-list' element={<TLTaskList/>}/>
-          <Route path='task-details' element={<TLTaskPageTaskList/>}/>
 
           </Route>
         }
@@ -423,7 +416,6 @@ function App() {
           <Route path='pms-task-details' element={<TMPMSTaskDetail/>}/>
           <Route path='project-details' element={<TMProjectDetails/>}/>
           <Route path='task-list' element={<TMTaskList/>}/>
-          <Route path='task-details' element={<TMTaskPageTaskList/>}/>
 
           </Route>
         }

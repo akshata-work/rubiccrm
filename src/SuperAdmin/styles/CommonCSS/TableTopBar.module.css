@@ -191,6 +191,7 @@
     color: #2A2A3C; 
     vertical-align: middle;
     height: 60px;
+    word-break: break-all;
 }
 
 .list_drp

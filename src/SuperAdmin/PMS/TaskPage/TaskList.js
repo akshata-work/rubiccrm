@@ -13,12 +13,11 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../../CommonComponent/NoDataFound';
-import MessageToast from '../../CommonComponent/MessageToast';
-import AddTask from './AddTask';
 import { useSelector } from 'react-redux';
 import { format } from 'date-fns';
 import CapitalizeFirstLetter from '../../../CommonFunctions/CapitalizeFirstLetter';
 import { PMSPriority } from '../../../CommonData/PMSPriority';
+import Loader from '../../../CommonComponents/Loader';
 
 function TaskList() {
 
@@ -26,6 +25,7 @@ function TaskList() {
     const [orignalPms,setOrignalPms] = useState([])  
     //Add project
     const [add_modal,setAdd_modal] = useState(false)
+    const [loading,setLoading] = useState(false)
 
     useEffect(()=>{
         getTaskData()
@@ -50,12 +50,13 @@ function TaskList() {
              {
               const data = res_data.data.map((val)=>({
                 ...val,
-                parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
+                //parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
                 due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '' 
               }))
                
              setData(data)
              setOrignalPms(data)
+             setLoading(true)
              }
              else
              {
@@ -102,10 +103,14 @@ function TaskList() {
            {
             const filteredData = orignalPms.filter((val)=>
                 val.title?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.parentTaskName?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                //val.parentTaskName?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.description?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.priority?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.due_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.estimated_hours?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.project_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.project_manager_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.subtask_count?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.status?.toLowerCase().includes(e.target.value.toLowerCase())
             )
             setData(filteredData)
@@ -140,6 +145,10 @@ function TaskList() {
         }
 return (
 <>
+
+  {
+    loading ? 
+    <>
    {/* Top Bar */}
    <div className={styles.top_bar_main_div}>
      {/* Seacrh bar & List */}
@@ -219,9 +228,9 @@ return (
                 
                 <th>
                 <div className='d-flex gap-2 align-items-center'>
-                Parent Task <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('parentTaskName')}/>
+                Description <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('description')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('description')}/>
                             </div>
                     </div>
                 </th>
@@ -245,9 +254,36 @@ return (
 
                 <th>
                 <div className='d-flex gap-2 align-items-center'>
-                Estimated Hours <div className='d-flex gap-0 flex-column'>
+                Est Hrs <div className='d-flex gap-0 flex-column'>
                             <FaAngleUp className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
                             <FaAngleDown className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Project <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('project_name')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_name')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                PM <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('project_manager_name')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_manager_name')}/>
+                            </div>
+                    </div>
+                </th>
+
+                <th>
+                <div className='d-flex gap-2 align-items-center'>
+                Subtask Count <div className='d-flex gap-0 flex-column'>
+                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('subtask_count')}/>
+                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('subtask_count')}/>
                             </div>
                     </div>
                 </th>
@@ -270,26 +306,35 @@ return (
                       <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
                          
-                         {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                        {val.title !== 'undefined' && val.title !== null ? val.title : ''}
                           
                         </div>
                           
                       </td>
                       <td>
-                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : ''}
+                      {val.description !== 'undefined' && val.description !== null ? val.description : ''}
                           
                       </td>
                       <td>
                       {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : ''}
                       </td>
                       <td>
-                      {val.priority !== 'undefined' && val.priority !== null ? val.priority : ''}
-                      </td>
-                      <td>
                       {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : ''}
                       </td>
                       <td>
                       {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : ''}
+                      </td>
+
+                      <td>
+                      {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : ''}
+                      </td>
+
+                      <td>
+                      {val.project_manager_name !== 'undefined' && val.project_manager_name !== null ? val.project_manager_name : ''}
+                      </td>
+
+                      <td>
+                      {val.subtask_count !== 'undefined' && val.subtask_count !== null ? val.subtask_count : ''}
                       </td>
 
                       <td>
@@ -310,22 +355,11 @@ return (
     }
   </div>
   {/* End of List */}
+    </>
+    :
+    <Loader/>
+  }
 
-  {/* Modal */}
-  <AddTask
-  show={add_modal}
-  onHide={()=>setAdd_modal(false)}
-  setToast_show={setToast_show}
-  setToast_msg={setApi_del_ter_msg}/>
-
-{
-  toast_show &&
-<MessageToast
-  show={toast_show}
-  setShow={setToast_show}
-  api_msg={api_del_ter_msg}
-/>
-}
 </>
 )
 }

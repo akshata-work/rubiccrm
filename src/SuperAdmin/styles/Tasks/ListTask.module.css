@@ -78,6 +78,7 @@
     color: #000000;
     vertical-align: middle;
     height: 60px;
+    word-break: break-all;
 }
 
 .task_tbl_date_attahment_main_div

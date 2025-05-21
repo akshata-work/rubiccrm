@@ -296,6 +296,7 @@
     color: #2A2A3C!important; 
     vertical-align: middle;
     padding: 10px 10px 10px 20px!important;
+    word-break: break-all;
 }
 
 .list_drp
