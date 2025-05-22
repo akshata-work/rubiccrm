@@ -511,6 +511,7 @@ const pay_cycle_arr = AddPayScale
             Starting Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
+                          min={new Date().toISOString().split("T")[0]}
                           name='starting_date'
                           className={styles.add_form_input}
                           value={formData.starting_date}

@@ -193,6 +193,7 @@ const meeting_type_arr = AddMeetingType
                 </Form.Label>
                 <Form.Control type='date'
                               name='meeting_date'
+                              min={new Date().toISOString().split("T")[0]}
                               className={styles.add_form_input}
                               value={formData.meeting_date}
                               style={{ color: formData.meeting_date === "" ? "#CBCBCB" : "#000000",

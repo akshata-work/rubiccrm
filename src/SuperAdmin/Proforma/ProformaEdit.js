@@ -583,7 +583,7 @@ else
             Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
-                          min='2024-01-01'
+                          min={new Date().toISOString().split("T")[0]}
                           name='date'
                           className={styles.add_form_input}
                           value={formData.date}
@@ -627,7 +627,7 @@ else
             Validity Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
-                          min='2024-01-01'
+                          min={new Date().toISOString().split("T")[0]}
                           name='validity_date'
                           className={styles.add_form_input}
                           value={formData.validity_date}

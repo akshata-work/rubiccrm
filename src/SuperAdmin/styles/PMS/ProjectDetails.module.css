@@ -195,6 +195,11 @@
     margin-top: 15px;
 }
 
+.list_main_div :global(.table-responsive)
+{
+    overflow: visible !important;
+}
+
 .list_main_table
 {
     border-color: #EFF3F5;
@@ -303,6 +308,77 @@
     text-decoration: underline;
     text-underline-offset: 5px;
 }
+
+.list_drp
+{
+    width: 102px!important;
+    height: 37px!important;
+    border-radius: 8px!important;
+    border-width: 1px!important;
+    background-color: #FFFFFF!important;
+    border: 1px solid #8399AF4D!important;
+    font-weight: 400!important;
+    font-size: 16px!important;
+    letter-spacing: -0.6px!important;
+    color: #2A2A3C!important;
+    display: flex!important;
+    justify-content: center!important;
+    align-items: center!important;
+    gap: 5px!important;
+}
+
+.list_drp:hover
+{
+    /* background-color: #E9ECEF!important;
+    border-color: #E9ECEF!important;
+    color: #6C757D!important; */
+    background-color: #2A2A3C!important;
+    border: 1px solid #2A2A3C!important;
+    color: #FFFFFF!important;
+}
+
+
+.list_drp_menu
+{
+    border-width: 0px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+    margin-top: 5px;
+}
+
+.list_drp_menu :global(.dropdown-item:active) 
+{
+    color: #1992BC;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.list_drp_menu :global(.dropdown-item:hover) 
+{
+    background-color: #EEFBFF;
+}
+
+.list_drp_menu :global(.dropdown-item) 
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 0px;
+    letter-spacing: 0px;
+    color: #1992BC;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.list_drp_menu :global(.dropdown-item):last-child
+{
+    margin-bottom: 0px;
+}
+
+
+.list_drp:focus-visible
+{
+    box-shadow: none!important;
+}
 /* End of Table */
 
 /* Information */
@@ -382,6 +458,11 @@
      {
          text-align: center;
      }
+
+     .list_main_div :global(.table-responsive)
+     {
+         overflow: auto !important;
+     }
 }
 
 /* Tablet Screen */
@@ -409,6 +490,11 @@
      .list_main_table tbody tr td
      {
          text-align: center;
+     }
+
+     .list_main_div :global(.table-responsive)
+     {
+         overflow: auto !important;
      }
 }
 /* End of Tablet Screen */

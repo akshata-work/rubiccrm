@@ -310,6 +310,7 @@ function AddModal(props) {
             </Form.Label>
             <Form.Control type='date'
                          name='renewal_date'
+                         min={new Date().toISOString().split("T")[0]}
                          className={styles.add_form_input}
                          value={formData.renewal_date}
                          style={{ color: formData.renewal_date === "" ? "#CBCBCB" : "#000000",

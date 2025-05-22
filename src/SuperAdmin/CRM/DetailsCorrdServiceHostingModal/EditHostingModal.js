@@ -260,6 +260,7 @@ function EditHostingModal(props) {
                           </Form.Label>
                           <Form.Control type='date'
                                         name='purchase_date'
+                                        min={new Date().toISOString().split("T")[0]}
                                         className={styles.add_form_input}
                                         value={localData.purchase_date}
                                         style={{ color: localData.purchase_date === "" ? "#CBCBCB" : "#000000",
@@ -280,6 +281,7 @@ function EditHostingModal(props) {
                           </Form.Label>
                           <Form.Control type='date'
                                         name='expiry_date'
+                                        min={new Date().toISOString().split("T")[0]}
                                         className={styles.add_form_input}
                                         value={localData.expiry_date}
                                         style={{ color: localData.expiry_date === "" ? "#CBCBCB" : "#000000",

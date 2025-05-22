@@ -396,6 +396,7 @@ const handleOnclickOutsideParent = (event) =>
          </Form.Label>
          <Form.Control type='date'
                        name='due_date'
+                       min={new Date().toISOString().split("T")[0]}
                        className={styles.add_form_input}
                        value={formData.due_date}
                        style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",

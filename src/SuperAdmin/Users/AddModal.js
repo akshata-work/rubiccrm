@@ -406,6 +406,7 @@ function AddModal(props) {
             </Form.Label>
             <Form.Control type='date'
                           name='joining_date'
+                          min={new Date().toISOString().split("T")[0]}
                           className={styles.add_form_input}
                           value={formData.joining_date}
                           style={{ color: formData.joining_date === "" ? "#CBCBCB" : "#000000",

@@ -306,7 +306,7 @@ Title <span>*</span>
 Due Date <span>*</span>
 </Form.Label>
 <Form.Control type='date'
-             min="2024-01-01"
+             min={new Date().toISOString().split("T")[0]}
              name='due_date'
              className={styles.add_form_input}
              value={formData.due_date}

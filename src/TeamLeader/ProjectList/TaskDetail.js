@@ -15,6 +15,7 @@ import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 //Icons
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound'
+import EditTask from './EditTask'
 import SubTaskTab from './TaskTabContent/SubTaskTab'
 import AttachmentTab from './TaskTabContent/AttachmentTab'
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast'
@@ -31,6 +32,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 function TaskDetail() {
 
   //API Details
+  const [editModal,setEditModal] = useState(false)
   const [task_id,setTask_id] = useState()
   const navigate = useNavigate()
 
@@ -49,7 +51,7 @@ function TaskDetail() {
       navigate('/project-details')
     }
    }
-  },[location,])
+  },[location,editModal])
   
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const [detail_data,setDetail_data] = useState({})
@@ -393,7 +395,10 @@ const handleOnclickOutsideParent = (event) =>
     </div>
     </div>
 
-   
+    <button className={styles.top_bar_edit_btn}
+                    onClick={()=> setEditModal(true)}>
+      Edit
+    </button>
     </div> */}
     {/* End of Add Parent and Add Parent Task */}
 
@@ -428,7 +433,11 @@ const handleOnclickOutsideParent = (event) =>
     {detail_data.title ? detail_data.title : ''}
     </p>
 
-     
+      {/* Edit */}
+      <button className={styles.top_bar_edit_btn}
+                    onClick={()=> setEditModal(true)}>
+      Edit
+    </button>
     </div>
     
     {/* Info Status,assigned,start,due,prority */}
@@ -559,7 +568,16 @@ const handleOnclickOutsideParent = (event) =>
       />
     } */}
 
-     
+     {
+      editModal &&
+       <EditTask
+     show={editModal}
+     onHide={()=>setEditModal(false)}
+     task_id={task_id}
+     setToast_show={setToast_show}
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
+    }
 
     {
           toast_show &&

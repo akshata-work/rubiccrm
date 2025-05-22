@@ -11,7 +11,7 @@ import { LuCopyCheck } from "react-icons/lu";
 import { IoCalendarClearOutline } from "react-icons/io5";
 
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
-import { Col, Row, Table } from 'react-bootstrap';
+import { Col, Dropdown, Row, Table } from 'react-bootstrap';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
@@ -27,6 +27,7 @@ import { GetProjDetails } from './APIDetails/GetProjDetails';
 import { TbCalendarDue } from "react-icons/tb";
 import { RiTaskLine } from "react-icons/ri";
 import { FiUsers } from "react-icons/fi";
+import ArchieveTask from './ArchieveTask';
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -72,10 +73,11 @@ function ProjectDetails() {
     const [data,setData] = useState([])
     //Add Modal
     const [addModal,setAddModal] = useState(false)
+    const [archive_modal,setArchive_modal] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id])
+    },[addModal,project_id,archive_modal])
 
     const getTaskData = async() =>
     {
@@ -157,6 +159,14 @@ function ProjectDetails() {
           }
         }
       }
+     
+       //archieve
+          const [delete_id,setDelete_id] = useState()
+          const archive_fun = (id) =>
+          {
+             setArchive_modal(true)
+             setDelete_id(id)
+          }
 
   return (
     <>
@@ -531,7 +541,8 @@ function ProjectDetails() {
                               </div>
                       </div>
                   </th>
-
+                
+                <th></th>
               </tr>
           </thead>
           <tbody>
@@ -570,7 +581,17 @@ function ProjectDetails() {
                         </div>
                       </td>
 
-                      
+                      <td>
+                        <Dropdown align="end">
+                    <Dropdown.Toggle className={styles.list_drp}>
+                    Action
+                    </Dropdown.Toggle>
+              
+                    <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>archive_fun(val.id)}>Archive</Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+                        </td>
                   </tr>
               ))}
           </tbody>
@@ -611,6 +632,17 @@ function ProjectDetails() {
         setToast_msg={setToast_msg}
         setColor={setColor}/>
     }
+
+     {
+          archive_modal &&
+          <ArchieveTask
+          show={archive_modal}
+          onHide={()=>setArchive_modal(false)}
+          delete_id={delete_id}
+          setToast_show={setToast_show}
+          setApi_del_msg={setToast_msg}
+          setColor={setColor}/>
+        }
 
     {
       toast_show &&

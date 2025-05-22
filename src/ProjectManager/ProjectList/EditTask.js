@@ -126,44 +126,40 @@ function EditTask(props) {
                   }
                   //console.log('res_body:',res_body)
 
-                  props.setToast_show(true)
-                     props.setToast_msg('Edited')
-                     props.onHide()
-
-                //   const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/${props.project_id}/tasks/add`,{
-                //     method: 'POST',
-                //     headers: {
-                //       'Content-Type' : 'application/json',
-                //       'x-auth-token': auth_token
-                //     },
-                //     body: JSON.stringify(res_body)
-                // })
-                // const res_data = await response.json()
-                // //console.log('res_data:',res_data)
-                // if(res_data.status === '1')
-                // {
+                  const response = await fetch(`${process.env.REACT_APP_BASE_URL}tasks/edit/${props.task_id}`,{
+                    method: 'PUT',
+                    headers: {
+                      'Content-Type' : 'application/json',
+                      'x-auth-token': auth_token
+                    },
+                    body: JSON.stringify(res_body)
+                })
+                const res_data = await response.json()
+                //console.log('res_data:',res_data)
+                if(res_data.status === '1')
+                {
     
-                //    setFormData({
-                //     task_title: '',
-                //     assigned_to: '',
-                //     priority: '',
-                //     due_date: '',
-                //     estimated_hours: '',
-                //     description: ''
-                //    })
+                   setFormData({
+                    task_title: '',
+                    assigned_to: '',
+                    priority: '',
+                    due_date: '',
+                    estimated_hours: '',
+                    description: ''
+                   })
                     
-                //    props.setToast_show(true)
-                //    props.setToast_msg(res_data.message)
-                //    props.setColor('green')
-                //    props.onHide()
-                // }
-                // else
-                // {
-                //   props.setToast_show(true)
-                //   props.setToast_msg(res_data.error)
-                //   props.setColor('red')
-                //   props.onHide()
-                // }
+                   props.setToast_show(true)
+                   props.setToast_msg(res_data.message)
+                   props.setColor('green')
+                   props.onHide()
+                }
+                else
+                {
+                  props.setToast_show(true)
+                  props.setToast_msg(res_data.error)
+                  props.setColor('red')
+                  props.onHide()
+                }
                 }
                 catch(error)
                 {
@@ -439,6 +435,7 @@ const handleOnclickOutsideParent = (event) =>
          </Form.Label>
          <Form.Control type='date'
                        name='due_date'
+                       min={new Date().toISOString().split("T")[0]}
                        className={styles.add_form_input}
                        value={formData.due_date}
                        style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",

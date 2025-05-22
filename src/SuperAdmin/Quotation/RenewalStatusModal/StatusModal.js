@@ -226,6 +226,7 @@ className={styles.timeline_modal}>
         Renewal Date <span>*</span>
         </Form.Label>
         <Form.Control type='date'
+                      min={new Date().toISOString().split("T")[0]}
                       name='renewal_date'
                       className={styles.add_form_input}
                       value={formData.renewal_date}

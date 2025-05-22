@@ -18,6 +18,8 @@ import { format } from 'date-fns';
 import { useSelector } from 'react-redux';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import Loader from '../../CommonComponents/Loader';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import ArchieveTask from '../ProjectList/ArchieveTask';
 
 function TaskList() {
 
@@ -26,10 +28,11 @@ function TaskList() {
   //Add project
   const [add_modal,setAdd_modal] = useState(false)
   const [loading,setLoading] = useState(false)
+  const [archive_modal,setArchive_modal] = useState(false)
 
   useEffect(()=>{
       getTaskData()
-  },[add_modal])
+  },[add_modal,archive_modal])
 
   const auth_token = useSelector((state)=>state.crm_authData.token)
    const getTaskData = async() =>
@@ -45,7 +48,7 @@ function TaskList() {
             }
            })
            const res_data = await response.json()
-           console.log('res_data_task_list:',res_data)
+           //console.log('res_data_task_list:',res_data)
            if(res_data.status === '1')
            {
             const data = res_data.data.map((val)=>({
@@ -143,6 +146,14 @@ const [color,setColor] = useState('')
           }
         }
       }
+
+  //archieve
+  const [delete_id,setDelete_id] = useState()
+  const archive_fun = (id) =>
+  {
+     setArchive_modal(true)
+     setDelete_id(id)
+  }
 return (
 <>
 
@@ -296,6 +307,8 @@ return (
                           </div>
                   </div>
               </th>
+
+              <th></th>
               
           </tr>
       </thead>
@@ -345,6 +358,18 @@ return (
                      </div>
                     </td>
 
+                    <td>
+                      <Dropdown align="end">
+                  <Dropdown.Toggle className={styles.list_drp}>
+                  Action
+                  </Dropdown.Toggle>
+            
+                  <Dropdown.Menu className={styles.list_drp_menu}>
+                    <Dropdown.Item onClick={()=>archive_fun(val.id)}>Archive</Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+                      </td>
+
                     
                 </tr>
             ))}
@@ -355,6 +380,26 @@ return (
   }
 </div>
 {/* End of List */}
+
+ {
+        archive_modal &&
+        <ArchieveTask
+        show={archive_modal}
+        onHide={()=>setArchive_modal(false)}
+        delete_id={delete_id}
+        setToast_show={setToast_show}
+        setApi_del_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
+      }
+
+    {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    color={color}/>
+    }
   </>
   :
   <Loader/>

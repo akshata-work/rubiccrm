@@ -543,6 +543,7 @@ return (
           </Form.Label>
           <Form.Control type='date'
                         name='starting_date'
+                        min={new Date().toISOString().split("T")[0]}
                         className={styles.add_form_input}
                         value={formData.starting_date}
                         style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000",

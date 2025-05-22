@@ -216,10 +216,6 @@ function AddPMS(props) {
   
                if(prority === '') {newErrors.prority = 'Please enter the prority'}
                
-               if(starting_date === due_date)
-               {
-                newErrors.due_date = 'Please select different due date'
-               }
                //Editor
               //  if(contents === '<p><br></p>') 
               //   {
@@ -492,6 +488,7 @@ function AddPMS(props) {
          </Form.Label>
          <Form.Control type='date'
                        name='starting_date'
+                       min={new Date().toISOString().split("T")[0]}
                        className={styles.add_form_input}
                        value={formData.starting_date}
                        style={{ color: formData.starting_date === "" ? "#CBCBCB" : "#000000",
@@ -513,6 +510,7 @@ function AddPMS(props) {
          </Form.Label>
          <Form.Control type='date'
                        name='due_date'
+                       min={new Date().toISOString().split("T")[0]}
                        className={styles.add_form_input}
                        value={formData.due_date}
                        style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",
