@@ -64,6 +64,11 @@ export const SidebarList = [
         },
         {
             id: 3,
+            menu_name: 'Add Lead',
+            menu_path: '/add-lead'
+        },
+        {
+            id: 4,
             menu_name: 'Follow-ups',
             menu_path: '/follow-ups',
         }

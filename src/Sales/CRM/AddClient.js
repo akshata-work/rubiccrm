@@ -365,6 +365,11 @@ function AddClient() {
           coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
         }))
 
+        setErrors((prevData)=>({
+          ...prevData,
+          coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
+        }))
+
       }
     }
    }
@@ -487,7 +492,7 @@ function AddClient() {
                             formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
                             'Valid Annual revenue is required' : '',
             gst_no: formData.gst_no ? '' : 'GST number is required',
-            source: formData.source ?  '' : 'Sorce is required',
+            source: formData.source ?  '' : 'Source is required',
             coordination_info: formData.coordination_info.map((info) => ({
                 full_name: info.full_name ? '' : 'Full name is required',
                 email: info.email === '' ? 'Email is required' : 

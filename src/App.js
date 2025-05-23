@@ -49,6 +49,7 @@ import EditQuotation from './SuperAdmin/Quotation/EditQuotation';
 import ProformaEdit from './SuperAdmin/Proforma/ProformaEdit';
 import Services from './SuperAdmin/Master/Services/Services';
 import Industries from './SuperAdmin/Master/Industries/Industries';
+import TaskTemplate from './SuperAdmin/Master/TaskTemplate/TaskTemplate';
 import ProjectDetails from './SuperAdmin/PMS/ProjectDetails';
 import TaskList from './SuperAdmin/PMS/TaskPage/TaskList';
 import SalesReport from './SuperAdmin/Reports/SalesReport';
@@ -212,6 +213,8 @@ function App() {
           <Route path='master-services' element={<Services/>}/>
           {/* Industry */}
           <Route path='master-industries' element={<Industries/>}/>
+          {/* Task Template */}
+          <Route path='task-template' element={<TaskTemplate/>}/>
 
           {/* Reports */}
           <Route path='sales-report' element={<SalesReport/>}/>

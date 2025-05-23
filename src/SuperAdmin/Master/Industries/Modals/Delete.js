@@ -14,6 +14,9 @@ function Delete(props) {
                     {
                         //console.log('id_val:',id)
                         //API
+                        try
+                        {
+                          
                         const response = await fetch(`${process.env.REACT_APP_BASE_URL}industries/delete/${props.dept_id}`,{
                             method: 'PUT',
                             headers: {
@@ -38,6 +41,12 @@ function Delete(props) {
                           props.setColor('red')
                           props.setToast_show(true)
                         }
+
+                      }
+                      catch(error)
+                      {
+                        console.error('API error:',error)
+                      }
                     }
                     const no_fun = () =>
                       {

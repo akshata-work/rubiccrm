@@ -213,6 +213,11 @@ function HostingService({props}) {
              ...prevData,
              hosting_info: prevData.hosting_info.filter((val,index)=>index!==id)
            }))
+
+           setErrors((prevData)=>({
+            ...prevData,
+            hosting_info: prevData.hosting_info.filter((val,index)=>index!==id)
+          }))
     }
     // End of Form
 

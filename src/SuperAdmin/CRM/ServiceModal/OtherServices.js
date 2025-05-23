@@ -256,6 +256,11 @@ function OtherServices({props}) {
                     service_info: prevData.service_info.filter((val,index)=>index!==id)
                   }))
 
+                  setErrors((prevData)=>({
+                    ...prevData,
+                    service_info: prevData.service_info.filter((val,index)=>index!==id)
+                  }))
+
             }
         }
         // End of Form

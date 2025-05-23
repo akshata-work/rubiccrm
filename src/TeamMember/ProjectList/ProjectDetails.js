@@ -71,10 +71,12 @@ function ProjectDetails() {
     const [data,setData] = useState([])
     //Add Modal
     const [addModal,setAddModal] = useState(false)
+    //Create auto task
+    const [auto_task,setAuto_task] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id])
+    },[addModal,project_id,auto_task])
 
     const getTaskData = async() =>
     {
@@ -117,8 +119,7 @@ function ProjectDetails() {
             setData(sortedData);
         };
 
-    //Create auto task
-    const [auto_task,setAuto_task] = useState(false)
+    
 
     // Detail page
     const detail_fun = (id) =>
@@ -581,7 +582,10 @@ function ProjectDetails() {
         <CreateAutoTaskModal
         show={auto_task}
         onHide={()=>setAuto_task(false)}
-        />
+        project_id={project_id}
+        setToast_show={setToast_show}
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
     }
     
     

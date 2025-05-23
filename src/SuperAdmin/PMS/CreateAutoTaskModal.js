@@ -1,15 +1,258 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../styles/CommonCSS/AddModal.module.css'
 import { Col, Form, Modal, Row } from 'react-bootstrap'
 import { IoClose } from 'react-icons/io5'
+import useGetServices from '../../CustomHooks/useGetServices'
+import { useSelector } from 'react-redux'
+import NoDataFound from '../CommonComponent/NoDataFound'
+import { GetUserList } from '../../CommonFunctions/GetUserList'
 
 function CreateAutoTaskModal(props) {
 
+  const [formData,setFormData] = useState({
+    services: '',
+    template_id: '',
+    assigned_to: ''
+  })
+
+  const [errors,setErrors] = useState({
+    services: '',
+    template_id: '',
+    assigned_to: ''
+  })
+
+  //OnChange
+   const auth_token = useSelector((state)=>state.crm_authData.token)
+   const [templates_arr,setTemplates_arr] = useState([])
+   const [template_detail,setTemplate_detail] = useState([])
+  const handleChange = async(e) =>
+  {
+    const {name,value} = e.target
+    const newData = {...formData}
+    if(name === 'services')
+    {
+      //Clearing task Template error
+      setErrors({
+        ...errors,
+        template_id: ''
+      })
+
+      //Api 
+      try
+      {
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}autoTasks/service/${value}`,{
+          method: 'GET',
+          headers: {
+            'Content-Type' : 'application/json',
+            'x-auth-token': auth_token
+          },
+      })
+      const res_data = await response.json()
+      //console.log('res_data:',res_data)
+      if(res_data.success)
+      {
+        setTemplates_arr(res_data.templates)
+        //Storing the service value
+        setFormData({
+          ...formData,
+          [name]: value,
+          template_id: ''//Clearing template_id
+        })
+      }
+      else
+      {
+        props.setToast_show(true)
+        props.setToast_msg(res_data.error)
+        props.setColor('red')
+        props.onHide()
+      }
+      }
+      catch(error)
+      {
+        console.error('API error:',error)
+      }
+    }
+    else if(name === 'template_id')
+    {
+       //Api 
+       try
+       {
+         const response = await fetch(`${process.env.REACT_APP_BASE_URL}autoTasks/template/${value}/tasks`,{
+           method: 'GET',
+           headers: {
+             'Content-Type' : 'application/json',
+             'x-auth-token': auth_token
+           },
+       })
+       const res_data = await response.json()
+       //console.log('res_data_template_details:',res_data)
+       if(res_data.success)
+       {
+        setTemplate_detail(res_data.tasks)
+        //Storing the data
+        newData[name] = value;
+        setFormData(newData)
+       }
+       else
+       {
+         props.setToast_show(true)
+         props.setToast_msg(res_data.error)
+         props.setColor('red')
+         props.onHide()
+       }
+       }
+       catch(error)
+       {
+         console.error('API error:',error)
+       }
+    }
+    else
+    {
+      newData[name] = value;
+      setFormData(newData)
+    }
+
+    //Clearing errors
+    if(!!errors[name])
+      {
+          setErrors({
+              ...errors,
+              [name]: ''
+          })
+      }
+  }
+
+  //Service
+  const service_arr = useGetServices()
+
+  //User
+        const [user,setUser] = useState([])
+        useEffect(()=>{
+          getUserData()
+        },[])
+        const getUserData = async() =>
+        {
+          try
+          {
+            const res_data = await GetUserList(auth_token);
+            //console.log('user list:',res_data)
+            if(res_data.status === '1')
+            {
+              setUser(res_data.data)
+            }
+            else 
+            {
+              setUser([])
+            }
+          }
+          catch(error)
+          {
+             console.error('API error:',error)
+          }
+        }
+
+
+  //Submitt
+  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const handleSubmit = async(e) =>
+  {
+    e.preventDefault()
+    const formerrors = validate()
+    if(Object.keys(formerrors).length > 0)
+    {
+        setErrors(formerrors)
+    }
+    else
+    {
+      if(templates_arr.length !== 0)
+      {
+         try
+         {
+          const res_body = {
+            template_id: formData.template_id,
+            created_by: reg_id,
+            assigned_to: formData.assigned_to
+           }
+  
+           console.log('res_body:',res_body)
+
+           const response = await fetch(`${process.env.REACT_APP_BASE_URL}autoTasks/${props.project_id}/auto-create-from-template`,{
+            method: 'POST',
+            headers: {
+              'Content-Type' : 'application/json',
+              'x-auth-token': auth_token
+            },
+            body: JSON.stringify(res_body)
+        })
+        const res_data = await response.json()
+        //console.log('res_data:',res_data)
+        
+        if(res_data.success)
+        {
+          setFormData({
+            services: '',
+            template_id: '',
+            assigned_to: ''
+           })
+          
+           props.setToast_show(true)
+           props.setToast_msg(res_data.message)
+           props.setColor('green')
+           props.onHide()
+        }
+        else
+        {
+          props.setToast_show(true)
+          props.setToast_msg(res_data.error)
+          props.setColor('red')
+          props.onHide()
+        }
+         }
+         catch(error)
+         {
+          console.error('API error:',error);
+         }
+      }
+    }
+  }
+
+  const validate = () =>
+  {
+    const {
+      services,
+      template_id,
+      assigned_to
+   } = {...formData}
+
+   const newErrors = {}
+
+   if(services === '') {newErrors.services = 'Please select services'}
+
+   if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
+
+   if((services !== '') && (templates_arr.length !== 0))
+   {
+    if(template_id === '') {newErrors.template_id = 'Please select the above task template'}
+   }
+
+   return newErrors
+  }
   //Close
   const close_fun = () =>
   {
+    setFormData({
+      services: '',
+      template_id: '',
+      assigned_to: ''
+    })
+
+    setErrors({
+      services: '',
+      template_id: '',
+      assigned_to: ''
+    })
     props.onHide()
   }
 
@@ -30,62 +273,143 @@ function CreateAutoTaskModal(props) {
        
    </Modal.Header>
    <Modal.Body>
-    {/* Check box design */}
-    <div className={styles.create_auto_task_checkbox_main_div}>
-      <Form.Check
-            type='checkbox'
-            name='auto_task'
-            label='Web Design'
-            className={styles.check_box}
-                  />
-
-     <Form.Check
-            type='checkbox'
-            name='auto_task'
-            label='SEO'
-            className={styles.check_box}
-                  />
-      
-      <Form.Check
-            type='checkbox'
-            name='auto_task'
-            label='Social Media'
-            className={styles.check_box}
-                  />
-
-      <Form.Check
-            type='checkbox'
-            name='auto_task'
-            label='Meta Ads'
-            className={styles.check_box}
-                  />
-    </div>
-    
-    <Row className='mt-3'>
+    <Row>
+       {/* Services */}
       <Col md={6}>
-      <p className={styles.create_auto_task_serv_list}>
-      Keyword Research
-      </p>
+      <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Services <span>*</span>
+                </Form.Label>
+                <Form.Select name='services'
+                             className={styles.add_form_input}
+                             value={formData.services}
+                             style={{ color: formData.services === "" ? "#CBCBCB" : "#000000",
+                              fontSize: formData.services === "" ? "13px" : "16px",
+                              fontWeight: formData.services === "" ? "300px" : "400", }} 
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.services}>
+                            <option value='' disabled>Select</option>
+                            {
+                              service_arr.length !== 0 &&
+                              service_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.service_name}</option>
+                              })
+                            }
+                            
+                </Form.Select>
+                <Form.Control.Feedback type='invalid'>
+                    {errors.services}
+                </Form.Control.Feedback>
+              </Form.Group>
 
-      <p className={styles.create_auto_task_serv_list}>
-      Competitor Research
-      </p>
+      {
+        (formData.services !== '' && templates_arr.length === 0) &&
+        <p className='error_form_msg'>
+          Please select other service since there is no task template for this service
+        </p>
+      }
       </Col>
-
+      
+      {/* Assigned to */}
       <Col md={6}>
-      <p className={styles.create_auto_task_serv_list}>
-      Monthly SEO Audit
-      </p>
-
-      <p className={styles.create_auto_task_serv_list}>
-      Image Optimization
-      </p>
+      <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Assigned to <span>*</span>
+                </Form.Label>
+                <Form.Select name='assigned_to'
+                             className={styles.add_form_input}
+                             value={formData.assigned_to}
+                             style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                              fontSize: formData.assigned_to === "" ? "13px" : "16px",
+                              fontWeight: formData.assigned_to === "" ? "300px" : "400", }} 
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.assigned_to}>
+                            <option value='' disabled>Select</option>
+                            {
+                              user.length !== 0 &&
+                              user.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                              })
+                            }
+                            
+                </Form.Select>
+                <Form.Control.Feedback type='invalid'>
+                    {errors.assigned_to}
+                </Form.Control.Feedback>
+              </Form.Group>
       </Col>
     </Row>
+   
+     
+
+    {/* Check box design */}
+    {
+      formData.services !== '' &&
+      <>
+      {
+        templates_arr.length !== 0 ?
+        <>
+        <div className={styles.create_auto_task_checkbox_main_div}>
+          {
+            templates_arr.map((val,index)=>{
+              return <Form.Check
+              type='checkbox'
+              name='template_id'
+              label={val.template_name}
+              value={val.id}
+              onChange={(e)=> handleChange(e)}
+              checked = {parseInt(formData.template_id) === val.id}
+              className={styles.check_box}
+              key={index}
+                    />
+            })
+          }
+      
+    </div>
+
+    {
+      errors.template_id !== '' &&
+      <p className='error_form_msg'>
+         {errors.template_id}
+      </p>
+    }
+    
+    {
+      formData.template_id !== '' &&
+      <>
+      {
+        template_detail.length !== 0 ?
+        <Row className='mt-3'>
+        {
+          template_detail.map((val,index) => {
+            return <Col md={6} key={index}>
+            <p className={styles.create_auto_task_serv_list}>
+            {val.title ? val.title : ''}
+            </p>
+      
+            </Col>
+          })
+        }
+      
+    </Row>
+    :
+    <NoDataFound/>
+      }
+      </>
+      
+    }
+    
+        </>
+        :
+        <NoDataFound/>
+      }
+    
+    </>
+    }
     
     {/* End of Check box design */}
      <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`}>
+     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
         Create
      </button>
 
@@ -97,7 +421,7 @@ function CreateAutoTaskModal(props) {
    
  </Modal>
 
-
+{/* {console.log('formData:',formData)} */}
  </>
   )
 }

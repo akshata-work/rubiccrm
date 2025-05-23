@@ -90,6 +90,7 @@ function AddForm({setDept_check,setToast_show,setApi_del_ter_msg,setColor}) {
                    setApi_del_ter_msg(res_data.message)
                    setColor('green')
                   setDept_check(true)
+                  setClear_check(true) //Disabling clear
                 }
                 else
                 {

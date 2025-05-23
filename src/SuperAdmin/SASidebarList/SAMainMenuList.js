@@ -72,6 +72,11 @@ export const SAMainMenuList = [
         },
         {
             id: 3,
+            menu_name: 'Add Lead',
+            menu_path: '/add-lead'
+        },
+        {
+            id: 4,
             menu_name: 'Follow-ups',
             menu_path: '/follow-ups',
         }
@@ -176,6 +181,11 @@ export const SAMainMenuList = [
             id: 3,
             menu_name: 'Industries',
             menu_path: '/master-industries',
+        },
+        {
+            id: 4,
+            menu_name: 'Task Template',
+            menu_path: '/task-template',
         }
         ]
     },

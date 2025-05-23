@@ -415,12 +415,12 @@ button
   position: absolute;
   /* top: 29px; */
   top: 34px;
-  font-size: 14px;
   font-size: 11px;
   background-color: #484545;
   padding: 2px 5px;
   color: #FFFFFF;
   border-radius: 5px;
+  width: max-content;
   display: none;
 
 }

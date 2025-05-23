@@ -12,9 +12,10 @@ function Delete(props) {
                 const [api_local_msg,setApi_local_msg] = useState('')
                  const delete_lead = async () =>
                     {
-                      props.onHide()
                         //console.log('id_val:',props.dept_id)
                         //API
+                        try
+                        {
                         const response = await fetch(`${process.env.REACT_APP_BASE_URL}services/delete/${props.dept_id}`,{
                             method: 'PUT',
                             headers: {
@@ -39,6 +40,11 @@ function Delete(props) {
                           props.setColor('red')
                           props.setToast_show(true)
                         }
+                      }
+                      catch(error)
+                      {
+                        console.error('API error:',error)
+                      }
                     }
                     const no_fun = () =>
                       {
