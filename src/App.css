@@ -201,7 +201,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 {
    background-color: #FFFFFF;
    color: #227F9E;
-   border: 1px solid #FFFFFF;
+   border: 1px solid #227F9E;
 }
 /* End of Add Button */
 
@@ -521,11 +521,11 @@ button
  /* End of screen 1092px to 1199px */
 
   /* Screen 2470px to 3000px */
-  /* @media only screen and (min-width: 2470px) and (max-width: 3000px)
+  @media only screen and (min-width: 2470px) and (max-width: 3000px)
   {
    .app_main_content_div
    {
-     margin-inline-start: 20.5rem;
+     margin-inline-start: 20rem;
    }
-  } */
+  }
   /* End of screen 2470px to 3000px */

@@ -322,7 +322,7 @@ function CreateQuotation() {
          body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        //console.log('res_data:',res_data)
+        console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           navigate('/view-quotations')

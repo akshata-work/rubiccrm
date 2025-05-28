@@ -200,16 +200,20 @@
     height: 37px!important;
     border-radius: 8px!important;
     border-width: 1px!important;
-    background-color: #FFFFFF!important;
-    border: 1px solid #8399AF4D!important;
+    background-color: #FFFFFF;
+    border: 1px solid #8399AF4D;
     font-weight: 400!important;
     font-size: 16px!important;
     letter-spacing: -0.6px!important;
-    color: #2A2A3C!important;
+    color: #2A2A3C;
     display: flex!important;
     justify-content: center!important;
     align-items: center!important;
     gap: 5px!important;
+
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #2A2A3C;
+    --bs-btn-active-border-color: #2A2A3C;
 }
 
 .list_drp:hover

@@ -138,7 +138,7 @@ function ViewLeads() {
                   if (!tooltipEl) {
                     tooltipEl = document.createElement('div');
                     tooltipEl.id = 'chart-tooltip-doughnut';
-                    tooltipEl.style.width = '90px';
+                    // tooltipEl.style.width = '100px';
                     tooltipEl.style.position = 'absolute';
                     tooltipEl.style.background = '#ffffff';
                     tooltipEl.style.border = '1px solid #EEEEEE';
@@ -160,7 +160,7 @@ function ViewLeads() {
                   // Check if all datasets appear
                   //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
               
-                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative">`;
+                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative; z-index:15">`;
               
                   tooltipModel.dataPoints.forEach((point) => {
                     const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
@@ -173,16 +173,6 @@ function ViewLeads() {
                         <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
                         ${raw.toLocaleString()}
                         </span>
-                         <div style="
-                                    position: absolute;
-                                    bottom: -20px;
-                                    left: -20%;
-                                    transform: translateX(-50%);
-                                   width: 0; 
-                                   height: 0; 
-                                   border-left: 0px solid transparent;
-                                   border-right: 10px solid transparent;
-                                   border-top: 10px solid #fff;"></div>
                         `;
                   });
               

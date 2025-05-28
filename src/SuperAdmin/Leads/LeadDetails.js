@@ -545,6 +545,9 @@ function LeadDetails() {
                       {
                         val.meeting_time !== 'undefined' && val.meeting_time !== null ?
                         val.meeting_time : ''
+                      } - {
+                        val.meeting_date !== 'undefined' && val.meeting_date !== null ?
+                        format(new Date(val.meeting_date),'dd-MM-yyyy') : ''
                       }
                       </p>
       
