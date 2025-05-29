@@ -73,7 +73,11 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
             </p>
 
             <p className={styles.print_data_title}>
-            Dated: 
+            Dated: <span>{
+                                detail.quotation ?
+                               detail.quotation.quotation_date !== 'undefined' && 
+                               detail.quotation.quotation_date !== null ? 
+                               format(new Date(detail.quotation.quotation_date),'MM-dd-yyyy') : '' : ''}</span>
             </p>
 
             <p className={styles.print_data_title}>

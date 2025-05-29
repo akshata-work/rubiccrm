@@ -116,7 +116,7 @@ function OverView() {
 
     if (from_date && to_date) //This handles empty,undefined aand null
     {
-      apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
+      apiUrl += `?from_date=${from_date}&to_date=${to_date}`;
     }
 
 
@@ -131,8 +131,8 @@ function OverView() {
       })
 
       const res_data = await response.json()
-      //console.log('apiUrl_Stats:',apiUrl)
-      //console.log('res_data_stats:',res_data)
+      console.log('apiUrl_Stats:',apiUrl)
+      console.log('res_data_stats:',res_data)
       if(res_data.status === '1')
       {
           setCard_data(res_data.data)
@@ -168,7 +168,7 @@ function OverView() {
 
     if (from_date && to_date) //This handles empty,undefined aand null
     {
-      apiUrl += `&from_date=${from_date}&to_date=${to_date}`;
+      apiUrl += `?from_date=${from_date}&to_date=${to_date}`;
     }
     try
     {
@@ -180,7 +180,7 @@ function OverView() {
       }
   })
   const res_data = await response.json()
-  //console.log('url_overview:',apiUrl)
+ // console.log('url_overview:',apiUrl)
        //console.log('res_data_overview:',res_data)
       if(res_data.status === '1')
       {

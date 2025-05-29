@@ -581,6 +581,12 @@
     font-weight: 300;
     color: #000000;
     margin-bottom: 0px;
+    cursor: pointer;
+}
+
+.dash_top_client_name:hover
+{
+    color: #227F9E;
 }
 
 .dash_top_clients_info

@@ -293,13 +293,13 @@ function TaskDetail() {
 
 
                {/* Tabs */}
-               <Tabs
+               {/* <Tabs
     defaultActiveKey="sub_task"
     className={styles.dash_tab}
   >
     <Tab eventKey="sub_task" title="Subtasks">
       <div className={styles.task_detail_tab_content_main_div}>
-        {/* Sub  Task 1 */}
+       
         <div className='mt-3'>
        <div className='d-flex justify-content-between align-items-center'>
         <div className='d-flex gap-2 align-items-center'>
@@ -319,10 +319,10 @@ function TaskDetail() {
         </button>
        </div>
 
-       {/* Content */}
+       
       <div className={styles.task_tab_subtask_div}
            ref={(el)=>open_ref.current[1]=el}>
-          {/* Div 1 */}
+         
           <div className={styles.task_tab_subtask_check_div}
                 >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
@@ -330,7 +330,7 @@ function TaskDetail() {
           </p>
           
          <div className={styles.task_detail_tab_subtask_hover_div}>
-               {/* Edit */}
+              
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -339,7 +339,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+            
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -350,14 +350,14 @@ function TaskDetail() {
           
           </div>
           
-          {/* Div 2 */}
+          
           <div className={styles.task_tab_subtask_check_div}
                 >
            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
             2. Accordian
           </p>
              <div className={styles.task_detail_tab_subtask_hover_div}>
-              {/* Edit */}
+             
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -366,7 +366,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+             
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -377,14 +377,14 @@ function TaskDetail() {
           
           </div>
 
-          {/* Div 3 */}
+         
           <div className={styles.task_tab_subtask_check_div}
                 >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
             3. Accordian
           </p>
              <div className={styles.task_detail_tab_subtask_hover_div}>
-              {/* Edit */}
+              
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -393,7 +393,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+             
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -404,14 +404,14 @@ function TaskDetail() {
           
           </div>
 
-           {/* Div 4 */}
+          
            <div className={styles.task_tab_subtask_check_div}
                 >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
             4. Accordian
           </p>
              <div className={styles.task_detail_tab_subtask_hover_div}>
-             {/* Edit */}
+            
              <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -420,7 +420,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+            
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -431,7 +431,7 @@ function TaskDetail() {
           
           </div>
           
-           {/* Div 5 */}
+           
            <div className={styles.task_tab_subtask_check_div}
                  >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
@@ -439,7 +439,7 @@ function TaskDetail() {
           </p>
              
              <div className={styles.task_detail_tab_subtask_hover_div}>
-              {/* Edit */}
+              
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -448,7 +448,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+            
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -463,7 +463,7 @@ function TaskDetail() {
        </div>
        </div>
 
-       {/* Sub  Task 2 */}
+      
        <div className='mt-3'>
        <div className='d-flex justify-content-between align-items-center'>
         <div className='d-flex gap-2 align-items-center'>
@@ -483,10 +483,10 @@ function TaskDetail() {
         </button>
        </div>
 
-       {/* Content */}
+      
       <div className={styles.task_tab_subtask_div}
            ref={(el)=>open_ref.current[2]=el}>
-          {/* Div 1 */}
+         
           <div className={styles.task_tab_subtask_check_div}
                 >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
@@ -494,7 +494,7 @@ function TaskDetail() {
           </p>
           
          <div className={styles.task_detail_tab_subtask_hover_div}>
-               {/* Edit */}
+              
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -503,7 +503,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+             
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -514,14 +514,14 @@ function TaskDetail() {
           
           </div>
           
-          {/* Div 2 */}
+          
           <div className={styles.task_tab_subtask_check_div}
                 >
            <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
             2. Accordian
           </p>
              <div className={styles.task_detail_tab_subtask_hover_div}>
-              {/* Edit */}
+              
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -530,7 +530,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+            
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -541,14 +541,14 @@ function TaskDetail() {
           
           </div>
 
-          {/* Div 3 */}
+          
           <div className={styles.task_tab_subtask_check_div}
                 >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
             3. Accordian
           </p>
              <div className={styles.task_detail_tab_subtask_hover_div}>
-              {/* Edit */}
+             
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -557,7 +557,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+             
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -568,14 +568,14 @@ function TaskDetail() {
           
           </div>
 
-           {/* Div 4 */}
+           
            <div className={styles.task_tab_subtask_check_div}
                 >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
             4. Accordian
           </p>
              <div className={styles.task_detail_tab_subtask_hover_div}>
-             {/* Edit */}
+             
              <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -584,7 +584,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+             
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -595,7 +595,7 @@ function TaskDetail() {
           
           </div>
           
-           {/* Div 5 */}
+           
            <div className={styles.task_tab_subtask_check_div}
                  >
           <p className={`${styles.task_detail_tab_subtask_check} mb-0`}>
@@ -603,7 +603,7 @@ function TaskDetail() {
           </p>
              
              <div className={styles.task_detail_tab_subtask_hover_div}>
-              {/* Edit */}
+              
               <div className='action_view_edit_del_div'
                     onClick={()=>edit_sub_task_fun()}>
               <FaRegEdit/>
@@ -612,7 +612,7 @@ function TaskDetail() {
               </div>
               </div>
               
-             {/* Delete */}
+             
               <div className='action_view_edit_del_div'>
               <RiDeleteBinLine/>
               <div className='action_text_div'>
@@ -635,7 +635,7 @@ function TaskDetail() {
     <Tab eventKey="comments" title="Comments">
     <NoDataFound/>
     </Tab>
-  </Tabs>
+  </Tabs> */}
           </Col>
 
           <Col lg={5} className='p-0'>

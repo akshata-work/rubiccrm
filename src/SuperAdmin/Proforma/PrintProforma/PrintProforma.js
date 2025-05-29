@@ -10,7 +10,6 @@ import { Table } from 'react-bootstrap'
 
 import {format} from 'date-fns'
 import GetProformaDetailAPI from '../GetProformaDetailAPI'
-import { GetClientDetailAPI } from '../../CRM/GetClientDetailAPI'
 
 function PrintProforma({download_id,trigger,onReadyToPrint}) {
       const auth_token = useSelector((state) => state.crm_authData.token)
@@ -45,24 +44,6 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             setDetail({})
            }
         }
-
-        const [clientData,setClientData] = useState({})
-            const get_client_details = async (id) =>
-            {
-                const res_data = await GetClientDetailAPI(id,auth_token)
-                console.log('res_data_detail:',res_data)
-                if(res_data.status === '1')
-                {
-                  if(Object.keys(res_data.data || {}).length > 0)
-                  {
-                   return ''
-                  }
-                }
-                else
-                {
-                 return ''
-                }
-            }
     
         useEffect(() => {
             if (detail && Object.keys(detail).length > 0) {

@@ -80,3 +80,15 @@
     color: #227F9E;
     background-color: #FFFFFF;
 }
+
+/* Quotation & Proforma */
+/* Print to hide and show */
+.print_content {
+    display: none;
+  
+    @media print {
+      display: block;
+    }
+  }
+/* End of Print to hide and show */
+/* End ofQuotation & Proforma */

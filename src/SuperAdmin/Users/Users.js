@@ -139,7 +139,20 @@ function Users() {
         contentRef: contentRef,
         documentTitle: 'User List'
     })
-
+    
+    const [num_id,setNum_id] = useState()
+    const get_num = (index) =>
+    {
+      if(num_id !== index)
+      {
+        setNum_id(index)
+      }
+      else
+      {
+        setNum_id()
+      }
+      
+    }
   return (
     <>
     {
@@ -275,7 +288,12 @@ function Users() {
                         </td>
                        
                         <td>
-                        {val.mobile_number !== 'undefined' && val.mobile_number !== null ? val.mobile_number : ''}
+                        {val.mobile_number !== 'undefined' && val.mobile_number !== null ? 
+                        <span onClick={()=>get_num(index)}
+                              style={{cursor: 'pointer'}}>
+                          {num_id === index ? val.mobile_number : '**********'}  
+                        </span>
+                         : ''}
                         </td>
 
                         <td>
@@ -288,16 +306,7 @@ function Users() {
                             
                         </td>
                         
-                        <td>
-                        <Form.Check // prettier-ignore
-                         type="switch"
-                         readOnly
-                         className={styles.user_switch}
-                         style={{pointerEvents: 'none'}}
-                         checked={val.status !== 'undefined' && val.status !== null ? 
-                                  val.status === 1 ? true : false : false}
-                         />
-                        </td>
+                        
                     </tr>
                 ))}
             </tbody>

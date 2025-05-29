@@ -402,6 +402,18 @@ function ViewClients() {
                   }
       }
 
+       const [num_id,setNum_id] = useState()
+          const get_num = (index) =>
+          {
+            if(num_id !== index)
+      {
+        setNum_id(index)
+      }
+      else
+      {
+        setNum_id()
+      }
+          }
   return (
     <>
     {
@@ -623,8 +635,12 @@ function ViewClients() {
                        
 
                         <td>
-                        {val.mobile_no !== 'undefined' && val.mobile_no !== null ? val.mobile_no : ''}
-                            
+                            {val.mobile_no !== 'undefined' && val.mobile_no !== null ? 
+                        <span onClick={()=>get_num(index)}
+                              style={{cursor: 'pointer'}}>
+                          {num_id === index ? val.mobile_no : '**********'}  
+                        </span>
+                         : ''} 
                         </td>
                         <td>
                         {val.current_revenue !== 'undefined' && val.current_revenue !== null ? 

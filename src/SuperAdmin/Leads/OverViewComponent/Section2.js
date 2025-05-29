@@ -51,11 +51,12 @@ function Section2({arr,sec2_data}) {
             }
         }
     }
+   
         useEffect(()=>
          {
              //Call the API in CommonFunction and store it in variable
              const apiData = sec2_data
-             console.log('api_overview:',apiData)
+             //console.log('api_overview:',apiData)
              
              if(apiData.length !== 0 && service_arr.length !== 0)
              {
@@ -83,6 +84,10 @@ function Section2({arr,sec2_data}) {
              {
                setOverviewData(apiData) //On Load
              }
+            }
+            else
+            {
+                setOverviewData([])
             }
          },[arr,sec2_data,service_arr])
   return (

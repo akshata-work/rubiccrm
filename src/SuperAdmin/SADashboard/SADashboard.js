@@ -38,6 +38,7 @@ import UpcomingTerminated from './ClientRenewalTerminationTab/UpcomingTerminated
 import TerminatedServices from './ClientRenewalTerminationTab/TerminatedServices';
 import Renewal from './ClientRenewalTerminationTab/Renewal';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 
 
@@ -165,6 +166,17 @@ function SADashboard() {
       console.error('API error:',error)
     }
   }
+
+  //Detail Page
+          const navigate = useNavigate()
+          const detail_fun = (id) =>
+          {
+              navigate('/cilent-details',{
+                  state:{
+                      client_id: id
+                  }
+               })
+          }
   return (
     <>
       {/* Top Bar */}
@@ -320,7 +332,7 @@ function SADashboard() {
      <RevenueDeptVertBarGraph/>
     
 
-    {/* Table and Funnel */}
+    {/* Table, Top 10 Clients and Funnel */}
     <div className={styles.tbl_graph_main_div}>
      <Row className='m-0'>
       <Col lg={8} className={styles.dash_line_graph_left_col}>
@@ -399,7 +411,8 @@ className={`${styles.dash_tab} ${styles.meeting_tab}`}
     {
       top_10.map((val,index)=>{
         return <li className={styles.dash_top_clients_main_div} key={index}>
-        <p className={styles.dash_top_client_name}>
+        <p className={styles.dash_top_client_name}
+        onClick={() => detail_fun(val.client_id)}>
          {val.client_name ? val.client_name : ''}
         </p>
 

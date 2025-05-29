@@ -19,6 +19,8 @@ import { useSelector } from 'react-redux';
 import MessageToast from '../CommonComponent/MessageToast';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import { AddGST } from '../../CommonData/AddGST';
+import EmailConfirmationModal from './EmailModal/EmailConfirmationModal';
+import EmailFormModal from './EmailModal/EmailFormModal';
 
 function CreateQuotation() {
     //FormData
@@ -284,6 +286,10 @@ function CreateQuotation() {
     //Toast
     const [toast_show,setToast_show] = useState(false)
     const [color,setColor] = useState('')
+    const [conf_emailModal,setConf_emailModal] = useState(false)
+    const [emailFormModal,setEmailFormModal] = useState(false)
+   const [email_file,setEmail_file] = useState()
+    const [quotationId,setQuotationId] = useState()
     const save_fun = async () =>
     {
       if(validateForm())
@@ -325,7 +331,9 @@ function CreateQuotation() {
         console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
-          navigate('/view-quotations')
+          // navigate('/view-quotations')
+          setQuotationId(res_data.data.id)
+          setConf_emailModal(true)
         }
         else
         {
@@ -825,17 +833,39 @@ function CreateQuotation() {
         </div>
       </div>
 
-      {console.log('formData:',formData)}
+      {/* {console.log('formData:',formData)} */}
 
       {/* footer */}
       <Scrolltop/>
      
      {/* Modal */}
+     {
+      close_modal &&
      <CloseModal 
      show={close_modal}
      onHide={()=>setClose_modal(false)}
      path='/view-quotations'
      />
+     }
+     
+     {
+      conf_emailModal &&
+     <EmailConfirmationModal
+     show={conf_emailModal}
+     onHide={()=>setConf_emailModal(false)}
+     quotation_id={quotationId}
+     setEmailFormModal={setEmailFormModal}
+     setEmail_file={setEmail_file}/>
+     }
+
+    {
+        emailFormModal &&
+        <EmailFormModal
+        show={emailFormModal}
+        onHide={()=>setEmailFormModal(false)}
+        email_file={email_file}
+        />
+    }
 
       {/* Toast */}
              <MessageToast
