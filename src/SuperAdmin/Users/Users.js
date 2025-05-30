@@ -263,7 +263,7 @@ function Users() {
                         </div>
                     </th>
 
-                    <th>User Status</th>
+                    
                 </tr>
             </thead>
             <tbody>
