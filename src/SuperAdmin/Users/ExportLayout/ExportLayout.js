@@ -110,34 +110,34 @@ function ExportLayout() {
                 {users.map((val,index) => (
                     <tr key={index}>
                         <td>
-                        {val.first_name !== 'undefined' && val.first_name !== null ? val.first_name : ''}
+                        {val.first_name !== 'undefined' && val.first_name !== null ? val.first_name : '-'}
                             
                         </td>
                         <td>
-                        {val.last_name !== 'undefined' && val.last_name !== null ? val.last_name : ''}
+                        {val.last_name !== 'undefined' && val.last_name !== null ? val.last_name : '-'}
                             
                         </td>
                         <td>
-                        {val.email !== 'undefined' && val.email !== null ? val.email : ''}
+                        {val.email !== 'undefined' && val.email !== null ? val.email : '-'}
                         </td>
                        
                         <td>
-                        {val.mobile_number !== 'undefined' && val.mobile_number !== null ? val.mobile_number : ''}
+                        {val.mobile_number !== 'undefined' && val.mobile_number !== null ? val.mobile_number : '-'}
                         </td>
 
                         <td>
-                        {val.user_role !== 'undefined' && val.user_role !== null ? get_user_role(val.user_role) : ''}
+                        {val.user_role !== 'undefined' && val.user_role !== null ? get_user_role(val.user_role) : '-'}
                         </td>
 
                         <td>
-                        {val.joining_date !== 'undefined' && val.joining_date !== null ?
-                                format(new Date(val.joining_date),'MM-dd-yyyy') : ''}
+                        {val.joining_date ?
+                                format(new Date(val.joining_date),'MM-dd-yyyy') : '-'}
                             
                         </td>
                         
                         <td>
                         {val.status !== 'undefined' && val.status !== null ? 
-                         val.status === 1 ? 'Active' : 'In Active' : ''}
+                         val.status === 1 ? 'Active' : 'In Active' : '-'}
                         </td>
                     </tr>
                 ))}

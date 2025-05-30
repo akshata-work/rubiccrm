@@ -54,29 +54,29 @@ function ExportLayout() {
                                      </td> */}
                                      <td>{index+1}</td>
                                      <td>
-                                     {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : ''}
+                                     {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : '-'}
                                          
                                      </td>
                                      
                                      <td>
-                                     {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : ''}
+                                     {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : '-'}
                                      </td>
                                     
              
                                      <td>
-                                     {val.mobile_no !== 'undefined' && val.mobile_no !== null ? val.mobile_no : ''}
+                                     {val.mobile_no !== 'undefined' && val.mobile_no !== null ? val.mobile_no : '-'}
                                          
                                      </td>
                                      <td>
                                      {val.current_revenue !== 'undefined' && val.current_revenue !== null ? 
                                      `₹ ${val.current_revenue}`
-                                     : ''}
+                                     : '-'}
                                      </td>
              
                                      <td>
                                      {val.status !== 'undefined' && val.status !== null ? 
                                      val.status === 1 ? 'Active' : 'In Active'
-                                     : ''}
+                                     : '-'}
                                      </td>
              
                                  </tr>

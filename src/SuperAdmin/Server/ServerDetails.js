@@ -77,7 +77,7 @@ function ServerDetails() {
 
        <p className={styles.top_bar_server_name}>
        {server_details.name !== 'undefined' && server_details.name !== null ?
-            server_details.name : ''
+            server_details.name : '-'
            }
        </p>
       </div>
@@ -118,7 +118,7 @@ function ServerDetails() {
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
            {server_details.name !== 'undefined' && server_details.name !== null ?
-            server_details.name : ''
+            server_details.name : '-'
            }
            </p>
            </Col>
@@ -135,7 +135,7 @@ function ServerDetails() {
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
            {server_details.type !== 'undefined' && server_details.type !== null ?
-            getServer_type(server_details.type) : ''
+            getServer_type(server_details.type) : '-'
            }
            </p>
            </Col>
@@ -152,7 +152,7 @@ function ServerDetails() {
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
            {server_details.space_gb !== 'undefined' && server_details.space_gb !== null ?
-            server_details.space_gb : ''
+            server_details.space_gb : '-'
            }
            </p>
            </Col>
@@ -169,7 +169,7 @@ function ServerDetails() {
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
            {server_details.bandwidth_gb !== 'undefined' && server_details.bandwidth_gb !== null ?
-            server_details.bandwidth_gb : ''
+            server_details.bandwidth_gb : '-'
            }
            </p>
             </Col>
@@ -194,7 +194,7 @@ function ServerDetails() {
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
            {server_details.renewal_cost !== 'undefined' && server_details.renewal_cost !== null ?
-            `₹ ${server_details.renewal_cost}` : ''
+            `₹ ${server_details.renewal_cost}` : '-'
            }
            </p>
            </Col>
@@ -210,8 +210,8 @@ function ServerDetails() {
           
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
-           {server_details.renewal_date !== 'undefined' && server_details.renewal_date !== null ?
-            format(new Date(server_details.renewal_date),'yyyy-MM-dd') : ''
+           {server_details.renewal_date ?
+            format(new Date(server_details.renewal_date),'yyyy-MM-dd') : '-'
            }
            </p>
            </Col>
@@ -228,7 +228,7 @@ function ServerDetails() {
            <Col md={7} xs={7}>
            <p className={styles.serv_info}>
            {server_details.description !== 'undefined' && server_details.description !== null ?
-            server_details.description : ''
+            server_details.description : '-'
            }
            </p>
            </Col>

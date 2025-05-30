@@ -55,7 +55,7 @@ function ListPMS() {
                         reporter_name: val.project_manager.first_name ? val.project_manager.first_name : '',
                         duration: (val.start_date  && val.due_date) ? 
                                   `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
-                                  : '',
+                                  : '-',
                         task: '1/5',//Remove after passing from the api
                     }))
                     //console.log('data:',data)
@@ -277,7 +277,7 @@ function ListPMS() {
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => lead_detail_fun(val.id)}>
                             <p>
-                            {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : ''}
+                            {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : '-'}
                             </p>
                             </div>
                             
@@ -292,19 +292,19 @@ function ListPMS() {
                         >
                         {CapitalizeFirstLetter(val.status)}
                         </div> 
-                        : ''}
+                        : '-'}
                         </td>
 
                         <td>
-                        {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                        {val.task !== 'undefined' && val.task !== null ? val.task : '-'}
                         </td>
 
                         <td>
-                        {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : ''}
+                        {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : '-'}
                         </td>
 
                         <td>
-                        {val.duration !== 'undefined' && val.duration !== null ? val.duration : ''}
+                        {val.duration !== 'undefined' && val.duration !== null ? val.duration : '-'}
                         </td>
                        
                         <td>

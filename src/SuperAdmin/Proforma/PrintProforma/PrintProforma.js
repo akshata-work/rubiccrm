@@ -10,6 +10,7 @@ import { Table } from 'react-bootstrap'
 
 import {format} from 'date-fns'
 import GetProformaDetailAPI from '../GetProformaDetailAPI'
+import NoDataFound from '../../CommonComponent/NoDataFound'
 
 function PrintProforma({download_id,trigger,onReadyToPrint}) {
       const auth_token = useSelector((state) => state.crm_authData.token)
@@ -53,7 +54,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
   return (
     <>
     {
-        Object.keys(detail || {}).length > 0 &&
+        Object.keys(detail || {}).length > 0 ?
     <div className={styles.print_layout_main_div}>
       {/* Company details */}
       <div className='d-flex justify-content-between'>
@@ -74,7 +75,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             {
                 detail.quotation ?
                 detail.quotation.invoice_number !== 'undefined' && 
-                detail.quotation.invoice_number !== null ? detail.quotation.invoice_number : '' : ''
+                detail.quotation.invoice_number !== null ? detail.quotation.invoice_number : '-' : '-'
             }
             </span>
             </p>
@@ -82,17 +83,15 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             <p className={styles.print_data_title}>
             Dated: <span>{
                                detail.quotation ?
-                               detail.quotation.invoice_date !== 'undefined' && 
-                               detail.quotation.invoice_date !== null ? 
-                               format(new Date(detail.quotation.invoice_date),'MM-dd-yyyy') : '' : ''}</span>
+                               detail.quotation.invoice_date  ? 
+                               format(new Date(detail.quotation.invoice_date),'MM-dd-yyyy') : '-' : '-'}</span>
             </p>
 
             <p className={styles.print_data_title}>
             Valid Upto: <span>{
                                detail.quotation ?
-                               detail.quotation.validity_date !== 'undefined' && 
-                               detail.quotation.validity_date !== null ? 
-                               format(new Date(detail.quotation.validity_date),'MM-dd-yyyy') : '' : ''}</span>
+                               detail.quotation.validity_date ? 
+                               format(new Date(detail.quotation.validity_date),'MM-dd-yyyy') : '-' : '-'}</span>
             </p>
 
             <p className={`${styles.print_data_title} mt-3`}>
@@ -103,7 +102,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             {
                detail.quotation ?
                 detail.quotation.client_name !== 'undefined' && 
-                detail.quotation.client_name !== null ? detail.quotation.client_name : '' : ''
+                detail.quotation.client_name !== null ? detail.quotation.client_name : '-' : '-'
             },
             {/* {
                detail.quotation ?
@@ -112,7 +111,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             {
                detail.quotation ?
                 detail.quotation.address !== 'undefined' && 
-                detail.quotation.address !== null ? detail.quotation.address : '' : ''
+                detail.quotation.address !== null ? detail.quotation.address : '-' : '-'
             }
             </p>
         </div>
@@ -152,25 +151,25 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                 <td>
                     {
                         val.item_name !== 'undefined' && 
-                        val.item_name !== null ? val.item_name : ''
+                        val.item_name !== null ? val.item_name : '-'
                     }
                 </td>
                 <td className='text-end'>
                     {
                         val.quantity !== 'undefined' && 
-                        val.quantity !== null ? val.quantity : ''
+                        val.quantity !== null ? val.quantity : '-'
                     }
                 </td>
                 <td className='text-end'>
                     {
                         val.rate !== 'undefined' && 
-                        val.rate !== null ? val.rate : ''
+                        val.rate !== null ? val.rate : '-'
                     }
                 </td>
                 <td className='text-end'>
                     {
                         val.amount !== 'undefined' && 
-                        val.amount !== null ? val.amount : ''
+                        val.amount !== null ? val.amount : '-'
                     }
                 </td>
                 </tr>
@@ -185,7 +184,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
           {
                     detail.quotation ?
                     detail.quotation.sub_total !== 'undefined' && 
-                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : '' : ''
+                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : '-' : '-'
                   }
           </td>
         </tr>
@@ -199,7 +198,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
           {
                               detail.quotation ?
                              detail.quotation.gst_percentage !== 'undefined' && 
-                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : '' : ''
+                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : '-' : '-'
                             }
           </td>
         </tr>
@@ -213,7 +212,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
           {
            detail.quotation ?
                     detail.quotation.total !== 'undefined' && 
-                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : '' : ''
+                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : '-' : '-'
                   }
           </td>
         </tr>
@@ -232,12 +231,14 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             <li>
             Payment Terms: {detail.quotation ?
                 detail.quotation.terms !== 'undefined' && 
-                detail.quotation.terms !== null ? detail.quotation.terms : '' : ''
+                detail.quotation.terms !== null ? detail.quotation.terms : '-' : '-'
             }
             </li>
         </ul>
         </div>
     </div>
+    :
+    <NoDataFound/>
     }
     {/* {console.log(clientData.company_name)} */}
     </>

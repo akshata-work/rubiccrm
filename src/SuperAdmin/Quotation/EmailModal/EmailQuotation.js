@@ -10,6 +10,7 @@ import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
 
 import {format} from 'date-fns'
+import NoDataFound from '../../CommonComponent/NoDataFound'
 
 function EmailQuotation({download_id}) {
    const auth_token = useSelector((state) => state.crm_authData.token)
@@ -39,11 +40,10 @@ function EmailQuotation({download_id}) {
 
 
   return (
-    <>
+   <>
     {
-        Object.keys(detail).length > 0 &&
-    // <div className={styles.print_layout_main_div}>
-    <div className='w-100'>
+        Object.keys(detail).length > 0 ?
+    <div className="w-100">
       {/* Company details */}
       <div className='d-flex justify-content-between'>
         <div>
@@ -63,7 +63,7 @@ function EmailQuotation({download_id}) {
             {
                  detail.quotation ?
                 detail.quotation.quotation_number !== 'undefined' && 
-                detail.quotation.quotation_number !== null ? detail.quotation.quotation_number : '' : ''
+                detail.quotation.quotation_number !== null ? detail.quotation.quotation_number : '-' : '-'
             }
             </span>
             </p>
@@ -71,17 +71,15 @@ function EmailQuotation({download_id}) {
             <p className={styles.print_data_title}>
             Dated: <span>{
                                 detail.quotation ?
-                               detail.quotation.quotation_date !== 'undefined' && 
-                               detail.quotation.quotation_date !== null ? 
-                               format(new Date(detail.quotation.quotation_date),'MM-dd-yyyy') : '' : ''}</span>
+                               detail.quotation.quotation_date ? 
+                               format(new Date(detail.quotation.quotation_date),'MM-dd-yyyy') : '-' : '-'}</span>
             </p>
 
             <p className={styles.print_data_title}>
             Valid Upto: <span>{
                                 detail.quotation ?
-                               detail.quotation.validity_date !== 'undefined' && 
-                               detail.quotation.validity_date !== null ? 
-                               format(new Date(detail.quotation.validity_date),'MM-dd-yyyy') : '' : ''}</span>
+                               detail.quotation.validity_date ? 
+                               format(new Date(detail.quotation.validity_date),'MM-dd-yyyy') : '-' : '-'}</span>
             </p>
 
             <p className={`${styles.print_data_title} mt-3`}>
@@ -92,12 +90,12 @@ function EmailQuotation({download_id}) {
             {
                detail.quotation ?
                 detail.quotation.client_name !== 'undefined' && 
-                detail.quotation.client_name !== null ? detail.quotation.client_name : '' : ''
+                detail.quotation.client_name !== null ? detail.quotation.client_name : '-' : '-'
             }, 
             {
                detail.quotation ?
                 detail.quotation.address !== 'undefined' && 
-                detail.quotation.address !== null ? detail.quotation.address : '' : ''
+                detail.quotation.address !== null ? detail.quotation.address : '-' : '-'
             }
             </p>
         </div>
@@ -137,25 +135,25 @@ function EmailQuotation({download_id}) {
                 <td>
                     {
                         val.item_name !== 'undefined' && 
-                        val.item_name !== null ? val.item_name : ''
+                        val.item_name !== null ? val.item_name : '-'
                     }
                 </td>
                 <td className='text-end'>
                     {
                         val.quantity !== 'undefined' && 
-                        val.quantity !== null ? val.quantity : ''
+                        val.quantity !== null ? val.quantity : '-'
                     }
                 </td>
                 <td className='text-end'>
                     {
                         val.rate !== 'undefined' && 
-                        val.rate !== null ? val.rate : ''
+                        val.rate !== null ? val.rate : '-'
                     }
                 </td>
                 <td className='text-end'>
                     {
                         val.amount !== 'undefined' && 
-                        val.amount !== null ? val.amount : ''
+                        val.amount !== null ? val.amount : '-'
                     }
                 </td>
                 </tr>
@@ -170,7 +168,7 @@ function EmailQuotation({download_id}) {
           {
                     detail.quotation ?
                     detail.quotation.sub_total !== 'undefined' && 
-                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : '' : ''
+                    detail.quotation.sub_total !== null ? `₹${detail.quotation.sub_total}` : '-' : '-'
                   }
           </td>
         </tr>
@@ -184,7 +182,7 @@ function EmailQuotation({download_id}) {
           {
                               detail.quotation ?
                              detail.quotation.gst_percentage !== 'undefined' && 
-                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : '' : ''
+                             detail.quotation.gst_percentage !== null ? `${detail.quotation.gst_percentage}%` : '-' : '-'
                             }
           </td>
         </tr>
@@ -198,7 +196,7 @@ function EmailQuotation({download_id}) {
           {
            detail.quotation ?
                     detail.quotation.total !== 'undefined' && 
-                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : '' : ''
+                    detail.quotation.total !== null ? `₹${detail.quotation.total}` : '-' : '-'
                   }
           </td>
         </tr>
@@ -218,12 +216,14 @@ function EmailQuotation({download_id}) {
             Payment Terms: {
                detail.quotation ?
                 detail.quotation.terms !== 'undefined' && 
-                detail.quotation.terms !== null ? detail.quotation.terms : '' : ''
+                detail.quotation.terms !== null ? detail.quotation.terms : '-' : '-'
             }
             </li>
         </ul>
         </div>
     </div>
+    :
+    <NoDataFound/>
     }
 
     </>

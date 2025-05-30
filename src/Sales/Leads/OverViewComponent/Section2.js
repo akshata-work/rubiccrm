@@ -142,7 +142,7 @@ function Section2({arr,sec2_data}) {
                                  borderBottomLeftRadius: rowindex === overviewData.length - 1 ? "10px" : "0px",
                                  borderBottom: rowindex === overviewData.length - 1 ? "none" : '1px solid #EDEDED80'
                                 }}>
-                    {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                    {val.name !== 'undefined' && val.name !== null ? val.name : '-'}
                    </div>
                     
                     {
@@ -165,7 +165,7 @@ function Section2({arr,sec2_data}) {
                               //onTouchEnd={()=>setHoverData({row: null,col: null,data: null})}
                               >
                               <div className={styles.overview_type_div} style={{ color: columnData.color }}>
-                                <GoDotFill /> {columnData.tag !== 'undefined' && columnData.tag !== null ? columnData.tag : ''}
+                                <GoDotFill /> {columnData.tag !== 'undefined' && columnData.tag !== null ? columnData.tag : '-'}
                              </div>
 
                              {
@@ -179,7 +179,7 @@ function Section2({arr,sec2_data}) {
                                       }}
                                 >
                                     <p className={styles.overview_tbl_hover_amt}>
-                                     {hoverData.data.amt !== 'undefined' && hoverData.data.amt !== null ? `₹ ${hoverData.data.amt}` : ''}
+                                     {hoverData.data.amt !== 'undefined' && hoverData.data.amt !== null ? `₹ ${hoverData.data.amt}` : '-'}
                                     </p>
 
                                     <div className={styles.overview_status_info_div}>
@@ -193,7 +193,7 @@ function Section2({arr,sec2_data}) {
                                       <p className={styles.overview_tbl_hover_date}>
                                         {
                                            hoverData.data.date !== 'undefined' &&  hoverData.data.date !== null && hoverData.data.date !== '' ?
-                                           format(new Date(hoverData.data.date),'dd MMMM yyyy') : ''
+                                           format(new Date(hoverData.data.date),'dd MMMM yyyy') : '-'
                                         }
                                       </p>
                                     </div>

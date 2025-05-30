@@ -83,25 +83,25 @@ function TeamReportLayout() {
                                     <tr key={index}>
                                         <td>{index+1}</td>
                                         <td>
-                                        {val.lead_name !== 'undefined' && val.lead_name !== null ? val.lead_name : ''}
+                                        {val.lead_name !== 'undefined' && val.lead_name !== null ? val.lead_name : '-'}
                                             
                                         </td>
                                         
                                         <td>
-                                        {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : ''}
+                                        {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : '-'}
                                         </td>
                                        
                 
                                         <td>
-                                        {val.source !== 'undefined' && val.source !== null ? val.source : ''}
+                                        {val.source !== 'undefined' && val.source !== null ? val.source : '-'}
                                             
                                         </td>
                                         <td>
-                                        {val.status !== 'undefined' && val.status !== null ? val.status : ''}
+                                        {val.status !== 'undefined' && val.status !== null ? val.status : '-'}
                                         </td>
                 
                                         <td>
-                                        {val.sales_representative !== 'undefined' && val.sales_representative !== null ? val.sales_representative : ''}
+                                        {val.sales_representative !== 'undefined' && val.sales_representative !== null ? val.sales_representative : '-'}
                                         </td>
                 
                                     </tr>

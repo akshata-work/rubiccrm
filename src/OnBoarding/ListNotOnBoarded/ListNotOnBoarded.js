@@ -267,21 +267,21 @@ function ListNotOnBoarded() {
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                      {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
+                      {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
                           
                       </td>
                       <td>
-                      {lead.service_code_str !== 'undefined' && lead.service_code_str !== null ? lead.service_code_str : ''}
-                          
-                      </td>
-
-                      <td>
-                      {lead.assigned_to_name !== 'undefined' && lead.assigned_to_name !== null ? lead.assigned_to_name : ''}
+                      {lead.service_code_str !== 'undefined' && lead.service_code_str !== null ? lead.service_code_str : '-'}
                           
                       </td>
 
                       <td>
-                        {lead.status_name !== 'undefined' && lead.status_name !== null ? lead.status_name : ''}
+                      {lead.assigned_to_name !== 'undefined' && lead.assigned_to_name !== null ? lead.assigned_to_name : '-'}
+                          
+                      </td>
+
+                      <td>
+                        {lead.status_name !== 'undefined' && lead.status_name !== null ? lead.status_name : '-'}
                         </td>
                        
                        <td>

@@ -235,7 +235,7 @@ function SADashboard() {
             <p className={styles.dash_revenue_amt}>
             {card_data.total_revenue !== 'undefined' &&
              card_data.total_revenue !== null ? 
-             `₹${card_data.total_revenue}` : ''}
+             `₹${card_data.total_revenue}` : '-'}
             </p>
            </div>
 
@@ -258,7 +258,7 @@ function SADashboard() {
             <p className={styles.dash_revenue_amt}>
             {card_data.total_sales !== 'undefined' &&
              card_data.total_sales !== null ? 
-             card_data.total_sales : ''}
+             card_data.total_sales : '-'}
             </p>
            </div>
 
@@ -281,7 +281,7 @@ function SADashboard() {
             <p className={styles.dash_revenue_amt}>
             {card_data.ongoing_clients !== 'undefined' &&
              card_data.ongoing_clients !== null ? 
-             card_data.ongoing_clients : ''}
+             card_data.ongoing_clients : '-'}
             </p>
            </div>
 
@@ -304,7 +304,7 @@ function SADashboard() {
             <p className={styles.dash_revenue_amt}>
             {card_data.total_leads !== 'undefined' &&
              card_data.total_leads !== null ? 
-             card_data.total_leads : ''}
+             card_data.total_leads : '-'}
             </p>
            </div>
 

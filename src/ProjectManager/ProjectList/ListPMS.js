@@ -277,7 +277,7 @@ return (
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                              onClick={() => lead_detail_fun(val.id)}>
                         <p>
-                        {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : ''}
+                        {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : '-'}
                         </p>
                         </div>
                         
@@ -292,19 +292,19 @@ return (
                     >
                     {CapitalizeFirstLetter(val.status)}
                     </div> 
-                    : ''}
+                    : '-'}
                     </td>
 
                     <td>
-                    {val.task !== 'undefined' && val.task !== null ? val.task : ''}
+                    {val.task !== 'undefined' && val.task !== null ? val.task : '-'}
                     </td>
 
                     <td>
-                    {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : ''}
+                    {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : '-'}
                     </td>
 
                     <td>
-                    {val.duration !== 'undefined' && val.duration !== null ? val.duration : ''}
+                    {val.duration !== 'undefined' && val.duration !== null ? val.duration : '-'}
                     </td>
                    
                     <td>

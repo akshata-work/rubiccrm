@@ -425,7 +425,7 @@ const handleOnclickOutsideParent = (event) =>
    
    <div className={styles.pms_task_top_bar_main_div}>
     <p className={`${styles.pms_task_detail_name} mb-0`}>
-    {detail_data.title ? detail_data.title : ''}
+    {detail_data.title ? detail_data.title : '-'}
     </p>
 
      
@@ -444,7 +444,7 @@ const handleOnclickOutsideParent = (event) =>
                     <p className={styles.task_detail_info_status_prority}
                        style={{color: '#D7A70F',
                                backgroundColor: '#FCF4D9'}}>
-                     {detail_data.status ? CapitalizeFirstLetter(detail_data.status) : ''}
+                     {detail_data.status ? CapitalizeFirstLetter(detail_data.status) : '-'}
                     </p>
                     </Col>
                  </Row>
@@ -458,7 +458,7 @@ const handleOnclickOutsideParent = (event) =>
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                     {detail_data.assigned_to ? getAssigned_fun(detail_data.assigned_to) : ''}
+                     {detail_data.assigned_to ? getAssigned_fun(detail_data.assigned_to) : '-'}
                     </p>
                     </Col>
                  </Row>
@@ -472,7 +472,7 @@ const handleOnclickOutsideParent = (event) =>
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    {detail_data.due_date ? format(new Date(detail_data.due_date),'MMMM d, yyyy') : ''}
+                    {detail_data.due_date ? format(new Date(detail_data.due_date),'MMMM d, yyyy') : '-'}
                     </p>
                     </Col>
                  </Row>
@@ -486,7 +486,7 @@ const handleOnclickOutsideParent = (event) =>
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    {detail_data.estimated_hours ? detail_data.estimated_hours : ''}
+                    {detail_data.estimated_hours ? detail_data.estimated_hours : '-'}
                     </p>
                     </Col>
                  </Row>
@@ -500,7 +500,7 @@ const handleOnclickOutsideParent = (event) =>
 
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_content}>
-                    {detail_data.priority ? getpriority(detail_data.priority) : ''}
+                    {detail_data.priority ? getpriority(detail_data.priority) : '-'}
                     </p>
                     </Col>
                  </Row>

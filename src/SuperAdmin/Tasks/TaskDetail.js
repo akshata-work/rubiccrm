@@ -219,11 +219,11 @@ function TaskDetail() {
           <Col lg={7} className={styles.task_detail_info_col}>
              <div className={styles.task_detail_info_main_div}>
                <p className={styles.task_detail_title}>
-               {data_detail.title ? data_detail.title : ''}
+               {data_detail.title ? data_detail.title : '-'}
                </p>
 
                <p className={styles.task_detail_info}>
-               {data_detail.description ? data_detail.description : ''}
+               {data_detail.description ? data_detail.description : '-'}
                </p>
 
                <Row>
@@ -237,7 +237,7 @@ function TaskDetail() {
                   <p className={styles.task_detail_info_status_prority}
                      style={{color: '#D7A70F',
                              backgroundColor: '#FCF4D9'}}>
-                  {data_detail.status ? CapitalizeFirstLetter(data_detail.status) : ''}
+                  {data_detail.status ? CapitalizeFirstLetter(data_detail.status) : '-'}
                   </p>
                   </Col>
                </Row>
@@ -252,7 +252,7 @@ function TaskDetail() {
                   <Col md={9} xs={9}>
                   <div className={styles.task_detail_assigned_to_div}>
                   <p className={styles.task_detail_info_assigned}>
-                  {data_detail.assigned_to ? getassigned_to(data_detail.assigned_to) : ''}
+                  {data_detail.assigned_to ? getassigned_to(data_detail.assigned_to) : '-'}
                   </p>
                   </div>
                   </Col>
@@ -269,7 +269,7 @@ function TaskDetail() {
 
                   <Col md={9} xs={9}>
                   <p className={styles.task_detail_content}>
-                  {data_detail.due_date ? format(new Date(data_detail.due_date),'MMMM dd, yyyy') : ''}
+                  {data_detail.due_date ? format(new Date(data_detail.due_date),'MMMM dd, yyyy') : '-'}
                   </p>
                   </Col>
                </Row>
@@ -283,7 +283,7 @@ function TaskDetail() {
 
                   <Col md={9} xs={9}>
                   <p className={styles.task_detail_content}>
-                  {data_detail.priority ? getPriority(data_detail.priority) : ''}
+                  {data_detail.priority ? getPriority(data_detail.priority) : '-'}
                   </p>
                   </Col>
                </Row>

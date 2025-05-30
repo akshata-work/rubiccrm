@@ -240,26 +240,26 @@ function ListOnBoarding() {
                      <tr key={index}>
                           <td>{index+1}</td>
                          <td>
-                         {lead.client_name_str !== 'undefined' && lead.client_name_str !== null ? lead.client_name_str : ''}
+                         {lead.client_name_str !== 'undefined' && lead.client_name_str !== null ? lead.client_name_str : '-'}
                              
                          </td>
                          <td>
-                         {lead.onboarding_date_format !== 'undefined' && lead.onboarding_date_format !== null ? lead.onboarding_date_format : ''}
+                         {lead.onboarding_date_format !== 'undefined' && lead.onboarding_date_format !== null ? lead.onboarding_date_format : '-'}
                              
                          </td>
    
                          <td>
-                         {lead.payment_status !== 'undefined' && lead.payment_status !== null ? CapitalizeFirstLetter(lead.payment_status) : ''}
+                         {lead.payment_status !== 'undefined' && lead.payment_status !== null ? CapitalizeFirstLetter(lead.payment_status) : '-'}
                              
                          </td>
 
                          <td>
-                         {lead.payment_utr !== 'undefined' && lead.payment_utr !== null ? lead.payment_utr : ''}
+                         {lead.payment_utr ? lead.payment_utr : '-'}
                              
                          </td>
 
                          <td>
-                           {lead.status_str !== 'undefined' && lead.status_str !== null ? lead.status_str : ''}
+                           {lead.status_str !== 'undefined' && lead.status_str !== null ? lead.status_str : '-'}
                            </td>
                           
                           <td>

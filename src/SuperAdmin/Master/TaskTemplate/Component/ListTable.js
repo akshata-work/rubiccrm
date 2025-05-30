@@ -202,16 +202,16 @@ function ListTable({task_check,setTask_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                          {val.name !== 'undefined' && val.name !== null ? val.name : '-'}
                           </div>
                           
                       </td>
                       <td>
-                      {val.desc !== 'undefined' && val.desc !== null ? val.desc : ''}
+                      {val.desc !== 'undefined' && val.desc !== null ? val.desc : '-'}
                           
                       </td>
                       <td>
-                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
+                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : '-'}
                       </td>
 
                       

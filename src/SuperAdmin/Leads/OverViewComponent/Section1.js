@@ -24,7 +24,7 @@ function Section1({card_data}) {
            <p className={styles.card_amt}>
            {
            card_data.pitched.amount !== 'undefined' && card_data.pitched.amount !== null ?
-           `₹ ${card_data.pitched.amount}` :''
+           `₹ ${card_data.pitched.amount}` :'-'
            }
            </p> 
            </div>
@@ -32,7 +32,7 @@ function Section1({card_data}) {
            <p className={styles.card_total_amt} style={{backgroundColor: '#1992BC05'}}>
            Total : {
            card_data.pitched.count !== 'undefined' && card_data.pitched.count !== null ?
-           card_data.pitched.count :''
+           card_data.pitched.count :'-'
            } Pitched
            </p> 
          </div>
@@ -47,7 +47,7 @@ function Section1({card_data}) {
            <p className={styles.card_amt}>
            {
            card_data.closed.amount !== 'undefined' && card_data.closed.amount !== null ?
-           `₹ ${card_data.closed.amount}` :''
+           `₹ ${card_data.closed.amount}` :'-'
            }
            </p> 
            </div>
@@ -55,7 +55,7 @@ function Section1({card_data}) {
            <p className={styles.card_total_amt} style={{backgroundColor: '#0DB22B05'}}>
            Total : {
            card_data.closed.count !== 'undefined' && card_data.closed.count !== null ?
-           card_data.closed.count :''
+           card_data.closed.count :'-'
            } Closed
            </p> 
          </div>
@@ -70,7 +70,7 @@ function Section1({card_data}) {
            <p className={styles.card_amt}>
            {
            card_data.expected.amount !== 'undefined' && card_data.expected.amount !== null ?
-           `₹ ${card_data.expected.amount}` :''
+           `₹ ${card_data.expected.amount}` :'-'
            }
            </p> 
            </div>
@@ -78,7 +78,7 @@ function Section1({card_data}) {
            <p className={styles.card_total_amt} style={{backgroundColor: '#FF8F0D05'}}>
            Total : {
            card_data.expected.count !== 'undefined' && card_data.expected.count !== null ?
-           card_data.expected.count :''
+           card_data.expected.count :'-'
            } Expected
            </p> 
          </div>

@@ -98,7 +98,7 @@ function ProformaDetails() {
           <div className={styles.dummy_name_div}>
           {
             quotationData.invoice_number !== 'undefined' && quotationData.invoice_number !== null ?
-          GetFirstLetters(quotationData.invoice_number) :''
+          GetFirstLetters(quotationData.invoice_number) :'-'
           }
           </div>
 
@@ -107,7 +107,7 @@ function ProformaDetails() {
               <span>
                 {
                    quotationData.invoice_number !== 'undefined' && quotationData.invoice_number !== null ?
-                   quotationData.invoice_number : ''
+                   quotationData.invoice_number : '-'
                 }
               </span>
               </p>
@@ -147,7 +147,7 @@ function ProformaDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.client_name !== 'undefined' && quotationData.client_name !== null ?
-              quotationData.client_name : ''
+              quotationData.client_name : '-'
             }
            </p>
            </Col>
@@ -164,7 +164,7 @@ function ProformaDetails() {
            <p className={styles.detail_content_info}>
            {
                quotationData.invoice_date !== 'undefined' && quotationData.invoice_date !== null ?
-              quotationData.invoice_date : ''
+              quotationData.invoice_date : '-'
             }
            </p>
            </Col>
@@ -182,7 +182,7 @@ function ProformaDetails() {
            {
               
               quotationData.validity_date !== 'undefined' && quotationData.validity_date !== null ?
-              quotationData.validity_date : ''
+              quotationData.validity_date : '-'
             }
            </p>
            </Col>
@@ -199,7 +199,7 @@ function ProformaDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.payment_status !== 'undefined' && quotationData.payment_status !== null ?
-              CapitalizeFirstLetter(quotationData.payment_status) : ''
+              CapitalizeFirstLetter(quotationData.payment_status) : '-'
             }
            </p>
            </Col>
@@ -216,7 +216,7 @@ function ProformaDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.address !== 'undefined' && quotationData.address !== null ?
-              quotationData.address : ''
+              quotationData.address : '-'
             }
            </p>
            </Col>
@@ -257,33 +257,33 @@ function ProformaDetails() {
                 <td>
                 {
               val.item_name !== 'undefined' && val.item_name !== null ?
-              val.item_name : ''
+              val.item_name : '-'
             }
                 </td>
 
                 <td>
                 {
               val.quantity !== 'undefined' && val.quantity !== null ?
-              val.quantity : ''
+              val.quantity : '-'
             }
                 </td>
                 <td>
                 {
               val.unit !== 'undefined' && val.unit !== null ?
-              val.unit : ''
+              val.unit : '-'
             }
                 </td>
                 <td>
                 {
                   val.rate !== 'undefined' && val.rate !== null ?
-                  val.rate : ''
+                  val.rate : '-'
                 }
             </td>
 
             <td>
             {
                   val.amount !== 'undefined' && val.amount !== null ?
-                  `₹${val.amount}` : ''
+                  `₹${val.amount}` : '-'
                 }
             </td>
 
@@ -299,7 +299,7 @@ function ProformaDetails() {
           <td>
            {
                quotationData.sub_total !== 'undefined' && quotationData.sub_total !== null ?
-              `₹${quotationData.sub_total}` : ''
+              `₹${quotationData.sub_total}` : '-'
             }
           </td>
         </tr>
@@ -313,7 +313,7 @@ function ProformaDetails() {
           <td>
           {
                quotationData.gst_percentage !== 'undefined' && quotationData.gst_percentage !== null ?
-              `${quotationData.gst_percentage}%` : ''
+              `${quotationData.gst_percentage}%` : '-'
             }
           </td>
         </tr>
@@ -327,7 +327,7 @@ function ProformaDetails() {
           <td>
           {
                quotationData.total !== 'undefined' && quotationData.total !== null ?
-              `₹${quotationData.total}` : ''
+              `₹${quotationData.total}` : '-'
             }
           </td>
         </tr>

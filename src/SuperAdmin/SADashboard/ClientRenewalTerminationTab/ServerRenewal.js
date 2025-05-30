@@ -11,6 +11,7 @@ import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { GetDate7or15DaysDiff } from '../../../CommonFunctions/GetDate7or15DaysDiff';
 
 function ServerRenewal() {
             
@@ -143,35 +144,35 @@ function ServerRenewal() {
                         <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                             onClick={() => detail_fun(val.id)}>
-                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                            {val.name !== 'undefined' && val.name !== null ? val.name : '-'}
                         </div>
                             
                         </td>
                         <td>
-                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : ''}  
+                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : '-'}  
                         </td>
 
                         <td>
-                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : ''}  
+                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : '-'}  
                         </td>
 
                         <td>
-                        {val.renewal_cost !== 'undefined' && val.renewal_cost !== null ? `₹${val.renewal_cost}` : ''}  
+                        {val.renewal_cost !== 'undefined' && val.renewal_cost !== null ? `₹${val.renewal_cost}` : '-'}  
                         </td>
 
                         <td>
                           
-                        {val.renewal_date !== 'undefined' && val.renewal_date !== null ? 
+                        {val.renewal_date ? 
                         <div className={styles.dash_tbl_service_div}
-                             style={{backgroundColor: '#EDF1F5'}}>
+                             style={GetDate7or15DaysDiff(val.renewal_date)}>
                         {val.renewal_date}
                         </div>
-                        : ''}
+                        : '-'}
                         
                         </td>
                         
                         <td>
-                        {val.description !== 'undefined' && val.description !== null ? val.description : ''}
+                        {val.description !== 'undefined' && val.description !== null ? val.description : '-'}
                         </td>
 
                         

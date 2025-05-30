@@ -88,34 +88,34 @@ function ExportLayout() {
                                  <tr key={index}>
                                      <td>{index+1}</td>
                                      <td>
-                                     {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : ''}
+                                     {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : '-'}
                                          
                                      </td>
                                      
                                      <td>
-                                     {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''} 
+                                     {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'} 
                                      </td>
                                     
              
                                      <td>
-                                     {val.quotation_date !== 'undefined' && val.quotation_date !== null ? 
+                                     {val.quotation_date ? 
                                       format(new Date(val.quotation_date),'dd-MM-yyyy')
-                                      : ''}
+                                      : '-'}
                                          
                                      </td>
                                      <td>
-                                     {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : ''}
+                                     {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : '-'}
                                      </td>
              
                                      <td>
                                      {
-                                      val.validity_date !== 'undefined' && val.validity_date !== null ? 
+                                      val.validity_date ? 
                                       format(new Date(val.validity_date),'dd-MM-yyyy')
-                                       : ''}
+                                       : '-'}
                                      </td>
 
                                      <td>
-                                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : ''}
+                                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : '-'}
                                      </td>
              
                                  </tr>

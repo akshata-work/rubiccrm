@@ -100,7 +100,7 @@ function ProjectDetails() {
           const data = res_data.data.map((val)=>({
             ...val,
             parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
-            due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '' 
+            due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '-' 
           }))
           setData(data)
          }
@@ -367,8 +367,8 @@ function ProjectDetails() {
                    <Col md={9} xs={6}>
                    <p className={styles.detail_content_info}>
                    {detail_data.project_manager ? 
-                      detail_data.project_manager.first_name ? detail_data.project_manager.first_name : ''
-                      : ''}
+                      detail_data.project_manager.first_name ? detail_data.project_manager.first_name : '-'
+                      : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -384,7 +384,7 @@ function ProjectDetails() {
                    <p className={styles.detail_content_info}>
                    {detail_data.priority ? 
                       getpriority(detail_data.priority)
-                      : ''}
+                      : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -400,7 +400,7 @@ function ProjectDetails() {
                    <p className={styles.detail_content_info}>
                    {detail_data.tag ? 
                       detail_data.tag
-                      : ''}
+                      : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -416,7 +416,7 @@ function ProjectDetails() {
                    <p className={styles.detail_content_info}>
                    {detail_data.status ? 
                       CapitalizeFirstLetter(detail_data.status)
-                      : ''}
+                      : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -432,7 +432,7 @@ function ProjectDetails() {
                    <p className={styles.detail_content_info}>
                    {detail_data.start_date ? 
                       format(new Date(detail_data.start_date),'dd-MM-yyyy')
-                      : ''}
+                      : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -448,7 +448,7 @@ function ProjectDetails() {
                    <p className={styles.detail_content_info}>
                    {detail_data.due_date ? 
                       format(new Date(detail_data.due_date),'dd-MM-yyyy')
-                      : ''}
+                      : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -462,7 +462,7 @@ function ProjectDetails() {
                    
                    <Col md={9} xs={6}>
                    <p className={styles.detail_content_info}>
-                   {detail_data.project_description ? detail_data.project_description : ''}
+                   {detail_data.project_description ? detail_data.project_description : '-'}
                    </p>
                    </Col>
                   </Row>
@@ -554,31 +554,31 @@ function ProjectDetails() {
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                              onClick={() => detail_fun(val.id)}>
                          
-                         {val.title !== 'undefined' && val.title !== null ? val.title : ''}
+                         {val.title !== 'undefined' && val.title !== null ? val.title : '-'}
                           
                         </div>
                           
                       </td>
                       <td>
-                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : ''}
+                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : '-'}
                           
                       </td>
 
                       <td>
-                      {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : ''}
+                      {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : '-'}
                       </td>
 
                       <td>
-                      {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : ''}
+                      {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : '-'}
                       </td>
 
                       <td>
-                      {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : ''}
+                      {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : '-'}
                       </td>
 
                       <td>
                         <div className={styles.list_status_div}>
-                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : ''}
+                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : '-'}
                         </div>
                       </td>
 

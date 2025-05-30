@@ -84,7 +84,7 @@ function SubTaskTab({setToast_show,setToast_msg,setColor,task_id}) {
         
         <Form.Check
                     type='checkbox'
-                    label={val.title ? val.title : ''}
+                    label={val.title ? val.title : '-'}
                     className={styles.task_detail_tab_subtask_check}
               />
             </div>

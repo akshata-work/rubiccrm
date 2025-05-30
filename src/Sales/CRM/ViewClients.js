@@ -624,13 +624,13 @@ function ViewClients() {
                         <td>{index+1}</td>
                         <td>
                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => lead_detail_fun(val.id)}>
-                        {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : ''}
+                        {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : '-'}
                             </div>
                             
                         </td>
                         
                         <td>
-                        {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : ''}
+                        {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : '-'}
                         </td>
                        
 
@@ -640,16 +640,16 @@ function ViewClients() {
                               style={{cursor: 'pointer'}}>
                           {num_id === index ? val.mobile_no : '**********'}  
                         </span>
-                         : ''} 
+                         : '-'} 
                         </td>
                         <td>
                         {val.current_revenue !== 'undefined' && val.current_revenue !== null ? 
                         `₹ ${val.current_revenue}`
-                        : ''}
+                        : '-'}
                         </td>
 
                         <td style={{color: val.status === 1 ? 'green' : '#dc3545'}}>
-                        {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
+                        {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : '-'}
                         </td>
 
                         <td>

@@ -185,16 +185,16 @@ function ListTable({dept_check,setDept_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.department_code !== 'undefined' && val.department_code !== null ? val.department_code : ''}
+                          {val.department_code !== 'undefined' && val.department_code !== null ? val.department_code : '-'}
                           </div>
                           
                       </td>
                       <td>
-                      {val.department_name !== 'undefined' && val.department_name !== null ? val.department_name : ''}
+                      {val.department_name !== 'undefined' && val.department_name !== null ? val.department_name : '-'}
                           
                       </td>
                       <td>
-                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : ''}
+                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : '-'}
                       </td>
 
                       

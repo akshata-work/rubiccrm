@@ -99,7 +99,7 @@ function QuotationDetails() {
           <div className={styles.dummy_name_div}>
           {
             quotationData.quotation_number !== 'undefined' && quotationData.quotation_number !== null ?
-          GetFirstLetters(quotationData.quotation_number) :''
+          GetFirstLetters(quotationData.quotation_number) :'-'
           }
           </div>
 
@@ -108,7 +108,7 @@ function QuotationDetails() {
               <span>
                 {
                    quotationData.quotation_number !== 'undefined' && quotationData.quotation_number !== null ?
-                   quotationData.quotation_number : ''
+                   quotationData.quotation_number : '-'
                 }
               </span>
               </p>
@@ -148,7 +148,7 @@ function QuotationDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.client_name !== 'undefined' && quotationData.client_name !== null ?
-              quotationData.client_name : ''
+              quotationData.client_name : '-'
             }
            </p>
            </Col>
@@ -164,8 +164,8 @@ function QuotationDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-               quotationData.quotation_date !== 'undefined' && quotationData.quotation_date !== null ?
-              format(new Date(quotationData.quotation_date),'dd-MM-yyyy') : ''
+               quotationData.quotation_date ?
+              format(new Date(quotationData.quotation_date),'dd-MM-yyyy') : '-'
             }
            </p>
            </Col>
@@ -183,7 +183,7 @@ function QuotationDetails() {
            {
               
               quotationData.validity_date !== 'undefined' && quotationData.validity_date !== null ?
-              quotationData.validity_date : ''
+              quotationData.validity_date : '-'
             }
            </p>
            </Col>
@@ -200,7 +200,7 @@ function QuotationDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.payment_status !== 'undefined' && quotationData.payment_status !== null ?
-              CapitalizeFirstLetter(quotationData.payment_status) : ''
+              CapitalizeFirstLetter(quotationData.payment_status) : '-'
             }
            </p>
            </Col>
@@ -217,7 +217,7 @@ function QuotationDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.address !== 'undefined' && quotationData.address !== null ?
-              quotationData.address : ''
+              quotationData.address : '-'
             }
            </p>
            </Col>
@@ -259,38 +259,38 @@ function QuotationDetails() {
                 <td>
                 {
               val.item_name !== 'undefined' && val.item_name !== null ?
-              val.item_name : ''
+              val.item_name : '-'
             }
                 </td>
                 <td>
                 {
               val.service_id !== 'undefined' && val.service_id !== null ?
-              get_service(val.service_id) : ''
+              get_service(val.service_id) : '-'
             }
                 </td>
                 <td>
                 {
               val.quantity !== 'undefined' && val.quantity !== null ?
-              val.quantity : ''
+              val.quantity : '-'
             }
                 </td>
                 <td>
                 {
               val.unit !== 'undefined' && val.unit !== null ?
-              val.unit : ''
+              val.unit : '-'
             }
                 </td>
                 <td>
                 {
                   val.rate !== 'undefined' && val.rate !== null ?
-                  val.rate : ''
+                  val.rate : '-'
                 }
             </td>
 
             <td>
             {
                   val.amount !== 'undefined' && val.amount !== null ?
-                  `₹${val.amount}` : ''
+                  `₹${val.amount}` : '-'
                 }
             </td>
 
@@ -305,7 +305,7 @@ function QuotationDetails() {
           <td>
            {
                quotationData.sub_total !== 'undefined' && quotationData.sub_total !== null ?
-              `₹${quotationData.sub_total}` : ''
+              `₹${quotationData.sub_total}` : '-'
             }
           </td>
         </tr>
@@ -319,7 +319,7 @@ function QuotationDetails() {
           <td>
           {
                quotationData.gst_percentage !== 'undefined' && quotationData.gst_percentage !== null ?
-              `${quotationData.gst_percentage}%` : ''
+              `${quotationData.gst_percentage}%` : '-'
             }
           </td>
         </tr>
@@ -333,7 +333,7 @@ function QuotationDetails() {
           <td>
           {
                quotationData.total !== 'undefined' && quotationData.total !== null ?
-              `₹${quotationData.total}` : ''
+              `₹${quotationData.total}` : '-'
             }
           </td>
         </tr>

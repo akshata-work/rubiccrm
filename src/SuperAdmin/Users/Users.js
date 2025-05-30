@@ -274,17 +274,17 @@ function Users() {
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={()=>edit_modal_fun(val.id)}>
                                 <p>
-                            {val.first_name !== 'undefined' && val.first_name !== null ? val.first_name : ''}
+                            {val.first_name !== 'undefined' && val.first_name !== null ? val.first_name : '-'}
                             </p>
                             </div>
                             
                         </td>
                         <td>
-                        {val.last_name !== 'undefined' && val.last_name !== null ? val.last_name : ''}
+                        {val.last_name !== 'undefined' && val.last_name !== null ? val.last_name : '-'}
                             
                         </td>
                         <td>
-                        {val.email !== 'undefined' && val.email !== null ? val.email : ''}
+                        {val.email !== 'undefined' && val.email !== null ? val.email : '-'}
                         </td>
                        
                         <td>
@@ -293,15 +293,15 @@ function Users() {
                               style={{cursor: 'pointer'}}>
                           {num_id === index ? val.mobile_number : '**********'}  
                         </span>
-                         : ''}
+                         : '-'}
                         </td>
 
                         <td>
-                        {val.user_role !== 'undefined' && val.user_role !== null ? get_user_role(val.user_role) : ''}
+                        {val.user_role !== 'undefined' && val.user_role !== null ? get_user_role(val.user_role) : '-'}
                         </td>
 
                         <td>
-                        {val.joining_date !== 'undefined' && val.joining_date !== null ?
+                        {val.joining_date ?
                                 format(new Date(val.joining_date),'dd-MM-yyyy') : ''}
                             
                         </td>

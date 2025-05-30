@@ -228,24 +228,24 @@ function ListPackages()
                             <div className={styles.list_info_img_div}>
                                 
                                 <p>
-                            {val.server_name !== 'undefined' && val.server_name !== null ? val.server_name : ''}
+                            {val.server_name !== 'undefined' && val.server_name !== null ? val.server_name : '-'}
                             </p>
                             </div>
                             
                         </td>
 
                         <td>
-                        {val.package_name !== 'undefined' && val.package_name !== null ? val.package_name : ''}
+                        {val.package_name !== 'undefined' && val.package_name !== null ? val.package_name : '-'}
                         </td>
 
                         <td>
-                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : ''}
+                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : '-'}
                         </td>
                         <td>
-                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : ''}  
+                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : '-'}  
                         </td>
                         <td>
-                        {val.cost !== 'undefined' && val.cost !== null ? `₹ ${val.cost}` : ''}
+                        {val.cost !== 'undefined' && val.cost !== null ? `₹ ${val.cost}` : '-'}
                         </td>
                         
                          <td>

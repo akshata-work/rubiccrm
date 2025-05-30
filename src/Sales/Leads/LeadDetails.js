@@ -155,14 +155,14 @@ function LeadDetails() {
              <div className={styles.dummy_name_div}>
              {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? 
              GetFirstLetters(lead_data.full_name) 
-             : ''}
+             : '-'}
               
             </div>
             <div>
                 <p className={styles.top_bar_lead_name}>
                 <span> 
-                  {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
-                  </span> - {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : ''}
+                  {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : '-'}
+                  </span> - {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : '-'}
                 </p>
 
             </div>
@@ -217,7 +217,7 @@ function LeadDetails() {
              
              <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : ''}
+             {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : '-'}
              </p>
              </Col>
             </Row>
@@ -232,7 +232,7 @@ function LeadDetails() {
              
              <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.mobile_number !== 'undefined' && lead_data.mobile_number !== null ? lead_data.mobile_number : ''}
+             {lead_data.mobile_number !== 'undefined' && lead_data.mobile_number !== null ? lead_data.mobile_number : '-'}
              </p>
              </Col>
             </Row>
@@ -246,7 +246,7 @@ function LeadDetails() {
 
              <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? get_status(lead_data.lead_status_id) : ''}
+             {lead_data.lead_status_id !== 'undefined' && lead_data.lead_status_id !== null ? get_status(lead_data.lead_status_id) : '-'}
              </p>
              </Col>
             </Row>
@@ -260,7 +260,7 @@ function LeadDetails() {
              
              <Col md={10} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? CapitalizeFirstLetter(lead_data.lead_tag) : ''}
+             {lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? CapitalizeFirstLetter(lead_data.lead_tag) : '-'}
              </p>
              
              </Col>
@@ -287,7 +287,7 @@ function LeadDetails() {
               
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : ''}
+             {lead_data.company_name !== 'undefined' && lead_data.company_name !== null ? lead_data.company_name : '-'}
              </p>
              </Col>
             </Row>
@@ -301,7 +301,7 @@ function LeadDetails() {
 
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.mobile_number !== 'undefined' && lead_data.mobile_number !== null ? lead_data.mobile_number : ''}
+             {lead_data.mobile_number !== 'undefined' && lead_data.mobile_number !== null ? lead_data.mobile_number : '-'}
              </p>
              </Col>
             </Row>
@@ -315,7 +315,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.source_name !== 'undefined' && lead_data.source_name !== null ? lead_data.source_name : ''}
+             {lead_data.source_name !== 'undefined' && lead_data.source_name !== null ? lead_data.source_name : '-'}
              </p>
              </Col>
             </Row>
@@ -329,7 +329,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.industry_name !== 'undefined' && lead_data.industry_name !== null ? lead_data.industry_name : ''}
+             {lead_data.industry_name !== 'undefined' && lead_data.industry_name !== null ? lead_data.industry_name : '-'}
              </p>
              </Col>
             </Row>
@@ -343,7 +343,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-            {lead_data.estimated_revenue !== 'undefined' && lead_data.estimated_revenue !== null ? `₹${lead_data.estimated_revenue}` : ''}
+            {lead_data.estimated_revenue !== 'undefined' && lead_data.estimated_revenue !== null ? `₹${lead_data.estimated_revenue}` : '-'}
              </p>
              </Col>
             </Row>
@@ -357,7 +357,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.website_url !== 'undefined' && lead_data.website_url !== null ? lead_data.website_url : ''}
+             {lead_data.website_url !== 'undefined' && lead_data.website_url !== null ? lead_data.website_url : '-'}
              </p>
              </Col>
             </Row>
@@ -374,7 +374,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : '-'}
              </p>
              </Col>
             </Row>
@@ -388,7 +388,7 @@ function LeadDetails() {
               
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : ''}
+             {lead_data.email !== 'undefined' && lead_data.email !== null ? lead_data.email : '-'}
              </p>
              </Col>
             </Row>
@@ -402,7 +402,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.status_name !== 'undefined' && lead_data.status_name !== null ? lead_data.status_name : ''}
+             {lead_data.status_name !== 'undefined' && lead_data.status_name !== null ? lead_data.status_name : '-'}
              </p>
              </Col>
             </Row>
@@ -416,7 +416,7 @@ function LeadDetails() {
 
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? get_lead_tag(lead_data.lead_tag) : ''}
+             {lead_data.lead_tag !== 'undefined' && lead_data.lead_tag !== null ? get_lead_tag(lead_data.lead_tag) : '-'}
              </p>
              </Col>
             </Row>
@@ -430,13 +430,13 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : '-'}
              </p>
              <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
              {
-             lead_data.created !== 'undefined' && lead_data.created !== null ? 
+             lead_data.created ? 
              format(new Date(lead_data.created),'EEE, dd LLL yyyy hh:mm 	aa') 
-             : ''
+             : '-'
              }
              </p>
              </Col>
@@ -451,13 +451,13 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : ''}
+             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : '-'}
              </p>
              <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
              {
-             lead_data.modified !== 'undefined' && lead_data.modified !== null ? 
+             lead_data.modified ? 
              format(new Date(lead_data.modified),'EEE, dd LLL yyyy hh:mm 	aa') 
-             : ''
+             : '-'
              }
              </p>
              </Col>
@@ -483,10 +483,10 @@ function LeadDetails() {
              
              <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             {lead_data.street !== 'undefined' && lead_data.street !== null ? lead_data.street : ''},
+             {lead_data.street !== 'undefined' && lead_data.street !== null ? lead_data.street : '-'},
              {lead_data.city !== 'undefined' && lead_data.city !== null ? lead_data.city : ''},
-             {lead_data.state !== 'undefined' && lead_data.state !== null ? get_state(lead_data.state) : ''},
-             {lead_data.zipcode !== 'undefined' && lead_data.zipcode !== null ? lead_data.zipcode : ''}
+             {lead_data.state !== 'undefined' && lead_data.state !== null ? get_state(lead_data.state) : '-'},
+             {lead_data.zipcode !== 'undefined' && lead_data.zipcode !== null ? lead_data.zipcode : '-'}
 
              </p>
              </Col>
@@ -512,7 +512,7 @@ function LeadDetails() {
              
              <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
-             {lead_data.notes !== 'undefined' && lead_data.notes !== null ? lead_data.notes : ''}
+             {lead_data.notes !== 'undefined' && lead_data.notes !== null ? lead_data.notes : '-'}
              </p>
              </Col>
             </Row>
@@ -546,15 +546,15 @@ function LeadDetails() {
                         val.meeting_time !== 'undefined' && val.meeting_time !== null ?
                         val.meeting_time : ''
                       } - {
-                        val.meeting_date !== 'undefined' && val.meeting_date !== null ?
-                        format(new Date(val.meeting_date),'dd-MM-yyyy') : ''
+                        val.meeting_date ?
+                        format(new Date(val.meeting_date),'dd-MM-yyyy') : '-'
                       }
                       </p>
       
                       <p className={styles.meeting_title}>
                       {
                         val.meeting_title !== 'undefined' && val.meeting_title !== null ?
-                        val.meeting_title : ''
+                        val.meeting_title : '-'
                       }
                       </p>
                   </div>
@@ -594,14 +594,14 @@ function LeadDetails() {
       
                       <p className={styles.timeline_by}>
                       by {val.updated_by_name !== 'undefined' && val.updated_by_name !== null ? 
-                      val.updated_by_name : ''}  {val.date !== 'undefined' && val.date !== null ? 
+                      val.updated_by_name : '-'}  {val.date ? 
                           format(new Date(val.date),'MMM dd, yyyy') :
-                           ''}
+                           '-'}
                       </p>
                       <p className={styles.timeline_info_title}
                          style={{marginBottom: index !== timeline_data.length - 1 ? '20px' : '0px'}}>
                         {val.note !== 'undefined' && val.note !== null ? 
-                          val.note : ''}
+                          val.note : '-'}
                       </p>
                     
                   </div>

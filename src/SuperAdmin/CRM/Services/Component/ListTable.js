@@ -58,7 +58,7 @@ function ListTable({add_check,setAdd_check}) {
                 const data = res_data.data.map((val)=>({
                   ...val,
                   terminated_val: val.is_terminated !== 'undefined' && val.is_terminated !== null ? 
-                                  val.is_terminated === 1 ? 'Yes' : 'No' : ''
+                                  val.is_terminated === 1 ? 'Yes' : 'No' : '-'
                 }))
                 setServicedata(data)
                 setOrignalService(data)
@@ -258,27 +258,27 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                             onClick={() => detail_fun(val.client_id)}>
-                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
+                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'}
                         </div>
                                                    
                         </td>
                       <td>
-                      {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}
+                      {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '-'}
                           
                       </td>
 
                       <td>
-                      {val.cost !== 'undefined' && val.cost !== null ? `₹ ${val.cost}` : ''}
+                      {val.cost !== 'undefined' && val.cost !== null ? `₹ ${val.cost}` : '-'}
                       </td>
 
                       <td>
-                      {val.starting_date !== 'undefined' && val.starting_date !== null ? 
+                      {val.starting_date ? 
                       format(new Date(val.starting_date),'dd-MM-yyyy')
-                      : ''}
+                      : '-'}
                       </td>
 
                       <td>
-                      {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : ''}
+                      {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : '-'}
                       </td>
 
                       <td style={{color: val.is_terminated === 1 ? 'green' : '#dc3545'}}>

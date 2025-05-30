@@ -51,7 +51,7 @@ function TaskList() {
             const data = res_data.data.map((val)=>({
               ...val,
               //parentTaskName: val.parent_task ? val.parent_task.title ? val.parent_task.title  : '' : '',
-              due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '' 
+              due_date_format: val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy')  : '-' 
             }))
              
            setData(data)
@@ -306,42 +306,42 @@ return (
                     <td>
                       <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
                        
-                      {val.title !== 'undefined' && val.title !== null ? val.title : ''}
+                      {val.title !== 'undefined' && val.title !== null ? val.title : '-'}
                         
                       </div>
                         
                     </td>
                     <td>
-                    {val.description !== 'undefined' && val.description !== null ? val.description : ''}
+                    {val.description !== 'undefined' && val.description !== null ? val.description : '-'}
                         
                     </td>
                     <td>
-                    {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : ''}
+                    {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : '-'}
                     </td>
                     <td>
-                    {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : ''}
+                    {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : '-'}
                     </td>
                     <td>
-                    {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : ''}
-                    </td>
-
-                    <td>
-                    {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : ''}
+                    {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : '-'}
                     </td>
 
                     <td>
-                    {val.project_manager_name !== 'undefined' && val.project_manager_name !== null ? val.project_manager_name : ''}
+                    {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : '-'}
                     </td>
 
                     <td>
-                    {val.subtask_count !== 'undefined' && val.subtask_count !== null ? val.subtask_count : ''}
+                    {val.project_manager_name !== 'undefined' && val.project_manager_name !== null ? val.project_manager_name : '-'}
+                    </td>
+
+                    <td>
+                    {val.subtask_count !== 'undefined' && val.subtask_count !== null ? val.subtask_count : '-'}
                     </td>
 
                     <td>
                       <div className={styles.list_status_div}
                            style={{backgroundColor: '#EDF1F5'}}
                            >
-                      {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : ''}
+                      {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : '-'}
                      </div>
                     </td>
 

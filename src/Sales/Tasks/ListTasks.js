@@ -236,11 +236,11 @@ return (
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td className={styles.list_task_cursor_td} onClick={()=>detail_task_fun(val.id)}>
-                      {val.title !== 'undefined' && val.title !== null ? val.title : ''}   
+                      {val.title !== 'undefined' && val.title !== null ? val.title : '-'}   
                       </td>
 
                       <td>
-                      {val.assigned_by !== 'undefined' && val.assigned_by !== null ? getassigned_by(val.assigned_by ): ''}
+                      {val.assigned_by !== 'undefined' && val.assigned_by !== null ? getassigned_by(val.assigned_by ): '-'}
                           
                       </td>
 
@@ -250,7 +250,7 @@ return (
                           <FaCalendarAlt/>  {val.due_date}
                         </div>
                        : 
-                       ''}
+                       '-'}
                           
                       </td>
 
@@ -263,7 +263,7 @@ return (
                           <GrAttachment/>  View Attachment
                         </div>
                        : 
-                       ''}
+                       '-'}
                           
                       </td>
                       <td>
@@ -275,7 +275,7 @@ return (
                   >
                       {getPriority(val.priority)}
                   </div> 
-                  : ''}
+                  : '-'}
                           
                       </td>
 

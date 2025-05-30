@@ -87,11 +87,11 @@ data.length !== 0 ?
       <tr key={index}>
          <td>{index+1}</td>
           <td>
-          {val.client !== 'undefined' && val.client !== null ? val.client : ''}
+          {val.client !== 'undefined' && val.client !== null ? val.client : '-'}
               
           </td>
           <td>
-          {val.industry !== 'undefined' && val.industry !== null ? val.industry : ''}  
+          {val.industry !== 'undefined' && val.industry !== null ? val.industry : '-'}  
           </td>
           <td>
             
@@ -100,16 +100,16 @@ data.length !== 0 ?
                style={{backgroundColor: '#EDF1F5'}}>
           {val.service}
           </div>
-          : ''}
+          : '-'}
           
           </td>
           
           <td>
-          {val.mobile !== 'undefined' && val.mobile !== null ? val.mobile : ''}
+          {val.mobile !== 'undefined' && val.mobile !== null ? val.mobile : '-'}
           </td>
 
           <td>
-          {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : ''}
+          {val.referred_by !== 'undefined' && val.referred_by !== null ? val.referred_by : '-'}
               
           </td>
           

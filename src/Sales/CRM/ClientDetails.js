@@ -311,7 +311,7 @@ function ClientDetails() {
           <div className={styles.dummy_name_div}>
           {
             clientData.company_name !== 'undefined' && clientData.company_name !== null ?
-          GetFirstLetters(clientData.company_name) :''
+          GetFirstLetters(clientData.company_name) :'-'
           }
           </div>
 
@@ -320,7 +320,7 @@ function ClientDetails() {
               <span>
                 {
                   clientData.company_name !== 'undefined' && clientData.company_name !== null ?
-                  clientData.company_name : ''
+                  clientData.company_name : '-'
                 }
               </span>
               </p>
@@ -367,7 +367,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.email !== 'undefined' && clientData.email !== null ?
-              clientData.email : ''
+              clientData.email : '-'
             }
            </p>
            </Col>
@@ -384,7 +384,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.phone_no !== 'undefined' && clientData.phone_no !== null ?
-              clientData.phone_no : ''
+              clientData.phone_no : '-'
             }
            </p>
            </Col>
@@ -401,7 +401,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.status !== 'undefined' && clientData.status !== null ?
-              clientData.status === 1 ? 'Active' : 'In Active' : ''
+              clientData.status === 1 ? 'Active' : 'In Active' : '-'
             }
             </p>
            </Col>
@@ -432,7 +432,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.company_name !== 'undefined' && clientData.company_name !== null ?
-              clientData.company_name : ''
+              clientData.company_name : '-'
             }
            </p>
            </Col>
@@ -449,7 +449,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.industry_type !== 'undefined' && clientData.industry_type !== null ?
-              get_industry_type(clientData.industry_type) : ''
+              get_industry_type(clientData.industry_type) : '-'
             }
            </p>
            </Col>
@@ -466,7 +466,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.website_url !== 'undefined' && clientData.website_url !== null ?
-              clientData.website_url : ''
+              clientData.website_url : '-'
             }
            </p>
            </Col>
@@ -483,7 +483,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.email !== 'undefined' && clientData.email !== null ?
-              clientData.email : ''
+              clientData.email : '-'
             }
            </p>
            </Col>
@@ -500,7 +500,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.phone_no !== 'undefined' && clientData.phone_no !== null ?
-              clientData.phone_no : ''
+              clientData.phone_no : '-'
             }
            </p>
            </Col>
@@ -517,7 +517,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.mobile_no !== 'undefined' && clientData.mobile_no !== null ?
-              clientData.mobile_no : ''
+              clientData.mobile_no : '-'
             }
            </p>
            </Col>
@@ -534,7 +534,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.no_of_employees !== 'undefined' && clientData.no_of_employees !== null ?
-              clientData.no_of_employees : ''
+              clientData.no_of_employees : '-'
             }
            </p>
            </Col>
@@ -554,7 +554,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.annual_revenue !== 'undefined' && clientData.annual_revenue !== null ?
-              `₹ ${clientData.annual_revenue}` : ''
+              `₹ ${clientData.annual_revenue}` : '-'
             }
            </p>
            </Col>
@@ -571,7 +571,7 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.gst_no !== 'undefined' && clientData.gst_no !== null ?
-              clientData.gst_no : ''
+              clientData.gst_no : '-'
             }
            </p>
            </Col>
@@ -587,8 +587,8 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.referred_by!== 'undefined' && clientData.referred_by !== null ?
-              clientData.referred_by : ''
+              clientData.referred_by ?
+              clientData.referred_by : '-'
             }
            </p>
            </Col>
@@ -605,13 +605,13 @@ function ClientDetails() {
            <p className={`${styles.detail_content_info} mb-1`}>
            {
               clientData.company_name!== 'undefined' && clientData.company_name !== null ?
-              clientData.company_name : ''
+              clientData.company_name : '-'
             }
            </p>
            <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
            {
-              clientData.created_date!== 'undefined' && clientData.created_date !== null ?
-              format(new Date(clientData.created_date),'EEE, dd LLL yyyy hh:mm 	aa')  : ''
+              clientData.created_date ?
+              format(new Date(clientData.created_date),'EEE, dd LLL yyyy hh:mm 	aa')  : '-'
             }
            </p>
            </Col>
@@ -640,16 +640,16 @@ function ClientDetails() {
            <p className={styles.detail_content_info}>
            {
               clientData.street!== 'undefined' && clientData.street !== null ?
-              clientData.street : ''
+              clientData.street : '-'
             }, {
               clientData.city !== 'undefined' && clientData.city !== null ?
-              clientData.city : ''
+              clientData.city : '-'
             }, {
               clientData.state !== 'undefined' && clientData.state !== null ?
-              get_state(clientData.state) : ''
+              get_state(clientData.state) : '-'
             }, {
               clientData.pincode !== 'undefined' && clientData.pincode !== null ?
-              clientData.pincode : ''
+              clientData.pincode : '-'
             }
            </p>
            </Col>
@@ -696,31 +696,31 @@ function ClientDetails() {
                 <td>
                 {
               val.full_name !== 'undefined' && val.full_name !== null ?
-              val.full_name : ''
+              val.full_name : '-'
             }
                 </td>
                 <td>
                 {
               val.designation !== 'undefined' && val.designation !== null ?
-              get_designation(val.designation) : ''
+              get_designation(val.designation) : '-'
             }
                 </td>
                 <td>
                 {
               val.email !== 'undefined' && val.email !== null ?
-              val.email : ''
+              val.email : '-'
             }
                 </td>
                 <td>
                 {
               val.phone !== 'undefined' && val.phone !== null ?
-              val.phone : ''
+              val.phone : '-'
             }
                 </td>
                 <td>
                 {
-              val.dob !== 'undefined' && val.dob !== null ?
-              format(new Date(val.dob),'dd MMM, yyyy') : ''
+              val.dob ?
+              format(new Date(val.dob),'dd MMM, yyyy') : '-'
             }</td>
 
             <td>
@@ -796,38 +796,38 @@ function ClientDetails() {
                 <td>
                 {val.mainService ?
               val.mainService.service_name !== 'undefined' && val.mainService.service_name !== null ?
-              val.mainService.service_name : '' : ''
+              val.mainService.service_name : '-' : '-'
             }
                 </td>
                 <td>
                 {val.subService ? 
               val.subService.service_name !== 'undefined' && val.subService.service_name !== null ?
-              val.subService.service_name : '' :''
+              val.subService.service_name : '-' :'-'
             }
                 </td>
                 <td>
                 {
               val.pay_cycle !== 'undefined' && val.pay_cycle !== null ?
-              get_pay_cycle(val.pay_cycle) : ''
+              get_pay_cycle(val.pay_cycle) : '-'
             }
                 </td>
                 <td>
                 {
-              val.starting_date !== 'undefined' && val.starting_date !== null ?
-              format(new Date(val.starting_date),'dd MMM, yyyy') : ''
+              val.starting_date ?
+              format(new Date(val.starting_date),'dd MMM, yyyy') : '-'
             }
                 </td>
                 <td>
                 {
               val.timelines !== 'undefined' && val.timelines !== null ?
-              val.timelines : ''
+              val.timelines : '-'
             }
                 </td>
                 {/* <td>{get_two_names(val.assigned)}</td> */}
                 <td>
                 {
               val.cost !== 'undefined' && val.cost !== null ?
-              `₹ ${val.cost}` : ''
+              `₹ ${val.cost}` : '-'
             }</td>
             <td>
               <div className={styles.client_serv_action_main_div}>
@@ -905,14 +905,14 @@ function ClientDetails() {
                 <td>
                 {
               val.server.name !== 'undefined' && val.server.name !== null ?
-              val.server.name : ''
+              val.server.name : '-'
             }
                 </td>
 
                 <td>
                 {
               val.server.type !== 'undefined' && val.server.type !== null ?
-              val.server.type : ''
+              val.server.type : '-'
             }
                 </td>
 
@@ -920,19 +920,19 @@ function ClientDetails() {
                 {
                   val.serverPackage ?
               val.serverPackage.package_name !== 'undefined' && val.serverPackage.package_name !== null ?
-              val.serverPackage.package_name : '' : ''
+              val.serverPackage.package_name : '-' : '-'
             }
                 </td>
                 <td>
                 {
-              val.purchase_date !== 'undefined' && val.purchase_date !== null ?
-              format(new Date(val.purchase_date),'dd MMM, yyyy') : ''
+              val.purchase_date ?
+              format(new Date(val.purchase_date),'dd MMM, yyyy') : '-'
             }
                 </td>
                 <td>
                 {
-              val.expiry_date !== 'undefined' && val.expiry_date !== null ?
-              format(new Date(val.expiry_date),'dd MMM, yyyy') : ''
+              val.expiry_date ?
+              format(new Date(val.expiry_date),'dd MMM, yyyy') : '-'
             }
                 </td>
                 {/* <td>{get_two_names(val.assigned)}</td> */}
@@ -940,7 +940,7 @@ function ClientDetails() {
                 {
                   val.serverPackage ? 
                val.serverPackage.cost !== 'undefined' &&  val.serverPackage.cost !== null ?
-              `₹ ${ val.serverPackage.cost}` : '' : ''
+              `₹ ${ val.serverPackage.cost}` : '-' : '-'
             }</td>
             {/* <td>
              
@@ -993,13 +993,13 @@ function ClientDetails() {
                 {/* Data */}
                 <div>
                     <p className={styles.timeline_title}>
-                    {val.name !== 'undefined' && val.name !== null ? val.name : ''} - <span>
-                      {val.date !== 'undefined' && val.date !== null ? val.date : ''}
+                    {val.name !== 'undefined' && val.name !== null ? val.name : '-'} - <span>
+                      {val.date !== 'undefined' && val.date !== null ? val.date : '-'}
                       </span>
                     </p>
     
                     <p className={styles.timeline_by}>
-                    {val.by !== 'undefined' && val.by !== null ? val.by : ''}
+                    {val.by !== 'undefined' && val.by !== null ? val.by : '-'}
                     </p>
                     
                     {/* Timeline Detail */}
@@ -1018,14 +1018,14 @@ function ClientDetails() {
                               <p className={styles.timeline_info_title}>
                               {info_val.meeting_name !== 'undefined' && 
                               info_val.meeting_name !== null ? 
-                              info_val.meeting_name : ''}
+                              info_val.meeting_name : '-'}
                               </p>
                               <p className={styles.timeline_info_lead}>
                               {info_val.desg !== 'undefined' && 
                               info_val.desg !== null ? 
-                              info_val.desg : ''} <span>.</span> {info_val.date_by !== 'undefined' && 
+                              info_val.desg : '-'} <span>.</span> {info_val.date_by !== 'undefined' && 
                                   info_val.date_by !== null ? 
-                                  info_val.date_by : ''}                    
+                                  info_val.date_by : '-'}                    
                               </p>
                             </div>
                           </div>

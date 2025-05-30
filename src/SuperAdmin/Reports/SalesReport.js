@@ -132,7 +132,7 @@ function SalesReport() {
                   if (!tooltipEl) {
                     tooltipEl = document.createElement('div');
                     tooltipEl.id = 'chart-tooltip-doughnut';
-                    tooltipEl.style.width = '90px';
+                    // tooltipEl.style.width = '90px';
                     tooltipEl.style.position = 'absolute';
                     tooltipEl.style.background = '#ffffff';
                     tooltipEl.style.border = '1px solid #EEEEEE';
@@ -154,7 +154,7 @@ function SalesReport() {
                   // Check if all datasets appear
                   //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
               
-                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative">`;
+                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative;z-index:15">`;
               
                   tooltipModel.dataPoints.forEach((point) => {
                     const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
@@ -166,16 +166,6 @@ function SalesReport() {
                         <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
                         ${raw.toLocaleString()}
                         </span>
-                         <div style="
-                                    position: absolute;
-                                    bottom: -20px;
-                                    left: -20%;
-                                    transform: translateX(-50%);
-                                   width: 0; 
-                                   height: 0; 
-                                   border-left: 0px solid transparent;
-                                   border-right: 10px solid transparent;
-                                   border-top: 10px solid #fff;"></div>
                         `;
                   });
               
@@ -905,7 +895,7 @@ const options3 = {
                                  onClick={() => lead_detail_fun(lead.lead_id)}>
                                 
                                 <p>
-                            {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
+                            {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : '-'}
                             </p>
                             </div>
                             
@@ -915,7 +905,7 @@ const options3 = {
                             <div className={styles.list_info_img_div}>
                                
                                 <p>
-                            {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
+                            {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
                             </p>
                             </div>
                             
@@ -929,16 +919,16 @@ const options3 = {
                     >
                         {lead.source}
                     </div> 
-                    : ''}
+                    : '-'}
                             
                         </td>
                         <td style={{color: lead.color_code
                         }}>
-                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : ''}
+                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : '-'}
                         </td>
 
                         <td>
-                        {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
+                        {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
                             
                         </td>
                        

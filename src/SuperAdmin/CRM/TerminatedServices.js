@@ -162,30 +162,30 @@ function TerminatedServices() {
                        <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                             onClick={() => detail_fun(val.client_id)}>
-                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
+                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'}
                         </div>
                                                    
                         </td>
                         <td>
-                        {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}  
+                        {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '-'}  
                         </td>
 
                         <td>
-                        {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : ''}  
+                        {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : '-'}  
                         </td>
 
                         <td>
-                        {val.termination_date !== 'undefined' && val.termination_date !== null ? 
+                        {val.termination_date ? 
                         <div className={styles.list_status_div}
                              style={GetDate7or15DaysDiff(val.termination_date)}>
                        {format(new Date(val.termination_date),'dd-MM-yyyy')}
                         </div>
-                        : ''}  
+                        : '-'}  
                         </td>
 
                         
                         <td>
-                        {val.remarks !== 'undefined' && val.remarks !== null ? val.remarks : ''}
+                        {val.remarks !== 'undefined' && val.remarks !== null ? val.remarks : '-'}
                         </td>
 
                         

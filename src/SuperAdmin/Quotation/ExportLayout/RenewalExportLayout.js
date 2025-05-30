@@ -105,22 +105,22 @@ function RenewalExportLayout() {
                                  <tr key={index}>
                                      <td>{index+1}</td>
                                      <td>
-                                     {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
+                                     {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'}
                                          
                                      </td>
                                      
                                      <td>
-                                     {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}
+                                     {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '-'}
                                      </td>
                                     
              
                                      <td>
-                                     {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : ''}
+                                     {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : '-'}
                                          
                                      </td>
              
                                      <td>
-                                     {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : ''}
+                                     {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : '-'}
                                      </td>
 
              

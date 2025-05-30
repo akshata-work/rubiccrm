@@ -19,6 +19,7 @@ import MessageToast from '../CommonComponent/MessageToast';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import Loader from '../../CommonComponents/Loader';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
 
 function EditLead() {
             
@@ -429,6 +430,33 @@ function EditLead() {
   
         //Get Lead Tag
         const get_lead_tag = AddLeadTag
+
+        //List of users
+                      const [user,setUser] = useState([])
+                      useEffect(()=>{
+                        getUser()
+                      },[])
+                  
+                      const getUser = async() =>
+                      {
+                           try
+                                  {
+                                    const res_data = await GetUserList(auth_token);
+                                    //console.log('user list:',res_data)
+                                    if(res_data.status === '1')
+                                    {
+                                      setUser(res_data.data)
+                                    }
+                                    else 
+                                    {
+                                      setUser([])
+                                    }
+                                  }
+                                  catch(error)
+                                  {
+                                     console.error('API error:',error)
+                                  }
+                      }
   return (
     
     <>
@@ -599,7 +627,12 @@ function EditLead() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.reffered_by}>
                         <option value='' disabled>Select</option>
-                        <option value='1'>Preeti</option>
+                         {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
                         <option value='0'>Other</option>
                         
             </Form.Select>

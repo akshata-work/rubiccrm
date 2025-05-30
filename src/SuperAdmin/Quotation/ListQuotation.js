@@ -164,7 +164,7 @@ function ListQuotation() {
           const row = headers.map(header => {
             if(header.key === 'quotation_date')
               {
-                if(item.quotation_date !== 'undefined' && item.quotation_date !== null)
+                if(item.quotation_date)
                 {
                   const name = format(new Date(item.quotation_date),'dd-MM-yyyy')
                   return name
@@ -180,7 +180,7 @@ function ListQuotation() {
                 }
              else if(header.key === 'validity_date')
                 {
-                  if(item.validity_date !== 'undefined' && item.validity_date !== null)
+                  if(item.validity_date)
                   {
                     const name = format(new Date(item.validity_date),'dd-MM-yyyy')
                     return name
@@ -355,42 +355,42 @@ function ListQuotation() {
                          <td>
                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                onClick={() => detail_fun(val.id)}>
-                      {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : ''}
+                      {val.quotation_number !== 'undefined' && val.quotation_number !== null ? val.quotation_number : '-'}
                       </div>
                       </td>
                       <td>
-                          {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''} 
+                          {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'} 
                       </td>
 
                         <td>
-                        {val.quotation_date !== 'undefined' && val.quotation_date !== null ? 
+                        {val.quotation_date ? 
                           <div
                           className={styles.list_status_div}
                           style={{ backgroundColor: '#EDF1F5' }}
                       >
                            {format(new Date(val.quotation_date),'dd-MM-yyyy')}
                       </div> 
-                          : ''}
+                          : '-'}
                             
                         </td>
 
                         <td>
-                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : ''}
+                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : '-'}
                         </td>
                         <td>
                         {
-                        val.validity_date !== 'undefined' && val.validity_date !== null ? 
+                        val.validity_date ? 
                         <div
                         className={styles.list_status_div}
                         style={GetDate7or15DaysDiff(val.validity_date)}
                     >
                          {format(new Date(val.validity_date),'dd-MM-yyyy')}
                     </div> 
-                    : ''}
+                    : '-'}
                             
                         </td>
                         <td>
-                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : ''}
+                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : '-'}
                             
                         </td>
                        

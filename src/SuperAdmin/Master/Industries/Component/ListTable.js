@@ -171,12 +171,12 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : ''}
+                          {val.industry_name !== 'undefined' && val.industry_name !== null ? val.industry_name : '-'}
                           </div>
                           
                       </td>
                       <td>
-                      {val.industry_code !== 'undefined' && val.industry_code !== null ? val.industry_code : ''}
+                      {val.industry_code !== 'undefined' && val.industry_code !== null ? val.industry_code : '-'}
                           
                       </td>
 

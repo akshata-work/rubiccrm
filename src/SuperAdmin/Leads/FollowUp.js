@@ -452,11 +452,11 @@ function FollowUp() {
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                      {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
+                      {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : '-'}
                           
                       </td>
                       <td>
-                      {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
+                      {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
                           
                       </td>
                       <td>
@@ -468,16 +468,16 @@ function FollowUp() {
                     >
                         {lead.source}
                     </div> 
-                    : ''}
+                    : '-'}
                       </td>
 
                       <td style={{color: lead.color_code
                         }}>
-                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : ''}
+                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : '-'}
                         </td>
 
                       <td>
-                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
+                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
                       </td>
                       <td>
                           {

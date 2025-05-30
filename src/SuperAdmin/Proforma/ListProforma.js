@@ -258,32 +258,32 @@ function ListProforma() {
                          <td>
                          <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => detail_fun(val.id)}>
-                        {val.invoice_number !== 'undefined' && val.invoice_number !== null ? val.invoice_number : ''}
+                        {val.invoice_number !== 'undefined' && val.invoice_number !== null ? val.invoice_number : '-'}
                         </div>
                         </td>
                         <td>
-                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : ''}
+                            {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'}
                         </td>
 
                         <td>
                         {
-                        val.validity_date !== 'undefined' && val.validity_date !== null ? 
+                        val.validity_date ? 
                         <div
                         className={styles.list_status_div}
                         style={GetDate7or15DaysDiff(val.validity_date)}
                     >
                          {format(new Date(val.validity_date),'dd-MM-yyyy')}
                     </div> 
-                    : ''}
+                    : '-'}
                             
                         </td>
 
                         <td>
-                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : ''}
+                        {val.total !== 'undefined' && val.total !== null ? `₹ ${val.total}` : '-'}
                         </td>
                         
                         <td>
-                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : ''}
+                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : '-'}
                             
                         </td>
                        

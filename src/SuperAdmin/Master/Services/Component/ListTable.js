@@ -53,11 +53,11 @@ function ListTable({add_check,setAdd_check}) {
                             const data = res_data.data.map((val)=>({
                               ...val,
                               department_names_str: val.department_names !== 'undefined' && val.department_names !== null ?
-                                                    val.department_names.toString() : '',//converting array to string
+                                                    val.department_names.toString() : '-',//converting array to string
                               sub_service_name_defined: val.is_parent !== 'undefined' && val.is_parent !== null ?
                                                         val.is_parent === 0 ? 
-                                                        val.parent_service_name ? val.parent_service_name : '' : 
-                                                        val.service_name ? val.service_name : '' : ''
+                                                        val.parent_service_name ? val.parent_service_name : '-' : 
+                                                        val.service_name ? val.service_name : '-' : '-'
                             }))
                             setDeptdata(data)
                             setOrignalDept(data)
@@ -201,23 +201,23 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : ''}
+                          {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '-'}
                           </div>
                           
                       </td>
                       <td>
-                      {val.sub_service_name_defined !== 'undefined' && val.sub_service_name_defined !== null ? val.sub_service_name_defined : ''}
+                      {val.sub_service_name_defined !== 'undefined' && val.sub_service_name_defined !== null ? val.sub_service_name_defined : '-'}
                           
                       </td>
 
                       <td>
-                      {val.service_code !== 'undefined' && val.service_code !== null ? val.service_code : ''}
+                      {val.service_code !== 'undefined' && val.service_code !== null ? val.service_code : '-'}
                           
                       </td>
 
                       <td>
                       {val.department_names_str !== 'undefined' && val.department_names_str !== null ? 
-                       GetTwoWordAndDot(val.department_names_str) : ''}
+                       GetTwoWordAndDot(val.department_names_str) : '-'}
                       </td>
 
                       

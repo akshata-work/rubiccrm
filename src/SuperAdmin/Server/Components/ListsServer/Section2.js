@@ -264,37 +264,37 @@ function Section2({getListServer}) {
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
                                 
                                 <p>
-                            {val.name !== 'undefined' && val.name !== null ? val.name : ''}
+                            {val.name !== 'undefined' && val.name !== null ? val.name : '-'}
                             </p>
                             </div>
                             
                         </td>
 
                         <td>
-                        {val.server_type_name !== 'undefined' && val.server_type_name !== null ? val.server_type_name : ''}
+                        {val.server_type_name !== 'undefined' && val.server_type_name !== null ? val.server_type_name : '-'}
                         </td>
 
                         <td>
-                        {val.renewal_cost !== 'undefined' && val.renewal_cost !== null ? `₹ ${val.renewal_cost}` : ''}
+                        {val.renewal_cost !== 'undefined' && val.renewal_cost !== null ? `₹ ${val.renewal_cost}` : '-'}
                         </td>
                         <td>
                         {
-                        val.renewal_date !== 'undefined' && val.renewal_date !== null ? 
+                        val.renewal_date ? 
                         <div
                         className={styles.list_status_div}
                         style={GetDate7or15DaysDiff(val.renewal_date)}
                     >
                         {format(new Date(val.renewal_date),'dd-MM-yyyy')}
                     </div> 
-                    : ''}
+                    : '-'}
                             
                         </td>
                         <td>
-                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : ''}
+                        {val.space_gb !== 'undefined' && val.space_gb !== null ? val.space_gb : '-'}
                         </td>
 
                         <td>
-                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : ''}
+                        {val.bandwidth_gb !== 'undefined' && val.bandwidth_gb !== null ? val.bandwidth_gb : '-'}
                             
                         </td>
                         

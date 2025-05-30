@@ -580,7 +580,7 @@ return (
                                onClick={() => lead_detail_fun(lead.lead_id)}>
                               
                               <p>
-                          {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : ''}
+                          {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : '-'}
                           </p>
                           </div>
                           
@@ -590,7 +590,7 @@ return (
                           <div className={styles.list_info_img_div}>
                              
                               <p>
-                          {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : ''}
+                          {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
                           </p>
                           </div>
                           
@@ -604,16 +604,16 @@ return (
                   >
                       {lead.source}
                   </div> 
-                  : ''}
+                  : '-'}
                           
                       </td>
                       <td style={{color: lead.color_code
                       }}>
-                      {lead.status !== 'undefined' && lead.status !== null ? lead.status : ''}
+                      {lead.status !== 'undefined' && lead.status !== null ? lead.status : '-'}
                       </td>
 
                       <td>
-                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : ''}
+                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
                           
                       </td>
                      

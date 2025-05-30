@@ -344,7 +344,7 @@ Note
           return <div className='mt-4' key={index}>
       
       <a href={val.file_url ? val.file_url : ''} target="_blank" rel="noopener noreferrer" className={styles.commenter_name}>
-        {val.file_url ? val.file_url : ''}
+        {val.file_url ? val.file_url : '-'}
       </a>
           </div>
         })

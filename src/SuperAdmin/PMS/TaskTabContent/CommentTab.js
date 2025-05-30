@@ -372,18 +372,18 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
           <div className='d-flex gap-3 align-items-center'>
                   
                   <div className={styles.commenter_name_div}>
-                  {val.commenter ? val.commenter.first_name ? GetFirstLetters(val.commenter.first_name) : '' : ''}
+                  {val.commenter ? val.commenter.first_name ? GetFirstLetters(val.commenter.first_name) : '-' : '-'}
                  </div>
                  <div>
                      <p className={styles.commenter_name}>
-                     {val.commenter ? val.commenter.first_name ? val.commenter.first_name : '' : ''}
+                     {val.commenter ? val.commenter.first_name ? val.commenter.first_name : '-' : '-'}
                      </p>
                  </div>
                </div>
                {/* Comment and mentions */}
                <div className={styles.comment_info_div}>
                 <p>
-                {val.comment ? val.comment : ''}
+                {val.comment ? val.comment : '-'}
                 </p>
                </div>
           </div>

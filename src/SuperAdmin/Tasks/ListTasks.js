@@ -236,11 +236,11 @@ function ListTasks() {
                     <tr key={index}>
                          <td>{index+1}</td>
                         <td className={styles.list_task_cursor_td} onClick={()=>detail_task_fun(val.id)}>
-                        {val.title !== 'undefined' && val.title !== null ? val.title : ''}   
+                        {val.title !== 'undefined' && val.title !== null ? val.title : '-'}   
                         </td>
 
                         <td>
-                        {val.assigned_by !== 'undefined' && val.assigned_by !== null ? getassigned_by(val.assigned_by ): ''}
+                        {val.assigned_by !== 'undefined' && val.assigned_by !== null ? getassigned_by(val.assigned_by ): '-'}
                             
                         </td>
 
@@ -250,7 +250,7 @@ function ListTasks() {
                             <FaCalendarAlt/>  {val.due_date}
                           </div>
                          : 
-                         ''}
+                         '-'}
                             
                         </td>
 
@@ -275,7 +275,7 @@ function ListTasks() {
                     >
                         {getPriority(val.priority)}
                     </div> 
-                    : ''}
+                    : '-'}
                             
                         </td>
 
