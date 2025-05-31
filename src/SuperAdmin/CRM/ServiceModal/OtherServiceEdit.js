@@ -6,6 +6,8 @@ import { AddPayScale } from '../../../CommonData/AddPayScale';
 import styles from '../../styles/CRM/AddClient.module.css'
 
 import { Col, Form, Row } from 'react-bootstrap';
+import { useSelector } from 'react-redux';
+import { GetUserList } from '../../../CommonFunctions/GetUserList';
 
 function OtherServiceEdit({props}) {
      //Get PayScale
@@ -20,6 +22,7 @@ function OtherServiceEdit({props}) {
                 starting_date: "",
                 timelines: "",
                 cost: "",
+                assigned_to: ""
                    })
            
                    const [errors,setErrors] = useState({})
@@ -70,6 +73,7 @@ function OtherServiceEdit({props}) {
                                starting_date: data[0].starting_date,
                                timelines: data[0].timelines,
                                cost: data[0].cost,
+                               assigned_to: data[0].assigned_to
                            })
                            
                        }
@@ -182,6 +186,7 @@ function OtherServiceEdit({props}) {
                     starting_date: "",
                     timelines: "",
                     cost: "",
+                    assigned_to: ""
                  })
                  props.onHide()
             }
@@ -224,6 +229,7 @@ function OtherServiceEdit({props}) {
                     starting_date,
                     timelines,
                     cost,
+                    assigned_to
                 } = localData
          
                 const newErrors = {}
@@ -257,7 +263,11 @@ function OtherServiceEdit({props}) {
                 {
                  newErrors.cost = 'Please enter cost'
                 }
-         
+                
+                if(assigned_to === '')
+                {
+                  newErrors.assigned_to = 'Please select assigned to'
+                }
                 return newErrors
              };
             
@@ -274,7 +284,33 @@ function OtherServiceEdit({props}) {
             },[service_arr_data])
 
             
-        
+   //List of users
+                  const [user,setUser] = useState([])
+                  useEffect(()=>{
+                    getUser()
+                  },[])
+  
+                const auth_token = useSelector((state)=>state.crm_authData.token)
+                  const getUser = async() =>
+                  {
+                       try
+                              {
+                                const res_data = await GetUserList(auth_token);
+                                //console.log('user list:',res_data)
+                                if(res_data.status === '1')
+                                {
+                                  setUser(res_data.data)
+                                }
+                                else 
+                                {
+                                  setUser([])
+                                }
+                              }
+                              catch(error)
+                              {
+                                 console.error('API error:',error)
+                              }
+                  }    
   return (
     <>
        <div className={styles.other_service_form_div}>
@@ -420,6 +456,33 @@ function OtherServiceEdit({props}) {
                                           </Form.Control.Feedback>
                                     </Form.Group>
                                     </div>
+
+                                     <Form.Group className={styles.add_form_grp}>
+                                      <Form.Label className={styles.add_form_label}>
+                                      Assigned to <span>*</span>
+                                      </Form.Label>
+                                      <Form.Select name='assigned_to'
+                                                    className={styles.add_form_input}
+                                                    value={localData.assigned_to}
+                                                    style={{ color: localData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                                                            fontSize: localData.assigned_to === "" ? "13px" : "16px",
+                                                            fontWeight: localData.assigned_to === "" ? "300px" : "400"}} 
+                                                            onChange={(e)=> handleChange(e)}
+                                                            isInvalid={!!errors.assigned_to}
+                                                        >
+                                                            <option value='' disabled>Select</option>
+                                                           {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
+                                                              
+                                                  </Form.Select>
+                                      <Form.Control.Feedback type='invalid'>
+                                              {errors.assigned_to}
+                                          </Form.Control.Feedback>
+                                    </Form.Group>
                                   </div>
             <div className={styles.service_add_btn_main_div}>
                           <button className={`${styles.service_save_btn} tbl_add_btn`} 

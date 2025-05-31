@@ -7,13 +7,17 @@ import styles from '../styles/Server/ServerDetails.module.css'
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useLocation, useNavigate } from 'react-router-dom';
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
-import { Col, Form, ProgressBar, Row } from 'react-bootstrap';
+import { Col, Form, ProgressBar, Row, Tab, Table, Tabs } from 'react-bootstrap';
 
 import { useSelector } from 'react-redux';
 import GetServerDetailsAPI from './GetServerDetailsAPI';
 import Loader from '../../CommonComponents/Loader';
 import { format } from 'date-fns';
 import MessageToast from '../CommonComponent/MessageToast';
+import Client from './ServerDetailTab/Client';
+import Package from './ServerDetailTab/Package';
+
+
 
 const EditModal = lazy(() => import('./Components/ListsServer/EditModal'));
 
@@ -23,7 +27,7 @@ function ServerDetails() {
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const navigate = useNavigate()
     const location = useLocation()
-    const [edit_id,setEdit_id] = useState()
+    const [serverId,setServerId] = useState()
     const [server_details,setServer_details] = useState({})
     const [loading,setloading] = useState(false)
     const [edit_modal,setEdit_modal] = useState(false)
@@ -31,7 +35,7 @@ function ServerDetails() {
       if(location.state !== null)
       {
         const {server_id} = location.state
-        setEdit_id(server_id)
+        setServerId(server_id)
         getServerDetailsAPI(server_id)
       }
     },[location,edit_modal])
@@ -54,6 +58,7 @@ function ServerDetails() {
       //Toast
       const [toast_show,setToast_show] = useState(false)
       const [api_del_msg,setApi_del_msg] = useState('')
+      const [color,setColor] = useState('')
       const edit_fun = () =>
       {
         setEdit_modal(true)
@@ -64,6 +69,8 @@ function ServerDetails() {
   {
     return 'AWS'
   }
+
+
   return (
     <>
     {
@@ -236,7 +243,21 @@ function ServerDetails() {
 
 
         </div>
+    </div>
 
+    {/* Tabs */}
+         <div className={`${styles.serv_info_div} mt-2`}>
+      <Tabs
+      defaultActiveKey="client"
+      className={`${styles.dash_tab} mt-4`}
+    >
+      <Tab eventKey="client" title="Client">
+        <Client serverId={serverId}/>
+      </Tab>
+      <Tab eventKey="package" title="Package">
+         <Package serverId={serverId}/>
+      </Tab>
+    </Tabs>
     </div>
 
     </>
@@ -247,9 +268,10 @@ function ServerDetails() {
       <EditModal
       show={edit_modal}
       onHide={()=>setEdit_modal(false)}
-      edit_id={edit_id}
+      edit_id={serverId}
       setApi_del_msg={setApi_del_msg}
-      setToast_show={setToast_show}/>
+      setToast_show={setToast_show}
+      setColor={setColor}/>
     }
 
      {
@@ -258,7 +280,7 @@ function ServerDetails() {
             show={toast_show}
             setShow={setToast_show}
             api_msg={api_del_msg}
-          />
+            color={color}/>
           }
     </>
     :

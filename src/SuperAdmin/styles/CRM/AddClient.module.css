@@ -494,20 +494,21 @@
 
 .service_modal :global(.modal-dialog)
 {
-    max-width: 70%;
+    /* max-width: 70%; */
+     max-width: 95%;
 }
 
 .hosting_form_div
 {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     gap: 11px;
 }
 
 .other_service_form_div
 {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     gap: 11px;
 }
 
@@ -644,6 +645,17 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 11px;
     }
+
+    .add_multiform_btn_main_div
+    {
+        margin-top: 20px;
+    }
+
+    .add_multiform_btn_main_div button 
+    {
+        width: 100% !important;
+    }
+
      /* End of Add Services Modal */
 }
 /* End of Tablet View */
@@ -655,6 +667,21 @@
     .service_modal :global(.modal-dialog)
     {
     max-width: 90%;
+    }
+
+    .add_form_label
+    {
+        font-size: 12px;
+    }
+
+    .other_service_form_div
+    {
+    grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hosting_form_div
+    {
+    grid-template-columns: repeat(4, 1fr);
     }
     /* End of add service modal */
 }

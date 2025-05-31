@@ -431,6 +431,13 @@ button
 }
   /* End of View,Delete,Edit icons */
 
+  /* Modal */
+  .modal
+  {
+    padding-left: 0px!important;
+  }
+  /* End of Modal */
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {

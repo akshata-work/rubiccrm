@@ -22,6 +22,7 @@ import ProgressBarComp from '../../../CommonComponent/ProgressBarComp';
 import { format } from 'date-fns';
 import NoDataFound from '../../../CommonComponent/NoDataFound';
 import { ServerListContext } from '../../ListServer';
+import { useNavigate } from 'react-router-dom';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function Section1({getDoughnutData,getProgressBar}) {
@@ -246,7 +247,16 @@ const handleEvent = (event, picker) => {
   // );
 };
 
-
+// Detail page
+const navigate = useNavigate()
+    const detail_fun = (id) =>
+    {
+       navigate('/server-details', {
+       state: {
+        server_id : id
+       }
+       })
+    }
   return (
     <>
       {/* Donghnut Chart & Progress Bar */}
@@ -300,9 +310,11 @@ const handleEvent = (event, picker) => {
           {
             progress_data.map((val,index)=>{
               return <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`} key={index}>
+                <div onClick={()=>detail_fun(val.server_id)} className={styles.server_ultilisation_div}>
               <ProgressBarComp name={val.server_name !== 'undefined' && val.server_name !== null ? val.server_name : ''} 
                                percentage={val.usage_percent !== 'undefined' && val.usage_percent !== null ? val.usage_percent : 0}
               />
+              </div>
                </Col>
             })
           }

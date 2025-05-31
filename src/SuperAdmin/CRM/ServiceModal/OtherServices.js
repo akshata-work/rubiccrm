@@ -6,6 +6,8 @@ import { AddPayScale } from '../../../CommonData/AddPayScale';
 import styles from '../../styles/CRM/AddClient.module.css'
 
 import { Col, Form, Row } from 'react-bootstrap';
+import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import { useSelector } from 'react-redux';
 
 function OtherServices({props}) {
     //Get PayScale
@@ -20,6 +22,7 @@ function OtherServices({props}) {
                     starting_date: "",
                     timelines: "",
                     cost: "",
+                    assigned_to: ""
                 }
             ]
         })
@@ -34,6 +37,7 @@ function OtherServices({props}) {
                     starting_date: "",
                     timelines: "",
                     cost: "",
+                    assigned_to: ""
                 }
             ]
         });
@@ -99,6 +103,7 @@ function OtherServices({props}) {
                             starting_date: "",
                             timelines: "",
                             cost: "",
+                            assigned_to: ""
                         }
                     ]
                    }))
@@ -114,6 +119,7 @@ function OtherServices({props}) {
                     starting_date: "",
                     timelines: "",
                     cost: "",
+                    assigned_to: ""
                 }
             ]
         }));
@@ -301,6 +307,7 @@ function OtherServices({props}) {
                     starting_date: service.starting_date ? '' : 'Starting date is required',
                     cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
                           ? 'Cost is required' : '',
+                    assigned_to: service.assigned_to ? '' : 'Assigned to is required'
                 })),
             };
         
@@ -346,7 +353,33 @@ function OtherServices({props}) {
             },[service_arr_data])
 
         
+  //List of users
+                const [user,setUser] = useState([])
+                useEffect(()=>{
+                  getUser()
+                },[])
 
+              const auth_token = useSelector((state)=>state.crm_authData.token)
+                const getUser = async() =>
+                {
+                     try
+                            {
+                              const res_data = await GetUserList(auth_token);
+                              //console.log('user list:',res_data)
+                              if(res_data.status === '1')
+                              {
+                                setUser(res_data.data)
+                              }
+                              else 
+                              {
+                                setUser([])
+                              }
+                            }
+                            catch(error)
+                            {
+                               console.error('API error:',error)
+                            }
+                }
   return (
     <>
       {/* Form */}
@@ -374,17 +407,15 @@ function OtherServices({props}) {
                                                       <option value='' disabled>Select</option>
                                                       {
                                                           service_arr.length !== 0 &&
-                                                          service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
-                                                            const selectedIds = localServiceInfo.service_info
-                                                            .filter((_, idx) => idx !== ser_index) //excluding the current row
-                                                            .map(item => parseInt(item.service_name));//getting service name
+                                                          // service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
+                                                          //   const selectedIds = localServiceInfo.service_info
+                                                          //   .filter((_, idx) => idx !== ser_index) //excluding the current row
+                                                          //   .map(item => parseInt(item.service_name));//getting service name
                                                   
-                                                          const isDisabled = selectedIds.includes(val.id);//disabling the option if val.id of service_arr is there in selectedIds
-                                                           
-                                                          return <option value={val.id} key={index}
-                                                                            disabled={isDisabled}
-                                                                            style={{color: isDisabled ? '#CBCBCB' : '#000000'}}>
-                                                                                {val.service_name}
+                                                          // const isDisabled = selectedIds.includes(val.id);//disabling the option if val.id of service_arr is there in selectedIds
+                                                           service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
+                                                          return <option value={val.id} key={index}>
+                                                                           {val.service_name}
                                                                     </option>
                                                           })
                                                       }
@@ -505,6 +536,35 @@ function OtherServices({props}) {
                                              isInvalid={!!errors.service_info[ser_index].cost}/>
                                     <Form.Control.Feedback type='invalid'>
                                         {errors.service_info[ser_index].cost}
+                                    </Form.Control.Feedback>
+                              </Form.Group>
+                              </div>
+
+                              {/* Assigned To */}
+                              <div>
+                                <Form.Group className={styles.add_form_grp}>
+                                <Form.Label className={styles.add_form_label}>
+                                Assigned to <span>*</span>
+                                </Form.Label>
+                                <Form.Select name='assigned_to'
+                                             className={styles.add_form_input}
+                                             value={val_ser.assigned_to}
+                                             style={{ color: val_ser.assigned_to === "" ? "#CBCBCB" : "#000000",
+                                              fontSize: val_ser.assigned_to === "" ? "13px" : "16px",
+                                              fontWeight: val_ser.assigned_to === "" ? "300px" : "400", }}
+                                             onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                                            isInvalid={!!errors.service_info[ser_index].assigned_to}
+                                              >
+                                            <option value='' disabled>Select</option>
+                                            {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
+                                </Form.Select>
+                                <Form.Control.Feedback type='invalid'>
+                                        {errors.service_info[ser_index].assigned_to}
                                     </Form.Control.Feedback>
                               </Form.Group>
                               </div>

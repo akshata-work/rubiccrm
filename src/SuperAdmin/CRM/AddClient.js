@@ -423,7 +423,8 @@ function AddClient() {
                   pay_cycle: val.pay_cycle,
                   starting_date: val.starting_date,
                   timelines: val.timelines,
-                  cost: val.cost.replace('₹','')
+                  cost: val.cost.replace('₹',''),
+                  assigned_to: val.assigned_to
                 })),
                 hostings: formData.hosting_info.map((val)=>({ //Time been pass this way later need to change
                   service_name: val.service_name,
@@ -432,7 +433,8 @@ function AddClient() {
                   pay_cycle: val.pay_cycle,
                   starting_date: val.starting_date,
                   timelines: val.timelines,
-                  cost: val.cost.replace('₹','')
+                  cost: val.cost.replace('₹',''),
+                  assigned_to: val.assigned_to
                 })),
               status: formData.status //commented timebeing
           }
@@ -1673,7 +1675,7 @@ function AddClient() {
                     api_msg={api_err}
               color={color}/>
       {/* End of Modal */}
-      {console.log('formData:',formData)}
+      {/* {console.log('formData:',formData)} */}
           {/* {console.log('errors:',errors)} */}
       {/* {console.log('service_save:',service_save)} */}
 

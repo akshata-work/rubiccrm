@@ -487,6 +487,11 @@
 }
 /* Progress Bar */
 
+.server_ultilisation_div
+{
+    cursor: pointer;
+}
+
 /* End of Server */
 
 /* PMS */

@@ -2,13 +2,14 @@ import React, { lazy, useEffect, useState } from 'react'
 
 //Css
 import styles from '../../../styles/CommonCSS/AddModal.module.css'
-import { Form } from 'react-bootstrap'
+import { Col, Form, Row } from 'react-bootstrap'
 import { useSelector } from 'react-redux'
 import useGetClients from '../../../../CustomHooks/useGetClients'
 import useGetServices from '../../../../CustomHooks/useGetServices'
 import { AddPayScale } from '../../../../CommonData/AddPayScale'
 import useGetServerList from '../../../../CustomHooks/useGetServerList'
 import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI'
+import { GetUserList } from '../../../../CommonFunctions/GetUserList'
 
 function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -21,7 +22,8 @@ function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg,setCol
     pay_cycle: "",
     starting_date: "",
     timelines: "",
-    cost: ""
+    cost: "",
+    assigned_to: ''
  })
 
  const [errors,setErrors] = useState({})
@@ -188,14 +190,15 @@ const server_arr = useGetServerList()
         client_id:formData.client_id,
         service_name: formData.service_name,
         ...(formData.service_name === '4' && {
-          server_name: formData.service_name,
-          package_name: formData.service_name,
+          server_name: formData.server_name,
+          package_name: formData.package_name,
         }),
         sub_service_id: formData.sub_service_id,
         pay_cycle: formData.pay_cycle,
         starting_date: formData.starting_date,
         timelines: formData.timelines,
-        cost: formData.cost.replace('₹','')
+        cost: formData.cost.replace('₹',''),
+        assigned_to: formData.assigned_to
       }
       //console.log('res_body:',res_body)
       const response = await fetch(`${process.env.REACT_APP_BASE_URL}clientService/add`,{
@@ -220,7 +223,8 @@ const server_arr = useGetServerList()
             pay_cycle: "",
             starting_date: "",
             timelines: "",
-            cost: ""
+            cost: "",
+            assigned_to: "",
          })
          setToast_show(true)
          setApi_del_ter_msg(res_data.message)
@@ -255,7 +259,8 @@ const server_arr = useGetServerList()
         pay_cycle,
         starting_date,
         timelines,
-        cost
+        cost,
+        assigned_to
      } = {...formData}
 
      const newErrors = {}
@@ -281,6 +286,8 @@ const server_arr = useGetServerList()
         cost === '₹.' || cost === '₹')
     {newErrors.cost = 'Please enter the cost'}
 
+    if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
+
      return newErrors
 
  }
@@ -299,7 +306,8 @@ const server_arr = useGetServerList()
         pay_cycle: "",
         starting_date: "",
         timelines: "",
-        cost: ""
+        cost: "",
+        assigned_to: ''
      })
 
      setErrors({
@@ -311,7 +319,8 @@ const server_arr = useGetServerList()
         pay_cycle: "",
         starting_date: "",
         timelines: "",
-        cost: ""
+        cost: "",
+        assigned_to: ''
      })
  }
 
@@ -336,8 +345,37 @@ const client_arr = useGetClients()
 const pay_cycle_arr = AddPayScale
 
 
+ //List of users
+              const [user,setUser] = useState([])
+              useEffect(()=>{
+                getUser()
+              },[])
+          
+              const getUser = async() =>
+              {
+                   try
+                          {
+                            const res_data = await GetUserList(auth_token);
+                            //console.log('user list:',res_data)
+                            if(res_data.status === '1')
+                            {
+                              setUser(res_data.data)
+                            }
+                            else 
+                            {
+                              setUser([])
+                            }
+                          }
+                          catch(error)
+                          {
+                             console.error('API error:',error)
+                          }
+              }
+
   return (
     <>
+    <Row>
+      <Col md={6}>
         {/* name */}
         <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -364,8 +402,10 @@ const pay_cycle_arr = AddPayScale
                 {errors.client_id}
             </Form.Control.Feedback>
           </Form.Group>
+      </Col>
 
-           {/* service */}
+      <Col md={6}>
+       {/* service */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Service Name <span>*</span>
@@ -391,11 +431,14 @@ const pay_cycle_arr = AddPayScale
                 {errors.service_name}
             </Form.Control.Feedback>
           </Form.Group>
-
+      </Col>
+    </Row>
+       
           {
             formData.service_name === '4' &&
-            <>
-             <Form.Group className={styles.add_form_grp}>
+            <Row>
+              <Col md={6}>
+               <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Server Name <span>*</span>
             </Form.Label>
@@ -420,8 +463,10 @@ const pay_cycle_arr = AddPayScale
                 {errors.server_name}
             </Form.Control.Feedback>
           </Form.Group>
+              </Col>
 
-          <Form.Group className={styles.add_form_grp}>
+              <Col md={6}>
+              <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Package Name <span>*</span>
             </Form.Label>
@@ -446,9 +491,12 @@ const pay_cycle_arr = AddPayScale
                 {errors.service_name}
             </Form.Control.Feedback>
           </Form.Group>
-            </>
+              </Col>
+            </Row>
           }
        
+       <Row>
+        <Col md={6}>
         {/* Sub Services */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -475,8 +523,9 @@ const pay_cycle_arr = AddPayScale
                 {errors.sub_service_id}
             </Form.Control.Feedback>
           </Form.Group>
-          
-         
+        </Col>
+
+        <Col md={6}>
          {/* Pay Cycle */}
          <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -503,9 +552,10 @@ const pay_cycle_arr = AddPayScale
                 {errors.pay_cycle}
             </Form.Control.Feedback>
           </Form.Group>
+        </Col>
 
-
-            {/* Starting Date */}
+        <Col md={6}>
+        {/* Starting Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Starting Date <span>*</span>
@@ -524,9 +574,10 @@ const pay_cycle_arr = AddPayScale
                 {errors.starting_date}
             </Form.Control.Feedback>
           </Form.Group>
+        </Col>
 
-
-          {/* Timelines */}
+        <Col md={6}>
+         {/* Timelines */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Timelines <span>*</span>
@@ -542,8 +593,10 @@ const pay_cycle_arr = AddPayScale
                 {errors.timelines}
             </Form.Control.Feedback>
           </Form.Group>
+        </Col>
 
-          {/* Cost */}
+        <Col md={6}>
+        {/* Cost */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Cost <span>*</span>
@@ -559,7 +612,37 @@ const pay_cycle_arr = AddPayScale
                 {errors.cost}
             </Form.Control.Feedback>
           </Form.Group>
-        
+        </Col>
+
+        <Col md={6}>
+         {/* Assigned To */}
+        <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Assigned to <span>*</span>
+            </Form.Label>
+            <Form.Select name='assigned_to'
+                         className={styles.add_form_input}
+                         value={formData.assigned_to}
+                         style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.assigned_to === "" ? "13px" : "16px",
+                          fontWeight: formData.assigned_to === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.assigned_to}>
+                        <option value='' disabled>Select</option>
+                         {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.assigned_to}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+       </Row>
         
           <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

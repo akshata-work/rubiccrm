@@ -6,7 +6,7 @@ import { Col, Dropdown, Form, Row, Table } from 'react-bootstrap'
 
 
 //Icons
-import { FaCalendarAlt } from "react-icons/fa";
+import { FaAngleDown, FaAngleUp, FaCalendarAlt } from "react-icons/fa";
 import { GrAttachment } from "react-icons/gr";
 import AttachmentModal from './AttachmentModal';
 import CreateTask from './CreateTask';
@@ -18,6 +18,7 @@ import MessageToast from '../CommonComponent/MessageToast';
 import Loader from '../../CommonComponents/Loader';
 import DeleteModal from './DeleteModal';
 import UpdateStatus from './UpdateStatus';
+import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 
 function ListTasks() {
    
@@ -168,6 +169,14 @@ function ListTasks() {
       setUpdate_status_modal(true)
         setTask_id(id)
     }
+
+    //Sorting
+        const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+                
+        const handleSort = (column) => {
+        const sortedData = GetTableSortColumn(task,column,sortConfig, setSortConfig)
+                  setTask(sortedData);
+              };
   return (
     <>
     {
@@ -195,8 +204,8 @@ function ListTasks() {
     {/* End of Top Bar */}
 
     {/* Task Details */}
-    <Row className='m-0'>
-        <Col lg={12}>
+    {/* <Row className='m-0'>
+        <Col lg={12}> */}
         {/* <p className={styles.task_tbl_name}>
         All Task
         </p> */}
@@ -209,23 +218,49 @@ function ListTasks() {
                 <tr>
                    <th></th>
                     <th>
-                            Task Title
-                    </th>
-                    <th>
-                            Assigned By 
+                      <div className='d-flex gap-2 align-items-center'>
+                                Task Title <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('title')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('title')}/>
+                                    </div>
+                            </div>
                       
                     </th>
                     <th>
-                            Due Date 
-                     
+                      <div className='d-flex gap-2 align-items-center'>
+                                Assigned By <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('assigned_by')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('assigned_by')}/>
+                       </div>
+                      </div>
+                    </th>
+                    <th>
+                       <div className='d-flex gap-2 align-items-center'>
+                                Due Date  <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date')}/>
+                       </div>
+                      </div>
                     </th>
 
                     <th>
-                         Attachment 
+                      <div className='d-flex gap-2 align-items-center'>
+                                Attachment  <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('upload_files')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('upload_files')}/>
+                       </div>
+                      </div>
+                          
                     </th>
 
                     <th>
-                      Priority
+                       <div className='d-flex gap-2 align-items-center'>
+                                Priority  <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
+                       </div>
+                      </div>
+                      
                     </th>
 
                     <th></th>
@@ -298,7 +333,7 @@ function ListTasks() {
     </Table>
         }
         </div>
-        </Col>
+        {/* </Col> */}
 
         {/* <Col lg={4}>
         <p className={styles.task_tbl_name}>
@@ -345,7 +380,7 @@ function ListTasks() {
         
 
         </Col> */}
-    </Row>
+    {/* </Row> */}
 
     {/* Modal */}
     {

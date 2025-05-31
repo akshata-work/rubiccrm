@@ -1066,6 +1066,8 @@ function ClientDetails() {
       show={service_modal}
       onHide={() => setService_modal(false)}
       service_id={edit_service_id}
+      setApi_del_ter_msg={setApi_del_ter_msg}
+      setToast_show={setToast_show}
       setColor={setColor}/>
     }
     

@@ -33,9 +33,8 @@ function Services() {
       Services
       </p>
 
-      <Row className='m-0'>
-        <Col lg={4} md={6}>
-        <div className={`${styles.form_table_main_div} ${styles.form_table_scroll_div}`}>
+      
+        <div className={`${styles.form_table_main_div} mb-4`}>
         <p className={styles.sub_title}>
           Add Services
         </p>
@@ -45,17 +44,14 @@ function Services() {
                 setApi_del_ter_msg={setApi_del_ter_msg}
                 setColor={setColor}/>
         </div>
-        </Col>
-
-        <Col lg={8} md={6} className={`${styles.list_tbl_col} ps-md-0`}>
+        
         <div className={styles.form_table_main_div}>
         <p className={styles.sub_title}>
         Services List
         </p>
         <ListTable add_check={add_check} setAdd_check={setAdd_check}/>
         </div>
-        </Col>
-      </Row>
+        
 
       {/* Toast */}
     {

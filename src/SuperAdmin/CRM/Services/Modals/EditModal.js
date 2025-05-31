@@ -16,17 +16,22 @@ import { AddPayScale } from '../../../../CommonData/AddPayScale';
 import { GetServiceList } from '../GetServiceList';
 import useGetServerList from '../../../../CustomHooks/useGetServerList';
 import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI';
+import { GetUserList } from '../../../../CommonFunctions/GetUserList';
+import { format } from 'date-fns';
 
 function EditModal(props) {
     //FormData
              const [formData,setFormData] = useState({
                 client_id:'',
                 service_name: '',
+                server_name: '',
+                package_name: '',
                 sub_service_id: '',
                 pay_cycle: "",
                 starting_date: "",
                 timelines: "",
-                cost: ""
+                cost: "",
+                assigned_to: ""
              })
          
              const [errors,setErrors] = useState({})
@@ -116,9 +121,10 @@ function EditModal(props) {
                                   data.package_name !== 'undefined' && data.package_name !== null ? data.package_name : '' : '',
                     sub_service_id: data.sub_service_id !== 'undefined' && data.sub_service_id !== null ? data.sub_service_id : '',
                     pay_cycle: data.pay_cycle !== 'undefined' && data.pay_cycle !== null ? data.pay_cycle : '',
-                    starting_date: data.starting_date !== 'undefined' && data.starting_date !== null ? data.starting_date : '',
+                    starting_date: data.starting_date ? format(new Date(data.starting_date), 'yyyy-MM-dd') : '',
                     timelines: data.timelines !== 'undefined' && data.timelines !== null ? data.timelines : '',
                     cost: data.cost !== 'undefined' && data.cost !== null ? `₹${data.cost}` : '',
+                    assigned_to: data.assigned_to ? data.assigned_to : ''
                 })
               }
             }
@@ -130,64 +136,76 @@ function EditModal(props) {
          
              // OnChange
              const handleChange = (e) =>
-             {
-              setApi_msg('')
-                const {name,value} = e.target
-                const newData = {...formData}
-                if(name === 'cost')
-                    {
-                        if(value === '')
-                            {
-                                //newData[name] = '';
-                                setFormData({
-                                   ...formData,
-                                   [name]: ''
-                                })
-                              return
-                            }
-                            else
-                            {
-                              const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                              if ((numericValue.match(/\./g) || []).length > 1) {
-                                e.target.value = ''
-                                return; // Prevent the change if there's more than one dot
-                              }
-                              else
-                              {
-                                //newData[name] = numericValue;
-                                setFormData({
-                                   ...formData,
-                                   [name]: `₹${numericValue}`
-                                })
-                              }
-                
-                            }
-                    }
-                    else if(name === 'service_name')
-                      {
-                        getSubService(value)
-                        newData[name] = value;
-                        setFormData(newData) 
-                      }
-                    else
-                    {
-                        newData[name] = value;
-                        setFormData(newData) 
-                    }
-         
-                 //Clearing errors
-                 if(!!errors[name])
-                 {
-                     setErrors({
-                         ...errors,
-                         [name]: null
-                     })
-                 }
-             }
+ {
+  props.setApi_del_ter_msg('')
+    const {name,value} = e.target
+    const newData = {...formData}
+    if(name === 'cost')
+        {
+            if(value === '')
+                {
+                    //newData[name] = '';
+                    setFormData({
+                       ...formData,
+                       [name]: ''
+                    })
+                  return
+                }
+                else
+                {
+                  const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+                  if ((numericValue.match(/\./g) || []).length > 1) {
+                    e.target.value = ''
+                    return; // Prevent the change if there's more than one dot
+                  }
+                  else
+                  {
+                    //newData[name] = numericValue;
+                    setFormData({
+                       ...formData,
+                       [name]: `₹${numericValue}`
+                    })
+                  }
+    
+                }
+        }
+        else if(name === 'service_name')
+        {
+          getSubService(value)
+          if(value !== 4)
+          {
+            setFormData({
+              ...formData,
+              service_name: value,
+              server_name: '',
+              package_name: '',
+            })
+          }
+          else
+          {
+            newData[name] = value;
+            setFormData(newData)
+          }
+           
+        }
+        else
+        {
+            newData[name] = value;
+            setFormData(newData) 
+        }
+
+     //Clearing errors
+     if(!!errors[name])
+     {
+         setErrors({
+             ...errors,
+             [name]: null
+         })
+     }
+ }
              // End of OnChange
          
              //On Submit
-              const [api_msg,setApi_msg] = useState('')
              const handleSubmit = async (e) =>
              {
                 e.preventDefault()
@@ -206,14 +224,15 @@ function EditModal(props) {
                     client_id:formData.client_id,
                     service_name: formData.service_name,
                     ...(formData.service_name === '4' && {
-                      server_name: formData.service_name,
-                      package_name: formData.service_name,
+                      server_name: formData.server_name,
+                      package_name: formData.package_name,
                     }),
                     sub_service_id: formData.sub_service_id,
                     pay_cycle: formData.pay_cycle,
                     starting_date: formData.starting_date,
                     timelines: formData.timelines,
-                    cost: formData.cost.replace('₹','')
+                    cost: formData.cost.replace('₹',''),
+                    assigned_to: formData.assigned_to
                   }
                   //console.log('res_body:',res_body)
                   const response = await fetch(`${process.env.REACT_APP_BASE_URL}clientService/edit/${props.service_id}`,{
@@ -238,7 +257,8 @@ function EditModal(props) {
                         pay_cycle: "",
                         starting_date: "",
                         timelines: "",
-                        cost: ""
+                        cost: "",
+                        assigned_to: ''
                      })
                      props.setApi_del_ter_msg(res_data.message)
                      props.setToast_show(true)
@@ -249,7 +269,7 @@ function EditModal(props) {
                   {
                     props.setApi_del_ter_msg(res_data.error)
                     props.setToast_show(true)
-                    props.setColor('green')
+                    props.setColor('red')
                     props.onHide()
                   }
                 }
@@ -274,7 +294,8 @@ function EditModal(props) {
                      pay_cycle,
                      starting_date,
                      timelines,
-                     cost
+                     cost,
+                     assigned_to
                   } = {...formData}
              
                   const newErrors = {}
@@ -299,6 +320,11 @@ function EditModal(props) {
                   if(cost === '' || cost === '.' || 
                      cost === '₹.' || cost === '₹')
                  {newErrors.cost = 'Please enter the cost'}
+
+                 if(assigned_to === '')
+                 {
+                  newErrors.assigned_to = 'Please select assigned to'
+                 }
              
                   return newErrors
              
@@ -306,7 +332,7 @@ function EditModal(props) {
          
              //Close
              const close_fun = () => 
-             {setApi_msg('')
+             {props.setApi_del_ter_msg('')
                  setFormData({
                     client_id:'',
                     service_name: '',
@@ -316,7 +342,8 @@ function EditModal(props) {
                     pay_cycle: "",
                     starting_date: "",
                     timelines: "",
-                    cost: ""
+                    cost: "",
+                    assigned_to: ''
                  })
          
                  setErrors({
@@ -328,7 +355,8 @@ function EditModal(props) {
                     pay_cycle: "",
                     starting_date: "",
                     timelines: "",
-                    cost: ""
+                    cost: "",
+                    assigned_to: ''
                  })
                  props.onHide()
              }
@@ -336,7 +364,6 @@ function EditModal(props) {
         //Clients
         const client_arr = useGetClients()
     
-        //Service
         //Service
  const service_arr_data = useGetServices()
  const [servcie_arr,setServcie_arr] = useState([])
@@ -352,6 +379,33 @@ function EditModal(props) {
 
         //Pay Cycle
         const pay_cycle_arr = AddPayScale
+
+   //List of users
+                const [user,setUser] = useState([])
+                useEffect(()=>{
+                  getUser()
+                },[])
+            
+                const getUser = async() =>
+                {
+                     try
+                            {
+                              const res_data = await GetUserList(auth_token);
+                              //console.log('user list:',res_data)
+                              if(res_data.status === '1')
+                              {
+                                setUser(res_data.data)
+                              }
+                              else 
+                              {
+                                setUser([])
+                              }
+                            }
+                            catch(error)
+                            {
+                               console.error('API error:',error)
+                            }
+                }
   return (
     <>
        <Modal
@@ -591,12 +645,34 @@ function EditModal(props) {
             </Form.Control.Feedback>
           </Form.Group>
 
-          {
-          api_msg !== '' &&
-          <p className='error_form_msg'>
-           {api_msg}
-          </p>
-        }
+          {/* Assigned To */}
+           <Form.Group className={styles.add_form_grp}>
+                      <Form.Label className={styles.add_form_label}>
+                      Assigned to <span>*</span>
+                      </Form.Label>
+                      <Form.Select name='assigned_to'
+                                   className={styles.add_form_input}
+                                   value={formData.assigned_to}
+                                   style={{ color: formData.assigned_to === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: formData.assigned_to === "" ? "13px" : "16px",
+                                    fontWeight: formData.assigned_to === "" ? "300px" : "400", }} 
+                                    onChange={(e)=> handleChange(e)}
+                                    isInvalid={!!errors.assigned_to}>
+                                  <option value='' disabled>Select</option>
+                                   {
+                                user.length !== 0 &&
+                                user.map((val,index)=>{
+                                  return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                                })
+                               }
+                                  
+                      </Form.Select>
+                      <Form.Control.Feedback type='invalid'>
+                          {errors.assigned_to}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+
+         
 
         <div className={styles.add_btn_main_div}>
         <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>

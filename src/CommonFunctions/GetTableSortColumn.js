@@ -4,8 +4,8 @@ export const GetTableSortColumn = (leads,column,sortConfig, setSortConfig) =>
 
     const sortedLeads = [...leads].sort((a, b) =>
         direction === 'asc'
-            ? a[column].localeCompare(b[column]) //return the asc array
-            : b[column].localeCompare(a[column]) //return desc array
+            ? a[column].toString().localeCompare(b[column]) //return the asc array
+            : b[column].toString().localeCompare(a[column]) //return desc array
     );
 
     setSortConfig({ key: column, direction }); //Storing the column value and the direction

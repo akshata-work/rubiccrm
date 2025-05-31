@@ -149,6 +149,11 @@
     margin-bottom: 30px;
 }
 
+.detail_table_main_div :global(.table-responsive)
+{
+    overflow: visible !important;
+}
+
 .detail_table
 {
     border-color: #EFF3F5;
@@ -440,6 +445,11 @@
     {
         padding: 10px 45px;
     }
+
+     .detail_table_main_div :global(.table-responsive)
+    {
+      overflow: auto !important;
+    }
 }
 /* End of Mobile Screen */
 
@@ -450,5 +460,10 @@
     .detail_table tr th 
     {
         padding: 10px 45px;
+    }
+
+     .detail_table_main_div :global(.table-responsive)
+    {
+      overflow: auto !important;
     }
 }

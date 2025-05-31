@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux';
 import useGetServerList from '../../../CustomHooks/useGetServerList';
 import useGetServices from '../../../CustomHooks/useGetServices';
 import Loader from '../../../CommonComponents/Loader';
+import { GetUserList } from '../../../CommonFunctions/GetUserList';
 
 function HostingService({props}) {
      //Token 
@@ -84,7 +85,8 @@ function HostingService({props}) {
                         pay_cycle: '',
                         starting_date: '',
                         timelines: '',
-                        cost: data.cost ? `₹${data.cost}` : ''
+                        cost: data.cost ? `₹${data.cost}` : '',
+                        assigned_to: ''
                     }
                 ]
                }))
@@ -98,7 +100,8 @@ function HostingService({props}) {
                 pay_cycle: '',
                 starting_date: '',
                 timelines: '',
-                cost: ''
+                cost: '',
+                assigned_to: ''
             }
         ]
     }));
@@ -214,10 +217,10 @@ function HostingService({props}) {
              hosting_info: prevData.hosting_info.filter((val,index)=>index!==id)
            }))
 
-        setErrors((prevData)=>({
-             ...prevData,
-             hosting_info: prevData.hosting_info.filter((val,index)=>index!==id)
-           }))
+           setErrors((prevData)=>({
+            ...prevData,
+            hosting_info: prevData.hosting_info.filter((val,index)=>index!==id)
+          }))
     }
     // End of Form
 
@@ -265,6 +268,7 @@ function HostingService({props}) {
                 starting_date: service.starting_date ? '' : 'Starting date is required',
                 cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
                       ? 'Cost is required' : '',
+                assigned_to: service.assigned_to ? '' : 'Assigned to is required'
             })),
         };
     
@@ -328,11 +332,36 @@ function HostingService({props}) {
               else
               {
                   return ''
-              }  
+              } 
         }
     }
 
+   //List of users
+                   const [user,setUser] = useState([])
+                   useEffect(()=>{
+                     getUser()
+                   },[])
    
+                   const getUser = async() =>
+                   {
+                        try
+                               {
+                                 const res_data = await GetUserList(auth_token);
+                                 //console.log('user list:',res_data)
+                                 if(res_data.status === '1')
+                                 {
+                                   setUser(res_data.data)
+                                 }
+                                 else 
+                                 {
+                                   setUser([])
+                                 }
+                               }
+                               catch(error)
+                               {
+                                  console.error('API error:',error)
+                               }
+                   }
   return (
     <>
     {
@@ -539,18 +568,46 @@ function HostingService({props}) {
                               </Form.Control.Feedback>
                         </Form.Group>
                         </div>
+
+                         <div>
+                        <Form.Group className={styles.add_form_grp}>
+                          <Form.Label className={styles.add_form_label}>
+                          Assigned to <span>*</span>
+                          </Form.Label>
+                          <Form.Select name='assigned_to'
+                                       className={styles.add_form_input}
+                                       value={val_ser.assigned_to}
+                                       style={{ color: val_ser.assigned_to === "" ? "#CBCBCB" : "#000000",
+                                        fontSize: val_ser.assigned_to === "" ? "13px" : "16px",
+                                        fontWeight: val_ser.assigned_to === "" ? "300px" : "400", }}
+                                       onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                                      isInvalid={!!errors.hosting_info[ser_index].assigned_to}
+                                        >
+                                      <option value='' disabled>Select</option>
+                                       {
+                      user.length !== 0 &&
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                     }
+                          </Form.Select>
+                          <Form.Control.Feedback type='invalid'>
+                                  {errors.hosting_info[ser_index].assigned_to}
+                              </Form.Control.Feedback>
+                        </Form.Group>
+                        </div>
                       </div>
                           </Col>
               
                           <Col lg={1} className='d-flex align-items-center ps-lg-0'>
                           <div className={`${styles.add_cancel_btn_main_div} mt-3`}>
-                          <button className={styles.cross_btn} onClick={()=>cancel_form_fun(ser_index)}>
-                               X
-                          </button>
-                          <div className={styles.add_cancel_btn_text_div}>
-                              Remove
-                          </div>
-                          </div>
+                        <button className={styles.cross_btn} onClick={()=>cancel_form_fun(ser_index)}>
+                           X
+                        </button>
+                      <div className={styles.add_cancel_btn_text_div}>
+                          Remove
+                      </div>
+                      </div>
                           </Col>
                       </Row>
                       })

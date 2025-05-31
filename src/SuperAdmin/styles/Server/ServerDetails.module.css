@@ -143,6 +143,98 @@
 
 /* End of Info */
 
+/* Tabs */
+.dash_tab
+{
+    padding: 0px 20px 0px 20px !important;
+}
+
+/* Table */
+.list_main_div
+{
+    padding-top: 20px;
+}
+
+.list_main_div :global(.table-responsive)
+{
+    overflow: visible !important;
+}
+
+.list_main_table
+{
+    border-color: #EFF3F5;
+    /* overflow-x: clip; */
+}
+
+
+.list_main_table tr th
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C99;
+}
+
+.list_main_table tbody tr:last-child
+{
+    border-color: transparent;
+}
+
+.list_status_div
+{
+    width: fit-content;
+    height: 28px;
+    padding-top: 6px;
+    padding-right: 12px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+    border-radius: 4px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C;
+    background-color: #EDF1F5;
+}
+
+.list_main_table td
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 112.00000000000001%;
+    letter-spacing: 0px;
+    color: #2A2A3C; 
+    vertical-align: middle;
+    height: 60px;
+    word-break: break-all;
+}
+
+
+.list_angle
+{
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.list_info_img_cursor_div
+{
+    cursor: pointer;
+}
+
+.list_info_img_cursor_div:hover
+{
+    color: #227F9E;
+}
+
+.list_info_img_cursor_div p:hover
+{
+    color: #227F9E;
+}
+/* End of Tables */
+
+/* End of Tabs */
+
 /* Mobile Screen */
 @media only screen and (max-width: 500px)
 {
@@ -166,5 +258,61 @@
         grid-template-columns: repeat(1, 1fr);
     }
     /* End of Info */
+
+     /* Tabs */
+    .dash_tab
+    {
+        padding: 10px 10px 0px 10px!important;
+    }
+    
+    .dash_tab :global(.nav-link)
+    {
+        padding: 10px!important;
+    }
+
+    /* Table */
+    /* Table List */
+    
+     .list_main_table tr th 
+     {
+         padding: 10px 45px;
+     }
+ 
+     .list_main_table tbody tr td
+     {
+         text-align: center;
+     }
+
+     .list_main_div :global(.table-responsive)
+     {
+         overflow: auto !important;
+     }
+    /* End of Tabs */
+
 }
 /* End of Mobile Screen */
+
+/* Tablet Screen */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    /* Tabs */
+
+      /* Table List */
+    
+     .list_main_table tr th 
+     {
+         padding: 10px 45px;
+     }
+ 
+     .list_main_table tbody tr td
+     {
+         text-align: center;
+     }
+
+     .list_main_div :global(.table-responsive)
+     {
+         overflow: auto !important;
+     }
+    /* End of Tabs */
+}
+/* End of Tablet Screen */
