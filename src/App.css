@@ -536,3 +536,14 @@ button
    }
   }
   /* End of screen 2470px to 3000px */
+
+  /* 14 inch screen */
+  /* Large devices (desktops, 14" laptops and up) */
+   /* @media (min-width: 1200px) and (max-width: 1920px) 
+   {
+    .app_main_content_div
+   {
+     margin-inline-start: 20rem;
+   }
+   } */
+  /* End of 14 inch screen */

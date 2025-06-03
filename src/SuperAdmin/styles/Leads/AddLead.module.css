@@ -10,6 +10,10 @@
     justify-content: space-between;
     align-items: center;
     padding: 30px;
+    border-bottom: 1px solid #EDF1F5;
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 73px;
 }
 
 .add_top_bar_main_div p

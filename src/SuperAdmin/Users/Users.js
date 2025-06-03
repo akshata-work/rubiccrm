@@ -184,7 +184,8 @@ function Users() {
             {/* Filter */}
             <div>
                 <button className='tbl_filter_btn'
-                        onClick={()=>export_user_tbl()}>
+                        onClick={()=>export_user_tbl()}
+                        style={{pointerEvents: users.length !== 0 ? 'auto' : 'none'}}>
                   Export
                 </button>
             </div>

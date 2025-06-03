@@ -405,8 +405,6 @@ function AddLead() {
         </div>
         {/* End of Top Bar */}
 
-        {/* Divider */}
-        <div className={styles.add_divider}></div>
 
         {/* Form */}
         <div className={styles.add_form_main_div}>

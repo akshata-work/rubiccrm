@@ -738,7 +738,8 @@ const options3 = {
               {/* Export */}
             <div>
                <Dropdown align="end">
-                    <Dropdown.Toggle className={styles.list_drp}>
+                    <Dropdown.Toggle className={styles.list_drp}
+                                     style={{pointerEvents: leadsData.length !== 0 ? 'auto' : 'none'}}>
                     Export As
                     </Dropdown.Toggle>
               

@@ -2,7 +2,7 @@
 {
     background-color: #FFFFFF;
     border-radius: 7px;
-    padding: 20px;
+    padding: 0px 20px 20px 20px;
 }
 
 /* Top Bar */
@@ -11,7 +11,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    background-color: #FFFFFF;
+    padding: 20px 0px;
+    position: sticky;
+    top: 73px;
+    z-index: 10;
 }
 
 .create_title

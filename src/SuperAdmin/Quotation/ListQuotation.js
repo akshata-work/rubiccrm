@@ -253,7 +253,8 @@ function ListQuotation() {
               {/* Export */}
             <div>
               <Dropdown align="end">
-                                  <Dropdown.Toggle className={styles.list_drp}>
+                                  <Dropdown.Toggle className={styles.list_drp}
+                                                   style={{pointerEvents: quotation.length !== 0 ? 'auto' : 'none'}}>
                                   Export As
                                   </Dropdown.Toggle>
                             

@@ -327,7 +327,7 @@ function ViewLeads() {
 
 //Source
 const source_doughnut_arr = useGetDoughnutSource()
-//console.log('source_doughnut:',source_doughnut_arr)
+//console.log('source_doughnut:',source_doughnut)
 const [source_doughnut,setSource_doughnut] = useState([])
   useEffect(()=>{
     if(source_doughnut_arr.status === '1')
@@ -738,7 +738,8 @@ const options3 = {
               {/* Export */}
             <div>
                <Dropdown align="end">
-                    <Dropdown.Toggle className={styles.list_drp}>
+                    <Dropdown.Toggle className={styles.list_drp}
+                                     style={{pointerEvents: leadsData.length !== 0 ? 'auto' : 'none'}}>
                     Export As
                     </Dropdown.Toggle>
               

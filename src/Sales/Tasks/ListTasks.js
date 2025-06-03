@@ -19,6 +19,7 @@ import Loader from '../../CommonComponents/Loader';
 import DeleteModal from './DeleteModal';
 import UpdateStatus from './UpdateStatus';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
+import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 
 function ListTasks() {
    
@@ -212,7 +213,7 @@ function ListTasks() {
 
         <div className={styles.task_tbl_div}>
         {
-            task.length !== 0 &&
+            task.length !== 0 ?
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -331,6 +332,8 @@ function ListTasks() {
                 ))}
             </tbody>
     </Table>
+    :
+    <NoDataFound/>
         }
         </div>
         {/* </Col> */}
