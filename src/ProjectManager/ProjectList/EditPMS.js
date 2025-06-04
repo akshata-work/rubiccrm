@@ -18,6 +18,7 @@ import { PMSPriority } from '../../CommonData/PMSPriority';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
 import { GetProjDetails } from './APIDetails/GetProjDetails';
+import ClearPMSDataModal from './ClearPMSDataModal';
 
 function EditPMS(props) {
    //FormData
@@ -129,8 +130,10 @@ function EditPMS(props) {
             }
           }
               // OnChange
+              const [clear_check,setClear_check] = useState(true)
               const handleChange = (e) =>
               {
+                setClear_check(true)
                  const {name,value} = e.target
                  const newData = {...formData}
 
@@ -292,44 +295,20 @@ function EditPMS(props) {
                 }
           
               //Close
+              const [close_modal,setClose_modal] = useState(false)
               const close_fun = () => 
+           {
+            if(!clear_check)
               {
-                  setFormData({
-                   project_title: '',
-                   client_id: '',
-                   department_id: '',
-                   project_manager_id: '',
-                   starting_date: '',
-                   due_date: '',
-                   project_description: '',
-                   tag: '',
-                   prority: '',
-                  })
-                  
-                 //Editor
-                 // setContent('<p><br></p>')
-   
-                  setErrors({
-                   // project_title: '',
-                   // owner: '',
-                   // starting_date: '',
-                   // due_date: '',
-                   // content_info: '',//Editor
-                   // tag: '',
-                   // prority: '',
-   
-                   project_title: '',
-                   client_id: '',
-                   department_id: '',
-                   project_manager_id: '',
-                   starting_date: '',
-                   due_date: '',
-                   project_description: '',
-                   tag: '',
-                   prority: '',
-                  })
-                  props.onHide()
+                 setClose_modal(true)
               }
+              else
+              {
+                
+             props.onHide()
+              }
+           
+           }
    
       //Text Editor 
    //    const modal_editor = useRef(null);
@@ -690,7 +669,8 @@ function EditPMS(props) {
            Save
         </button>
    
-        <button className={styles.close_btn} onClick={()=>close_fun()}>
+        <button className={styles.close_btn} 
+                onClick={()=>close_fun()}>
            Cancel
         </button>
         </div>
@@ -698,6 +678,16 @@ function EditPMS(props) {
       
     </Modal>
    
+   {
+       close_modal &&
+       <ClearPMSDataModal
+       show={close_modal}
+       onHide={()=>setClose_modal(false)}
+       setFormData={setFormData}
+       setErrors={setErrors}
+       addOnHide={()=>props.onHide()}
+       setClear_check={setClear_check}/>
+     }
     {/* {console.log('formData:',formData)}
     {console.log('content:', content)} */}
 

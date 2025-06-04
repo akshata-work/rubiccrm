@@ -14,6 +14,7 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
 import { FiUpload } from 'react-icons/fi';
 import GetTaskDetails from './GetTaskDetails';
+import ClearCreateTaskData from './ClearCreateTaskData';
 
 function EditTask(props) {
     //FormData
@@ -73,8 +74,10 @@ function EditTask(props) {
 
 
    // OnChange
+    const [clear_check,setClear_check] = useState(true)
    const handleChange = (e) =>
    {
+    setClear_check(false)
       const {name,value} = e.target
       const newData = {...formData}
       if(name === 'attachment_url')
@@ -205,27 +208,20 @@ function EditTask(props) {
    }
 
    //Close
-   const close_fun = () => 
-   {
-       setFormData({
-        subject: '',
-        due_date: '',
-        priority: '',
-        assigned_to: '',
-        attachment_url: '',
-        desc: ''
-       })
-
-       setErrors({
-        subject: '',
-        due_date: '',
-        priority: '',
-        assigned_to: '',
-        attachment_url: '',
-        desc: ''
-       })
-       props.onHide()
-   }
+  const [close_modal,setClose_modal] = useState(false)
+                                                               const close_fun = () =>
+                                                               {
+                                                                 if(!clear_check)
+                                                                             {
+                                                                                setClose_modal(true)
+                                                                             }
+                                                                             else
+                                                                             {
+                                                                              props.onHide()
+                                                                             }
+                                                                             
+                                                                           }
+              
 
     //Other Document
        const attachment_documentRef = useRef()
@@ -435,6 +431,17 @@ Cancel
 </div>
 </Modal.Body>
 </Modal>
+
+{
+                          close_modal &&
+                          <ClearCreateTaskData
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
 </>
 )
 }

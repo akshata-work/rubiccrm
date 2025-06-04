@@ -21,6 +21,7 @@ import useGetDepartments from '../../CustomHooks/useGetDepartments';
 import useGetClients from '../../CustomHooks/useGetClients';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import { useSelector } from 'react-redux';
+import ClearPMSDataModal from './ClearPMSDataModal';
 
 function AddPMS(props) {
   //FormData
@@ -61,8 +62,10 @@ function AddPMS(props) {
        
        
            // OnChange
+           const [clear_check,setClear_check] = useState(true)
            const handleChange = (e) =>
            {
+            setClear_check(false)
               const {name,value} = e.target
               const newData = {...formData}
               newData[name] = value;
@@ -228,43 +231,20 @@ function AddPMS(props) {
            }
        
            //Close
+           const [close_modal,setClose_modal] = useState(false)
            const close_fun = () => 
            {
-               setFormData({
-                project_title: '',
-                client_id: '',
-                department_id: '',
-                project_manager_id: '',
-                starting_date: '',
-                due_date: '',
-                project_description: '',
-                tag: '',
-                prority: '',
-               })
-               
-              //Editor
-              // setContent('<p><br></p>')
-
-               setErrors({
-                // project_title: '',
-                // owner: '',
-                // starting_date: '',
-                // due_date: '',
-                // content_info: '',//Editor
-                // tag: '',
-                // prority: '',
-
-                project_title: '',
-                client_id: '',
-                department_id: '',
-                project_manager_id: '',
-                starting_date: '',
-                due_date: '',
-                project_description: '',
-                tag: '',
-                prority: '',
-               })
-               props.onHide()
+           if(!clear_check)
+              {
+                 props.setApi_del_ter_msg('')
+                 setClose_modal(true)
+              }
+              else
+              {
+                
+             props.onHide()
+              }
+           
            }
 
    //Text Editor 
@@ -449,7 +429,7 @@ function AddPMS(props) {
         </Col>
 
         {/* User */}
-       <Col md={4} className={styles.pms_add_input_col_right}>     
+       <Col md={4}>     
        <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          User <span>*</span>
@@ -619,14 +599,25 @@ function AddPMS(props) {
         Save
      </button>
 
-     <button className={styles.close_btn} onClick={()=>close_fun()}>
+     <button className={styles.close_btn} 
+             onClick={()=>close_fun()}>
         Cancel
      </button>
      </div>
    </Modal.Body>
    
  </Modal>
-
+  
+  {
+    close_modal &&
+    <ClearPMSDataModal
+    show={close_modal}
+    onHide={()=>setClose_modal(false)}
+    setFormData={setFormData}
+    setErrors={setErrors}
+    addOnHide={()=>props.onHide()}
+    setClear_check={setClear_check}/>
+  }
  {/* {console.log('formData:',formData)}
  {console.log('content:', content)} */}
  </>

@@ -10,6 +10,7 @@ import Modal from 'react-bootstrap/Modal';
 //Icons
 import { IoClose } from "react-icons/io5";
 import GetTaskTemplateList from '../GetTaskTemplateList'
+import ClearEditFormDataModal from './ClearEditFormDataModal'
 
 function Edit(props) {
     //FormData
@@ -58,9 +59,11 @@ function Edit(props) {
            
                
                // OnChange
+               const [clear_check,setClear_check] = useState(true)
                const handleChange = (e) =>
                {
                 props.setApi_del_msg('')
+                setClear_check(false)
                   const {name,value} = e.target
                   const newData = {...formData}
                   
@@ -168,25 +171,19 @@ function Edit(props) {
                }
            
                //Close
-               const close_fun = () => 
-               {
-                props.setApi_del_msg('')
-                   setFormData({
-                    dept_name: '',
-                    dept_code: '',
-                    description: '',
-                    status: ''
-                   })
-           
-                   setErrors({
-                    dept_name: '',
-                    dept_code: '',
-                    description: '',
-                    status: ''
-                   })
-
-                   props.onHide()
-               }
+                const [close_modal,setClose_modal] = useState(false)
+                                      const close_fun = () =>
+                                       {
+                                         if(!clear_check)
+                                         {
+                                           setClose_modal(true)
+                                         }
+                                         else
+                                         {
+                                           props.onHide()
+                                         }
+                                                                                                                
+                                       }
       //Status
       const status_arr = AddStatusCRM
   return (
@@ -298,6 +295,17 @@ function Edit(props) {
           </Modal.Body>
           
         </Modal>
+
+        {
+                                          close_modal &&
+                                          <ClearEditFormDataModal
+                                          show={close_modal}
+                                          onHide={()=>setClose_modal(false)}
+                                          setFormData={setFormData}
+                                          setErrors={setErrors}
+                                          add_editOnHide={()=>props.onHide()}
+                                          setClear_check={setClear_check}/>
+                                        }
         </>
    
   )

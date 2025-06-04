@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { GetServerList } from '../GetServerList';
 import GetServerPackageDetails from './GetServerPackageDetails';
+import ClearAddDataModal from './ClearAddDataModal';
 
 function EditModal(props) {
 
@@ -52,9 +53,11 @@ function EditModal(props) {
        
        
            // OnChange
+           const [clear_check,setClear_check] = useState(true)
            const handleChange = (e) =>
            {
             props.setApi_del_msg('')
+            setClear_check(false)
               const {name,value} = e.target
               const newData = {...formData}
               if(name === 'cost')
@@ -199,25 +202,19 @@ function EditModal(props) {
            }
        
            //Close
-           const close_fun = () => 
-           { props.setApi_del_msg('')
-               setFormData({
-                server_id: '',
-                package_name: '',
-                space_gb: '',
-                bandwidth_gb: '',
-                cost: '',
-               })
-       
-               setErrors({
-                server_id: '',
-                package_name: '',
-                space_gb: '',
-                bandwidth_gb: '',
-                cost: '',
-               })
-               props.onHide()
-           }
+           const [close_modal,setClose_modal] = useState(false)
+                    const close_fun = () =>
+                     {
+                        if(!clear_check)
+                         {
+                           setClose_modal(true)
+                         }
+                         else
+                         {
+                           props.onHide()
+                         }
+                                                                                                       
+                     }
   
   
     //Server Name
@@ -241,6 +238,7 @@ function EditModal(props) {
   
     }
   return (
+    <>
     <Modal
       {...props}
       size="md"
@@ -356,6 +354,18 @@ function EditModal(props) {
       </Modal.Body>
       
     </Modal>
+
+    {
+                          close_modal &&
+                          <ClearAddDataModal
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
+    </>
   )
 }
 

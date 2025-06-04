@@ -11,6 +11,7 @@ import { Form } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ServerType } from '../../../../CommonData/ServerType';
+import ClearAddDataModal from './ClearAddDataModal';
 
 function AddModal(props) {
     //FormData
@@ -28,9 +29,11 @@ function AddModal(props) {
      
      
          // OnChange
+         const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {
           props.setApi_del_msg('')
+          setClear_check(false)
             const {name,value} = e.target
             const newData = {...formData}
             if(name === 'server_amount')
@@ -187,30 +190,20 @@ function AddModal(props) {
          }
      
          //Close
-         const close_fun = () => 
-         {
-          props.setApi_del_msg('')
-             setFormData({
-              server_name: '',
-              server_type: '',
-              space: '',
-              bandwidth: '',
-              server_amount: '',
-              renewal_date: '',
-              note: '',
-             })
-     
-             setErrors({
-              server_name: '',
-              server_type: '',
-              space: '',
-              bandwidth: '',
-              server_amount: '',
-              renewal_date: '',
-              note: '',
-             })
-             props.onHide()
-         }
+         const [close_modal,setClose_modal] = useState(false)
+                                                                     const close_fun = () =>
+                                                                     {
+                                                                       if(!clear_check)
+                                                                                   {
+                                                                                      setClose_modal(true)
+                                                                                   }
+                                                                                   else
+                                                                                   {
+                                                                                    props.onHide()
+                                                                                   }
+                                                                                   
+                                                                                 }
+         
 
    //Server Type
    const sever_type_arr = ServerType
@@ -369,6 +362,17 @@ function AddModal(props) {
       </Modal.Body>
       
     </Modal>
+
+    {
+                          close_modal &&
+                          <ClearAddDataModal
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
     </>
   )
 }

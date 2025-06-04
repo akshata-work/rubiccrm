@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import Select from 'react-select';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
+import ClearAssignTeamDataModal from './ClearAssignTeamDataModal';
 
 function AssignTeamModal(props) {
     const [selectedOptions, setSelectedOptions] = useState([]);
@@ -145,16 +146,18 @@ const [errors,setErrors] = useState({
  }
 
  //Close
+ const [close_modal,setClose_modal] = useState(false)
  const close_fun = () => 
- {props.setApi_del_msg('')
-     setSelectedOptions([])
-
-     //Clearing the error
-     setErrors({
-        ...errors,
-        users: ''
-      })
-     props.onHide()
+ {
+  
+  if(selectedOptions.length !== 0)
+  {
+    setClose_modal(true)
+  }
+  else
+  {
+      props.onHide()
+  }
  }
 
 return (
@@ -214,6 +217,16 @@ className={styles.timeline_modal}>
 </Modal.Body>
 
 </Modal>
+
+{
+           close_modal &&
+           <ClearAssignTeamDataModal
+           show={close_modal}
+           onHide={()=>setClose_modal(false)}
+           setSelectedOptions={setSelectedOptions}
+           setErrors={setErrors}
+           add_editOnHide={()=>props.onHide()}/>
+         }
 {/* {console.log('selectedoptons:',selectedOptions)} */}
 </>
 )

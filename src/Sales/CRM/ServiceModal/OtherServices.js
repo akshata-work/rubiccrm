@@ -8,6 +8,7 @@ import styles from '../../../SuperAdmin/styles/CRM/AddClient.module.css'
 import { Col, Form, Row } from 'react-bootstrap';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
+import ClearOtherServicesDataModal from './ClearOtherServicesDataModal';
 
 function OtherServices({props}) {
     //Get PayScale
@@ -128,9 +129,10 @@ function OtherServices({props}) {
     
         //OnChange
         //Sub Services
-        
+        const [clear_check,setClear_check] = useState(true)
         const handleChange_multiForms = async(e,id) =>
             {
+              setClear_check(false)
                const {name,value} = e.target
                const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         
@@ -324,19 +326,18 @@ function OtherServices({props}) {
         };
     
         //Cancel
+        const [close_modal,setClose_modal] = useState(false)
         const cancel_fun = () =>
         {
-            props.onHide()
-            props.setFormData((prevData) => ({
-                ...prevData,
-                services: ''
-              }));
-            setLocalServiceInfo({
-              service_info: []
-            })
-            setErrors({
-              service_info:[]
-            })
+          if(!clear_check)
+                      {
+                         setClose_modal(true)
+                      }
+                      else
+                      {
+                       props.onHide()
+                      }
+                      
         }
     
     
@@ -514,7 +515,8 @@ function OtherServices({props}) {
                                                   name='timelines'
                                                   placeholder='Enter Timelines'
                                                   className={styles.add_form_input}
-                                                  value={val_ser.timelines}onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                                                  value={val_ser.timelines}
+                                                  onChange={(e)=> handleChange_multiForms(e,ser_index)}
                                                  isInvalid={!!errors.service_info[ser_index].timelines}/>
                                         <Form.Control.Feedback type='invalid'>
                                             {errors.service_info[ser_index].timelines}
@@ -607,6 +609,18 @@ function OtherServices({props}) {
                  Close
               </button>
               </div>
+
+      {
+        close_modal &&
+        <ClearOtherServicesDataModal
+        show={close_modal}
+        onHide={()=>setClose_modal(false)}
+        setFormData={props.setFormData}
+        setLocalServiceInfo={setLocalServiceInfo}
+        setErrors={setErrors}
+        add_editOnHide={()=>props.onHide()}
+        setClear_check={setClear_check}/>
+      }
 
               {/* {console.log('localServiceInfo.service_info',localServiceInfo.service_info)} */}
     </>

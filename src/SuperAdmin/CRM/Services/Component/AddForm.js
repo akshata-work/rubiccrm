@@ -10,6 +10,7 @@ import { AddPayScale } from '../../../../CommonData/AddPayScale'
 import useGetServerList from '../../../../CustomHooks/useGetServerList'
 import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI'
 import { GetUserList } from '../../../../CommonFunctions/GetUserList'
+import ClearData from './ClearData'
 
 function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -293,35 +294,13 @@ const server_arr = useGetServerList()
  }
 
  //Close
+ const [clear_modal,setClear_modal] = useState(false)
  const close_fun = () => 
  {
   setApi_del_ter_msg('')
-     setClear_check(true)
-     setFormData({
-        client_id:'',
-        service_name: '',
-        server_name: '',
-        package_name: '',
-        sub_service_id: '',
-        pay_cycle: "",
-        starting_date: "",
-        timelines: "",
-        cost: "",
-        assigned_to: ''
-     })
-
-     setErrors({
-        client_id:'',
-        service_name: '',
-        server_name: '',
-        package_name: '',
-        sub_service_id: '',
-        pay_cycle: "",
-        starting_date: "",
-        timelines: "",
-        cost: "",
-        assigned_to: ''
-     })
+     
+     setClear_modal(true)
+    
  }
 
 //Clients
@@ -658,6 +637,17 @@ const pay_cycle_arr = AddPayScale
            Clear
         </button>
         </div>
+
+        {/* Modal */}
+        {
+          clear_modal &&
+          <ClearData
+          show={clear_modal}
+          onHide={()=>setClear_modal(false)}
+          setFormData={setFormData}
+          setErrors={setErrors}
+          setClear_check={setClear_check}/>
+        }
 
     </>
   )

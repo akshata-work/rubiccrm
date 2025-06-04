@@ -9,6 +9,7 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
+import ClearSubTaskDataModal from './ClearSubTaskDataModal';
 
 function EditSubTask(props) {
     //FormData
@@ -28,8 +29,10 @@ function EditSubTask(props) {
          
          
              // OnChange
+             const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
              {
+              setClear_check(false)
                 const {name,value} = e.target
                 const newData = {...formData}
                
@@ -119,33 +122,20 @@ function EditSubTask(props) {
              }
          
              //Close
-             const close_fun = () => 
-             {
-                 setFormData({
-                    subject: '',
-                    due_date: '',
-                    timeline: '',
-                    priority: '',
-                    status: '',
-                    assigned_to: '',
-                    category: '',
-                    attachment_url: '',
-                    desc: ''
-                 })
-         
-                 setErrors({
-                    subject: '',
-                    due_date: '',
-                    timeline: '',
-                    priority: '',
-                    status: '',
-                    assigned_to: '',
-                    category: '',
-                    attachment_url: '',
-                    desc: ''
-                 })
-                 props.onHide()
-             }
+             const [close_modal,setClose_modal] = useState(false)
+                                                                          const close_fun = () =>
+                                                                          {
+                                                                            if(!clear_check)
+                                                                                        {
+                                                                                           setClose_modal(true)
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                         props.onHide()
+                                                                                        }
+                                                                                        
+                                                                                      }
+             
   return (
     <>
     <Modal
@@ -359,6 +349,16 @@ function EditSubTask(props) {
    </Modal.Body>
    
  </Modal>
+ {
+                          close_modal &&
+                          <ClearSubTaskDataModal
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
  </>
   )
 }

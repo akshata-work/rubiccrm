@@ -13,6 +13,8 @@ import useGetServerList from '../../../CustomHooks/useGetServerList';
 import useGetServices from '../../../CustomHooks/useGetServices';
 import Loader from '../../../CommonComponents/Loader';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import ClearHostingServiceDataModal from './ClearHostingServiceDataModal';
+import NoDataFound from '../../CommonComponent/NoDataFound';
 
 function HostingService({props}) {
      //Token 
@@ -115,8 +117,10 @@ function HostingService({props}) {
     }
 
     //OnChange
+    const [clear_check,setClear_check] = useState(true)
     const handleChange_multiForms = (e,id) =>
         {
+          setClear_check(false)
           setAdd_exist_err(false)
            const {name,value} = e.target
            const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
@@ -285,20 +289,19 @@ function HostingService({props}) {
     };
 
     //Cancel
-    const cancel_fun = () =>
-    {
-        props.onHide()
-        props.setFormData((prevData) => ({
-          ...prevData,
-          services: ''
-        }));
-        setLocalServiceInfo({
-          hosting_info: []
-        })
-        setErrors({
-          hosting_info:[]
-        })
-    }
+     const [close_modal,setClose_modal] = useState(false)
+            const cancel_fun = () =>
+            {
+              if(!clear_check)
+                          {
+                             setClose_modal(true)
+                          }
+                          else
+                          {
+                           props.onHide()
+                          }
+                          
+            }
 
     //Server name
     const server_arr = useGetServerList()
@@ -368,6 +371,8 @@ function HostingService({props}) {
         loading ?
         <>
       {/* Service details */}
+      {
+        packageData.length !== 0 ?
       <div className={styles.service_modal_info_main_div}>
             {
                 packageData.length !== 0 &&
@@ -399,6 +404,9 @@ function HostingService({props}) {
                 })
             }
         </div>
+        :
+        <NoDataFound/>
+      }
         {/* End of service details */}
         {
             add_exist_err !== '' &&
@@ -616,11 +624,15 @@ function HostingService({props}) {
         {/* End of Form */}
 
         <div className={styles.service_add_btn_main_div}>
-        <button className={`${styles.service_save_btn} tbl_add_btn`} 
+          {
+            ((packageData.length !== 0) && (localServiceInfo.hosting_info.length !== 0)) &&
+            <button className={`${styles.service_save_btn} tbl_add_btn`} 
                 onClick={(e)=>save_fun(e)}
                 >
            Save
         </button>
+          }
+        
 
         <button className={styles.service_close_btn} 
                 onClick={()=>cancel_fun()}
@@ -632,7 +644,21 @@ function HostingService({props}) {
         :
         <Loader/>
     }
+
+    {
+            close_modal &&
+            <ClearHostingServiceDataModal
+            show={close_modal}
+            onHide={()=>setClose_modal(false)}
+            setFormData={props.setFormData}
+            setLocalServiceInfo={setLocalServiceInfo}
+            setErrors={setErrors}
+            add_editOnHide={()=>props.onHide()}
+            setClear_check={setClear_check}/>
+          }
     </>
+
+    
   )
 }
 

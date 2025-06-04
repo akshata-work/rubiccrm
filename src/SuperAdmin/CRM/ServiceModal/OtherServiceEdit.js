@@ -8,6 +8,7 @@ import styles from '../../styles/CRM/AddClient.module.css'
 import { Col, Form, Row } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import ClearEditotherServicesDataModal from './ClearEditotherServicesDataModal';
 
 function OtherServiceEdit({props}) {
      //Get PayScale
@@ -81,8 +82,10 @@ function OtherServiceEdit({props}) {
            
         
             //OnChange
+            const [clear_check,setClear_check] = useState(true)
             const handleChange = async(e) =>
                 {
+                  setClear_check(false)
                     const {name,value} = e.target
                     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
              
@@ -176,20 +179,19 @@ function OtherServiceEdit({props}) {
                 }
             
             //Cancel Form
-           const cancel_fun = () =>
-            {
-                 setErrors({
-                    service_id: '',
-                    service_name: "",
-                    sub_service_id: '',
-                    pay_cycle: "",
-                    starting_date: "",
-                    timelines: "",
-                    cost: "",
-                    assigned_to: ""
-                 })
-                 props.onHide()
-            }
+          const [close_modal,setClose_modal] = useState(false)
+                  const cancel_fun = () =>
+                  {
+                    if(!clear_check)
+                                {
+                                   setClose_modal(true)
+                                }
+                                else
+                                {
+                                 props.onHide()
+                                }
+                                
+                  }
             // End of Form
         
             // Save
@@ -497,7 +499,15 @@ function OtherServiceEdit({props}) {
                              Close
                           </button>
                           </div>
-
+ {
+        close_modal &&
+        <ClearEditotherServicesDataModal
+        show={close_modal}
+        onHide={()=>setClose_modal(false)}
+        setErrors={setErrors}
+        add_editOnHide={()=>props.onHide()}
+        setClear_check={setClear_check}/>
+      }
                           {/* {console.log('localDataEdit',localData)} */}
     </>
   )

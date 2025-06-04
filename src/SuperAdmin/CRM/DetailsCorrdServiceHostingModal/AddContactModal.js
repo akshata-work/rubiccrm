@@ -7,6 +7,7 @@ import { AddCRMDesignation } from '../../../CommonData/AddCRMDesignation'
 import { useSelector } from 'react-redux'
 import useGetClients from '../../../CustomHooks/useGetClients'
 import { IoClose } from 'react-icons/io5'
+import ClearAddContactDataModal from './ClearAddContactDataModal'
 
 function AddContactModal(props) {
      //Add service
@@ -25,8 +26,11 @@ function AddContactModal(props) {
            
         
             //OnChange
+            const [clear_check,setClear_check] = useState(true)
             const handleChange = (e) =>
-                {setApi_msg('')
+                {
+                  setClear_check(false)
+                  props.setApi_del_ter_msg('')
                     const {name,value} = e.target
                     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
              
@@ -67,31 +71,24 @@ function AddContactModal(props) {
                 }
             
             //Cancel Form
-           const cancel_fun = () =>
-            {setApi_msg('')
-                setLocaldata({
-                    full_name: "",
-                    email: '',
-                    phone: "",
-                    dob: "",
-                    designation: "",
-                company_id: ''
-                 })
-                 setErrors({
-                    full_name: "",
-                    email: '',
-                    phone: "",
-                    dob: "",
-                    designation: "",
-                company_id: ''
-                 })
-                 props.onHide()
-            }
+             const [close_modal,setClose_modal] = useState(false)
+                                     const cancel_fun = () =>
+                                     {
+                                       if(!clear_check)
+                                                   {
+                                                      setClose_modal(true)
+                                                   }
+                                                   else
+                                                   {
+                                                    props.onHide()
+                                                   }
+                                                   
+                                     }
             // End of Form
         
             // Save
             const auth_token = useSelector((state)=>state.crm_authData.token)
-            const [api_msg,setApi_msg] = useState('')
+            
             const save_fun = async() =>
             {
                 const formErrors = validateForm()
@@ -368,12 +365,7 @@ function AddContactModal(props) {
                         
          
 
-                               {
-          api_msg !== '' &&
-          <p className='error_form_msg'>
-           {api_msg}
-          </p>
-        }
+                
 
          <div className={styles.add_btn_main_div}>
                 <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>save_fun(e)}>
@@ -387,6 +379,17 @@ function AddContactModal(props) {
          </Modal.Body>
          
        </Modal>
+
+       {
+                       close_modal &&
+                       <ClearAddContactDataModal
+                       show={close_modal}
+                       onHide={()=>setClose_modal(false)}
+                       setLocaldata={setLocaldata}
+                       setErrors={setErrors}
+                       add_editOnHide={()=>props.onHide()}
+                       setClear_check={setClear_check}/>
+                     }
  </>
   )
 }

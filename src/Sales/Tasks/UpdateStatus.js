@@ -11,6 +11,7 @@ import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { InternalTaskStatus } from '../../CommonData/InternalTaskStatus';
+import ClearUpdateStatusDataModal from './ClearUpdateStatusDataModal';
 
 function UpdateStatus(props) {
   //FormData
@@ -29,8 +30,10 @@ function UpdateStatus(props) {
 
 
  // OnChange
+ const [clear_check,setClear_check] = useState(true)
  const handleChange = (e) =>
  {
+  setClear_check(false)
     const {name,value} = e.target
     const newData = {...formData}
 
@@ -123,17 +126,20 @@ function UpdateStatus(props) {
  }
 
  //Close
- const close_fun = () => 
- {
-     setFormData({
-        status: '',
-     })
+  const [close_modal,setClose_modal] = useState(false)
+                                                              const close_fun = () =>
+                                                              {
+                                                                if(!clear_check)
+                                                                            {
+                                                                               setClose_modal(true)
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                             props.onHide()
+                                                                            }
+                                                                            
+                                                                          }
 
-     setErrors({
-        status: '',
-     })
-     props.onHide()
- }
 
   
 
@@ -195,6 +201,16 @@ Cancel
 </div>
 </Modal.Body>
 </Modal>
+{
+                          close_modal &&
+                          <ClearUpdateStatusDataModal
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
 </>
 )
 }

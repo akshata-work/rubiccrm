@@ -18,6 +18,7 @@ import useGetServerList from '../../../../CustomHooks/useGetServerList';
 import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI';
 import { GetUserList } from '../../../../CommonFunctions/GetUserList';
 import { format } from 'date-fns';
+import ClearEditData from './ClearEditData';
 
 function EditModal(props) {
     //FormData
@@ -135,8 +136,10 @@ function EditModal(props) {
              }
          
              // OnChange
+             const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
  {
+  setClear_check(false)
   props.setApi_del_ter_msg('')
     const {name,value} = e.target
     const newData = {...formData}
@@ -331,34 +334,19 @@ function EditModal(props) {
               }
          
              //Close
+              const [clear_modal,setClear_modal] = useState(false)
              const close_fun = () => 
-             {props.setApi_del_ter_msg('')
-                 setFormData({
-                    client_id:'',
-                    service_name: '',
-                    server_name: '',
-                    package_name: '',
-                    sub_service_id: '',
-                    pay_cycle: "",
-                    starting_date: "",
-                    timelines: "",
-                    cost: "",
-                    assigned_to: ''
-                 })
-         
-                 setErrors({
-                    client_id:'',
-                    service_name: '',
-                    server_name: '',
-                    package_name: '',
-                    sub_service_id: '',
-                    pay_cycle: "",
-                    starting_date: "",
-                    timelines: "",
-                    cost: "",
-                    assigned_to: ''
-                 })
-                 props.onHide()
+             {
+              props.setApi_del_ter_msg('')
+              if(!clear_check)
+              {
+                 setClear_modal(true)
+              }
+              else
+              {
+                props.onHide()
+              }
+                
              }
     
         //Clients
@@ -679,13 +667,25 @@ function EditModal(props) {
            Save
         </button>
 
-        <button className={styles.close_btn} onClick={()=>close_fun()}>
+        <button className={styles.close_btn} 
+                onClick={()=>close_fun()}>
            Cancel
         </button>
         </div>
       </Modal.Body>
       
     </Modal>
+
+    {
+      clear_modal &&
+      <ClearEditData
+       show={clear_modal}
+       onHide={()=>setClear_modal(false)}
+       setFormData={setFormData}
+       setErrors={setErrors}
+       editOnHide={()=>props.onHide()}
+       setClear_check={setClear_check}/>
+    }
     </>
   )
 }

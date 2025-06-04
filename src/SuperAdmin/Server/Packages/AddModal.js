@@ -11,6 +11,7 @@ import { Form } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { GetServerList } from '../GetServerList';
+import ClearAddDataModal from './ClearAddDataModal';
 
 function AddModal(props) {
     //FormData
@@ -26,8 +27,10 @@ function AddModal(props) {
      
      
          // OnChange
+         const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {
+          setClear_check(false)
           props.setApi_del_msg('')
             const {name,value} = e.target
             const newData = {...formData}
@@ -175,25 +178,19 @@ function AddModal(props) {
          }
      
          //Close
-         const close_fun = () => 
-         { props.setApi_del_msg('')
-             setFormData({
-              server_id: '',
-              package_name: '',
-              space_gb: '',
-              bandwidth_gb: '',
-              cost: '',
-             })
-     
-             setErrors({
-              server_id: '',
-              package_name: '',
-              space_gb: '',
-              bandwidth_gb: '',
-              cost: '',
-             })
-             props.onHide()
-         }
+         const [close_modal,setClose_modal] = useState(false)
+         const close_fun = () =>
+          {
+             if(!clear_check)
+              {
+                setClose_modal(true)
+              }
+              else
+              {
+                props.onHide()
+              }
+                                                                                            
+          }
 
 
 
@@ -335,6 +332,17 @@ function AddModal(props) {
       </Modal.Body>
       
     </Modal>
+
+    {
+                          close_modal &&
+                          <ClearAddDataModal
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
     </>
   )
 }

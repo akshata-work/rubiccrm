@@ -13,6 +13,7 @@ import { Form } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import ClearEmailFormDataModal from './ClearEmailFormDataModal';
 
 function EmailFormModal(props) {
      //FormData
@@ -27,8 +28,10 @@ function EmailFormModal(props) {
          
          
              // OnChange
+             const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
              {
+              setClear_check(false)
                 const {name,value} = e.target
                 const newData = {...formData}
 
@@ -115,24 +118,20 @@ function EmailFormModal(props) {
              }
          
              //Close
-             const close_fun = () => 
-             {
-                
-                 setFormData({
-                     email: '',
-                     cc_email: '',
-                    upload_quotation: '',
-                    note: '',
-                 })
-         
-                 setErrors({
-                    email: '',
-                    cc_email: '',
-                    upload_quotation: '',
-                    note: '',
-                 })
-                 props.onHide()
-             }
+             const [close_modal,setClose_modal] = useState(false)
+              const close_fun = () =>
+              {
+                if(!clear_check)
+                {
+                  setClose_modal(true)
+                }
+                else
+                {
+                  props.onHide()
+                }
+                                                                           
+              }
+             
     
       
     
@@ -236,7 +235,17 @@ function EmailFormModal(props) {
       </Modal.Body>
       
     </Modal>
-    {console.log('email_file:',props.email_file)}
+    {
+                         close_modal &&
+                         <ClearEmailFormDataModal
+                         show={close_modal}
+                         onHide={()=>setClose_modal(false)}
+                         setFormData={setFormData}
+                         setErrors={setErrors}
+                         add_editOnHide={()=>props.onHide()}
+                         setClear_check={setClear_check}/>
+                       }
+    {/* {console.log('email_file:',props.email_file)} */}
     </>
   )
 }

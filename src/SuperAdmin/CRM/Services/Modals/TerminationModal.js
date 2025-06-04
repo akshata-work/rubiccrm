@@ -10,6 +10,7 @@ import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
+import ClearTerminationDataModal from './ClearTerminationDataModal';
 
 function TerminationModal(props) {
     //FormData
@@ -22,9 +23,10 @@ function TerminationModal(props) {
                  const auth_token = useSelector((state)=>state.crm_authData.token)
              
                  // OnChange
+                 const [clear_check,setClear_check] = useState(true)
                  const handleChange = (e) =>
                  {
-                  setApi_msg('')
+                  setClear_check(false)
                     const {name,value} = e.target
                     const newData = {...formData}
                    
@@ -122,21 +124,21 @@ function TerminationModal(props) {
                  }
              
                  //Close
-                 const close_fun = () => 
-                 {
-                     setApi_msg('')
-                     props.setApi_del_ter_msg('')
-                     setFormData({
-                        termination_date:'',
-                        remarks: '',
-                     })
-             
-                     setErrors({
-                        termination_date:'',
-                        remarks: '',
-                     })
-                     props.onHide()
-                 }
+                 const [clear_modal,setClear_modal] = useState(false)
+                              const close_fun = () => 
+                              {
+                               props.setApi_del_ter_msg('')
+                               if(!clear_check)
+                               {
+                                  setClear_modal(true)
+                               }
+                               else
+                               {
+                                 props.onHide()
+                               }
+                                 
+                              }
+                 
         
   return (
     <>
@@ -213,6 +215,17 @@ function TerminationModal(props) {
    </Modal.Body>
    
  </Modal>
+
+  {
+       clear_modal &&
+       <ClearTerminationDataModal
+        show={clear_modal}
+        onHide={()=>setClear_modal(false)}
+        setFormData={setFormData}
+        setErrors={setErrors}
+        editOnHide={()=>props.onHide()}
+        setClear_check={setClear_check}/>
+     }
  </>
   )
 }

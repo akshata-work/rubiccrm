@@ -10,6 +10,7 @@ import { useSelector } from 'react-redux';
 import useGetServerList from '../../../CustomHooks/useGetServerList';
 import useGetServices from '../../../CustomHooks/useGetServices';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import ClearHostingServiceEditDataModal from './ClearHostingServiceEditDataModal';
 
 function HostingEditService({props}) {
     //Token 
@@ -85,8 +86,10 @@ function HostingEditService({props}) {
        
     
         //OnChange
+         const [clear_check,setClear_check] = useState(true)
         const handleChange = (e) =>
             {
+              setClear_check(false)
                 const {name,value} = e.target
                 const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
          
@@ -156,19 +159,20 @@ function HostingEditService({props}) {
             }
         
         //Cancel Form
-       const cancel_fun = () =>
-        {
-             setErrors({
-                server_id: '',
-                package_id: '',
-                pay_cycle: '',
-                starting_date: '',
-                timelines: '',
-                cost: '',
-                assigned_to: ''
-             })
-             props.onHide()
-        }
+          const [close_modal,setClose_modal] = useState(false)
+                          const cancel_fun = () =>
+                          {
+                            if(!clear_check)
+                                        {
+                                           setClose_modal(true)
+                                        }
+                                        else
+                                        {
+                                         props.onHide()
+                                        }
+                                        
+                          }
+        
         // End of Form
     
         // Save
@@ -499,6 +503,16 @@ function HostingEditService({props}) {
            Close
         </button>
         </div>
+
+        {
+                close_modal &&
+                <ClearHostingServiceEditDataModal
+                show={close_modal}
+                onHide={()=>setClose_modal(false)}
+                setErrors={setErrors}
+                add_editOnHide={()=>props.onHide()}
+                setClear_check={setClear_check}/>
+              }
     </>
   )
 }

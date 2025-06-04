@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { PaymentStatus } from '../../CommonData/OnBoarding/PaymentStatus';
 import { GetOnBoardingList } from './GetOnBoardingList';
 import { useSelector } from 'react-redux';
+import ClearEditFormDataModal from './ClearEditFormDataModal';
 
 
 function EditOnboarding(props) {
@@ -71,8 +72,10 @@ function EditOnboarding(props) {
             }
          }
          // OnChange
+         const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {
+            setClear_check(false)
             const {name,value} = e.target
             const newData = {...formData}
             
@@ -192,21 +195,19 @@ function EditOnboarding(props) {
          }
      
          //Close
-         const close_fun = () => 
-         {
-             setFormData({
-                payment_status: '',
-                payment_utr: '',
-                note: '',
-             })
-     
-             setErrors({
-                payment_status: '',
-                payment_utr: '',
-                note: '',
-             })
-             props.onHide()
-         }
+          const [close_modal,setClose_modal] = useState(false)
+                                         const close_fun = () =>
+                                          {
+                                            if(!clear_check)
+                                            {
+                                              setClose_modal(true)
+                                            }
+                                            else
+                                            {
+                                              props.onHide()
+                                            }
+                                                                                                                   
+                                          }
 
  //Payment Status
     const payment_arr = PaymentStatus
@@ -305,7 +306,17 @@ function EditOnboarding(props) {
       </Modal.Body>
       
     </Modal>
-
+    
+    {
+                                  close_modal &&
+                                  <ClearEditFormDataModal
+                                  show={close_modal}
+                                  onHide={()=>setClose_modal(false)}
+                                  setFormData={setFormData}
+                                  setErrors={setErrors}
+                                  add_editOnHide={()=>props.onHide()}
+                                  setClear_check={setClear_check}/>
+                                }
     {/* {console.log('formData:',formData)} */}
 
     </>

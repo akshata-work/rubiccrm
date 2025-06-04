@@ -14,6 +14,7 @@ import { AddUserRole } from '../../CommonData/AddUserRole';
 import { useSelector } from 'react-redux';
 import { GetUserDetails } from './GetUserDetails';
 import {format} from 'date-fns'
+import ClearEditDataModal from './ClearEditDataModal';
 
 function EditModal(props) {
     //FormData
@@ -57,9 +58,11 @@ function EditModal(props) {
    }
 
    // OnChange
+   const [clear_check,setClear_check] = useState(true)
    const handleChange = (e) =>
    {
     props.setApi_del_msg('')
+    setClear_check(false)
       const {name,value} = e.target
       const newData = {...formData}
       if(name === 'mobile')
@@ -209,33 +212,19 @@ function EditModal(props) {
    }
 
    //Close
-   const close_fun = () => 
-   {props.setApi_del_msg('')
-       setFormData({
-          fname: '',
-          lname: '',
-          email: '',
-          mobile: '',
-          role: '',
-          dept: '',
-          dob: '',
-          joining_date: '',
-          addr: '',
-       })
-
-       setErrors({
-          fname: '',
-          lname: '',
-          email: '',
-          mobile: '',
-          role: '',
-          dept: '',
-          dob: '',
-          joining_date: '',
-          addr: '',
-       })
-       props.onHide()
-   }
+   const [close_modal,setClose_modal] = useState(false)
+   const close_fun = () =>
+   {
+    if(!clear_check)
+     {
+      setClose_modal(true)
+     }
+     else
+     {
+        props.onHide()
+     }
+                                                                                      
+    }
 
 //Departments
 const dept_arr = useGetDepartments()
@@ -459,6 +448,17 @@ const user_role_arr = AddUserRole
    </Modal.Body>
    
  </Modal>
+
+ {
+                           close_modal &&
+                           <ClearEditDataModal
+                           show={close_modal}
+                           onHide={()=>setClose_modal(false)}
+                           setFormData={setFormData}
+                           setErrors={setErrors}
+                           add_editOnHide={()=>props.onHide()}
+                           setClear_check={setClear_check}/>
+                         }
  </>
   )
 }

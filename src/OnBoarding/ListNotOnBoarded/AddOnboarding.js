@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { PaymentStatus } from '../../CommonData/OnBoarding/PaymentStatus';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import ClearAddFormDataModal from './ClearAddFormDataModal';
 
 
 function AddOnboarding(props) {
@@ -36,8 +37,10 @@ function AddOnboarding(props) {
      
      
          // OnChange
+         const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {props.setApi_del_msg('')
+          setClear_check(false)
             const {name,value} = e.target
             const newData = {...formData}
            if((name === 'upload_agreement') || (name === 'other_document'))
@@ -180,25 +183,19 @@ function AddOnboarding(props) {
          }
      
          //Close
-         const close_fun = () => 
-         {props.setApi_del_msg('')
-             setFormData({
-                upload_agreement: '',
-                other_document: '',
-                payment_status: '',
-                payment_utr: '',
-                note: '',
-             })
-     
-             setErrors({
-                upload_agreement: '',
-                other_document: '',
-                payment_status: '',
-                payment_utr: '',
-                note: '',
-             })
-             props.onHide()
-         }
+          const [close_modal,setClose_modal] = useState(false)
+                                const close_fun = () =>
+                                 {
+                                   if(!clear_check)
+                                   {
+                                     setClose_modal(true)
+                                   }
+                                   else
+                                   {
+                                     props.onHide()
+                                   }
+                                                                                                          
+                                 }
 
     //Upload Agreement
     const upload_agreeRef = useRef()
@@ -386,7 +383,16 @@ function AddOnboarding(props) {
       </Modal.Body>
       
     </Modal>
-
+  {
+                                  close_modal &&
+                                  <ClearAddFormDataModal
+                                  show={close_modal}
+                                  onHide={()=>setClose_modal(false)}
+                                  setFormData={setFormData}
+                                  setErrors={setErrors}
+                                  add_editOnHide={()=>props.onHide()}
+                                  setClear_check={setClear_check}/>
+                                }
     {/* {console.log('formData:',formData)} */}
 
     </>

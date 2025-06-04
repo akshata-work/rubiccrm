@@ -16,6 +16,7 @@ import { useState } from 'react';
 // import JoditEditor from 'jodit-react';
 import { FiUpload } from 'react-icons/fi';
 import { useSelector } from 'react-redux';
+import ClearUploadAttachmentDataModal from './ClearUploadAttachmentDataModal';
 
 function UploadAttachmentModal(props) {
   //FormData
@@ -36,8 +37,10 @@ function UploadAttachmentModal(props) {
 
 
  // OnChange
+ const [clear_check,setClear_check] = useState(true)
  const handleChange = (e) =>
  {
+  setClear_check(false)
     setErrors({
         ...errors,
         file_name_link: ''
@@ -177,24 +180,20 @@ function UploadAttachmentModal(props) {
  }
 
  //Close
- const close_fun = () => 
- {
-     setFormData({
-     file_name: '',
-      link: '',
-      note: ''
-     })
-     
-
-     setErrors({
-
-      file_name: '',
-      link: '',
-      note: '',
-      file_name_link: ''
-     })
-     props.onHide()
- }
+ const [close_modal,setClose_modal] = useState(false)
+                   const close_fun = () => 
+                   {
+                      if(!clear_check)
+                      {
+                         setClose_modal(true)
+                      }
+                      else
+                      {
+                       props.onHide()
+                      }
+                   
+                   }
+ 
 
 
 
@@ -326,6 +325,17 @@ Cancel
 </Modal.Body>
 
 </Modal>
+
+{
+     close_modal &&
+     <ClearUploadAttachmentDataModal
+     show={close_modal}
+     onHide={()=>setClose_modal(false)}
+     setFormData={setFormData}
+     setErrors={setErrors}
+     add_editOnHide={()=>props.onHide()}
+     setClear_check={setClear_check}/>
+   }
 
 {/* {console.log('formData:',formData)}
 {console.log('content:', content)} */}

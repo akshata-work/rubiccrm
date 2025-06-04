@@ -8,6 +8,7 @@ import useGetServices from '../../CustomHooks/useGetServices'
 import { useSelector } from 'react-redux'
 import NoDataFound from '../CommonComponent/NoDataFound'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
+import ClearAutoTaskDataModal from './ClearAutoTaskDataModal'
 
 function CreateAutoTaskModal(props) {
 
@@ -27,8 +28,10 @@ function CreateAutoTaskModal(props) {
    const auth_token = useSelector((state)=>state.crm_authData.token)
    const [templates_arr,setTemplates_arr] = useState([])
    const [template_detail,setTemplate_detail] = useState([])
+    const [clear_check,setClear_check] = useState(true)
   const handleChange = async(e) =>
   {
+    setClear_check(false)
     const {name,value} = e.target
     const newData = {...formData}
     if(name === 'services')
@@ -240,21 +243,20 @@ function CreateAutoTaskModal(props) {
    return newErrors
   }
   //Close
-  const close_fun = () =>
-  {
-    setFormData({
-      services: '',
-      template_id: '',
-      assigned_to: ''
-    })
-
-    setErrors({
-      services: '',
-      template_id: '',
-      assigned_to: ''
-    })
-    props.onHide()
-  }
+  const [close_modal,setClose_modal] = useState(false)
+                  const close_fun = () => 
+                  {
+                     if(!clear_check)
+                     {
+                        setClose_modal(true)
+                     }
+                     else
+                     {
+                      props.onHide()
+                     }
+                  
+                  }
+  
 
   return (
   <>
@@ -420,6 +422,17 @@ function CreateAutoTaskModal(props) {
    </Modal.Body>
    
  </Modal>
+
+  {
+     close_modal &&
+     <ClearAutoTaskDataModal
+     show={close_modal}
+     onHide={()=>setClose_modal(false)}
+     setFormData={setFormData}
+     setErrors={setErrors}
+     add_editOnHide={()=>props.onHide()}
+     setClear_check={setClear_check}/>
+   }
 
 {/* {console.log('formData:',formData)} */}
  </>

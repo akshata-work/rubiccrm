@@ -14,6 +14,7 @@ import AddParent from './AddParent';
 import { useSelector } from 'react-redux';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { PMSPriority } from '../../CommonData/PMSPriority';
+import ClearTaskDataModal from './ClearTaskDataModal';
 
 function AddTask(props) {
      //FormData
@@ -32,8 +33,10 @@ function AddTask(props) {
  
  
      // OnChange
+      const [clear_check,setClear_check] = useState(true)
      const handleChange = (e) =>
      {
+      setClear_check(false)
         const {name,value} = e.target
         const newData = {...formData}
         
@@ -170,28 +173,19 @@ function AddTask(props) {
      }
  
      //Close
-     const close_fun = () => 
-     {
-         setFormData({
-            task_title: '',
-            assigned_to: '',
-            priority: '',
-            due_date: '',
-            estimated_hours: '',
-            description: ''
-         })
-         
-
-         setErrors({
-          task_title: '',
-          assigned_to: '',
-          priority: '',
-          due_date: '',
-          estimated_hours: '',
-          description: ''
-         })
-         props.onHide()
-     }
+      const [close_modal,setClose_modal] = useState(false)
+                const close_fun = () => 
+                {
+                   if(!clear_check)
+                   {
+                      setClose_modal(true)
+                   }
+                   else
+                   {
+                    props.onHide()
+                   }
+                
+                }
 
 
 
@@ -457,13 +451,25 @@ const handleOnclickOutsideParent = (event) =>
         Save
      </button>
 
-     <button className={styles.close_btn} onClick={()=>close_fun()}>
+     <button className={styles.close_btn} 
+             onClick={()=>close_fun()}>
         Cancel
      </button>
      </div>
    </Modal.Body>
    
  </Modal>
+
+ {
+     close_modal &&
+     <ClearTaskDataModal
+     show={close_modal}
+     onHide={()=>setClose_modal(false)}
+     setFormData={setFormData}
+     setErrors={setErrors}
+     add_editOnHide={()=>props.onHide()}
+     setClear_check={setClear_check}/>
+   }
 
  {/* {console.log('formData:',formData)} */}
  {/* {console.log('errors:', errors)} */}

@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { FunUpdateAPI } from './FunUpdateAPI';
 import { useSelector } from 'react-redux';
 import useLeadStatus from '../../../CustomHooks/useLeadStatus';
+import ClearUpdateStatusFormDataModal from './ClearUpdateStatusFormDataModal';
 
 function UpdateStatusForm({props}) {
      //FormData
@@ -23,8 +24,10 @@ function UpdateStatusForm({props}) {
                  const [errors,setErrors] = useState({})
              
                  // OnChange
+                 const [clear_check,setClear_check] = useState(true)
                  const handleChange = (e) =>
                  {
+                  setClear_check(false)
                     const {name,value} = e.target
                     const newData = {...formData}
                     
@@ -108,21 +111,19 @@ function UpdateStatusForm({props}) {
         
             }       
                  //Close
-                 const close_fun = () => 
-                 {
-                     setFormData({
-                        lead_status: '',
-                        notes: '',
-                     })
-
-                     setErrors({
-                        lead_status: '',
-                        notes: '',
-                     })
-
-             
-                     props.onHide()
-                 }
+                  const [close_modal,setClose_modal] = useState(false)
+                             const close_fun = () =>
+                             {
+                                if(!clear_check)
+                                {
+                                   setClose_modal(true)
+                                }
+                                else
+                                {
+                                   props.onHide()
+                                }
+                                                                                            
+                            }
    
    //Get lead status
    const lead_status_arr = useLeadStatus()
@@ -193,6 +194,17 @@ function UpdateStatusForm({props}) {
          </button>
          </div>
        </Modal.Body>
+
+   {
+      close_modal &&
+      <ClearUpdateStatusFormDataModal
+         show={close_modal}
+         onHide={()=>setClose_modal(false)}
+         setFormData={setFormData}
+         setErrors={setErrors}
+         add_editOnHide={()=>props.onHide()}
+         setClear_check={setClear_check}/>
+      }
  </>
   )
 }

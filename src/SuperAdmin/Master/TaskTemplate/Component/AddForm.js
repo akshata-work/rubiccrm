@@ -6,6 +6,7 @@ import { Form, FormGroup } from 'react-bootstrap'
 import { useSelector } from 'react-redux'
 import useGetServices from '../../../../CustomHooks/useGetServices'
 import { PMSPriority } from '../../../../CommonData/PMSPriority'
+import ClearAddFormDataModal from './ClearAddFormDataModal'
 
 function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -209,38 +210,12 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
            }
        
            //Close
-           const close_fun = () => 
-           {
-            setApi_del_ter_msg('')
-            setClear_check(true)
-               setFormData({
-                services: '',
-            template_name: '',
-            tasks: [
-              {
-                title: '',
-                description: '',
-                estimated_hours: '',
-                priority: '',
-                order_index: ''
-              }
-            ]
-               })
-       
-               setErrors({
-                services: '',
-            template_name: '',
-            tasks: [
-              {
-                title: '',
-                description: '',
-                estimated_hours: '',
-                priority: '',
-                order_index: ''
-              }
-            ]
-               })
-           }
+           const [close_modal,setClose_modal] = useState(false)
+                               const close_fun = () =>
+                                {
+                                  setClose_modal(true)
+                                                                                                         
+                                }
   
 
   //Services
@@ -491,7 +466,16 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
            Clear
         </button>
         </div>
-
+         
+         {
+                                         close_modal &&
+                                         <ClearAddFormDataModal
+                                         show={close_modal}
+                                         onHide={()=>setClose_modal(false)}
+                                         setFormData={setFormData}
+                                         setErrors={setErrors}
+                                         setClear_check={setClear_check}/>
+                                       }
         {/* {console.log('formData:',formData)} */}
     </>
   )

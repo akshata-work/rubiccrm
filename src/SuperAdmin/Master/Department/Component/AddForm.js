@@ -5,6 +5,7 @@ import styles from '../../../styles/CommonCSS/AddModal.module.css'
 import { Form } from 'react-bootstrap'
 import { AddStatusCRM } from '../../../../CommonData/AddStatusCRM'
 import { useSelector } from 'react-redux'
+import ClearAddFormModal from './ClearAddFormModal'
 
 function AddForm({setDept_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -133,24 +134,13 @@ function AddForm({setDept_check,setToast_show,setApi_del_ter_msg,setColor}) {
            }
        
            //Close
-           const close_fun = () => 
-           {
-            setApi_del_ter_msg('')
-            setClear_check(true)
-               setFormData({
-                dept_name: '',
-                dept_code: '',
-                description: '',
-                status: ''
-               })
-       
-               setErrors({
-                dept_name: '',
-                dept_code: '',
-                description: '',
-                status: ''
-               })
-           }
+            const [close_modal,setClose_modal] = useState(false)
+                    const close_fun = () =>
+                     {
+                       setClose_modal(true)
+                                                                                              
+                     }
+           
   //Status
   const status_arr = AddStatusCRM
   return (
@@ -248,6 +238,15 @@ function AddForm({setDept_check,setToast_show,setApi_del_ter_msg,setColor}) {
            Clear
         </button>
         </div>
+      {
+                                close_modal &&
+                                <ClearAddFormModal
+                                show={close_modal}
+                                onHide={()=>setClose_modal(false)}
+                                setFormData={setFormData}
+                                setErrors={setErrors}
+                                setClear_check={setClear_check}/>
+                              }
     </>
   )
 }

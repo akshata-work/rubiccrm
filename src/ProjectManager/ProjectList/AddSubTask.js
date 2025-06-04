@@ -18,6 +18,7 @@ import AddParentTask from './AddParentTask';
 import { useSelector } from 'react-redux';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { PMSPriority } from '../../CommonData/PMSPriority';
+import ClearSubTaskDataModal from './ClearSubTaskDataModal';
 
 function AddSubTask(props) {
      //FormData
@@ -36,8 +37,10 @@ function AddSubTask(props) {
  
  
      // OnChange
+     const [clear_check,setClear_check] = useState(true)
      const handleChange = (e) =>
      {
+      setClear_check(false)
         const {name,value} = e.target
         const newData = {...formData}
         
@@ -174,28 +177,19 @@ function AddSubTask(props) {
      }
  
      //Close
+     const [close_modal,setClose_modal] = useState(false)
      const close_fun = () => 
-     {
-         setFormData({
-            task_title: '',
-            assigned_to: '',
-            priority: '',
-            due_date: '',
-            estimated_hours: '',
-            description: ''
-         })
-         
-
-         setErrors({
-          task_title: '',
-          assigned_to: '',
-          priority: '',
-          due_date: '',
-          estimated_hours: '',
-          description: ''
-         })
-         props.onHide()
-     }
+                {
+                   if(!clear_check)
+                   {
+                      setClose_modal(true)
+                   }
+                   else
+                   {
+                    props.onHide()
+                   }
+                
+                }
 
 //List of users
     const [user,setUser] = useState([])
@@ -532,6 +526,17 @@ const handleOnclickOutsideParent = (event) =>
    </Modal.Body>
    
  </Modal>
+
+  {
+           close_modal &&
+           <ClearSubTaskDataModal
+           show={close_modal}
+           onHide={()=>setClose_modal(false)}
+           setFormData={setFormData}
+           setErrors={setErrors}
+           add_editOnHide={()=>props.onHide()}
+           setClear_check={setClear_check}/>
+         }
 
  {/* {console.log('formData:',formData)} */}
  {/* {console.log('content:', content)} */}

@@ -12,6 +12,7 @@ import { useState } from 'react';
 import useGetDepartments from '../../CustomHooks/useGetDepartments';
 import { useSelector } from 'react-redux';
 import { AddUserRole } from '../../CommonData/AddUserRole';
+import ClearAddDataModal from './ClearAddDataModal';
 
 function AddModal(props) {
     //FormData
@@ -32,9 +33,11 @@ function AddModal(props) {
      
      
          // OnChange
+         const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {
           props.setApi_del_msg('')
+          setClear_check(false)
             const {name,value} = e.target
             const newData = {...formData}
             if(name === 'mobile')
@@ -198,35 +201,19 @@ function AddModal(props) {
          }
      
          //Close
-         const close_fun = () => 
-         {props.setApi_del_msg('')
-             setFormData({
-                fname: '',
-                lname: '',
-                email: '',
-                mobile: '',
-                role: '',
-                dept: '',
-                dob: '',
-                joining_date: '',
-                addr: '',
-                password: ''
-             })
-     
-             setErrors({
-                fname: '',
-                lname: '',
-                email: '',
-                mobile: '',
-                role: '',
-                dept: '',
-                dob: '',
-                joining_date: '',
-                addr: '',
-                password: ''
-             })
-             props.onHide()
-         }
+         const [close_modal,setClose_modal] = useState(false)
+         const close_fun = () =>
+          {
+            if(!clear_check)
+            {
+              setClose_modal(true)
+            }
+            else
+            {
+              props.onHide()
+            }
+                                                                                   
+          }
 
     //Departments
     const dept_arr = useGetDepartments()
@@ -467,6 +454,17 @@ function AddModal(props) {
       </Modal.Body>
       
     </Modal>
+
+    {
+                          close_modal &&
+                          <ClearAddDataModal
+                          show={close_modal}
+                          onHide={()=>setClose_modal(false)}
+                          setFormData={setFormData}
+                          setErrors={setErrors}
+                          add_editOnHide={()=>props.onHide()}
+                          setClear_check={setClear_check}/>
+                        }
     </>
   )
 }

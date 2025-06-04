@@ -11,6 +11,7 @@ import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RenewalStatus } from '../../../CommonData/RenewalStatus';
+import ClearStatusDataForm from './ClearStatusDataForm';
 
 function StatusModal(props) {
    //FormData
@@ -24,9 +25,11 @@ function StatusModal(props) {
 
 
  // OnChange
+ const [clear_check,setClear_check] = useState(true)
  const handleChange = (e) =>
  {
     props.setApi_del_msg('')
+    setClear_check(false)
     const {name,value} = e.target
     const newData = {...formData}
     if(name === 'renewal_status')
@@ -153,21 +156,19 @@ function StatusModal(props) {
  }
 
  //Close
- const close_fun = () => 
- {props.setApi_del_msg('')
-     setFormData({
-        renewal_status: '',
-        renewal_date: '',
-        renewal_remarks: '',
-     })
-
-     setErrors({
-        renewal_status: '',
-        renewal_date: '',
-        renewal_remarks: '',
-     })
-     props.onHide()
- }
+ const [close_modal,setClose_modal] = useState(false)
+  const close_fun = () =>
+  {
+    if(!clear_check)
+    {
+      setClose_modal(true)
+    }
+    else
+    {
+      props.onHide()
+    }
+                                                               
+  }
 
 
  //Renewal Status
@@ -273,6 +274,17 @@ className={styles.timeline_modal}>
 </Modal.Body>
 
 </Modal>
+
+{
+  close_modal &&
+  <ClearStatusDataForm
+    show={close_modal}
+    onHide={()=>setClose_modal(false)}
+    setFormData={setFormData}
+    setErrors={setErrors}
+    add_editOnHide={()=>props.onHide()}
+    setClear_check={setClear_check}/>
+  }
 </>
 )
 }

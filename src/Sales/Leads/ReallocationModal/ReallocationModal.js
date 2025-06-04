@@ -11,6 +11,7 @@ import { Form } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import ClearReallocationDataModal from './ClearReallocationDataModal';
 
 function ReallocationModal(props) {
     //FormData
@@ -22,8 +23,10 @@ function ReallocationModal(props) {
  
  
      // OnChange
+      const [clear_check,setClear_check] = useState(true)
      const handleChange = (e) =>
      {
+        setClear_check(false)
         const {name,value} = e.target
         const newData = {...formData}
         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
@@ -122,17 +125,19 @@ function ReallocationModal(props) {
      }
  
      //Close
-     const close_fun = () => 
-     {
-         setFormData({
-            user_role: "",
-         })
- 
-         setErrors({
-            user_role: "",
-         })
-         props.onHide()
-     }
+     const [close_modal,setClose_modal] = useState(false)
+                                                const close_fun = () =>
+                                                {
+                                                  if(!clear_check)
+                                                              {
+                                                                 setClose_modal(true)
+                                                              }
+                                                              else
+                                                              {
+                                                               props.onHide()
+                                                              }
+                                                              
+                                                            }
 //Meeting Type
 const [user_role,setUser_role] = useState([])
 useEffect(()=>{
@@ -218,6 +223,17 @@ return (
     </div>
   </Modal.Body>
   </Modal>
+
+  {
+                         close_modal &&
+                         <ClearReallocationDataModal
+                         show={close_modal}
+                         onHide={()=>setClose_modal(false)}
+                         setFormData={setFormData}
+                         setErrors={setErrors}
+                         add_editOnHide={()=>props.onHide()}
+                         setClear_check={setClear_check}/>
+                       }
 </>
 )
 }

@@ -7,6 +7,7 @@ import { AddStatusCRM } from '../../../../CommonData/AddStatusCRM'
 import { useSelector } from 'react-redux'
 import useGetDepartments from '../../../../CustomHooks/useGetDepartments'
 import useGetServices from '../../../../CustomHooks/useGetServices'
+import ClearAddFormDataModal from './ClearAddFormDataModal'
 
 function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -189,30 +190,12 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
            }
        
            //Close
-           const close_fun = () => 
-           {
-            setApi_del_ter_msg('')
-            setClear_check(true)
-               setFormData({
-                department_ids: '',
-                service_name: '',
-                service_code: '',
-                service_color: '',
-                is_parent: '',
-                parent_service_id: '',
-                status: ''
-               })
-       
-               setErrors({
-                department_ids: '',
-                service_name: '',
-                service_code: '',
-                service_color: '',
-                is_parent: '',
-                parent_service_id: '',
-                status: ''
-               })
-           }
+           const [close_modal,setClose_modal] = useState(false)
+                               const close_fun = () =>
+                                {
+                                  setClose_modal(true)
+                                                                                                         
+                                }
   //Status
   const status_arr = AddStatusCRM
 
@@ -405,6 +388,16 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
            Clear
         </button>
         </div>
+
+        {
+                                        close_modal &&
+                                        <ClearAddFormDataModal
+                                        show={close_modal}
+                                        onHide={()=>setClose_modal(false)}
+                                        setFormData={setFormData}
+                                        setErrors={setErrors}
+                                        setClear_check={setClear_check}/>
+                                      }
     </>
   )
 }
