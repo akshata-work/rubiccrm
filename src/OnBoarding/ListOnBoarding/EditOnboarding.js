@@ -75,10 +75,10 @@ function EditOnboarding(props) {
          const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {
-            setClear_check(false)
+            
             const {name,value} = e.target
             const newData = {...formData}
-            
+            setClear_check(value !== '' ? false : true)
             // if(name === 'payment_status')
             // {
             //     if(value === 'unpaid')
@@ -244,10 +244,12 @@ function EditOnboarding(props) {
                           isInvalid={!!errors.payment_status}>
                         <option value='' disabled>Select</option>
                         {
-                            payment_arr.length !== 0 &&
+                            payment_arr.length !== 0 ?
                             payment_arr.map((val,index)=>{
                                 return  <option value={val.value} key={index}>{val.name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

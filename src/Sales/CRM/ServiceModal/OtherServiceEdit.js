@@ -85,8 +85,9 @@ function OtherServiceEdit({props}) {
             const [clear_check,setClear_check] = useState(true)
             const handleChange = async(e) =>
                 {
-                  setClear_check(false)
+                  
                     const {name,value} = e.target
+                    setClear_check(value !== '' ? false : true)
                     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
              
                      if(urlPattern.test(value))
@@ -332,10 +333,12 @@ function OtherServiceEdit({props}) {
                                                         >
                                                             <option value='' disabled>Select</option>
                                                             {
-                                                                service_arr.length !== 0 &&
+                                                                service_arr.length !== 0 ?
                                                                 service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
                                                                   return <option value={val.id} key={index}>{val.service_name}</option>
                                                                 })
+                                                                :
+                                                                <option value='' disabled>0 Data</option>
                                                             }
                                                               
                                                   </Form.Select>
@@ -361,10 +364,12 @@ function OtherServiceEdit({props}) {
                                                     >
                                                   <option value='' disabled>Select</option>
                                                   {
-                                                    localData.sub_service_arr.length !== 0 &&
+                                                    localData.sub_service_arr.length !== 0 ?
                                                     localData.sub_service_arr.map((val,index)=>{
                                                       return <option value={val.id} key={index}>{val.service_name}</option>
                                                     })
+                                                    :
+                                                    <option value='' disabled>0 Data</option>
                                                   }
                                       </Form.Select>
                                       <Form.Control.Feedback type='invalid'>
@@ -390,10 +395,12 @@ function OtherServiceEdit({props}) {
                                                     >
                                                   <option value='' disabled>Select</option>
                                                   {
-                                                    pay_cycle_arr.length !== 0 &&
+                                                    pay_cycle_arr.length !== 0 ?
                                                     pay_cycle_arr.map((val,index)=>{
                                                       return <option value={val.value} key={index}>{val.name}</option>
                                                     })
+                                                    :
+                                                    <option value='' disabled>0 Data</option>
                                                   }
                                       </Form.Select>
                                       <Form.Control.Feedback type='invalid'>
@@ -474,10 +481,12 @@ function OtherServiceEdit({props}) {
                                                         >
                                                             <option value='' disabled>Select</option>
                                                            {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
                                                               
                                                   </Form.Select>

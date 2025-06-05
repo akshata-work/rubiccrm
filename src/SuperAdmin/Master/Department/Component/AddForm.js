@@ -27,7 +27,7 @@ function AddForm({setDept_check,setToast_show,setApi_del_ter_msg,setColor}) {
             setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
-              setClear_check(false) //Enabling clear
+              setClear_check(value !== '' ? false : true)
               
               newData[name] = value;
               setFormData(newData) 
@@ -212,10 +212,12 @@ function AddForm({setDept_check,setToast_show,setApi_del_ter_msg,setColor}) {
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>
                         {
-                          status_arr.length !== 0 &&
+                          status_arr.length !== 0 ?
                           status_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

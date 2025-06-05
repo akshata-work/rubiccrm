@@ -440,6 +440,7 @@ const handleOnclickOutsideParent = (event) =>
                        isInvalid={!!errors.owner}>
                      <option value='' disabled>Select</option>
                      <option value='Vikash Kumar'>Vikash Kumar</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.owner}
@@ -493,6 +494,7 @@ const handleOnclickOutsideParent = (event) =>
                        isInvalid={!!errors.status}>
                      <option value='' disabled>Select</option>
                      <option value='Open'>Open</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.status}
@@ -516,6 +518,7 @@ const handleOnclickOutsideParent = (event) =>
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
                      <option value='None'>None</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.priority}

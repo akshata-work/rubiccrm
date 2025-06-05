@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 //CSS
 import styles from '../../styles/SADashboard/SADashboard.module.css'
@@ -40,6 +40,7 @@ function DoughnutGraph() {
     const auth_token = useSelector((state)=>state.crm_authData.token)
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const [data_arr,setData_arr] = useState({})
+    const totalRef = useRef(0); // 👈 holds the latest total
     const getGraphData = async() =>
     {
       try
@@ -56,10 +57,12 @@ function DoughnutGraph() {
       if(res_data.status === '1')
         {
           setData_arr(res_data.data)
+          totalRef.current = res_data.data?.total || 0.00; //  update ref
         }
         else
         {
           setData_arr({})
+          totalRef.current = 0.00;
         }
       }
       catch(error)
@@ -118,7 +121,7 @@ function DoughnutGraph() {
                   ${label}
                   </span>
                   <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
-                  ₹${raw.toLocaleString()}
+                   ${label === 'No Data' ? `₹${0.00}` : `₹${raw.toLocaleString()}`}
                   </span>
                   `;
             });
@@ -158,31 +161,56 @@ function DoughnutGraph() {
       // cutout : '100%'
     }
      
-    const doughnutLabel = {
-      id: 'doughnutLabel',
-      afterDatasetsDraw(chart, args, plugins){
-         const {ctx} = chart;
-         //Getting X and Y coordinate bcoz need to print the data in the center
-         //console.log(chart.getDatasetMeta(0).data[0])
-         const centerX = chart.getDatasetMeta(0).data[0].x;
-         const centerY = chart.getDatasetMeta(0).data[0].y;
+    // const doughnutLabel = {
+    //   id: 'doughnutLabel',
+    //   afterDatasetsDraw(chart, args, plugins){
+    //      const {ctx} = chart;
+    //      //Getting X and Y coordinate bcoz need to print the data in the center
+    //      //console.log(chart.getDatasetMeta(0).data[0])
+    //      const centerX = chart.getDatasetMeta(0).data[0].x;
+    //      const centerY = chart.getDatasetMeta(0).data[0].y;
     
-         //Text
-         ctx.save();
-         ctx.font = '600 15px "Inter", sans-serif';
-         ctx.fillStyle = '#000000';
-         ctx.textAlign = 'center';
-         ctx.textBaseline = 'middle'//To get the chart value at the center
+    //      //Text
+    //      ctx.save();
+    //      ctx.font = '600 15px "Inter", sans-serif';
+    //      ctx.fillStyle = '#000000';
+    //      ctx.textAlign = 'center';
+    //      ctx.textBaseline = 'middle'//To get the chart value at the center
         
-         ctx.fillText(data_arr ? `₹${data_arr.total}` : '₹0.00',centerX,centerY-8)
+    //      ctx.fillText(data_arr ? `₹${data_arr.total}` : '₹0.00',centerX,centerY-8)
 
-         ctx.font = '300 14px "Inter", sans-serif';
-            ctx.fillStyle = '#000000';
-            // Display "2,300" and "Industry" on two separate lines
-            ctx.fillText('Revenue', centerX, centerY + 8); // Reduced vertical gap
+    //      ctx.font = '300 14px "Inter", sans-serif';
+    //         ctx.fillStyle = '#000000';
+    //         // Display "2,300" and "Industry" on two separate lines
+    //         ctx.fillText('Revenue', centerX, centerY + 8); // Reduced vertical gap
          
-      }
-    }
+    //   }
+    // }
+
+    const doughnutLabel = {
+  id: 'doughnutLabel',
+  afterDatasetsDraw(chart, args, plugins){
+    const { ctx } = chart;
+    const meta = chart.getDatasetMeta(0);
+    const hasData = meta?.data?.[0];
+
+    if (!hasData) return;
+
+    const centerX = meta.data[0].x;
+    const centerY = meta.data[0].y;
+
+    ctx.save();
+    ctx.font = '600 15px "Inter", sans-serif';
+    ctx.fillStyle = '#000000';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+   ctx.fillText(`₹${totalRef.current.toLocaleString()}`, centerX, centerY - 8);
+
+    ctx.font = '300 14px "Inter", sans-serif';
+    ctx.fillText('Revenue', centerX, centerY + 8);
+  }
+};
     
     
     const doughnut_data = {
@@ -198,18 +226,38 @@ function DoughnutGraph() {
       ]
     };
     //End of Doughnut chart
+
+    const fallback_data = {
+  labels: ['No Data'],
+  datasets: [
+    {
+      label: 'No Data',
+      data: [1], // To render a minimal segment, you can't set it to [0]
+      backgroundColor: ['#E5E5E5'], // Grey or muted color
+      hoverBackgroundColor: ['#E5E5E5'],
+      borderWidth: 0,
+    }
+  ]
+};
   return (
     <>
        <div className={styles.doughnut_main_div}>
         {
-          (Object.keys(data_arr || {}).length !== 0 &&
-          data_arr.breakdown.length !== 0) ?
-          <Doughnut data={doughnut_data} options={doughnut_options} plugins={[
+          // (Object.keys(data_arr || {}).length !== 0 &&
+          // data_arr.breakdown.length !== 0) ?
+          <Doughnut  data={
+    data_arr &&
+    Array.isArray(data_arr.breakdown) &&
+    data_arr.breakdown.length > 0 &&
+    data_arr.total > 0
+      ? doughnut_data
+      : fallback_data
+  } options={doughnut_options} plugins={[
             doughnutLabel
            ]}
             className={styles.dash_doughnut_chart} />
-          :
-          <NoDataFound/>
+          // :
+          // <NoDataFound/>
         }
              
               </div>

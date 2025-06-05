@@ -40,8 +40,9 @@ function CreateTask(props) {
              const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
              {
-              setClear_check(false)
+              
                 const {name,value} = e.target
+                setClear_check(value !== '' ? false : true)
                 const newData = {...formData}
                 if(name === 'attachment_url')
                   {
@@ -296,10 +297,12 @@ function CreateTask(props) {
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
                      {
-                      priority_arr.length !== 0 &&
+                      priority_arr.length !== 0 ?
                       priority_arr.map((val,index)=>{
                         return <option value={val.value} key={index}>{val.name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
@@ -323,10 +326,12 @@ function CreateTask(props) {
                        isInvalid={!!errors.assigned_to}>
                      <option value='' disabled>Select</option>
                      {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
          </Form.Select>
          <Form.Control.Feedback type='invalid'>

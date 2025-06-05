@@ -27,8 +27,9 @@ function UpdateStatusForm({props}) {
                  const [clear_check,setClear_check] = useState(true)
                  const handleChange = (e) =>
                  {
-                  setClear_check(false)
+                  
                     const {name,value} = e.target
+                    setClear_check(value !== '' ? false : true)
                     const newData = {...formData}
                     
                     newData[name] = value;
@@ -153,10 +154,12 @@ function UpdateStatusForm({props}) {
                           isInvalid={!!errors.lead_status}>
                         <option value='' disabled>Select</option>
                         {
-                           lead_status_arr.length !== 0 &&
+                           lead_status_arr.length !== 0 ?
                            lead_status_arr.filter((val)=>val.id !== 1).map((val,index)=>{
                               return <option value={val.id}>{val.status_name}</option>
                            })
+                           :
+                           <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>

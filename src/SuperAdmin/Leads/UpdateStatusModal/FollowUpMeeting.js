@@ -31,8 +31,9 @@ function FollowUpMeeting({props}) {
              const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
              {
-               setClear_check(false)
+               
                 const {name,value} = e.target
+                setClear_check(value !== '' ? false : true)
                 const newData = {...formData}
                 const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
                 const regex = /^[0-9:\-\s]*$/; //Allow only time
@@ -252,10 +253,12 @@ const meeting_type_arr = AddMeetingType
                           isInvalid={!!errors.meeting_type}>
                         <option value='' disabled>Select</option>
                         {
-                           meeting_type_arr.length !== 0 &&
+                           meeting_type_arr.length !== 0 ?
                            meeting_type_arr.map((val,index)=>{
                               return <option value={val.value}>{val.name}</option>
                            })
+                           :
+                           <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>

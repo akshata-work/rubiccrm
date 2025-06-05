@@ -502,10 +502,12 @@ function ViewClients() {
                                       onChange={(e)=> handle_change(e)}>
                                     <option value='' disabled>Select</option>
                                     {
-                                        status_arr.length !== 0 &&
+                                        status_arr.length !== 0 ?
                                         status_arr.map((val,index)=>{
                                             return <option value={val.value} key={index}>{val.name}</option>
                                         })
+                                        :
+                                        <option value='' disabled>0 Data</option>
                                     }
                                     
                         </Form.Select>
@@ -525,10 +527,12 @@ function ViewClients() {
                                       onChange={(e)=> handle_change(e)}>
                                     <option value='' disabled>Select</option>
                                     {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
                                     
                         </Form.Select>

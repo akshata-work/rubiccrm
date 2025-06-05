@@ -101,8 +101,9 @@ const server_arr = useGetServerList()
  const handleChange = (e) =>
  {
   setApi_del_ter_msg('')
-  setClear_check(false)
+ 
     const {name,value} = e.target
+    setClear_check(value !== '' ? false : true)
     const newData = {...formData}
     if(name === 'cost')
         {
@@ -370,10 +371,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.client_id}>
                         <option value='' disabled>Select</option>
                         {
-                          client_arr.length !== 0 &&
+                          client_arr.length !== 0 ?
                           client_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.company_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -399,10 +402,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.service_name}>
                         <option value='' disabled>Select</option>
                         {
-                          servcie_arr.length !== 0 &&
+                          servcie_arr.length !== 0 ?
                           servcie_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.service_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -431,10 +436,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.server_name}>
                         <option value='' disabled>Select</option>
                         {
-                          server_arr.length !== 0 &&
+                          server_arr.length !== 0 ?
                           server_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -459,10 +466,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.package_name}>
                         <option value='' disabled>Select</option>
                         {
-                          package_arr.length !== 0 &&
+                          package_arr.length !== 0 ?
                           package_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.package_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -491,10 +500,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.sub_service_id}>
                         <option value='' disabled>Select</option>
                         {
-                          sub_service_arr.length !== 0 &&
+                          sub_service_arr.length !== 0 ?
                           sub_service_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.service_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -520,10 +531,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.pay_cycle}>
                         <option value='' disabled>Select</option>
                         {
-                          pay_cycle_arr.length !== 0 &&
+                          pay_cycle_arr.length !== 0 ?
                           pay_cycle_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -609,10 +622,12 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.assigned_to}>
                         <option value='' disabled>Select</option>
                          {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
                         
             </Form.Select>

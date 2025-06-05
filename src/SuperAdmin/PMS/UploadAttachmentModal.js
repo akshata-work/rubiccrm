@@ -40,13 +40,14 @@ function UploadAttachmentModal(props) {
  const [clear_check,setClear_check] = useState(true)
  const handleChange = (e) =>
  {
-  setClear_check(false)
+  
     setErrors({
         ...errors,
         file_name_link: ''
     })
 
     const {name,value} = e.target
+    setClear_check(value !== '' ? false : true)
     const newData = {...formData}
     if(name === 'file_name')
       {

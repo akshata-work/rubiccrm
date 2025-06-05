@@ -164,7 +164,7 @@ function SalesReport() {
                         ${label}
                         </span>
                         <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
-                        ${raw.toLocaleString()}
+                        ${label === 'No Data' ? '0' : raw.toLocaleString()}
                         </span>
                         `;
                   });
@@ -254,20 +254,30 @@ function SalesReport() {
         }
     },[service_doughnut_arr])
     
+    const noDataFallback = [
+  {
+    label: 'No Data',
+    value: 1, // Only for rendering the circle
+    color: '#e0e0e0' // Light gray or neutral color
+  }
+];
+
     //Service
+    const isAllZero_service = (data) => data.every(item => item.value === 0);//If all values are 0
+    const serviceDoughnutSafeData_service = isAllZero_service(service_doughnut) ? noDataFallback : service_doughnut;
     const baseDataConfigService = {
-      labels: service_doughnut.map((val)=>val.label),
+      labels: serviceDoughnutSafeData_service.map((val)=>val.label),
       datasets: [
           {
-              backgroundColor:  service_doughnut.map((val)=>val.color),
-              hoverBackgroundColor:  service_doughnut.map((val)=>val.color)
+              backgroundColor:  serviceDoughnutSafeData_service.map((val)=>val.color),
+              hoverBackgroundColor:  serviceDoughnutSafeData_service.map((val)=>val.color)
           }
       ]
   };
 
     const chart1Data = { ...baseDataConfigService, 
                          datasets: [{ ...baseDataConfigService.datasets[0], 
-                                        data:  service_doughnut.map((val)=>val.value) 
+                                        data:  serviceDoughnutSafeData_service.map((val)=>val.value) 
                                       }],
                          customText: { main: 'Service' }
                         };
@@ -300,17 +310,20 @@ function SalesReport() {
         })
       }
   },[status_doughnut_arr])
+
+  const isAllZero_status = (data) => data.every(item => item.value === 0);//If all values are 0
+    const serviceDoughnutSafeData_status = isAllZero_status(status_doughnut) ? noDataFallback : status_doughnut;
   const baseDataConfigStatus = {
-    labels: status_doughnut.map((val)=>val.label),
+    labels: serviceDoughnutSafeData_status.map((val)=>val.label),
     datasets: [
         {
-            backgroundColor: status_doughnut.map((val)=>val.color),
-            hoverBackgroundColor: status_doughnut.map((val)=>val.color)
+            backgroundColor: serviceDoughnutSafeData_status.map((val)=>val.color),
+            hoverBackgroundColor: serviceDoughnutSafeData_status.map((val)=>val.color)
         }
     ]
 };
     const chart2Data = { ...baseDataConfigStatus, 
-                         datasets: [{ ...baseDataConfigStatus.datasets[0], data: status_doughnut.map((val)=>val.value) }],
+                         datasets: [{ ...baseDataConfigStatus.datasets[0], data: serviceDoughnutSafeData_status.map((val)=>val.value) }],
                          customText: { main: 'Status'}
                         };
   const options2 = {
@@ -340,17 +353,20 @@ const [source_doughnut,setSource_doughnut] = useState([])
         })
       }
   },[source_doughnut_arr])
+
+  const isAllZero_source = (data) => data.every(item => item.value === 0);//If all values are 0
+    const serviceDoughnutSafeData_source = isAllZero_source(source_doughnut) ? noDataFallback : source_doughnut;
 const baseDataConfigSource = {
-  labels: source_doughnut.map((val)=>val.label),
+  labels: serviceDoughnutSafeData_source.map((val)=>val.label),
   datasets: [
       {
-          backgroundColor: source_doughnut.map((val)=>val.color),
-          hoverBackgroundColor: source_doughnut.map((val)=>val.color)
+          backgroundColor: serviceDoughnutSafeData_source.map((val)=>val.color),
+          hoverBackgroundColor: serviceDoughnutSafeData_source.map((val)=>val.color)
       }
   ]
 };
     const chart3Data = { ...baseDataConfigSource, 
-                         datasets: [{ ...baseDataConfigSource.datasets[0], data: source_doughnut.map((val)=>val.value) }],
+                         datasets: [{ ...baseDataConfigSource.datasets[0], data: serviceDoughnutSafeData_source.map((val)=>val.value) }],
                          customText: { main: 'Source' }
                         };
 
@@ -583,59 +599,68 @@ const options3 = {
           && graph_loading.status &&
           graph_loading.source ) ?
         <>
-    {/* Donghnut Chart */}
+     {/* Donghnut Chart */}
     <div className={styles.chart_main_div}>
         {/* Service */}
         <div>
           {
-            service_doughnut.length !== 0 ?
-            
+            //service_doughnut.length !== 0 &&
+      <>      
     <Doughnut data={chart1Data} options={options1} plugins={[
                     doughnutLabel
                    ]}
                     className={styles.view_lead_chart} />
-                    :
-                    <NoDataFound/>
-                  }
-    
     <p className={styles.view_lead_chart_title}>
     Service    
     </p>
+    </>
+                    // :
+                    // <NoDataFound/>
+                  }
+    
+    
     </div>
 
     {/* Status */}
     <div>
       {
-        status_doughnut.length !== 0 ?
+        //status_doughnut.length !== 0 &&
+        <>
     <Doughnut data={chart2Data} options={options2} plugins={[
                     doughnutLabel
                    ]}
                     className={styles.view_lead_chart} />
-                    :
-                    <NoDataFound/>
-                  }
-    
-    <p className={styles.view_lead_chart_title}>
+     <p className={styles.view_lead_chart_title}>
     Status    
     </p>
+    </>
+                    // :
+                    // <NoDataFound/>
+    }
+      
+    
+   
     </div>
 
      {/* Source */}
      <div>
       {
-        source_doughnut.length !== 0 ?
+        //source_doughnut.length !== 0 &&
+        <>
         <Doughnut data={chart3Data} options={options3} plugins={[
                         doughnutLabel
                        ]}
                         className={styles.view_lead_chart} />
-        :
-        <NoDataFound/>
+        <p className={styles.view_lead_chart_title}>
+         Source    
+        </p>
+        </>
+        // :
+        // <NoDataFound/>
 
       }
     
-    <p className={styles.view_lead_chart_title}>
-    Source    
-    </p>
+   
     </div>
     </div>
     {/* End of Donghnut */}
@@ -738,10 +763,12 @@ const options3 = {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            source_arr.length !== 0 &&
+                            source_arr.length !== 0 ?
                             source_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.source_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -761,10 +788,12 @@ const options3 = {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            industry_arr.length !== 0 &&
+                            industry_arr.length !== 0 ?
                             industry_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.industry_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -784,10 +813,12 @@ const options3 = {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
                         
             </Form.Select>
@@ -807,10 +838,12 @@ const options3 = {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            lead_status.length !== 0 &&
+                            lead_status.length !== 0 ?
                             lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.status_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>

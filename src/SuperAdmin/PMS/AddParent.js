@@ -116,6 +116,7 @@ function AddParent(props) {
                           isInvalid={!!errors.parent_name}>
                         <option value='' disabled>Select</option>
                         <option value='Parent1'>Parent1</option>
+                        <option value='' disabled>0 Data</option>
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.parent_name}

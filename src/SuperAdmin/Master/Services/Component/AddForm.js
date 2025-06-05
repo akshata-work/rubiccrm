@@ -32,7 +32,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
             setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
-              setClear_check(false) //Enabling clear
+              setClear_check(value !== '' ? false : true)
               const regex = /^[#a-zA-Z0-9]*$/; //color regex
 
               if(name === 'service_color')
@@ -221,10 +221,12 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                           isInvalid={!!errors.department_ids}>
                         <option value='' disabled>Select</option>
                         {
-                          dept_arr.length !== 0 &&
+                          dept_arr.length !== 0 ?
                           dept_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.department_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -332,10 +334,12 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                             isInvalid={!!errors.parent_service_id}>
                           <option value='' disabled>Select</option>
                           {
-                            service_arr.length !== 0 &&
+                            service_arr.length !== 0 ?
                             service_arr.map((val,index)=>{
                               return <option value={val.id} key={index}>{val.service_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                           }
               </Form.Select>
               <Form.Control.Feedback type='invalid'>
@@ -362,10 +366,12 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>
                         {
-                          status_arr.length !== 0 &&
+                          status_arr.length !== 0 ?
                           status_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

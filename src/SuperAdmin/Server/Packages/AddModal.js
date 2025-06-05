@@ -30,9 +30,10 @@ function AddModal(props) {
          const [clear_check,setClear_check] = useState(true)
          const handleChange = (e) =>
          {
-          setClear_check(false)
+          
           props.setApi_del_msg('')
             const {name,value} = e.target
+            setClear_check(value !== '' ? false : true)
             const newData = {...formData}
             if(name === 'cost')
             {
@@ -246,10 +247,12 @@ function AddModal(props) {
                           isInvalid={!!errors.server_id}>
                         <option value='' disabled>Select</option>
                         {
-                          serverList.length !== 0 &&
+                          serverList.length !== 0 ?
                           serverList.map((val,index) => {
                             return <option value={val.id} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

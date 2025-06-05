@@ -423,10 +423,12 @@ function TeamReport() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            source_arr.length !== 0 &&
+                            source_arr.length !== 0 ?
                             source_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.source_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -446,10 +448,12 @@ function TeamReport() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            industry_arr.length !== 0 &&
+                            industry_arr.length !== 0 ?
                             industry_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.industry_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -469,10 +473,12 @@ function TeamReport() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                        user.length !== 0 &&
+                        user.length !== 0 ?
                         user.map((val,index)=>{
                           return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                         })
+                        :
+                        <option value='' disabled>0 Data</option>
                        }
                         
             </Form.Select>
@@ -492,10 +498,12 @@ function TeamReport() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            lead_status.length !== 0 &&
+                            lead_status.length !== 0 ?
                             lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.status_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>

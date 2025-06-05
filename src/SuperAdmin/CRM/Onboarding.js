@@ -275,6 +275,7 @@ function Onboarding(props) {
                           isInvalid={!!errors.payment_status}>
                         <option value='' disabled>Select</option>
                         <option value='Active'>Active</option>
+                        <option value='' disabled>0 Data</option>
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.payment_status}

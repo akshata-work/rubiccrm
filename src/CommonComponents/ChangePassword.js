@@ -10,6 +10,8 @@ import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
+import { IoEyeOutline } from "react-icons/io5";
+import { FaRegEyeSlash } from "react-icons/fa";
 
 function ChangePassword(props) {
   //FormData
@@ -141,6 +143,13 @@ function ChangePassword(props) {
      props.onHide()
  }
 
+ //Password show hide
+    const [show_hide,setShow_hide] = useState(false)
+
+    const [show_hide_confirm,setShow_hide_confirm] = useState(false)
+
+     const [show_hide_current,setShow_hide_current] = useState(false)
+
 return (
 <>
 <Modal
@@ -165,13 +174,25 @@ className={styles.timeline_modal}>
     <Form.Label className={styles.add_form_label}>
    Current Password <span>*</span>
     </Form.Label>
-    <Form.Control type='password'
+    <div className={styles.password_input_div}>
+    <Form.Control type={show_hide_current ? 'text' : 'password'}
                   name='current_password'
                   placeholder='Enter current password'
                   className={styles.add_form_input}
                   value={formData.current_password}
                   onChange={(e)=> handleChange(e)}
                   isInvalid={!!errors.current_password}/>
+     {
+                  !show_hide_current &&
+                  <FaRegEyeSlash className={styles.password_icon}
+                               onClick={()=>setShow_hide_current(true)}/>
+                }
+                {
+                  show_hide_current &&
+                  <IoEyeOutline className={styles.password_icon} 
+                              onClick={()=>setShow_hide_current(false)}/>
+                }
+    </div>
     <Form.Control.Feedback type='invalid'>
         {errors.current_password}
     </Form.Control.Feedback>
@@ -182,13 +203,25 @@ className={styles.timeline_modal}>
     <Form.Label className={styles.add_form_label}>
    New Password <span>*</span>
     </Form.Label>
-    <Form.Control type='password'
+     <div className={styles.password_input_div}>
+    <Form.Control type={show_hide ? 'text' : 'password'}
                   name='new_password'
                   placeholder='Enter new password'
                   className={styles.add_form_input}
                   value={formData.new_password}
                   onChange={(e)=> handleChange(e)}
                   isInvalid={!!errors.new_password}/>
+    {
+                  !show_hide &&
+                  <FaRegEyeSlash className={styles.password_icon}
+                               onClick={()=>setShow_hide(true)}/>
+                }
+                {
+                  show_hide &&
+                  <IoEyeOutline className={styles.password_icon} 
+                              onClick={()=>setShow_hide(false)}/>
+                }
+      </div>
     <Form.Control.Feedback type='invalid'>
         {errors.new_password}
     </Form.Control.Feedback>
@@ -199,13 +232,25 @@ className={styles.timeline_modal}>
     <Form.Label className={styles.add_form_label}>
    Confirm Password <span>*</span>
     </Form.Label>
-    <Form.Control type='text'
+     <div className={styles.password_input_div}>
+    <Form.Control type={show_hide_confirm ? 'text' : 'password'}
                   name='confirm_password'
                   placeholder='Enter confirm password'
                   className={styles.add_form_input}
                   value={formData.confirm_password}
                   onChange={(e)=> handleChange(e)}
                   isInvalid={!!errors.confirm_password}/>
+     {
+                  !show_hide_confirm &&
+                  <FaRegEyeSlash className={styles.password_icon}
+                               onClick={()=>setShow_hide_confirm(true)}/>
+                }
+                {
+                  show_hide_confirm &&
+                  <IoEyeOutline className={styles.password_icon} 
+                              onClick={()=>setShow_hide_confirm(false)}/>
+                }
+    </div>
     <Form.Control.Feedback type='invalid'>
         {errors.confirm_password}
     </Form.Control.Feedback>

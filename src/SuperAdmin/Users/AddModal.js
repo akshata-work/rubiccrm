@@ -13,6 +13,8 @@ import useGetDepartments from '../../CustomHooks/useGetDepartments';
 import { useSelector } from 'react-redux';
 import { AddUserRole } from '../../CommonData/AddUserRole';
 import ClearAddDataModal from './ClearAddDataModal';
+import { IoEyeOutline } from "react-icons/io5";
+import { FaRegEyeSlash } from "react-icons/fa";
 
 function AddModal(props) {
     //FormData
@@ -37,8 +39,9 @@ function AddModal(props) {
          const handleChange = (e) =>
          {
           props.setApi_del_msg('')
-          setClear_check(false)
+          
             const {name,value} = e.target
+            setClear_check(value !== '' ? false : true)
             const newData = {...formData}
             if(name === 'mobile')
                 {
@@ -220,6 +223,9 @@ function AddModal(props) {
 
     //User Role
     const user_role_arr = AddUserRole
+
+    //Password show hide
+    const [show_hide,setShow_hide] = useState(false)
   return (
     <>
        <Modal
@@ -327,10 +333,12 @@ function AddModal(props) {
                           isInvalid={!!errors.role}>
                         <option value='' disabled>Select</option>
                         {
-                          user_role_arr.length !== 0 &&
+                          user_role_arr.length !== 0 ?
                           user_role_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -354,10 +362,12 @@ function AddModal(props) {
                           isInvalid={!!errors.dept}>
                         <option value='' disabled>Select</option>
                         {
-                          dept_arr.length !== 0 &&
+                          dept_arr.length !== 0 ?
                           dept_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.department_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -429,13 +439,26 @@ function AddModal(props) {
             <Form.Label className={styles.add_form_label}>
             Password <span>*</span>
             </Form.Label>
-            <Form.Control type='password'
+            <div className={styles.password_input_div}>
+            <Form.Control type={show_hide ? 'text' : 'password'}
                           name='password'
                           placeholder='Enter password'
                           className={styles.add_form_input}
                           value={formData.password}
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.password}/>
+            {
+              !show_hide &&
+              <FaRegEyeSlash className={styles.password_icon}
+                           onClick={()=>setShow_hide(true)}/>
+            }
+            {
+              show_hide &&
+              <IoEyeOutline className={styles.password_icon} 
+                          onClick={()=>setShow_hide(false)}/>
+            }
+            
+            </div>
             <Form.Control.Feedback type='invalid'>
                 {errors.password}
             </Form.Control.Feedback>

@@ -213,10 +213,12 @@ function EditHostingModal(props) {
                                         >
                                       <option value='' disabled>Select</option>
                                       {
-                                        server_arr.length !== 0 &&
+                                        server_arr.length !== 0 ?
                                         server_arr.map((val,index)=>{
                                           return <option value={val.id} key={index}>{val.name}</option>
                                         })
+                                        :
+                                        <option value='' disabled>0 Data</option>
                                       }
                           </Form.Select>
                           <Form.Control.Feedback type='invalid'>
@@ -241,10 +243,12 @@ function EditHostingModal(props) {
                                         >
                                       <option value='' disabled>Select</option>
                                       {
-                                        packageData.length !== 0 &&
+                                        packageData.length !== 0 ?
                                         packageData.map((val,index)=>{
                                           return <option value={val.id} key={index}>{val.package_name}</option>
                                         })
+                                        :
+                                        <option value='' disabled>0 Data</option>
                                       }
                           </Form.Select>
                           <Form.Control.Feedback type='invalid'>

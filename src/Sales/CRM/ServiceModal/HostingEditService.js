@@ -89,8 +89,9 @@ function HostingEditService({props}) {
          const [clear_check,setClear_check] = useState(true)
         const handleChange = (e) =>
             {
-              setClear_check(false)
+             
                 const {name,value} = e.target
+                setClear_check(value !== '' ? false : true)
                 const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
          
                  if(urlPattern.test(value))
@@ -336,10 +337,12 @@ function HostingEditService({props}) {
                                         >
                                       <option value='' disabled>Select</option>
                                       {
-                                        server_arr.length !== 0 &&
+                                        server_arr.length !== 0 ?
                                         server_arr.map((val,index)=>{
                                           return <option value={val.id} key={index}>{val.name}</option>
                                         })
+                                        :
+                                        <option value='' disabled>0 Data</option>
                                       }
                           </Form.Select>
                           <Form.Control.Feedback type='invalid'>
@@ -364,10 +367,12 @@ function HostingEditService({props}) {
                                         >
                                       <option value='' disabled>Select</option>
                                       {
-                                        packageData.length !== 0 &&
+                                        packageData.length !== 0 ?
                                         packageData.map((val,index)=>{
                                           return <option value={val.id} key={index}>{val.package_name}</option>
                                         })
+                                        :
+                                        <option value='' disabled>0 Data</option>
                                       }
                           </Form.Select>
                           <Form.Control.Feedback type='invalid'>
@@ -392,10 +397,12 @@ function HostingEditService({props}) {
                                         >
                                       <option value='' disabled>Select</option>
                                       {
-                                        pay_cycle_arr.length !== 0 &&
+                                        pay_cycle_arr.length !== 0 ?
                                         pay_cycle_arr.map((val,index)=>{
                                           return <option value={val.value} key={index}>{val.name}</option>
                                         })
+                                        :
+                                        <option value='' disabled>0 Data</option>
                                       }
                           </Form.Select>
                           <Form.Control.Feedback type='invalid'>
@@ -476,10 +483,12 @@ function HostingEditService({props}) {
                                         >
                                       <option value='' disabled>Select</option>
                                        {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
                           </Form.Select>
                           <Form.Control.Feedback type='invalid'>

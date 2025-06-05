@@ -53,6 +53,7 @@ function AddClient() {
         gst_no: '',
         source: '',
         referred_by: '',
+        refer_name: '',
         coordination_info:[
             {
                 full_name: '',
@@ -118,6 +119,7 @@ function AddClient() {
 
                 //List of users
                        const [user,setUser] = useState([])
+                       const [reffer_user,setReffer_user] = useState([])
                        useEffect(()=>{
                          getUser()
                        },[])
@@ -135,10 +137,12 @@ function AddClient() {
                                         label: `${val.first_name} ${val.last_name}`
                                       }))
                                        setUser(data)
+                                       setReffer_user(res_data.data)
                                      }
                                      else 
                                      {
                                        setUser([])
+                                       setReffer_user([])
                                      }
                                    }
                                    catch(error)
@@ -159,6 +163,7 @@ function AddClient() {
         gst_no: '',
         source: '',
         referred_by: '',
+        refer_name: '',
         coordination_info:[
             {
                 full_name: '',
@@ -236,6 +241,24 @@ function AddClient() {
      
                  }
          }
+         else if(name === 'referred_by')
+        {
+            if(value === '0')
+            {
+              setFormData({
+                ...formData,
+                [name]: value
+             })
+            }
+            else
+            {
+              setFormData({
+                ...formData,
+                [name]: value,
+                refer_name: ''
+             })
+            }
+        }
          else
          {
              //newData[name] = value;
@@ -407,6 +430,7 @@ function AddClient() {
               gst_no: formData.gst_no,
               source: formData.source,
               referred_by: formData.referred_by,
+              referrer_name: formData.refer_name,
               street: formData.street,
               city: formData.city,
               state: formData.state,
@@ -450,7 +474,7 @@ function AddClient() {
               body: JSON.stringify(res_body)
             })
             const res_data = await response.json()
-            //console.log('res_data:',res_data)
+            console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
              navigate('/view-clients')
@@ -816,10 +840,12 @@ function AddClient() {
                           isInvalid={!!errors.industry_type}>
                         <option value='' disabled>Select</option>
                         {
-                          industry_arr.length !== 0 &&
+                          industry_arr.length !== 0 ?
                           industry_arr.map((val,index) => {
                             return <option value={val.id} key={index}>{val.industry_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -975,10 +1001,12 @@ function AddClient() {
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
                         {
-                          source_arr.length !== 0 &&
+                          source_arr.length !== 0 ?
                           source_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.source_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -993,18 +1021,56 @@ function AddClient() {
             <Form.Label className={styles.add_form_label}>
             Referred By
             </Form.Label>
-            <Form.Control type='text'
-                          name='referred_by'
-                          placeholder='Enter Referred By'
-                          className={styles.add_form_input}
-                          value={formData.referred_by}
+            <Form.Select name='referred_by'
+                         className={styles.add_form_input}
+                         value={formData.referred_by}
+                         style={{ color: formData.referred_by === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.referred_by === "" ? "13px" : "16px",
+                          fontWeight: formData.referred_by === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.referred_by}/>
+                          isInvalid={!!errors.referred_by}>
+                        <option value='' disabled>Select</option>
+                         {
+                      reffer_user.length !== 0 ?
+                      <>
+                       {
+                         reffer_user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                       }
+                       <option value='0'>Other</option>
+                      </>
+                      :
+                      <option value='' disabled>0 Data</option>
+                     }
+                        
+            </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.referred_by}
             </Form.Control.Feedback>
           </Form.Group>
           </Col>
+
+          {
+            formData.referred_by === '0' &&
+           <Col lg={4} md={6}>
+             <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Referrer Name 
+            </Form.Label>
+            <Form.Control type='text'
+                          name='refer_name'
+                          placeholder='Enter Referrer Name'
+                          className={styles.add_form_input}
+                          value={formData.refer_name}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.refer_name}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.refer_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+           </Col>
+          }
 
         </Row>
         </>
@@ -1114,9 +1180,12 @@ function AddClient() {
                                    isInvalid={!!errors.coordination_info[index].designation}>
                                 <option value='' disabled>Select</option>
                                 {
+                                  desg_data.length !== 0 ?
                                     desg_data.map((val,index)=>{
                                         return <option value={val.value} key={index}>{val.name}</option>
                                     })
+                                    :
+                                    <option value='' disabled>0 Data</option>
                                 }
                     </Form.Select>
                     <Form.Control.Feedback type='invalid'>
@@ -1570,10 +1639,12 @@ function AddClient() {
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>
                         {
-                          status_arr.length !== 0 &&
+                          status_arr.length !== 0 ?
                           status_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>

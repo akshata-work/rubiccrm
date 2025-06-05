@@ -29,9 +29,10 @@ function AddContactModal(props) {
             const [clear_check,setClear_check] = useState(true)
             const handleChange = (e) =>
                 {
-                  setClear_check(false)
+                  
                   props.setApi_del_ter_msg('')
                     const {name,value} = e.target
+                    setClear_check(value !== '' ? false : true)
                     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
              
                      if(urlPattern.test(value))
@@ -324,9 +325,12 @@ function AddContactModal(props) {
                                    isInvalid={!!errors.designation}>
                                 <option value='' disabled>Select</option>
                                 {
+                                    desg_data.length !== 0 ?
                                     desg_data.map((val,index)=>{
                                         return <option value={val.value} key={index}>{val.name}</option>
                                     })
+                                    :
+                                    <option value='' disabled>0 Data</option>
                                 }
                     </Form.Select>
                     <Form.Control.Feedback type='invalid'>
@@ -350,10 +354,12 @@ function AddContactModal(props) {
                                    isInvalid={!!errors.company_id}>
                                 <option value='' disabled>Select</option>
                                 {   
-                                    client_arr.length !== 0 &&
+                                    client_arr.length !== 0 ?
                                     client_arr.map((val,index)=>{
                                         return <option value={val.id} key={index}>{val.company_name}</option>
                                     })
+                                    :
+                                    <option value='' disabled>0 Data</option>
                                 }
                     </Form.Select>
                     <Form.Control.Feedback type='invalid'>

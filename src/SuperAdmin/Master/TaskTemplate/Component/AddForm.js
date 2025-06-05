@@ -48,7 +48,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
             setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
-              setClear_check(false) //Enabling clear
+              setClear_check(value !== '' ? false : true)
               
               newData[name] = value;
               setFormData(newData) 
@@ -69,7 +69,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
       {
          const {name,value} = e.target
          const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-  
+         setClear_check(value !== '' ? false : true)
   
          if(urlPattern.test(value))
           {
@@ -296,10 +296,12 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
                           isInvalid={!!errors.services}>
                         <option value='' disabled>Select</option>
                         {
-                              service_arr.length !== 0 &&
+                              service_arr.length !== 0 ?
                               service_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.service_name}</option>
                               })
+                              :
+                              <option value='' disabled>0 Data</option>
                             }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -411,9 +413,12 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
                                    isInvalid={!!errors.tasks[index].priority}>
                                 <option value='' disabled>Select</option>
                                 {
+                                  priority_data.length !== 0 ?
                                     priority_data.map((val,index)=>{
                                         return <option value={val.value} key={index}>{val.name}</option>
                                     })
+                                    :
+                                    <option value='' disabled>0 Data</option>
                                 }
                     </Form.Select>
                     <Form.Control.Feedback type='invalid'>

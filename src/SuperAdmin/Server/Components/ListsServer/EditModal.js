@@ -69,9 +69,10 @@ function EditModal(props) {
            const [clear_check,setClear_check] = useState(true)
            const handleChange = (e) =>
            {
-            setClear_check(false)
+            
             props.setApi_del_msg('')
               const {name,value} = e.target
+              setClear_check(value !== '' ? false : true)
               const newData = {...formData}
               if(name === 'server_amount')
               {
@@ -287,10 +288,12 @@ function EditModal(props) {
                        isInvalid={!!errors.server_type}>
                      <option value='' disabled>Select</option>
                      {
-                          sever_type_arr.length !== 0 &&
+                          sever_type_arr.length !== 0 ?
                           sever_type_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
          </Form.Select>
          <Form.Control.Feedback type='invalid'>

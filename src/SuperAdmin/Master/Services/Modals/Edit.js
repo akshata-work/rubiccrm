@@ -73,8 +73,9 @@ function Edit(props) {
                const handleChange = (e) =>
                {
                 props.setApi_del_msg('')
-                setClear_check(false)
+               
                   const {name,value} = e.target
+                  setClear_check(value !== '' ? false : true)
                   const newData = {...formData}
                   const regex = /^[#a-zA-Z0-9]*$/; //color regex
                   
@@ -286,10 +287,12 @@ function Edit(props) {
                           isInvalid={!!errors.department_ids}>
                         <option value='' disabled>Select</option>
                         {
-                          dept_arr.length !== 0 &&
+                          dept_arr.length !== 0 ?
                           dept_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.department_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -397,10 +400,12 @@ function Edit(props) {
                             isInvalid={!!errors.parent_service_id}>
                           <option value='' disabled>Select</option>
                           {
-                            service_arr.length !== 0 &&
+                            service_arr.length !== 0 ?
                             service_arr.map((val,index)=>{
                               return <option value={val.id} key={index}>{val.service_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                           }
               </Form.Select>
               <Form.Control.Feedback type='invalid'>
@@ -427,10 +432,12 @@ function Edit(props) {
                           isInvalid={!!errors.status}>
                         <option value='' disabled>Select</option>
                         {
-                          status_arr.length !== 0 &&
+                          status_arr.length !== 0 ?
                           status_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

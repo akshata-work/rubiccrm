@@ -16,6 +16,11 @@
     cursor: pointer;
 }
 
+.timeline_modal_icon:hover
+{
+    color: red;
+}
+
 .save_btn
 {
     width: 84px!important;
@@ -484,6 +489,22 @@
     color: #E9ECEF;
 }
 /* End of Task Template */
+
+/* Password icon */
+.password_input_div
+{
+    position: relative;
+}
+
+.password_icon
+{
+   position: absolute;
+    right: 6px;
+    top: 13px;
+    cursor: pointer;
+}
+
+/* End of Password icon */
 /* Mobile screen */
 @media only screen and (max-width: 500px)
 {

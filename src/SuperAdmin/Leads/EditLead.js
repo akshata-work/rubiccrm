@@ -600,9 +600,12 @@ function EditLead() {
                           isInvalid={!!errors.industry}>
                         <option value='' disabled>Select</option>
               {
+                get_industries.length !== 0 ?
                  get_industries.map((val,index)=>{
                     return <option value={val.id} key={index}>{val.industry_name}</option>
                  })
+                 :
+                 <option value='' disabled>0 Data</option>
               }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -626,10 +629,12 @@ function EditLead() {
                           isInvalid={!!errors.reffered_by}>
                         <option value='' disabled>Select</option>
                          {
-                      user.length !== 0 &&
+                      user.length !== 0 ?
                       user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
+                      :
+                      <option value='' disabled>0 Data</option>
                      }
                         <option value='0'>Other</option>
                         
@@ -672,10 +677,12 @@ function EditLead() {
                           isInvalid={!!errors.source}>
                         <option value='' disabled>Select</option>
                         {
-                          get_source.length !== 0 &&
+                          get_source.length !== 0 ?
                           get_source.map((val,index)=>{
                             return  <option value={val.id} key={index}>{val.source_name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                          
                         }
                         
@@ -831,9 +838,12 @@ function EditLead() {
                           isInvalid={!!errors.lead_status}>
                         <option value='' disabled>Select</option>
               {
+                lead_status.length !== 0 ?
                  lead_status.map((val,index)=>{
                     return <option value={val.id} key={index}>{val.status_name}</option>
                  })
+                 :
+                 <option value='' disabled>0 Data</option>
               }
             </Form.Select>
 
@@ -858,10 +868,12 @@ function EditLead() {
                          isInvalid={!!errors.lead_tag}>
                         <option value='' disabled>Select</option>
                         {
-                          get_lead_tag.length !== 0 &&
+                          get_lead_tag.length !== 0 ?
                           get_lead_tag.map((val,index)=>{
                             return  <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
                        
             </Form.Select>

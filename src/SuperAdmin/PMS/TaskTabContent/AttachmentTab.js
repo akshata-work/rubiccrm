@@ -7,6 +7,7 @@ import { Col, Form, Row } from 'react-bootstrap';
 import { FiUpload } from 'react-icons/fi';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
+import ClearAttachmentTabModal from './ClearAttachmentTabModal';
 
 function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
     //FormData
@@ -28,6 +29,7 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
 
 
            // OnChange
+            const [clear_check,setClear_check] = useState(true)
            const handleChange = (e) =>
             {
               setErrors({
@@ -35,6 +37,7 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
                 file_name_link: ''
             })
                const {name,value} = e.target
+               setClear_check(false)
                const newData = {...formData}
                if(name === 'file_name')
                  {
@@ -168,23 +171,16 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
   }
             
               //Close
- const close_fun = () => 
-  {
-      setFormData({
-      file_name: '',
-       link: '',
-       note: ''
-      })
-      
- 
-      setErrors({
- 
-       file_name: '',
-       link: '',
-       note: '',
-       file_name_link: ''
-      })
-  }
+ const [close_modal,setClose_modal] = useState(false)
+      const close_fun = () => 
+                 {
+                    if(!clear_check)
+                    {
+                       setClose_modal(true)
+                    }
+                    
+                 
+                 }
 
   //Upload Agreement
         const upload_agreeRef = useRef()
@@ -326,7 +322,11 @@ Note
         Save
      </button>
 
-     <button className={styles.close_btn} onClick={()=>close_fun()}>
+     <button className={styles.close_btn} onClick={()=>close_fun()}
+       disabled={clear_check}
+                style={{
+                        pointerEvents: clear_check ? 'none' : 'auto'
+                        }}>
         Cancel
      </button> 
      </div>
@@ -355,6 +355,15 @@ Note
       <NoDataFound/>
     }
     </div>
+     {
+           close_modal &&
+           <ClearAttachmentTabModal
+           show={close_modal}
+           onHide={()=>setClose_modal(false)}
+           setFormData={setFormData}
+           setErrors={setErrors}
+           setClear_check={setClear_check}/>
+         }
     </>
   )
 }

@@ -31,8 +31,9 @@ function EmailFormModal(props) {
              const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
              {
-              setClear_check(false)
+              
                 const {name,value} = e.target
+                setClear_check(value !== '' ? false : true)
                 const newData = {...formData}
 
                newData[name] = value;

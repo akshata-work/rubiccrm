@@ -32,8 +32,9 @@ function AddSubTask(props) {
              const [clear_check,setClear_check] = useState(true)
              const handleChange = (e) =>
              {
-              setClear_check(false)
+              
                 const {name,value} = e.target
+                setClear_check(value !== '' ? false : true)
                 const newData = {...formData}
                
                         newData[name] = value;
@@ -229,6 +230,7 @@ function AddSubTask(props) {
                        isInvalid={!!errors.priority}>
                      <option value='' disabled>Select</option>
                      <option value='High'>High</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.priority}
@@ -251,6 +253,7 @@ function AddSubTask(props) {
                        isInvalid={!!errors.status}>
                      <option value='' disabled>Select</option>
                      <option value='New'>New</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.status}
@@ -275,6 +278,7 @@ function AddSubTask(props) {
                        isInvalid={!!errors.assigned_to}>
                      <option value='' disabled>Select</option>
                      <option value='Vikash Kumar'>Vikash Kumar</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.assigned_to}
@@ -296,6 +300,7 @@ function AddSubTask(props) {
                        isInvalid={!!errors.category}>
                      <option value='' disabled>Select</option>
                      <option value='Development'>Development</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.category}

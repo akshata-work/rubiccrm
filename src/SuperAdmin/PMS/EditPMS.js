@@ -133,8 +133,9 @@ function EditPMS(props) {
               const [clear_check,setClear_check] = useState(true)
               const handleChange = (e) =>
               {
-                setClear_check(true)
+                
                  const {name,value} = e.target
+                 setClear_check(value !== '' ? false : true)
                  const newData = {...formData}
 
                 newData[name] = value;
@@ -460,10 +461,12 @@ function EditPMS(props) {
                           isInvalid={!!errors.client_id}>
                         <option value='' disabled>Select</option>
                         {
-                         clients.length !== 0 &&
+                         clients.length !== 0 ?
                          clients.map((val,index)=>{
                            return <option value={val.id} key={index}>{val.company_name}</option>
                          })
+                         :
+                         <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -488,10 +491,12 @@ function EditPMS(props) {
                           isInvalid={!!errors.department_id}>
                         <option value='' disabled>Select</option>
                         {
-                         dept.length !== 0 &&
+                         dept.length !== 0 ?
                          dept.map((val,index)=>{
                            return <option value={val.id} key={index}>{val.department_name}</option>
                          })
+                         :
+                         <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -516,10 +521,12 @@ function EditPMS(props) {
                           isInvalid={!!errors.project_manager_id}>
                         <option value='' disabled>Select</option>
                         {
-                         user.length !== 0 &&
+                         user.length !== 0 ?
                          user.filter((val)=>val.user_role === 'manager').map((val,index)=>{
                            return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                          })
+                         :
+                         <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -650,10 +657,12 @@ function EditPMS(props) {
                           isInvalid={!!errors.prority}>
                         <option value='' disabled>Select</option>
                         {
-                         priority.length !== 0 &&
+                         priority.length !== 0 ?
                          priority.map((val,index)=>{
                            return <option value={val.value} key={index}>{val.name}</option>
                          })
+                         :
+                         <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

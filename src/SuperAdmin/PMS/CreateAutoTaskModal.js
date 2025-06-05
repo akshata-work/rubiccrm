@@ -31,8 +31,9 @@ function CreateAutoTaskModal(props) {
     const [clear_check,setClear_check] = useState(true)
   const handleChange = async(e) =>
   {
-    setClear_check(false)
+    
     const {name,value} = e.target
+    setClear_check(value !== '' ? false : true)
     const newData = {...formData}
     if(name === 'services')
     {
@@ -292,10 +293,12 @@ function CreateAutoTaskModal(props) {
                               isInvalid={!!errors.services}>
                             <option value='' disabled>Select</option>
                             {
-                              service_arr.length !== 0 &&
+                              service_arr.length !== 0 ?
                               service_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.service_name}</option>
                               })
+                              :
+                              <option value='' disabled>0 Data</option>
                             }
                             
                 </Form.Select>
@@ -328,10 +331,12 @@ function CreateAutoTaskModal(props) {
                               isInvalid={!!errors.assigned_to}>
                             <option value='' disabled>Select</option>
                             {
-                              user.length !== 0 &&
+                              user.length !== 0 ?
                               user.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                               })
+                              :
+                              <option value='' disabled>0 Data</option>
                             }
                             
                 </Form.Select>

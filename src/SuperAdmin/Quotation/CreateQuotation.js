@@ -466,12 +466,18 @@ function CreateQuotation() {
                          onChange={(e)=> handleChange(e)}
                          isInvalid={!!errors.client_id}>
                         <option value='' disabled>Select</option>
-                        <option value='0'>NA</option>
                         {
-                          client_details_arr.length !== 0 &&
-                          client_details_arr.map((val,index)=>{
+                          client_details_arr.length !== 0 ?
+                          <>
+                           <option value='0'>NA</option>
+                          {
+                            client_details_arr.map((val,index)=>{
                             return <option value={val.id} key={index}>{val.company_name}</option>
                           })
+                          }
+                          </>
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -594,7 +600,7 @@ function CreateQuotation() {
                           >
                         <option value='' disabled>Select</option>
                         {
-                          service_arr.length !== 0 &&
+                          service_arr.length !== 0 ?
                           service_arr.map((val,index_arr)=>{
                             const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
                                                             .map(item => parseInt(item.service));//getting service name
@@ -606,6 +612,8 @@ function CreateQuotation() {
                                       {val.service_name}
                                     </option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
@@ -738,10 +746,12 @@ function CreateQuotation() {
                          isInvalid={!!errors.gst_percentage}>
                         <option value='' disabled>Select</option>
                         {
-                          gst_arr.length !== 0 &&
+                          gst_arr.length !== 0 ?
                           gst_arr.map((val,index)=>{
                             return <option value={val.value} key={index}>{val.name}</option>
                           })
+                          :
+                          <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>

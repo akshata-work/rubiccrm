@@ -26,8 +26,9 @@ function ReallocationModal(props) {
       const [clear_check,setClear_check] = useState(true)
      const handleChange = (e) =>
      {
-        setClear_check(false)
+        
         const {name,value} = e.target
+        setClear_check(value !== '' ? false : true)
         const newData = {...formData}
         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         if(urlPattern.test(value))
@@ -199,10 +200,12 @@ return (
                   isInvalid={!!errors.user_role}>
                 <option value='' disabled>Select</option>
                 {
-                   user_role.length !== 0 &&
+                   user_role.length !== 0 ?
                    user_role.map((val,index)=>{
                       return <option value={val.id}>{val.first_name}</option>
                    })
+                   :
+                   <option value='' disabled>0 Data</option>
                 }
                 
     </Form.Select>

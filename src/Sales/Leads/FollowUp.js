@@ -20,6 +20,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
 
 function FollowUp() {
     
@@ -253,6 +254,32 @@ function FollowUp() {
               setUpdate_status_modal(true)
            }
 
+            //List of users
+               const [user,setUser] = useState([])
+               useEffect(()=>{
+                 getUser()
+               },[])
+           
+               const getUser = async() =>
+               {
+                    try
+                           {
+                             const res_data = await GetUserList(auth_token);
+                             //console.log('user list:',res_data)
+                             if(res_data.status === '1')
+                             {
+                               setUser(res_data.data)
+                             }
+                             else 
+                             {
+                               setUser([])
+                             }
+                           }
+                           catch(error)
+                           {
+                              console.error('API error:',error)
+                           }
+               }
   return (
     <>
     {
@@ -326,10 +353,12 @@ function FollowUp() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            source_arr.length !== 0 &&
+                            source_arr.length !== 0 ?
                             source_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.source_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -349,10 +378,12 @@ function FollowUp() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            industry_arr.length !== 0 &&
+                            industry_arr.length !== 0 ?
                             industry_arr.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.industry_name}</option>
                             })
+                            :
+                            <option value='' disabled>0 Data</option>
                         }
                         
             </Form.Select>
@@ -371,7 +402,14 @@ function FollowUp() {
                             fontWeight: formData.sales === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
-                        <option value='1'>Sachin Patil</option>
+                        {
+                      user.length !== 0 ?
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                      :
+                      <option value='' disabled>0 Data</option>
+                     }
                         
             </Form.Select>
           </Form.Group>

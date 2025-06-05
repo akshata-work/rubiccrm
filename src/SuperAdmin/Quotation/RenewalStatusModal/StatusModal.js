@@ -29,8 +29,9 @@ function StatusModal(props) {
  const handleChange = (e) =>
  {
     props.setApi_del_msg('')
-    setClear_check(false)
+    
     const {name,value} = e.target
+    setClear_check(value !== '' ? false : true)
     const newData = {...formData}
     if(name === 'renewal_status')
     {
@@ -205,10 +206,12 @@ className={styles.timeline_modal}>
                   isInvalid={!!errors.renewal_status}>
                 <option value='' disabled>Select</option>
                 {
-                  renewal_arr.length !== 0 &&
+                  renewal_arr.length !== 0 ?
                   renewal_arr.map((val,index)=>{
                     return <option value={val.value} key={index}>{val.name}</option>
                   })
+                  :
+                  <option value='' disabled>0 Data</option>
                 }
                 
     </Form.Select>

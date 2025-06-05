@@ -15,6 +15,7 @@
     background-color: #FFFFFF;
     position: sticky;
     top: 73px;
+    z-index: 10;
 }
 
 .add_top_bar_main_div p

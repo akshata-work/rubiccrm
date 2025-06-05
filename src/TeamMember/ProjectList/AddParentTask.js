@@ -116,6 +116,7 @@ function AddParentTask(props) {
                        isInvalid={!!errors.issue_type}>
                      <option value='' disabled>Select</option>
                      <option value='Issue1'>Issue1</option>
+                     <option value='' disabled>0 Data</option>
          </Form.Select>
          <Form.Control.Feedback type='invalid'>
              {errors.issue_type}

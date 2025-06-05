@@ -99,7 +99,7 @@ function Section1({getDoughnutData,getProgressBar}) {
                   if (!tooltipEl) {
                     tooltipEl = document.createElement('div');
                     tooltipEl.id = 'chart-tooltip-doughnut';
-                    tooltipEl.style.width = '90px';
+                    //tooltipEl.style.width = '90px';
                     tooltipEl.style.position = 'absolute';
                     tooltipEl.style.background = '#ffffff';
                     tooltipEl.style.border = '1px solid #EEEEEE';
@@ -130,18 +130,8 @@ function Section1({getDoughnutData,getProgressBar}) {
                         ${label}
                         </span>
                         <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
-                        ₹${raw.toLocaleString()}
+                        ₹${label === 'No Data' ? '0' : raw.toLocaleString()}
                         </span>
-                         <div style="
-                                    position: absolute;
-                                    bottom: -20px;
-                                    left: -20%;
-                                    transform: translateX(-50%);
-                                   width: 0; 
-                                   height: 0; 
-                                   border-left: 0px solid transparent;
-                                   border-right: 10px solid transparent;
-                                   border-top: 10px solid #fff;"></div>
                         `;
                   });
               
@@ -218,7 +208,23 @@ function Section1({getDoughnutData,getProgressBar}) {
     }
     
     //The different Data for all the three doughnut
-    const chart1Data = { ...baseDataConfig, 
+    
+    const isAllZero_service = (data) => data.every(item => item.revenue === 0);//If all values are 0.If there is empty array than it will return true
+    //console.log(isAllZero_service)
+    const chart1Data = isAllZero_service(doughnut_data)
+    ?
+     {
+      labels: ['No Data'],
+      datasets: [
+        {
+          data: [1],
+          backgroundColor: ['#e0e0e0'],
+          hoverBackgroundColor: ['#e0e0e0'],
+        },
+      ],
+    }
+    :
+    { ...baseDataConfig, 
                          datasets: [{ ...baseDataConfig.datasets[0], data: doughnut_data.map((val)=>
                                                                             val.revenue
                                                                            ) }],
@@ -226,7 +232,9 @@ function Section1({getDoughnutData,getProgressBar}) {
 
     const options1 = {
               ...options,
-           customText: { main: 'Total', sub: get_doughnut_total() }
+           customText:isAllZero_service(doughnut_data) ?
+                      { main: 'No Data', sub: '0.00' } :
+                      { main: 'Total', sub: get_doughnut_total() }
    };
 
 //Date Range
@@ -264,12 +272,13 @@ const navigate = useNavigate()
         {/* Lead Industry */}
         <Row className='m-0'>
          
-        <Col lg={3} md={5} className={`${styles.server_chart_col} p-0`}>
+        <Col lg={3} md={5} 
+        className={`${styles.server_chart_col} p-0`}>
         <p className={styles.sever_chart_prog_title}>
         Server Information
         </p>
           {
-          doughnut_data.length !== 0 ?
+          //doughnut_data.length !== 0 &&
           <>
        
         <Doughnut data={chart1Data} options={options1} plugins={[
@@ -277,8 +286,8 @@ const navigate = useNavigate()
                    ]}
                     className={styles.server_chart} />
         </>
-          :
-          <NoDataFound/>
+          // :
+          // <NoDataFound/>
           }
         </Col>
 
@@ -321,7 +330,15 @@ const navigate = useNavigate()
          </Row>
           </>
           :
-          <NoDataFound/>
+          <Row>
+         <Col md={6} className={`${styles.server_utilisation_col_left} ${styles.server_utilisation_col}`}>
+                <div className={styles.server_ultilisation_div}>
+              <ProgressBarComp name={'No data'} 
+                               percentage={0}
+              />
+              </div>
+               </Col>
+               </Row>
         }
         </Col>
     

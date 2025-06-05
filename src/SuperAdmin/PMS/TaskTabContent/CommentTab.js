@@ -7,6 +7,7 @@ import { GetFirstLetters } from '../../../CommonFunctions/GetFirstLetters';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
+import ClearCommentTabModal from './ClearCommentTabModal';
 
 function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
  //User
@@ -84,8 +85,10 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
   // };
  
   //Better version
+  const [clear_check,setClear_check] = useState(true)
   const handleTextChange = (e) => {
     const { name, value } = e.target;
+    setClear_check(false)
     setFormData((prev) => ({ ...prev, [name]: value }));
   
     const match = value.match(/@(\w*)$/);
@@ -250,19 +253,16 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
   };
 
     //Close
-    const close_fun = () => 
-    {
-        setFormData({
-        text: ''
-        })
-        
-       //Editor
-       // setContent('<p><br></p>')
-
-        setErrors({
-         text: ''
-        })
-    }
+     const [close_modal,setClose_modal] = useState(false)
+          const close_fun = () => 
+                     {
+                        if(!clear_check)
+                        {
+                           setClose_modal(true)
+                        }
+                        
+                     
+                     }
   
     //Getting comments
     const [comment,setComment] = useState([])
@@ -351,7 +351,11 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
            Submit
         </button>
 
-        <button className={styles.close_btn} onClick={()=>close_fun()}>
+        <button className={styles.close_btn} onClick={()=>close_fun()}
+           disabled={clear_check}
+                style={{
+                        pointerEvents: clear_check ? 'none' : 'auto'
+                        }}>
            Cancel
         </button>
         </div>
@@ -396,7 +400,15 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
     }
     </div>
     
-
+        {
+           close_modal &&
+           <ClearCommentTabModal
+           show={close_modal}
+           onHide={()=>setClose_modal(false)}
+           setFormData={setFormData}
+           setErrors={setErrors}
+           setClear_check={setClear_check}/>
+         }
     
    {/* {console.log('mentions:',mentions)} */}
   </div>
