@@ -22,21 +22,41 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 function AddLead() {
    
 
-  //Multiselect Dropdown
-  const [selectedOptions, setSelectedOptions] = useState([]);
-  const service_api_data = useGetServices()
-  const service_data = service_api_data.length !== 0 ? service_api_data.filter((val)=>val.is_parent === 1).map((val)=>({
-    ...val,
-    value: val.id,
-    label: val.service_name
-  }))
-  : []
+    //Multiselect Dropdown
+    const [selectedOptions, setSelectedOptions] = useState([]);
+    const service_api_data = useGetServices()
+    const service_data = service_api_data.length !== 0 ? service_api_data.filter((val)=>val.is_parent === 1).map((val)=>({
+      ...val,
+      value: val.id,
+      label: val.service_name
+    }))
+    : []
 
-  //Lead Status
-  const lead_status = useLeadStatus()
+    //Lead Status
+    const lead_status = useLeadStatus()
 
-  //FormData
-  const [formData,setFormData] = useState({
+    //FormData
+    const [formData,setFormData] = useState({
+        company_name: '',
+        full_name: '',
+        email: '',
+        mobile_no: '',
+        website_url: '',
+        industry: '',
+        reffered_by: '',
+        refer_name: '',
+        source: '',
+        street: '',
+        zip: '',
+        city: '',
+        state: '',
+        lead_status: '',
+        lead_tag: '',
+        estimated_revenue: '',
+        note: ''
+    })
+
+    const [errors,setErrors] = useState({
       company_name: '',
       full_name: '',
       email: '',
@@ -44,511 +64,497 @@ function AddLead() {
       website_url: '',
       industry: '',
       reffered_by: '',
-      refer_name: '',
       source: '',
       street: '',
       zip: '',
       city: '',
       state: '',
+      service:'',
       lead_status: '',
       lead_tag: '',
       estimated_revenue: '',
       note: ''
-  })
-
-  const [errors,setErrors] = useState({
-    company_name: '',
-    full_name: '',
-    email: '',
-    mobile_no: '',
-    website_url: '',
-    industry: '',
-    reffered_by: '',
-    source: '',
-    street: '',
-    zip: '',
-    city: '',
-    state: '',
-    service:'',
-    lead_status: '',
-    lead_tag: '',
-    estimated_revenue: '',
-    note: ''
-  })
+    })
 
 
-  // OnChange
-  const [refer_name_check,setRefer_name_check] = useState(false)
-  const handleChange = (e) =>
-  {
-    setApi_err('')
-    const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-     const {name,value} = e.target
-     const newData = {...formData}
-     if(name !== 'website_url')
-     {
-      if(urlPattern.test(value))
-      {
-        newData[name] = '';
-      setFormData(newData)
-      }
-      else
-      {
-     if((name === 'mobile_no') || (name === 'zip'))
-      {
-          const val = e.target.value.replace(/[^0-9]/g,'')
-          newData[name] = val;
-          setFormData(newData)
-      }
-      else if(name === 'reffered_by')
-      {
-          if(value === '0')
-          {
-            setRefer_name_check(true)
-            newData[name] = value;
+    // OnChange
+    const [refer_name_check,setRefer_name_check] = useState(false)
+    const [clear_check,setClear_check] = useState(true)
+    const handleChange = (e) =>
+    {
+      setApi_err('')
+      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+       const {name,value} = e.target
+        setClear_check(value !== '' ? false : true)
+       const newData = {...formData}
+       if(name !== 'website_url')
+       {
+        if(urlPattern.test(value))
+        {
+          newData[name] = '';
+        setFormData(newData)
+        }
+        else
+        {
+       if((name === 'mobile_no') || (name === 'zip'))
+        {
+            const val = e.target.value.replace(/[^0-9]/g,'')
+            newData[name] = val;
             setFormData(newData)
-          }
-          else
-          {
-            setRefer_name_check(false)
-            newData[name] = value;
-            setFormData({
-              ...formData,
-              [name]: value,
-              refer_name: ''
-            })
-          }
-
-      }
-      else if(name === 'estimated_revenue')
-      {
-        if(value === '')
-          {
-              //newData[name] = '';
-              newData[name] = '';
+        }
+        else if(name === 'reffered_by')
+        {
+            if(value === '0')
+            {
+              setRefer_name_check(true)
+              newData[name] = value;
               setFormData(newData)
-            return
-          }
-          else
-          {
-            const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-            if ((numericValue.match(/\./g) || []).length > 1) {
-              e.target.value = ''
-              return; // Prevent the change if there's more than one dot
             }
             else
             {
-              newData[name] = `₹${numericValue}`;
-              setFormData(newData)
+              setRefer_name_check(false)
+              newData[name] = value;
+              setFormData({
+                ...formData,
+                [name]: value,
+                refer_name: ''
+              })
             }
 
-          }
-      }
-      else
-      {
-          newData[name] = value;
-          setFormData(newData) 
-      }
-    }
-    }
-    else
-    {
-      newData[name] = value;
-      setFormData(newData) 
-    }
-
-      //Clearing errors
-      if(!!errors[name])
-      {
-          setErrors({
-              ...errors,
-              [name]: null
-          })
-      }
-  }
-  // End of OnChange
-
-  //On Submit
-  //Acess reg_id
-  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-  const auth_token = useSelector((state)=>state.crm_authData.token)
-  const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-  const navigate = useNavigate()
-  const [api_err,setApi_err] = useState('')
-  //Toast
-  const [toast_show,setToast_show] = useState(false)
-  const [color,setColor] = useState('')
-  const isValidUrl = urlPattern.test(formData.website_url);
-  const handleSubmit = async (e) =>
-  {
-     e.preventDefault()
-     const formerrors = validate()
-     if(Object.keys(formerrors).length > 0)
-     {
-      setErrors(formerrors)
-     }
-    else if(
-                  ((formData.website_url !== '') && (!isValidUrl)) || 
-                  (formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.')
-                )
-          {
-             setErrors({
-               ...errors,
-               ...(((formData.website_url !== '') && (!isValidUrl)) && {
-                 website_url: 'Enter valid url'
-               }),
-               ...((formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.') && {
-               estimated_revenue: 'Enter valid estimated revenue'
-               })
-               
-             })
-          }
-     else
-     {
-      const res_body = {
-        reg_id: parseInt(reg_id),
-        company_name: formData.company_name,
-        full_name: formData.full_name,
-        mobile_number: formData.mobile_no,
-        email: formData.email,
-        website_url: formData.website_url,
-        industry_id: parseInt(formData.industry),
-        referred_by: formData.reffered_by,
-        source_id: parseInt(formData.source),
-        street: formData.street,
-        city: formData.city,
-        state: formData.state,
-        zipcode: formData.zip,
-        services: selectedOptions.map(val=>
-          val.value
-        ).toString(),
-        lead_status_id: parseInt(formData.lead_status),
-        lead_tag: formData.lead_tag,
-        notes: formData.note,
-        status: 1,
-        estimated_revenue: formData.estimated_revenue.replace('₹',''),
-        referrer_name: formData.refer_name
-      }
-    //console.log('res_body:',res_body)
-     try
-     {
-       
-      const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/add`,{
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-auth-token': auth_token
-        },
-        body: JSON.stringify(res_body)
-      })
-      const res_data = await response.json()
-      //console.log('res_data:',res_data)
-      if(res_data.status === '1')
-      {
-       navigate('/view-leads')
-      }
-      else
-      {
-        setToast_show(true);
-        setApi_err(res_data.message)
-        setColor('red')
-      }
-     }
-     catch(error)
-     {
-      console.error('Application Error:',error)
-     }
-     }
-  }
-
-  //Validate
-  const validate = () =>
-  {
-      const {
-          company_name,
-          full_name,
-          email,
-          mobile_no,
-          industry,
-          reffered_by,
-          source,
-          street,
-          zip,
-          city,
-          state,
-          lead_status,
-          lead_tag,
-          note
-      } = {...formData}
-
-      const newErrors = {}
-
-      const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-      const email_check = email.match(emailFormat);
-      
-      if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
-
-      if(full_name === '') {newErrors.full_name = 'Please enter the full name'}
-
-      if(email === '') {newErrors.email = 'Please enter email'}
-  
-      if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
-
-      if(mobile_no === '') {newErrors.mobile_no = 'Please enter the mobile no'}
-
-      if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
-
-      if(industry === '') {newErrors.industry = 'Please select industry'}
-
-      if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
-
-      if(source === '') {newErrors.source = 'Please select the source'}
-
-      if(street === '') {newErrors.street = 'Please enter the street'}
-
-      if(zip === '') {newErrors.zip = 'Please enter the zip'}
-
-      if(zip !== '' && zip.length < 6) {newErrors.zip = 'Please enter the valid zip'}
-
-      if(city === '') {newErrors.city = 'Please enter the city'}
-
-      if(state === '') {newErrors.state = 'Please select state'}
-
-      if(lead_status === '') {newErrors.lead_status = 'Please select lead status'}
-
-      if(lead_tag === '') {newErrors.lead_tag = 'Please select lead tag'}
-
-      if(note === '') {newErrors.note = 'Please enter the note'}
-
-      if(selectedOptions.length === 0) {newErrors.service = 'Please select the services'}
-  
-      return newErrors
-
-  }
-
-  //Close
-  const [close_modal,setClose_modal] = useState(false)
-
-  const close_fun = () =>
-  {
-      //To check if the formData is not equal to empty
-      const isFormDataFilled = Object.values(formData).every(value => value.trim() !== '');
-
-      if(isFormDataFilled || selectedOptions.length !== 0) //If form is filled
-      {
-          setClose_modal(true)
-      }
-      else
-      {
-          navigate('/view-leads')
-      }
-  }
-
-
-    //Get Industries
-    const get_industries = useGetIndustries()
-    //console.log('get_industries:',get_industries)
-
-    //Get Source
-    const get_source = useGetSources()
-    //console.log('get_source:',get_source)
-
-    //Get Lead Tag
-    const get_lead_tag = AddLeadTag
-
-    //List of users
-        const [user,setUser] = useState([])
-        useEffect(()=>{
-          getUser()
-        },[])
-    
-        const getUser = async() =>
-        {
-             try
-                    {
-                      const res_data = await GetUserList(auth_token);
-                      //console.log('user list:',res_data)
-                      if(res_data.status === '1')
-                      {
-                        setUser(res_data.data)
-                      }
-                      else 
-                      {
-                        setUser([])
-                      }
-                    }
-                    catch(error)
-                    {
-                       console.error('API error:',error)
-                    }
         }
-return (
-  <>
-    <div className={styles.add_lead_main_div}>
-      {/* Top Bar */}
-      <div className={styles.add_top_bar_main_div}>
-      <p>
-      Create Lead
-      </p>
-
-      <div className='d-flex gap-2'>
-          {/* Cancel */}
-          <button className={styles.add_cancel_save_new_btn}
-                  onClick={() => close_fun()}>
-              Cancel
-          </button>
-
-          {/* Save */}
-          <button className={styles.add_save_btn} onClick={(e) => handleSubmit(e)}>
-              Save
-          </button>
-      </div>
-      </div>
-      {/* End of Top Bar */}
-
-      {/* Form */}
-      <div className={styles.add_form_main_div}>
-      {/* Lead info */}
-      <>
-      <p className={styles.add_form_subtitle}>
-      Lead Information
-      </p>
-      <Row className='mb-4'>
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Company Name <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='company_name'
-                        placeholder='Enter Company Name'
-                        className={styles.add_form_input}
-                        value={formData.company_name}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.company_name}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.company_name}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Full Name <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='full_name'
-                        placeholder='Enter Full Name'
-                        className={styles.add_form_input}
-                        value={formData.full_name}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.full_name}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.full_name}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Email <span>*</span>
-          </Form.Label>
-          <Form.Control type='email'
-                        name='email'
-                        placeholder='Enter Email'
-                        className={styles.add_form_input}
-                        value={formData.email}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.email}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.email}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Mobile No <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='mobile_no'
-                        maxLength={10}
-                        placeholder='Enter Mobile No'
-                        className={styles.add_form_input}
-                        value={formData.mobile_no}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.mobile_no}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.mobile_no}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Website URL
-          </Form.Label>
-          <Form.Control type='text'
-                        name='website_url'
-                        placeholder='Enter Website URL'
-                        className={styles.add_form_input}
-                        value={formData.website_url}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.website_url}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.website_url}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Industry <span>*</span>
-          </Form.Label>
-          <Form.Select name='industry'
-                       className={styles.add_form_input}
-                       value={formData.industry}
-                       style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.industry === "" ? "13px" : "16px",
-                        fontWeight: formData.industry === "" ? "300px" : "400", }}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.industry}>
-                      <option value='' disabled>Select</option>
+        else if(name === 'estimated_revenue')
+        {
+          if(value === '')
             {
-              get_industries.length !== 0 ?
-               get_industries.map((val,index)=>{
-                  return <option value={val.id} key={index}>{val.industry_name}</option>
-               })
-               :
-               <option value='' disabled>0 Data</option>
+                //newData[name] = '';
+                newData[name] = '';
+                setFormData(newData)
+              return
             }
-          </Form.Select>
-          <Form.Control.Feedback type='invalid'>
-              {errors.industry}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+            else
+            {
+              const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+              if ((numericValue.match(/\./g) || []).length > 1) {
+                e.target.value = ''
+                return; // Prevent the change if there's more than one dot
+              }
+              else
+              {
+                newData[name] = `₹${numericValue}`;
+                setFormData(newData)
+              }
 
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Referred By <span>*</span>
-          </Form.Label>
-          <Form.Select name='reffered_by'
-                       className={styles.add_form_input}
-                       value={formData.reffered_by}
-                       style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.reffered_by === "" ? "13px" : "16px",
-                        fontWeight: formData.reffered_by === "" ? "300px" : "400", }}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.reffered_by}>
-                      <option value='' disabled>Select</option>
-                     {
+            }
+        }
+        else
+        {
+            newData[name] = value;
+            setFormData(newData) 
+        }
+      }
+      }
+      else
+      {
+        newData[name] = value;
+        setFormData(newData) 
+      }
+
+        //Clearing errors
+        if(!!errors[name])
+        {
+            setErrors({
+                ...errors,
+                [name]: null
+            })
+        }
+    }
+    // End of OnChange
+
+    //On Submit
+    //Acess reg_id
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+    const auth_token = useSelector((state)=>state.crm_authData.token)
+    const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+    const navigate = useNavigate()
+    const [api_err,setApi_err] = useState('')
+    //Toast
+    const [toast_show,setToast_show] = useState(false)
+    const [color,setColor] = useState('')
+    const isValidUrl = urlPattern.test(formData.website_url);
+    const handleSubmit = async (e) =>
+    {
+       e.preventDefault()
+       const formerrors = validate()
+       if(Object.keys(formerrors).length > 0)
+       {
+        setErrors(formerrors)
+       }
+      else if(
+                    ((formData.website_url !== '') && (!isValidUrl)) || 
+                    (formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.')
+                  )
+            {
+               setErrors({
+                 ...errors,
+                 ...(((formData.website_url !== '') && (!isValidUrl)) && {
+                   website_url: 'Enter valid url'
+                 }),
+                 ...((formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.') && {
+                 estimated_revenue: 'Enter valid estimated revenue'
+                 })
+                 
+               })
+            }
+       else
+       {
+        const res_body = {
+          reg_id: parseInt(reg_id),
+          company_name: formData.company_name,
+          full_name: formData.full_name,
+          mobile_number: formData.mobile_no,
+          email: formData.email,
+          website_url: formData.website_url,
+          industry_id: parseInt(formData.industry),
+          referred_by: formData.reffered_by,
+          source_id: parseInt(formData.source),
+          street: formData.street,
+          city: formData.city,
+          state: formData.state,
+          zipcode: formData.zip,
+          services: selectedOptions.map(val=>
+            val.value
+          ).toString(),
+          lead_status_id: parseInt(formData.lead_status),
+          lead_tag: formData.lead_tag,
+          notes: formData.note,
+          status: 1,
+          estimated_revenue: formData.estimated_revenue.replace('₹',''),
+          referrer_name: formData.refer_name
+        }
+      //console.log('res_body:',res_body)
+       try
+       {
+         
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/add`,{
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token': auth_token
+          },
+          body: JSON.stringify(res_body)
+        })
+        const res_data = await response.json()
+        //console.log('res_data:',res_data)
+        if(res_data.status === '1')
+        {
+         navigate('/view-leads')
+        }
+        else
+        {
+          setToast_show(true);
+          setApi_err(res_data.message)
+          setColor('red')
+        }
+       }
+       catch(error)
+       {
+        console.error('Application Error:',error)
+       }
+       }
+    }
+
+    //Validate
+    const validate = () =>
+    {
+        const {
+            company_name,
+            full_name,
+            email,
+            mobile_no,
+            industry,
+            reffered_by,
+            source,
+            street,
+            zip,
+            city,
+            state,
+            lead_status,
+            lead_tag,
+            note
+        } = {...formData}
+
+        const newErrors = {}
+
+        const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+        const email_check = email.match(emailFormat);
+        
+        if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
+
+        if(full_name === '') {newErrors.full_name = 'Please enter the full name'}
+
+        if(email === '') {newErrors.email = 'Please enter email'}
+    
+        if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
+
+        if(mobile_no === '') {newErrors.mobile_no = 'Please enter the mobile no'}
+
+        if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
+
+        if(industry === '') {newErrors.industry = 'Please select industry'}
+
+        if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
+
+        if(source === '') {newErrors.source = 'Please select the source'}
+
+        if(street === '') {newErrors.street = 'Please enter the street'}
+
+        if(zip === '') {newErrors.zip = 'Please enter the zip'}
+
+        if(zip !== '' && zip.length < 6) {newErrors.zip = 'Please enter the valid zip'}
+
+        if(city === '') {newErrors.city = 'Please enter the city'}
+
+        if(state === '') {newErrors.state = 'Please select state'}
+
+        if(lead_status === '') {newErrors.lead_status = 'Please select lead status'}
+
+        if(lead_tag === '') {newErrors.lead_tag = 'Please select lead tag'}
+
+        if(note === '') {newErrors.note = 'Please enter the note'}
+
+        if(selectedOptions.length === 0) {newErrors.service = 'Please select the services'}
+    
+        return newErrors
+
+    }
+
+    //Close
+    const [close_modal,setClose_modal] = useState(false)
+
+    const close_fun = () =>
+    {
+        //To check if the formData is not equal to empty
+        // const isFormDataFilled = Object.values(formData).every(value => value.trim() !== '');
+
+        // if(isFormDataFilled || selectedOptions.length !== 0) //If form is filled
+        if((clear_check) &&
+           selectedOptions.length === 0)
+        {
+            //setClose_modal(true)
+            navigate('/view-leads')
+        }
+        else
+        {
+            //navigate('/view-leads')
+            setClose_modal(true)
+        }
+    }
+
+
+      //Get Industries
+      const get_industries = useGetIndustries()
+      //console.log('get_industries:',get_industries)
+
+      //Get Source
+      const get_source = useGetSources()
+      //console.log('get_source:',get_source)
+
+      //Get Lead Tag
+      const get_lead_tag = AddLeadTag
+        //List of users
+              const [user,setUser] = useState([])
+              useEffect(()=>{
+                getUser()
+              },[])
+          
+              const getUser = async() =>
+              {
+                   try
+                          {
+                            const res_data = await GetUserList(auth_token);
+                            //console.log('user list:',res_data)
+                            if(res_data.status === '1')
+                            {
+                              setUser(res_data.data)
+                            }
+                            else 
+                            {
+                              setUser([])
+                            }
+                          }
+                          catch(error)
+                          {
+                             console.error('API error:',error)
+                          }
+              }
+  return (
+    <>
+      <div className={styles.add_lead_main_div}>
+        {/* Top Bar */}
+        <div className={styles.add_top_bar_main_div}>
+        <p>
+        Create Lead
+        </p>
+
+        <div className='d-flex gap-2'>
+            {/* Cancel */}
+            <button className={styles.add_cancel_save_new_btn}
+                    onClick={() => close_fun()}>
+                Cancel
+            </button>
+
+            {/* Save */}
+            <button className={styles.add_save_btn} onClick={(e) => handleSubmit(e)}>
+                Save
+            </button>
+        </div>
+        </div>
+        {/* End of Top Bar */}
+
+
+        {/* Form */}
+        <div className={styles.add_form_main_div}>
+        {/* Lead info */}
+        <>
+        <p className={styles.add_form_subtitle}>
+        Lead Information
+        </p>
+        <Row className='mb-4'>
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Company Name <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='company_name'
+                          placeholder='Enter Company Name'
+                          className={styles.add_form_input}
+                          value={formData.company_name}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.company_name}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.company_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Full Name <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='full_name'
+                          placeholder='Enter Full Name'
+                          className={styles.add_form_input}
+                          value={formData.full_name}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.full_name}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.full_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Email <span>*</span>
+            </Form.Label>
+            <Form.Control type='email'
+                          name='email'
+                          placeholder='Enter Email'
+                          className={styles.add_form_input}
+                          value={formData.email}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.email}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.email}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Mobile No <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='mobile_no'
+                          maxLength={10}
+                          placeholder='Enter Mobile No'
+                          className={styles.add_form_input}
+                          value={formData.mobile_no}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.mobile_no}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.mobile_no}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Website URL
+            </Form.Label>
+            <Form.Control type='text'
+                          name='website_url'
+                          placeholder='Enter Website URL'
+                          className={styles.add_form_input}
+                          value={formData.website_url}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.website_url}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.website_url}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Industry <span>*</span>
+            </Form.Label>
+            <Form.Select name='industry'
+                         className={styles.add_form_input}
+                         value={formData.industry}
+                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.industry === "" ? "13px" : "16px",
+                          fontWeight: formData.industry === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.industry}>
+                        <option value='' disabled>Select</option>
+              {
+                get_industries.length !== 0 ?
+                 get_industries.map((val,index)=>{
+                    return <option value={val.id} key={index}>{val.industry_name}</option>
+                 })
+                 :
+                 <option value='' disabled>0 Data</option>
+              }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.industry}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Referred By <span>*</span>
+            </Form.Label>
+            <Form.Select name='reffered_by'
+                         className={styles.add_form_input}
+                         value={formData.reffered_by}
+                         style={{ color: formData.reffered_by === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.reffered_by === "" ? "13px" : "16px",
+                          fontWeight: formData.reffered_by === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.reffered_by}>
+                        <option value='' disabled>Select</option>
+                         {
                       user.length !== 0 ?
                       <>
                        {
@@ -561,337 +567,336 @@ return (
                       :
                       <option value='' disabled>0 Data</option>
                      }
-                     
-                      
-          </Form.Select>
-          <Form.Control.Feedback type='invalid'>
-              {errors.reffered_by}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.reffered_by}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
-        {
-          refer_name_check &&
+          {
+            refer_name_check &&
+            <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Referrer Name
+            </Form.Label>
+            <Form.Control type='text'
+                          name='refer_name'
+                          placeholder='Enter Refer Name'
+                          className={styles.add_form_input}
+                          value={formData.refer_name}
+                          onChange={(e)=> handleChange(e)}/>
+          </Form.Group>
+          </Col>
+          }
+
           <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Referrer Name
-          </Form.Label>
-          <Form.Control type='text'
-                        name='refer_name'
-                        placeholder='Enter Refer Name'
-                        className={styles.add_form_input}
-                        value={formData.refer_name}
-                        onChange={(e)=> handleChange(e)}/>
-        </Form.Group>
-        </Col>
-        }
-
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Source <span>*</span>
-          </Form.Label>
-          <Form.Select name='source'
-                       className={styles.add_form_input}
-                       value={formData.source}
-                       style={{ color: formData.source === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.source === "" ? "13px" : "16px",
-                        fontWeight: formData.source === "" ? "300px" : "400", }}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.source}>
-                      <option value='' disabled>Select</option>
-                      {
-                        get_source.length !== 0 ?
-                        get_source.map((val,index)=>{
-                          return  <option value={val.id} key={index}>{val.source_name}</option>
-                        })
-                        :
-                        <option value='' disabled>0 Data</option>
-                       
-                      }
-                      
-          </Form.Select>
-          <Form.Control.Feedback type='invalid'>
-              {errors.source}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-      </Row>
-      </>
-      {/* End Lead info */}
-
-       {/* Address Information */}
-       <>
-      <p className={styles.add_form_subtitle}>
-      Address Information
-      </p>
-      <Row>
-        <Col lg={12}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Street <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='street'
-                        placeholder='Enter Street'
-                        className={styles.add_form_input}
-                        value={formData.street}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.street}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.street}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Source <span>*</span>
+            </Form.Label>
+            <Form.Select name='source'
+                         className={styles.add_form_input}
+                         value={formData.source}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.source === "" ? "13px" : "16px",
+                          fontWeight: formData.source === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.source}>
+                        <option value='' disabled>Select</option>
+                        {
+                          get_source.length !== 0 ?
+                          get_source.map((val,index)=>{
+                            return  <option value={val.id} key={index}>{val.source_name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                         
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.source}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
         </Row>
-        
-        <Row className='mb-4'>
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          City <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='city'
-                        placeholder='Enter City'
-                        className={styles.add_form_input}
-                        value={formData.city}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.city}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.city}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+        </>
+        {/* End Lead info */}
 
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          State <span>*</span>
-          </Form.Label>
-          <Form.Select name='state'
-                       className={styles.add_form_input}
-                       value={formData.state}
-                       style={{ color: formData.state === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.state === "" ? "13px" : "16px",
-                        fontWeight: formData.state === "" ? "300px" : "400", }}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.state}>
-                      <option value='' disabled>Select</option>
-                      <option value='1'>Goa</option>
-          </Form.Select>
-          <Form.Control.Feedback type='invalid'>
-              {errors.state}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+         {/* Address Information */}
+         <>
+        <p className={styles.add_form_subtitle}>
+        Address Information
+        </p>
+        <Row>
+          <Col lg={12}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Street <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='street'
+                          placeholder='Enter Street'
+                          className={styles.add_form_input}
+                          value={formData.street}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.street}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.street}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          </Row>
+          
+          <Row className='mb-4'>
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            City <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='city'
+                          placeholder='Enter City'
+                          className={styles.add_form_input}
+                          value={formData.city}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.city}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.city}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            State <span>*</span>
+            </Form.Label>
+            <Form.Select name='state'
+                         className={styles.add_form_input}
+                         value={formData.state}
+                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.state === "" ? "13px" : "16px",
+                          fontWeight: formData.state === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.state}>
+                        <option value='' disabled>Select</option>
+                        <option value='1'>Goa</option>
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.state}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
 
-        <Col lg={4} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Pincode <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='zip'
-                        maxLength={6}
-                        placeholder='Enter Pincode'
-                        className={styles.add_form_input}
-                        value={formData.zip}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.zip}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.zip}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Pincode <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='zip'
+                          maxLength={6}
+                          placeholder='Enter Pincode'
+                          className={styles.add_form_input}
+                          value={formData.zip}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.zip}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.zip}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
-      </Row>
-      </>
-      {/* End of Address Information */}
+        </Row>
+        </>
+        {/* End of Address Information */}
 
-      {/* Lead Status */}
-      <>
-      <p className={styles.add_form_subtitle}>
-      Lead Status
-      </p>
-        <Row className='mb-4'>
-        <Col lg={3} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Services <span>*</span>
-          </Form.Label>
-          <Select
-              isMulti
-              options={service_data}
-              value={selectedOptions}
-              onChange={setSelectedOptions}
-              placeholder="Select options..."
-              className={errors.service !== '' && selectedOptions.length === 0 ? 
-                styles.add_form_multiselect_err
-                :
-                styles.add_form_multiselect
+        {/* Lead Status */}
+        <>
+        <p className={styles.add_form_subtitle}>
+        Lead Status
+        </p>
+          <Row className='mb-4'>
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Services <span>*</span>
+            </Form.Label>
+            <Select
+                isMulti
+                options={service_data}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Select options..."
+                className={errors.service !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }
+                />
+
+          {
+            errors.service !== '' && selectedOptions.length === 0 &&
+            <p className='error_form_msg'>
+                 {errors.service}
+            </p>
+          }
+          </Form.Group>
+
+          </Col>
+
+
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Lead Status <span>*</span>
+            </Form.Label>
+            <Form.Select name='lead_status'
+                         className={styles.add_form_input}
+                         value={formData.lead_status}
+                         style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.lead_status === "" ? "13px" : "16px",
+                          fontWeight: formData.lead_status === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.lead_status}>
+                        <option value='' disabled>Select</option>
+              {
+                lead_status.length !== 0 ?
+                 lead_status.map((val,index)=>{
+                    return <option value={val.id} key={index}>{val.status_name}</option>
+                 })
+                 :
+                 <option value='' disabled>0 Data</option>
               }
-              />
+            </Form.Select>
 
-        {
-          errors.service !== '' && selectedOptions.length === 0 &&
-          <p className='error_form_msg'>
-               {errors.service}
-          </p>
-        }
-        </Form.Group>
+            <Form.Control.Feedback type='invalid'>
+                {errors.lead_status}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
-        </Col>
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Lead Tag <span>*</span>
+            </Form.Label>
+            <Form.Select name='lead_tag'
+                         className={styles.add_form_input}
+                         value={formData.lead_tag}
+                         style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.lead_tag === "" ? "13px" : "16px",
+                          fontWeight: formData.lead_tag === "" ? "300px" : "400",  }}
+                         onChange={(e)=> handleChange(e)}
+                         isInvalid={!!errors.lead_tag}>
+                        <option value='' disabled>Select</option>
+                        {
+                          get_lead_tag.length !== 0 ?
+                          get_lead_tag.map((val,index)=>{
+                            return  <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
+                       
+            </Form.Select>
+           <Form.Control.Feedback type='invalid'>
+               {errors.lead_tag}
+           </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
-
-        <Col lg={3} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Lead Status <span>*</span>
-          </Form.Label>
-          <Form.Select name='lead_status'
-                       className={styles.add_form_input}
-                       value={formData.lead_status}
-                       style={{ color: formData.lead_status === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.lead_status === "" ? "13px" : "16px",
-                        fontWeight: formData.lead_status === "" ? "300px" : "400", }}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.lead_status}>
-                      <option value='' disabled>Select</option>
-            {
-              lead_status.length !== 0 ?
-               lead_status.map((val,index)=>{
-                  return <option value={val.id} key={index}>{val.status_name}</option>
-               })
-               :
-               <option value='' disabled>0 Data</option>
-            }
-          </Form.Select>
-
-          <Form.Control.Feedback type='invalid'>
-              {errors.lead_status}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={3} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Lead Tag <span>*</span>
-          </Form.Label>
-          <Form.Select name='lead_tag'
-                       className={styles.add_form_input}
-                       value={formData.lead_tag}
-                       style={{ color: formData.lead_tag === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.lead_tag === "" ? "13px" : "16px",
-                        fontWeight: formData.lead_tag === "" ? "300px" : "400",  }}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.lead_tag}>
-                      <option value='' disabled>Select</option>
-                      {
-                        get_lead_tag.length !== 0 ?
-                        get_lead_tag.map((val,index)=>{
-                          return  <option value={val.value} key={index}>{val.name}</option>
-                        })
-                        :
-                        <option value='' disabled>0 Data</option>
-                      }
-                     
-          </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.lead_tag}
-         </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-        <Col lg={3} md={6}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Estimated Revenue
-          </Form.Label>
-          <Form.Control type='text'
-                        name='estimated_revenue'
-                        placeholder='Enter Estimated Revenue'
-                        className={styles.add_form_input}
-                        value={formData.estimated_revenue}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.estimated_revenue}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.estimated_revenue}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
-
-      </Row>
-      </>
-      {/* End of Lead Status*/}
-
-      {/* Description Information */}
-      <>
-      <p className={styles.add_form_subtitle}>
-      Description Information
-      </p>
-      <Row>
-        <Col lg={12}>
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Note <span>*</span>
-          </Form.Label>
-          <Form.Control as='textarea'
-                        rows={3}
-                        name='note'
-                        placeholder='Enter note'
-                        className={`${styles.add_form_input} h-auto`}
-                        value={formData.note}
-                        onChange={(e)=> handleChange(e)}
-                        isInvalid={!!errors.note}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.note}
-          </Form.Control.Feedback>
-        </Form.Group>
-        </Col>
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Estimated Revenue
+            </Form.Label>
+            <Form.Control type='text'
+                          name='estimated_revenue'
+                          placeholder='Enter Estimated Revenue'
+                          className={styles.add_form_input}
+                          value={formData.estimated_revenue}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.estimated_revenue}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.estimated_revenue}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
 
         </Row>
+        </>
+        {/* End of Lead Status*/}
 
-        {
-          api_err !== '' &&
-          <p className='error_form_msg'>
-            {api_err}
-          </p>
-        }
-        
-      </>
-      {/* End of Description Information */}
+        {/* Description Information */}
+        <>
+        <p className={styles.add_form_subtitle}>
+        Description Information
+        </p>
+        <Row>
+          <Col lg={12}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Note <span>*</span>
+            </Form.Label>
+            <Form.Control as='textarea'
+                          rows={3}
+                          name='note'
+                          placeholder='Enter note'
+                          className={`${styles.add_form_input} h-auto`}
+                          value={formData.note}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.note}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.note}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          </Row>
+
+          {
+            api_err !== '' &&
+            <p className='error_form_msg'>
+              {api_err}
+            </p>
+          }
+          
+        </>
+        {/* End of Description Information */}
+        </div>
+        {/* End of Form */}
+
+         {/* Footer Icon */}
+        <Scrolltop/>
+        {/* End of Footer Icon */}
       </div>
-      {/* End of Form */}
+      
+      {/* {console.log('selectedServives:',selectedOptions)}
+      {console.log('formData:',formData)} */}
+      
 
-       {/* Footer Icon */}
-      <Scrolltop/>
-      {/* End of Footer Icon */}
-    </div>
-    
-    {/* {console.log('selectedServives:',selectedOptions)}
-    {console.log('formData:',formData)} */}
-    
+      {/* Modal */}
+      <CloseModal
+        show={close_modal}
+        onHide={() => setClose_modal(false)}
+        path= "/view-leads"/>
 
-    {/* Modal */}
-    <CloseModal
-      show={close_modal}
-      onHide={() => setClose_modal(false)}
-      path= "/view-leads"/>
-
-      {/* Toast */}
-      <MessageToast
-            show={toast_show}
-            setShow={setToast_show}
-            api_msg={api_err}
-      color={color}/>
-  </>
-)
+        {/* Toast */}
+        <MessageToast
+              show={toast_show}
+              setShow={setToast_show}
+              api_msg={api_err}
+        color={color}/>
+    </>
+  )
 }
 
 export default AddLead

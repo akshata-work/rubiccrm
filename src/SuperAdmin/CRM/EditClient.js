@@ -18,7 +18,6 @@ import Scrolltop from '../../CommonComponents/Scrolltop'
 import { GetClientDetailAPI } from './GetClientDetailAPI'
 import MessageToast from '../CommonComponent/MessageToast'
 import Loader from '../../CommonComponents/Loader'
-import { CheckFeild } from './CommonFunction/CheckFeild'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
 
 
@@ -133,6 +132,7 @@ function EditClient() {
    
     const auth_token = useSelector((state) => state.crm_authData.token)
     const [loading,setLoading] = useState(false)
+    const selected_arr_length = useRef(null)
     const get_client_detail = async (id) =>
     {
        const res_data = await GetClientDetailAPI(id,auth_token)
@@ -174,14 +174,17 @@ function EditClient() {
       }))
       : []
       setSelectedOptions(serv_final_arr)
+      selected_arr_length.current = serv_final_arr.length //To keep track the array length
 
       setLoading(true)
        }
     }
   //OnChange
+   const [clear_check,setClear_check] = useState(true)
   const handleChange = (e) =>
   {
       const {name,value} = e.target
+      setClear_check(value !== '' ? false : true)
       const newData = {...formData}
       const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
 
@@ -413,7 +416,9 @@ function EditClient() {
    const close_fun = () =>
    {
       
-        if(CheckFeild(formData) || selectedOptions.length === 0) //all feilds are empty
+        //if(CheckFeild(formData) || selectedOptions.length === 0) //all feilds are empty
+        if((clear_check) &&
+           selectedOptions.length === selected_arr_length.current)
         {
           navigate('/view-clients')
         }

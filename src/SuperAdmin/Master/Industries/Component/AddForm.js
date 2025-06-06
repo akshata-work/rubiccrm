@@ -26,7 +26,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
             setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
-             setClear_check(false)
+             setClear_check(value !== '' ? false : true)
               
               newData[name] = value;
               setFormData(newData) 
@@ -130,7 +130,10 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
           const [close_modal,setClose_modal] = useState(false)
                               const close_fun = () =>
                                {
-                                 setClose_modal(true)
+                                  if(!clear_check)
+                       {
+                         setClose_modal(true)
+                       }
                                                                                                         
                                }
   //Status

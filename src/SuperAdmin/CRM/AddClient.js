@@ -21,7 +21,6 @@ import { RiDeleteBinLine } from "react-icons/ri";
 import { AddPayScale } from '../../CommonData/AddPayScale'
 import Scrolltop from '../../CommonComponents/Scrolltop'
 import MessageToast from '../CommonComponent/MessageToast'
-import { CheckFeild } from './CommonFunction/CheckFeild'
 import useGetServices from '../../CustomHooks/useGetServices'
 import useGetServerList from '../../CustomHooks/useGetServerList'
 import GetPackageAPI from '../../CommonFunctions/GetPackageAPI'
@@ -185,9 +184,11 @@ function AddClient() {
     })
 
     //OnChange
+    const [clear_check,setClear_check] = useState(true)
     const handleChange = (e) =>
     {
         const {name,value} = e.target
+        setClear_check(value !== '' ? false : true)
         const newData = {...formData}
         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
 
@@ -291,6 +292,7 @@ function AddClient() {
     const handleChange_multiForms = (e,form_name,id) =>
     {
        const {name,value} = e.target
+       setClear_check(value !== '' ? false : true)
        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
 
        if(form_name === 'coordination')
@@ -588,7 +590,11 @@ function AddClient() {
     const [close_modal,setClose_modal] = useState(false)
      const close_fun = () =>
      {
-        if(CheckFeild(formData) || selectedOptions.length === 0) //all feilds are empty
+        //if(CheckFeild(formData) || selectedOptions.length === 0) //all feilds are empty
+        if((clear_check) &&
+           (formData.service_info.length === 0) &&
+           (formData.hosting_info.length === 0) && 
+           selectedOptions.length === 0)
         {
           navigate('/view-clients')
         }
@@ -1749,6 +1755,8 @@ function AddClient() {
       {/* {console.log('formData:',formData)} */}
           {/* {console.log('errors:',errors)} */}
       {/* {console.log('service_save:',service_save)} */}
+
+      {console.log('clear_check:',clear_check)}
 
 
 

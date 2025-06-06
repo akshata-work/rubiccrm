@@ -79,11 +79,13 @@ function AddLead() {
 
     // OnChange
     const [refer_name_check,setRefer_name_check] = useState(false)
+    const [clear_check,setClear_check] = useState(true)
     const handleChange = (e) =>
     {
       setApi_err('')
       const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
        const {name,value} = e.target
+        setClear_check(value !== '' ? false : true)
        const newData = {...formData}
        if(name !== 'website_url')
        {
@@ -332,15 +334,19 @@ function AddLead() {
     const close_fun = () =>
     {
         //To check if the formData is not equal to empty
-        const isFormDataFilled = Object.values(formData).every(value => value.trim() !== '');
+        // const isFormDataFilled = Object.values(formData).every(value => value.trim() !== '');
 
-        if(isFormDataFilled || selectedOptions.length !== 0) //If form is filled
+        // if(isFormDataFilled || selectedOptions.length !== 0) //If form is filled
+        if((clear_check) &&
+           selectedOptions.length === 0)
         {
-            setClose_modal(true)
+            //setClose_modal(true)
+            navigate('/view-leads')
         }
         else
         {
-            navigate('/view-leads')
+            //navigate('/view-leads')
+            setClose_modal(true)
         }
     }
 

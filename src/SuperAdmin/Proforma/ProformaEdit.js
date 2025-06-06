@@ -175,10 +175,12 @@ const gst_arr = AddGST
   }
 
 //OnChange
+const [clear_check,setClear_check] = useState(true)
 const handleChange = (e) =>
 {
   setApi_err('')
     const {name,value} = e.target
+    setClear_check(value !== '' ? false : true)
     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
     if(urlPattern.test(value))
       {
@@ -256,6 +258,7 @@ const handleChange_multiForms = (e,id) =>
 {
   setApi_err('')
     const {name,value} = e.target
+    setClear_check(value !== '' ? false : true)
     const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
     if(urlPattern.test(value))
       {
@@ -480,22 +483,25 @@ const validateForm = () =>
 const [close_modal,setClose_modal] = useState(false)
 const close_fun = () =>
 {
-   //To check if the formData is not equal to empty
-   const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
-    (value) =>
-        value !== '' || // For single fields it checks that there is no error meaning the value is ''
-        (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
-            Object.values(item).every((val) => val !== '')
-        )) // For arrays like coordination_info and service_info
-);
+//    //To check if the formData is not equal to empty
+//    const isFormDataFilled = Object.values(formData).every( //every returns tru if the conditon are met condition is value === ''
+//     (value) =>
+//         value !== '' || // For single fields it checks that there is no error meaning the value is ''
+//         (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
+//             Object.values(item).every((val) => val !== '')
+//         )) // For arrays like coordination_info and service_info
+// );
 
-if(isFormDataFilled)
+// if(isFormDataFilled)
+ if((clear_check))
 {
-   setClose_modal(true)
+    //  setClose_modal(true)
+       navigate('/view-proforma')
 }
 else
 {
-    navigate('/view-proforma')
+    // navigate('/view-proforma')
+         setClose_modal(true)
 }
 }
   return (

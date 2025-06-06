@@ -69,7 +69,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
       {
          const {name,value} = e.target
          const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-         setClear_check(false)
+         setClear_check(value !== '' ? false : true)
   
          if(urlPattern.test(value))
           {
@@ -213,7 +213,10 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
            const [close_modal,setClose_modal] = useState(false)
                                const close_fun = () =>
                                 {
-                                  setClose_modal(true)
+                                   if(!clear_check)
+                       {
+                         setClose_modal(true)
+                       }
                                                                                                          
                                 }
   
