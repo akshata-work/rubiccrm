@@ -48,7 +48,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
             setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
-              setClear_check(value !== '' ? false : true)
+              setClear_check(false)
               
               newData[name] = value;
               setFormData(newData) 
@@ -69,7 +69,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
       {
          const {name,value} = e.target
          const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-         setClear_check(value !== '' ? false : true)
+         setClear_check(false)
   
          if(urlPattern.test(value))
           {

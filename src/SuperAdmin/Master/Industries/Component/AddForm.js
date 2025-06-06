@@ -26,7 +26,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
             setApi_del_ter_msg('')
               const {name,value} = e.target
               const newData = {...formData}
-             setClear_check(value !== '' ? false : true)
+             setClear_check(false)
               
               newData[name] = value;
               setFormData(newData) 
