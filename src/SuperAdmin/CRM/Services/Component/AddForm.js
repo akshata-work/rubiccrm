@@ -103,7 +103,7 @@ const server_arr = useGetServerList()
   setApi_del_ter_msg('')
   
     const {name,value} = e.target
-    setClear_check(value !== '' ? false : true)
+    setClear_check(false)
     const newData = {...formData}
     if(name === 'cost')
         {

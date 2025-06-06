@@ -69,7 +69,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
       {
          const {name,value} = e.target
          const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-         setClear_check(value !== '' ? false : true)
+         setClear_check(false)
   
          if(urlPattern.test(value))
           {
