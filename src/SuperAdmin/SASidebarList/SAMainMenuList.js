@@ -199,17 +199,17 @@ export const SAMainMenuList = [
         {
             id: 1,
             menu_name: 'Sales Report',
-            menu_path: '/sales-report',
+            menu_path: '/sales-report-form',
         },
         {
             id: 2,
             menu_name: 'Active Clientele Report',
-            menu_path: '/active-clientele-report',
+            menu_path: '/active-clientele-report-form',
         },
         {
             id: 3,
             menu_name: 'Team Report',
-            menu_path: '/team-report',
+            menu_path: '/team-report-form',
         },
         {
             id: 4,

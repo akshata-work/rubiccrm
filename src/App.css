@@ -293,6 +293,7 @@ button
     position: absolute;
     right: 17px;
     top: 12px;
+    cursor: pointer;
 }
 /* End of Date Range Picker */
 

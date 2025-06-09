@@ -52,8 +52,11 @@ import Industries from './SuperAdmin/Master/Industries/Industries';
 import TaskTemplate from './SuperAdmin/Master/TaskTemplate/TaskTemplate';
 import ProjectDetails from './SuperAdmin/PMS/ProjectDetails';
 import TaskList from './SuperAdmin/PMS/TaskPage/TaskList';
+import SalesSearchForm from './SuperAdmin/Reports/Forms/SalesSearchForm';
 import SalesReport from './SuperAdmin/Reports/SalesReport';
+import ActiveClienteleSearchForm from './SuperAdmin/Reports/Forms/ActiveClienteleSearchForm';
 import ActiveClienteleReport from './SuperAdmin/Reports/ActiveClienteleReport';
+import TeamReportSearchForm from './SuperAdmin/Reports/Forms/TeamReportSearchForm';
 import TeamReport from './SuperAdmin/Reports/TeamReport';
 import TerminationsReport from './SuperAdmin/Reports/TerminationsReport';
 import ServerReport from './SuperAdmin/Reports/ServerReport';
@@ -217,9 +220,12 @@ function App() {
           <Route path='task-template' element={<TaskTemplate/>}/>
 
           {/* Reports */}
-          <Route path='sales-report' element={<SalesReport/>}/>
-          <Route path='active-clientele-report' element={<ActiveClienteleReport/>}/>
-          <Route path='team-report' element={<TeamReport/>}/>
+          <Route path='sales-report-form' element={<SalesSearchForm/>}/>
+          <Route path='sales-report-result' element={<SalesReport/>}/>
+          <Route path='active-clientele-report-form' element={<ActiveClienteleSearchForm/>}/>
+          <Route path='active-clientele-report-result' element={<ActiveClienteleReport/>}/>
+          <Route path='team-report-form' element={<TeamReportSearchForm/>}/>
+          <Route path='team-report-result' element={<TeamReport/>}/>
           <Route path='terminations-report' element={<TerminationsReport/>}/>
           <Route path='server-report' element={<ServerReport/>}/>
           <Route path='renewal-report' element={<RenewalReport/>}/>

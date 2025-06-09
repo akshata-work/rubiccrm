@@ -1,0 +1,303 @@
+
+/* Title */
+.title
+{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0%;
+    padding: 10px 13px;
+    color: #227F9E;
+    margin-bottom: 0px;
+}
+
+.form_table_main_div
+{
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 20px 30px;
+}
+
+.sub_title
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 26px;
+    letter-spacing: 0%;
+    color: #227F9E;
+    margin-bottom: 5px;
+}
+
+
+.add_form_grp
+{
+    margin-bottom: 10px;
+}
+
+.add_form_label
+{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    color: #2D2E2E;
+}
+
+.add_form_label span
+{
+    color: red;
+}
+
+.add_btn_main_div
+{
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.save_btn
+{
+    width: 84px!important;
+    height: 37px!important;
+    border-radius: 10px!important;
+}
+/* Multiselect */
+.add_form_multiselect :global(.css-13cymwt-control)
+{
+    width: 100%;
+    /* height: 40px; */
+    border-radius: 8px;
+    border-width: 1px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E4;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+}
+
+.add_form_multiselect_err :global(.css-13cymwt-control)
+{
+    width: 100%;
+    /* height: 40px; */
+    border-radius: 8px;
+    border-width: 1px;
+    background-color: #FFFFFF;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    border: 1px solid #dc3545;
+}
+
+.add_form_multiselect_err :global(.css-13cymwt-control:hover)
+{
+    border: 1px solid #dc3545;
+}
+
+.add_form_multiselect :global(.css-13cymwt-control:hover)
+{
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect :global(.css-t3ipsp-control) 
+{
+    flex-wrap: wrap;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #DCE0E4;
+    box-shadow: none;
+}
+
+.add_form_multiselect :global(.css-t3ipsp-control:hover)
+{
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect_err :global(.css-t3ipsp-control)
+{
+    flex-wrap: wrap;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: none;
+    border: 1px solid #DCE0E4;
+}
+
+.add_form_multiselect_err :global(.css-t3ipsp-control:hover)
+{
+    border: 1px solid #DCE0E4;
+}
+
+/* End of MultiSelect */
+
+/* DateRange picker */
+
+.dash_date_range_main_div
+{
+    position: relative;
+}
+
+.dash_date
+{
+    width: 100%!important;
+    height: 39px!important;
+    padding-right: 16px!important;
+    padding-left: 16px!important;
+    border-radius: 8px!important;
+    border-width: 1px!important;
+    font-size: 16px!important;
+    line-height: 24px!important;
+    letter-spacing: 0px!important;
+    font-weight: 400!important;
+    border-color: #DCE0E4;
+    /* color: #898989!important; */
+    color: #00000082!important;
+}
+
+.dash_date:focus
+{
+    box-shadow: none!important;
+    border-color: #DCE0E4;
+}
+
+.dash_date_err
+{
+    width: 100%!important;
+    height: 39px!important;
+    padding-right: 16px!important;
+    padding-left: 16px!important;
+    border-radius: 8px!important;
+    border-width: 1px!important;
+    font-size: 16px!important;
+    line-height: 24px!important;
+    letter-spacing: 0px!important;
+    font-weight: 400!important;
+    border-color: #dc3545;
+    /* color: #898989!important; */
+    color: #00000082!important;
+}
+
+.dash_date_err:focus
+{
+    box-shadow: none!important;
+    border-color: #dc3545;
+}
+
+.dash_cal_icon
+{
+    font-size: 14px;
+    /* color: #898989; */
+    color: #00000082;
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    cursor: pointer;
+}
+/* End of Date Range Picker */
+
+/* Dropdown */
+.list_drp
+{
+    width: 102px!important;
+    height: 37px!important;
+    border-radius: 8px!important;
+    border-width: 1px!important;
+    background-color: #FFFFFF;
+    border: 1px solid #8399AF4D;
+    font-weight: 400!important;
+    font-size: 16px!important;
+    letter-spacing: -0.6px!important;
+    color: #2A2A3C;
+    display: flex!important;
+    justify-content: center!important;
+    align-items: center!important;
+    gap: 5px!important;
+
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #2A2A3C;
+    --bs-btn-active-border-color: #2A2A3C;
+}
+
+.list_drp:hover
+{
+    /* background-color: #E9ECEF!important;
+    border-color: #E9ECEF!important;
+    color: #6C757D!important; */
+    background-color: #2A2A3C!important;
+    border: 1px solid #2A2A3C!important;
+    color: #FFFFFF!important;
+}
+
+
+.list_drp_menu
+{
+    border-width: 0px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+    margin-top: 5px;
+}
+
+.list_drp_menu :global(.dropdown-item:active) 
+{
+    color: #1992BC;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.list_drp_menu :global(.dropdown-item:hover) 
+{
+    background-color: #EEFBFF;
+}
+
+.list_drp_menu :global(.dropdown-item) 
+{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 0px;
+    letter-spacing: 0px;
+    color: #1992BC;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.list_drp_menu :global(.dropdown-item):last-child
+{
+    margin-bottom: 0px;
+}
+
+
+.list_drp:focus-visible
+{
+    box-shadow: none!important;
+}
+/* End of Dropdown */
+
+/* Print to hide and show */
+.print_content {
+    display: none;
+  
+    @media print {
+      display: block;
+    }
+  }
+/* End of Print to hide and show */
+
+/* Range input */
+.search_range
+{
+    margin-top: 20px;
+}
+
+.search_range :global(.range-slider__thumb) 
+{
+    width: 15px!important;
+    height: 15px!important;
+    background: #227F9E!important;
+    z-index: 0!important;
+}
+
+.search_range :global(.range-slider__range) 
+{
+    background: #227f9ecf!important;
+}
