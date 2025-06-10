@@ -518,8 +518,8 @@ button
 }
 /* End of Mini Screen */
 
- /* Screen 1092px to 1199px */
- @media only screen and (min-width: 1092px) and (max-width: 1199px)
+ /* Screen 1200px to 1280px 14 inch maacbook pro m2 clip*/
+ @media screen and (min-width: 1200px) and (max-width: 1280px)
  {
   .app_main_content_div
   {
