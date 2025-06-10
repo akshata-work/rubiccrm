@@ -214,7 +214,7 @@ function ListTable({add_check,setAdd_check}) {
                           </div>
                           
                       </td>
-                      <td>
+                      <td style={{color: 'green'}}>
                       {val.sub_service_name_defined !== 'undefined' && val.sub_service_name_defined !== null ? val.sub_service_name_defined : '-'}
                           
                       </td>

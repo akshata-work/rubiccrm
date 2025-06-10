@@ -145,6 +145,13 @@ function ListPMS() {
         setUpload_attachment(true)
       }
 
+      const onkey_down = (e) =>
+  {
+    if(e.key === 'Enter')
+    {
+      onHandle_fun(e)
+    }
+  }
   return (
     <>
     {
@@ -162,6 +169,7 @@ function ListPMS() {
            name='search_val'
            value={search_val}
            onChange={(e)=>onHandle_fun(e)}
+           onKeyDown={(e)=>onkey_down(e)}
            style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
           placeholder="Search Project"
           />
