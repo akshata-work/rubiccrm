@@ -44,7 +44,7 @@ function Edit(props) {
                               setFormData({
                                 industry_name: data.industry_name !== 'undefined' && data.industry_name !== null ? data.industry_name : '',
                                 industry_code: data.industry_code !== 'undefined' && data.industry_code !== null ? data.industry_code : '',
-                                status: data.status ? data.status !== 'undefined' && data.status !== null ? data.status : '' : ''
+                                status: '1'
                               })
                             }
                           }
@@ -189,7 +189,7 @@ function Edit(props) {
           className={styles.timeline_modal}>
           <Modal.Header className='d-flex justify-content-between align-items-center'>
            <p className={styles.timeline_modal_title}>
-                Edit Service
+                Edit Industry
                 </p>
     
                 <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>

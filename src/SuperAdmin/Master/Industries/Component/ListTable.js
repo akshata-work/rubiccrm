@@ -45,7 +45,7 @@ function ListTable({add_check,setAdd_check}) {
             try
                         {
                           const res_data = await GetIndustryList(auth_token)
-                          //console.log('res_data_indus_list:',res_data)
+                          console.log('res_data_indus_list:',res_data)
                           if(res_data.status === '1')
                           {
                             setDeptdata(res_data.data)
