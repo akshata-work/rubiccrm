@@ -48,11 +48,12 @@ function ListPMS() {
                     }
                 })
                 const res_data = await response.json()
+                //console.log('data:',res_data)
                 if(res_data.status === '1')
                 {
                     const data = res_data.data.map((val)=>({
                         ...val,
-                        reporter_name: val.project_manager.first_name ? val.project_manager.first_name : '',
+                        reporter_name: val.project_manager ? val.project_manager.first_name ? val.project_manager.first_name : '-' : '-',
                         duration: (val.start_date  && val.due_date) ? 
                                   `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
                                   : '-',

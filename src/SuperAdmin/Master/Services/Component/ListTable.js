@@ -125,6 +125,14 @@ function ListTable({add_check,setAdd_check}) {
     setDeleteModal(true)
    }
 
+  
+    const onkey_down = (e) =>
+  {
+    if(e.key === 'Enter')
+    {
+      onHandle_fun(e)
+    }
+  }
   return (
     <>
        {/* Top Bar */}
@@ -139,6 +147,7 @@ function ListTable({add_check,setAdd_check}) {
        name='search_val'
        value={search_val}
        onChange={(e)=>onHandle_fun(e)}
+       onKeyDown={(e)=>onkey_down(e)}
        style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
         placeholder="Search Services"
         />
@@ -159,7 +168,7 @@ function ListTable({add_check,setAdd_check}) {
                   <th></th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                          Servcies Name <div className='d-flex gap-0 flex-column'>
+                          Service Name <div className='d-flex gap-0 flex-column'>
                               <FaAngleUp className={styles.list_angle} onClick={() => handleSort('service_name')}/>
                               <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_name')}/>
                               </div>
@@ -167,7 +176,7 @@ function ListTable({add_check,setAdd_check}) {
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
-                  Sub Servcies <div className='d-flex gap-0 flex-column'>
+                  Parent Service <div className='d-flex gap-0 flex-column'>
                               <FaAngleUp className={styles.list_angle} onClick={() => handleSort('sub_service_name_defined')}/>
                               <FaAngleDown className={styles.list_angle} onClick={() => handleSort('sub_service_name_defined')}/>
                               </div>

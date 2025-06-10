@@ -52,7 +52,7 @@ function ListPMS() {
             {
                 const data = res_data.data.map((val)=>({
                     ...val,
-                    reporter_name: val.project_manager.first_name ? val.project_manager.first_name : '-',
+                    reporter_name: val.project_manager ? val.project_manager.first_name ? val.project_manager.first_name : '-' : '-',
                     duration: (val.start_date  && val.due_date) ? 
                               `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
                               : '-',

@@ -388,7 +388,7 @@ function Edit(props) {
               formData.is_parent === 'no' &&
               <Form.Group className={`${styles.add_form_grp} ${styles.master_serv_sub_serv_grp}`}>
               <Form.Label className={styles.add_form_label}>
-              Sub Service <span>*</span>
+              Parent Service <span>*</span>
               </Form.Label>
               <Form.Select name='parent_service_id'
                            className={styles.add_form_input}
