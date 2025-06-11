@@ -34,6 +34,8 @@ import ExportLayout from './ExportLayout/ExportLayout';
 import MessageToast from '../CommonComponent/MessageToast';
 import ReallocationModal from './ReallocationModal/ReallocationModal';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
+import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
+import { format } from 'date-fns';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -510,11 +512,13 @@ const options3 = {
            {
             //Filtering
             const filtered_data = originalDataLeads.filter((val)=>
+             val.created_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.lead_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-             val.source?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
-             val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase())
+             val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.closure_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.estimated_revenue?.toLowerCase().includes(e.target.value.toLowerCase()) 
             )
              
             //console.log('filtered_data:',filtered_data)
@@ -918,6 +922,19 @@ const options3 = {
                     <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
+                            Date <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  
+                                           //onClick={() => handleSort('created_date')}
+                                  />
+                                <FaAngleDown className={styles.list_angle} 
+                                             //onClick={() => handleSort('created_date')}
+                                  />
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('lead_name')}/>
@@ -927,7 +944,7 @@ const options3 = {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
-                            Company Name <div className='d-flex gap-0 flex-column'>
+                            Company <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('company_name')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
                                 </div>
@@ -961,6 +978,34 @@ const options3 = {
                                 </div>
                         </div>
                     </th>
+
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Closure Date <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  
+                                           //onClick={() => handleSort('closure_date')}
+                                  />
+                                <FaAngleDown className={styles.list_angle} 
+                                             //onClick={() => handleSort('closure_date')}
+                                  />
+                                </div>
+                        </div>
+                    </th>
+
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Est. Revenue <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  
+                                           //onClick={() => handleSort('estimated_revenue')}
+                                  />
+                                <FaAngleDown className={styles.list_angle} 
+                                             //onClick={() => handleSort('estimated_revenue')}
+                                  />
+                                </div>
+                        </div>
+                    </th>
                     
                     <th></th>
 
@@ -971,6 +1016,13 @@ const options3 = {
                 {leadsData.map((lead,index) => (
                     <tr key={index}>
                          <td>{index+1}</td>
+                          <td>
+                        {lead.created_date ? 
+                        <div className={styles.list_status_div}>
+                       {format(new Date(lead.created_date),'dd-MM-yyyy')}
+                        </div>
+                        : '-'}  
+                        </td>
                         <td>
                             <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => lead_detail_fun(lead.lead_id)}>
@@ -1012,7 +1064,23 @@ const options3 = {
                         {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
                             
                         </td>
-                       
+                        
+                         <td>
+                        {lead.closure_date ? 
+                        <div className={styles.list_status_div}
+                             style={GetDate7or15DaysDiff(lead.closure_date)}>
+                       {format(new Date(lead.closure_date),'dd-MM-yyyy')}
+                        </div>
+                        : '-'}  
+                        </td>
+
+                                                 <td>
+                        {lead.estimated_revenue ? 
+                        `₹${lead.estimated_revenue}`
+                        : '-'}  
+                        </td>
+
+
                         <td>
                           {
                             lead.status !== "Closed Won" ?
