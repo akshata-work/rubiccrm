@@ -696,7 +696,9 @@ function EditPMS(props) {
        setFormData={setFormData}
        setErrors={setErrors}
        addOnHide={()=>props.onHide()}
-       setClear_check={setClear_check}/>
+       setClear_check={setClear_check}
+       name='edit' //only in pms
+       />
      }
     {/* {console.log('formData:',formData)}
     {console.log('content:', content)} */}

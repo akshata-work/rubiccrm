@@ -12,7 +12,6 @@ import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
-import AddPMS from './AddPMS';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import { useSelector } from 'react-redux';
@@ -24,366 +23,359 @@ import UploadAttachmentModal from './UploadAttachmentModal';
 
 function ListPMS() {
     
-    const [pms,setPms] = useState([])
-    const [orignalPms,setOrignalPms] = useState([]) 
-    const [loading,setLoading] = useState(false) 
-    //Add project
-    const [add_modal,setAdd_modal] = useState(false)
-
-    useEffect(()=>{
-
-        getProjectData()
-        
-    },[add_modal])
+        const [pms,setPms] = useState([])
+        const [orignalPms,setOrignalPms] = useState([]) 
+        const [loading,setLoading] = useState(false) 
+        //Add project
+        // const [add_modal,setAdd_modal] = useState(false)
     
-    const auth_token = useSelector((state)=>state.crm_authData.token)
-    const getProjectData = async() =>
-    {
-        try
+        useEffect(()=>{
+
+            getProjectData()
+            
+        },[])
+        
+        const auth_token = useSelector((state)=>state.crm_authData.token)
+        const getProjectData = async() =>
         {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/list`,{
-                method: 'GET',
-                headers: {
-                    'x-auth-token': auth_token
+            try
+            {
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/list`,{
+                    method: 'GET',
+                    headers: {
+                        'x-auth-token': auth_token
+                    }
+                })
+                const res_data = await response.json()
+                //console.log('data:',res_data)
+                if(res_data.status === '1')
+                {
+                    const data = res_data.data.map((val)=>({
+                        ...val,
+                        reporter_name: val.project_manager ? val.project_manager.first_name ? val.project_manager.first_name : '-' : '-',
+                        duration: (val.start_date  && val.due_date) ? 
+                                  `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
+                                  : '-',
+                        task: '1/5',//Remove after passing from the api
+                    }))
+                    //console.log('data:',data)
+                    setPms(data)
+                    setOrignalPms(data)
+                    setLoading(true)
                 }
-            })
-            const res_data = await response.json()
-            if(res_data.status === '1')
-            {
-                const data = res_data.data.map((val)=>({
-                    ...val,
-                    reporter_name: val.project_manager ? val.project_manager.first_name ? val.project_manager.first_name : '-' : '-',
-                    duration: (val.start_date  && val.due_date) ? 
-                              `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
-                              : '-',
-                    task: '1/5',//Remove after passing from the api
-                }))
-                //console.log('data:',data)
-                setPms(data)
-                setOrignalPms(data)
-                setLoading(true)
+                else
+                {
+                    setPms([])
+                    setOrignalPms([])
+                }
             }
-            else
+            catch(error)
             {
-                setPms([])
-                setOrignalPms([])
+                console.error('Api error:',error)
             }
         }
-        catch(error)
+       
+    
+        //Sorting
+        const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+    
+        const handleSort = (column) => {
+        const sorted = GetTableSortColumn(pms,column,sortConfig, setSortConfig)
+        setPms(sorted);
+        };
+    
+        const navigate = useNavigate()
+    
+        // Detail page
+        const lead_detail_fun = (id) =>
         {
-            console.error('Api error:',error)
+           navigate('/project-details',{
+            state: {
+                projId: id
+            }
+           })
         }
-    }
-   
 
-    //Sorting
-    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-
-    const handleSort = (column) => {
-    const sorted = GetTableSortColumn(pms,column,sortConfig, setSortConfig)
-    setPms(sorted);
-    };
-
-    const navigate = useNavigate()
-
-    // Detail page
-    const lead_detail_fun = (id) =>
-    {
-       navigate('/project-details',{
-        state: {
-            projId: id
-        }
-       })
-    }
-
-  
-
-//Search bar
-       const [search_val,setSearch_val] = useState('')
-   
-       const onHandle_fun = (e) =>
-       {
-           setSearch_val(e.target.value)
-
-           if(e.target.value !== '')
+      
+    
+    //Search bar
+           const [search_val,setSearch_val] = useState('')
+       
+           const onHandle_fun = (e) =>
            {
-            const filteredData = orignalPms.filter((val)=>
-                val.project_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.reporter_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
-            )
-            setPms(filteredData)
+               setSearch_val(e.target.value)
+
+               if(e.target.value !== '')
+               {
+                const filteredData = orignalPms.filter((val)=>
+                    val.project_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.reporter_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
+                )
+                setPms(filteredData)
+               }
+               else
+               {
+                setPms(orignalPms)
+               }
            }
-           else
-           {
-            setPms(orignalPms)
-           }
-       }
 
-//Toast
-  const [toast_show,setToast_show] = useState(false)
-  const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
-  const [color,setColor] = useState('')
+    //Toast
+      const [toast_show,setToast_show] = useState(false)
+      const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+      const [color,setColor] = useState('')
 
-  //Assign Team
-  const [assign_modal,setAssign_modal] = useState(false)
-  const [proj_id,setProj_id] = useState()
-  const assign_fun = (id) =>
-  {
-    setProj_id(id);
-    setAssign_modal(true)
-  }
+      //Assign Team
+      const [assign_modal,setAssign_modal] = useState(false)
+      const [proj_id,setProj_id] = useState()
+      const assign_fun = (id) =>
+      {
+        setProj_id(id);
+        setAssign_modal(true)
+      }
 
-  //Upload Attachment
-  const [upload_attachment,setUpload_attachment] = useState(false)
-  const upload_attach = (id) =>
-  {
-    setProj_id(id);
-    setUpload_attachment(true)
-  }
+      //Upload Attachment
+      const [upload_attachment,setUpload_attachment] = useState(false)
+      const upload_attach = (id) =>
+      {
+        setProj_id(id);
+        setUpload_attachment(true)
+      }
 
-  const onkey_down = (e) =>
+      const onkey_down = (e) =>
   {
     if(e.key === 'Enter')
     {
       onHandle_fun(e)
     }
   }
-return (
-<>
-{
-    loading ?
+  return (
     <>
-   {/* Top Bar */}
-   <div className={styles.top_bar_main_div}>
-     {/* Seacrh bar & List */}
-     <div className={styles.topbar_search_list}>
-     <InputGroup className={styles.top_search_bar}>
-    <InputGroup.Text>
-    <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
-    </InputGroup.Text>
-    <Form.Control
-       name='search_val'
-       value={search_val}
-       onChange={(e)=>onHandle_fun(e)}
-       onKeyDown={(e)=>onkey_down(e)}
-       style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
-      placeholder="Search Project"
-      />
-  </InputGroup>
-
-
-    {/* Pagination */}
-    <div className='d-flex gap-2 align-items-center'>
-     <Form.Group className='d-flex align-items-center gap-2'>
-        <Form.Label className={styles.top_pag_drp_label}>
-            Showing
-        </Form.Label>
-        <FormSelect name='page_num'
-                    className={styles.top_pag_drp}>
-                    <option value='1'>1</option>
-                    <option value='20'>20</option>
-        </FormSelect>
-     </Form.Group>
-
-     <p className={styles.top_pag_remain_val}>
-        of <span>60</span> result
-     </p>
-    </div>
-     </div>
-
-     {/* Filter,Add,Action */}
-     <div className={styles.topbar_filt_add_action_div}>
-        <div className={styles.topbar_filt_add_div}>
-        {/* Filter */}
-        <div>
-            <button className='tbl_filter_btn'>
-                     <PiSlidersHorizontal/> Filter
-            </button>
-        </div>
-
-        {/* Add New Project */}
-        <div>
-            <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
-             + Add
-            </button>
-        </div>
-        </div>
-
-     </div>
-
-  </div>
-  {/* End of Top Bar */}
-
-  {/* List */}
-  <div className={styles.list_main_div}>
     {
-        pms.length !== 0 ?
-  <Table className={styles.list_main_table} responsive>
-  <thead>
-            <tr>
-                <th></th>
-                <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                        Project Name <div className='d-flex gap-0 flex-column'>
-                             {/* 'name' This name the name coming from the api should be same */}
-                            <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('project_name')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_name')}/>
-                            </div>
-                    </div>
-                </th>
-                
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                        Status <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            </div>
-                    </div>
-                </th>
+        loading ?
+        <>
+       {/* Top Bar */}
+       <div className={styles.top_bar_main_div}>
+         {/* Seacrh bar & List */}
+         <div className={styles.topbar_search_list}>
+         <InputGroup className={styles.top_search_bar}>
+        <InputGroup.Text>
+        <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
+        </InputGroup.Text>
+        <Form.Control
+           name='search_val'
+           value={search_val}
+           onChange={(e)=>onHandle_fun(e)}
+           onKeyDown={(e)=>onkey_down(e)}
+           style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
+          placeholder="Search Project"
+          />
+      </InputGroup>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Task <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
-                            </div>
-                    </div>
-                </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Reporter <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reporter_name')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reporter_name')}/>
-                            </div>
-                    </div>
-                </th>
+        {/* Pagination */}
+        <div className='d-flex gap-2 align-items-center'>
+         <Form.Group className='d-flex align-items-center gap-2'>
+            <Form.Label className={styles.top_pag_drp_label}>
+                Showing
+            </Form.Label>
+            <FormSelect name='page_num'
+                        className={styles.top_pag_drp}>
+                        <option value='1'>1</option>
+                        <option value='20'>20</option>
+            </FormSelect>
+         </Form.Group>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Duration <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('duration')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('duration')}/>
-                            </div>
-                    </div>
-                </th>
+         <p className={styles.top_pag_remain_val}>
+            of <span>60</span> result
+         </p>
+        </div>
+         </div>
 
-                <th></th>
-                
-            </tr>
-        </thead>
-        <tbody>
-            {pms.map((val,index) => (
-                <tr key={index}>
-                    
-                    <td>{index+1}</td>
+         {/* Filter,Add,Action */}
+         <div className={styles.topbar_filt_add_action_div}>
+            <div className={styles.topbar_filt_add_div}>
+            {/* Filter */}
+            <div>
+                <button className='tbl_filter_btn'>
+                         <PiSlidersHorizontal/> Filter
+                </button>
+            </div>
 
-                    <td>
-                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
-                             onClick={() => lead_detail_fun(val.id)}>
-                        <p>
-                        {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : '-'}
-                        </p>
+            {/* Add New Project */}
+            <div>
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-pms')}>
+                 + Add
+                </button>
+            </div>
+            </div>
+
+         </div>
+
+      </div>
+      {/* End of Top Bar */}
+
+      {/* List */}
+      <div className={styles.list_main_div}>
+        {
+            pms.length !== 0 ?
+      <Table className={styles.list_main_table} responsive>
+      <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Project Name <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('project_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_name')}/>
+                                </div>
                         </div>
-                        
-                    </td>
+                    </th>
+                    
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                </div>
+                        </div>
+                    </th>
 
-                    <td>
-                    {
-                    val.status !== 'undefined' && val.status !== null ? 
-                    <div
-                    className={styles.list_status_div}
-                    style={{ backgroundColor: '#AEE5AE54' }}
-                    >
-                    {CapitalizeFirstLetter(val.status)}
-                    </div> 
-                    : '-'}
-                    </td>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Task <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
+                                </div>
+                        </div>
+                    </th>
 
-                    <td>
-                    {val.task !== 'undefined' && val.task !== null ? val.task : '-'}
-                    </td>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Reporter <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('reporter_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('reporter_name')}/>
+                                </div>
+                        </div>
+                    </th>
 
-                    <td>
-                    {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : '-'}
-                    </td>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Duration <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('duration')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('duration')}/>
+                                </div>
+                        </div>
+                    </th>
 
-                    <td>
-                    {val.duration !== 'undefined' && val.duration !== null ? val.duration : '-'}
-                    </td>
-                   
-                    <td>
-                    <Dropdown align="end">
-                <Dropdown.Toggle className={styles.list_drp}>
-                Action
-                </Dropdown.Toggle>
-          
-                <Dropdown.Menu className={styles.list_drp_menu}>
-                  <Dropdown.Item onClick={()=>assign_fun(val.id)}>Assign Team</Dropdown.Item>
-                  <Dropdown.Item onClick={()=>upload_attach(val.id)}>Upload Attachment</Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
-                    </td>
+                    <th></th>
+                    
                 </tr>
-            ))}
-        </tbody>
-</Table>
-:
-<NoDataFound/>
+            </thead>
+            <tbody>
+                {pms.map((val,index) => (
+                    <tr key={index}>
+                        
+                        <td>{index+1}</td>
+
+                        <td>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                 onClick={() => lead_detail_fun(val.id)}>
+                            <p>
+                            {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : '-'}
+                            </p>
+                            </div>
+                            
+                        </td>
+
+                        <td>
+                        {
+                        val.status !== 'undefined' && val.status !== null ? 
+                        <div
+                        className={styles.list_status_div}
+                        style={{ backgroundColor: '#AEE5AE54' }}
+                        >
+                        {CapitalizeFirstLetter(val.status)}
+                        </div> 
+                        : '-'}
+                        </td>
+
+                        <td>
+                        {val.task !== 'undefined' && val.task !== null ? val.task : '-'}
+                        </td>
+
+                        <td>
+                        {val.reporter_name !== 'undefined' && val.reporter_name !== null ? val.reporter_name : '-'}
+                        </td>
+
+                        <td>
+                        {val.duration !== 'undefined' && val.duration !== null ? val.duration : '-'}
+                        </td>
+                       
+                        <td>
+                        <Dropdown align="end">
+                    <Dropdown.Toggle className={styles.list_drp}>
+                    Action
+                    </Dropdown.Toggle>
+              
+                    <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>assign_fun(val.id)}>Assign Team</Dropdown.Item>
+                      <Dropdown.Item onClick={()=>upload_attach(val.id)}>Upload Attachment</Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+    </Table>
+    :
+    <NoDataFound/>
+        }
+      </div>
+      {/* End of List */}
+
+      {/* Modal */}
+     
+
+      {
+        upload_attachment &&
+        <UploadAttachmentModal
+        show={upload_attachment}
+        onHide={()=>setUpload_attachment(false)}
+        proj_id={proj_id}
+        setToast_show={setToast_show}
+        setApi_del_ter_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
+      }
+
+      {
+        assign_modal &&
+        <AssignTeamModal
+        show={assign_modal}
+        onHide={()=>setAssign_modal(false)}
+        proj_id={proj_id}
+        setToast_show={setToast_show}
+        setApi_del_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
+      }
+
+    {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    color={color}/>
     }
-  </div>
-  {/* End of List */}
-
-  {/* Modal */}
-  {
-    add_modal &&
-    <AddPMS
-    show={add_modal}
-    onHide={()=>setAdd_modal(false)}
-    setToast_show={setToast_show}
-    setApi_del_ter_msg={setApi_del_ter_msg}
-    setColor={setColor}/>
-  }
-
-  {
-    upload_attachment &&
-    <UploadAttachmentModal
-    show={upload_attachment}
-    onHide={()=>setUpload_attachment(false)}
-    proj_id={proj_id}
-    setToast_show={setToast_show}
-    setApi_del_ter_msg={setApi_del_ter_msg}
-    setColor={setColor}/>
-  }
-
-  {
-    assign_modal &&
-    <AssignTeamModal
-    show={assign_modal}
-    onHide={()=>setAssign_modal(false)}
-    proj_id={proj_id}
-    setToast_show={setToast_show}
-    setApi_del_msg={setApi_del_ter_msg}
-    setColor={setColor}/>
-  }
-
-{
-  toast_show &&
-<MessageToast
-  show={toast_show}
-  setShow={setToast_show}
-  api_msg={api_del_ter_msg}
-color={color}/>
+    </>
+    :
+    <Loader/>
 }
-</>
-:
-<Loader/>
-}
-</>
-)
+    </>
+  )
 }
 
 

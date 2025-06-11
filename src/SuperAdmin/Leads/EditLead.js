@@ -20,6 +20,7 @@ import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import Loader from '../../CommonComponents/Loader';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
+import { EstimatedRevenueLeads } from '../../CommonData/EstimatedRevenueLeads';
 
 function EditLead() {
             
@@ -121,7 +122,8 @@ function EditLead() {
         lead_status: data.lead_status_id.toString(),
         lead_tag: data.lead_tag,
         note: data.notes,
-        estimated_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '',
+        // estimated_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '',
+        estimated_revenue: data.estimated_revenue !== '' ? data.estimated_revenue : '',
         refer_name: data.referrer_name 
       })
 
@@ -197,30 +199,30 @@ function EditLead() {
                         }
             
                     }
-                    else if(name === 'estimated_revenue')
-                    {
-                      if(value === '')
-                        {
-                            //newData[name] = '';
-                            newData[name] = '';
-                            setFormData(newData)
-                          return
-                        }
-                        else
-                        {
-                          const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                          if ((numericValue.match(/\./g) || []).length > 1) {
-                            e.target.value = ''
-                            return; // Prevent the change if there's more than one dot
-                          }
-                          else
-                          {
-                            newData[name] = `₹${numericValue}`;
-                            setFormData(newData)
-                          }
+                    // else if(name === 'estimated_revenue')
+                    // {
+                    //   if(value === '')
+                    //     {
+                    //         //newData[name] = '';
+                    //         newData[name] = '';
+                    //         setFormData(newData)
+                    //       return
+                    //     }
+                    //     else
+                    //     {
+                    //       const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+                    //       if ((numericValue.match(/\./g) || []).length > 1) {
+                    //         e.target.value = ''
+                    //         return; // Prevent the change if there's more than one dot
+                    //       }
+                    //       else
+                    //       {
+                    //         newData[name] = `₹${numericValue}`;
+                    //         setFormData(newData)
+                    //       }
             
-                        }
-                    }
+                    //     }
+                    // }
                     else
                     {
                         newData[name] = value;
@@ -247,13 +249,11 @@ function EditLead() {
     
         //On Submit
         const navigate = useNavigate()
-        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         const [api_msg,setApi_msg] = useState('')
         const reg_id = useSelector((state)=>state.crm_authData.reg_id)
         //Toast
         const [toast_show,setToast_show] = useState(false)
         const [color,setColor] = useState('')
-        const isValidUrl = urlPattern.test(formData.website_url);
 
         const handleSubmit = async (e) =>
         {
@@ -262,22 +262,6 @@ function EditLead() {
            if(Object.keys(formerrors).length > 0)
             {
              setErrors(formerrors)
-            }
-            else if(
-                    ((formData.website_url !== '') && (!isValidUrl)) || 
-                    (formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.')
-                  )
-            {
-               setErrors({
-                 ...errors,
-                 ...(((formData.website_url !== '') && (!isValidUrl)) && {
-                   website_url: 'Enter valid url'
-                 }),
-                 ...((formData.estimated_revenue === '.' || formData.estimated_revenue === '₹' || formData.estimated_revenue === '₹.') && {
-                 estimated_revenue: 'Enter valid estimated revenue'
-                 })
-                 
-               })
             }
            else
            {
@@ -302,10 +286,11 @@ function EditLead() {
               lead_tag: formData.lead_tag,
               notes: formData.note,
               status: 1,
-              estimated_revenue: formData.estimated_revenue.replace('₹',''),
+              // estimated_revenue: formData.estimated_revenue.replace('₹',''),
+              estimated_revenue: formData.estimated_revenue,
               referrer_name: formData.refer_name
             }
-         // console.log('res_body:',res_body)
+          console.log('res_body:',res_body)
             //API
             try{
              const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/${parseInt(lead_id)}`,{
@@ -318,7 +303,7 @@ function EditLead() {
              })
 
              const res_data = await response.json()
-             //console.log('res_data:',res_data)
+             console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
               navigate('/view-leads')
@@ -338,69 +323,75 @@ function EditLead() {
         }
     
          //Validate
-    const validate = () =>
-      {
-          const {
-              company_name,
-              full_name,
-              email,
-              mobile_no,
-              industry,
-              reffered_by,
-              source,
-              street,
-              zip,
-              city,
-              state,
-              lead_status,
-              lead_tag,
-              note
-          } = {...formData}
-  
-          const newErrors = {}
-  
-          const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-          const email_check = email.match(emailFormat);
-          
-          if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
-  
-          if(full_name === '') {newErrors.full_name = 'Please enter the full name'}
-  
-          if(email === '') {newErrors.email = 'Please enter email'}
-      
-          if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
-  
-          if(mobile_no === '') {newErrors.mobile_no = 'Please enter the mobile no'}
-  
-          if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
-  
-          if(industry === '') {newErrors.industry = 'Please select industry'}
-  
-          if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
-  
-          if(source === '') {newErrors.source = 'Please select the source'}
-  
-          if(street === '') {newErrors.street = 'Please enter the street'}
-  
-          if(zip === '') {newErrors.zip = 'Please enter the zip'}
-  
-          if(zip !== '' && zip.length < 6) {newErrors.zip = 'Please enter the valid zip'}
-  
-          if(city === '') {newErrors.city = 'Please enter the city'}
-  
-          if(state === '') {newErrors.state = 'Please select state'}
-  
-          if(lead_status === '') {newErrors.lead_status = 'Please select lead status'}
-  
-          if(lead_tag === '') {newErrors.lead_tag = 'Please select lead tag'}
-  
-          if(note === '') {newErrors.note = 'Please enter the note'}
-  
-          if(selectedOptions.length === 0) {newErrors.service = 'Please select the services'}
-      
-          return newErrors
-  
-      }
+     const validate = () =>
+    {
+        const {
+            company_name,
+            full_name,
+            email,
+            mobile_no,
+            industry,
+            reffered_by,
+            source,
+            street,
+            zip,
+            city,
+            state,
+            lead_status,
+            lead_tag,
+            note,
+            website_url,
+        } = {...formData}
+
+        const newErrors = {}
+        
+        //const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+        const urlPattern = /^(https?:\/\/)?(www\.)?[\w\-]+\.[a-z]{2,}(\/[^\s]*)?$/i;
+        const isValidUrl = urlPattern.test(website_url);
+        const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+        const email_check = email.match(emailFormat);
+        
+        if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
+
+        if(full_name === '') {newErrors.full_name = 'Please enter the full name'}
+
+        if(email === '') {newErrors.email = 'Please enter email'}
+    
+        if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
+
+        if(mobile_no === '') {newErrors.mobile_no = 'Please enter the mobile no'}
+
+        if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
+
+        if(industry === '') {newErrors.industry = 'Please select industry'}
+
+        if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
+
+        if(source === '') {newErrors.source = 'Please select the source'}
+
+        if(street === '') {newErrors.street = 'Please enter the street'}
+
+        if(zip === '') {newErrors.zip = 'Please enter the zip'}
+
+        if(zip !== '' && zip.length < 6) {newErrors.zip = 'Please enter the valid zip'}
+
+        if(city === '') {newErrors.city = 'Please enter the city'}
+
+        if(state === '') {newErrors.state = 'Please select state'}
+
+        if(lead_status === '') {newErrors.lead_status = 'Please select lead status'}
+
+        if(lead_tag === '') {newErrors.lead_tag = 'Please select lead tag'}
+
+        if(note === '') {newErrors.note = 'Please enter the note'}
+
+        if(selectedOptions.length === 0) {newErrors.service = 'Please select the services'}
+
+        if((website_url !== '') && (!isValidUrl)) {newErrors.website_url = 'Please enter valid url'}
+    
+        return newErrors
+
+    }
   
       //Close
       const [close_modal,setClose_modal] = useState(false)
@@ -462,6 +453,9 @@ function EditLead() {
                                      console.error('API error:',error)
                                   }
                       }
+
+     const estimated_arr = EstimatedRevenueLeads
+
   return (
     
     <>
@@ -889,7 +883,29 @@ function EditLead() {
           </Col>
 
           <Col lg={3} md={6}>
-          <Form.Group className={styles.add_form_grp}>
+           <Form.Group className={styles.add_form_grp}>
+                      <Form.Label className={styles.add_form_label}>
+                      Estimated Revenue
+                      </Form.Label>
+                      <Form.Select name='estimated_revenue'
+                                   className={styles.add_form_input}
+                                   value={formData.estimated_revenue}
+                                   style={{ color: formData.estimated_revenue === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: formData.estimated_revenue === "" ? "13px" : "16px",
+                                    fontWeight: formData.estimated_revenue === "" ? "300px" : "400", }}
+                                    onChange={(e)=> handleChange(e)}>
+                                  <option value='' disabled>Select</option>
+                        {
+                          estimated_arr.length !== 0 ?
+                           estimated_arr.map((val,index)=>{
+                              return <option value={val.value} key={index}>{val.name}</option>
+                           })
+                           :
+                           <option value='' disabled>0 Data</option>
+                        }
+                      </Form.Select>
+                    </Form.Group>
+          {/* <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Estimated Revenue
             </Form.Label>
@@ -903,7 +919,7 @@ function EditLead() {
             <Form.Control.Feedback type='invalid'>
                 {errors.estimated_revenue}
             </Form.Control.Feedback>
-          </Form.Group>
+          </Form.Group> */}
           </Col>
 
         </Row>

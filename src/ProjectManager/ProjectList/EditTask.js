@@ -14,6 +14,7 @@ import { useSelector } from 'react-redux';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import ClearTaskDataModal from './ClearTaskDataModal';
+import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
 
 
 function EditTask(props) {
@@ -24,7 +25,8 @@ function EditTask(props) {
       priority: '',
       due_date: '',
       estimated_hours: '',
-      description: ''
+      description: '',
+      status: '',
      })
 
 
@@ -52,6 +54,7 @@ function EditTask(props) {
                         due_date: data.due_date ? data.due_date : '',
                         estimated_hours: data.estimated_hours ? data.estimated_hours : '',
                         description: data.description ? data.description : '',
+                        status: data.status ? data.status : '',
                       })
                    }
                    else
@@ -62,7 +65,8 @@ function EditTask(props) {
                       priority: '',
                       due_date: '',
                       estimated_hours: '',
-                      description: ''
+                      description: '',
+                      status: ''
                     })
                    }
            }
@@ -75,7 +79,7 @@ function EditTask(props) {
      const [clear_check,setClear_check] = useState(true)
      const handleChange = (e) =>
      {
-     
+      
         const {name,value} = e.target
         setClear_check(value !== '' ? false : true)
         const newData = {...formData}
@@ -126,7 +130,9 @@ function EditTask(props) {
                       assigned_to: formData.assigned_to,
                       due_date: formData.due_date,
                       estimated_hours: formData.estimated_hours,
-                      status: 1
+                      status: formData.status === 'pending' ? 1 :
+                              formData.status === 'in_progress' ? 2 : 
+                              formData.status === 'completed'  ? 3 : ''  //Without integer it is not going
                   }
                   //console.log('res_body:',res_body)
 
@@ -187,7 +193,8 @@ function EditTask(props) {
           priority,
           due_date,
           estimated_hours,
-          description
+          description,
+           status,
          } = {...formData}
  
          const newErrors = {}
@@ -205,6 +212,8 @@ function EditTask(props) {
          if(estimated_hours === '') {newErrors.estimated_hours = 'Please enter the estimated hours'}
 
          if(description === '') {newErrors.description = 'Please enter the description'}
+
+         if(status === '') {newErrors.status = 'Please select the status'}
          
 
 
@@ -299,6 +308,9 @@ const handleOnclickOutsideParent = (event) =>
 
     //Priority
     const priority = PMSPriority
+
+     //Priority
+        const status_arr = PMSTaskStatus
   return (
     <>
        <Modal
@@ -426,7 +438,7 @@ const handleOnclickOutsideParent = (event) =>
        </Row>
 
        <Row>
-        <Col md={6}>
+        <Col md={4}>
           {/* Due date */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -448,7 +460,7 @@ const handleOnclickOutsideParent = (event) =>
        </Form.Group>
         </Col>
 
-        <Col md={6}>
+        <Col md={4}>
         {/* Estimated Hours */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -466,6 +478,35 @@ const handleOnclickOutsideParent = (event) =>
          </Form.Control.Feedback>
        </Form.Group>
         </Col>
+
+        <Col md={4}>
+         <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Status <span>*</span>
+         </Form.Label>
+         <Form.Select name='status'
+                      className={styles.add_form_input}
+                      value={formData.status}
+                      style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.status === "" ? "13px" : "16px",
+                        fontWeight: formData.status === "" ? "300px" : "400", }} 
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.status}>
+                     <option value='' disabled>Select</option>
+                     {
+                      status_arr.length !== 0 ?
+                      status_arr.map((val,index)=>{
+                        return <option value={val.value} key={index}>{val.name}</option>
+                      })
+                      :
+                      <option value='' disabled>0 Data</option>
+                     }
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.status}
+         </Form.Control.Feedback>
+       </Form.Group>
+</Col>
        </Row>
 
        

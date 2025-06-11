@@ -3,8 +3,10 @@ import Modal from 'react-bootstrap/Modal';
 
 //Css
 import styles from '../../styles/CloseModal.module.css'
+import { useNavigate } from 'react-router-dom';
 
 function ClearPMSDataModal(props) {
+  const navigate = useNavigate()
   //Yes
     const yes_fun = () =>
     {
@@ -32,10 +34,22 @@ function ClearPMSDataModal(props) {
          tag: '',
          prority: '',
      })
-
-     props.onHide()
-
-     props.addOnHide()
+     
+     if(props.name === 'edit')
+     {
+       props.onHide()
+     }
+     else
+     {
+        navigate('/pms')
+     }
+     
+     
+     if(props.name === 'edit')
+     {
+       props.addOnHide()
+     }
+     
 
     }
   return (

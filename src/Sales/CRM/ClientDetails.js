@@ -855,7 +855,7 @@ function ClientDetails() {
             })
         }
        <tr>
-        <td colSpan={7} className={styles.detail_service_total}>
+        <td colSpan={8} className={styles.detail_service_total}>
        
         Total Business Worth : ₹ {get_total_fun()}
         
@@ -955,14 +955,22 @@ function ClientDetails() {
               </tr>
             })
         }
+
+        <tr>
+        <td colSpan={8} className={styles.detail_service_total}>
+       
+        Total Business Worth : ₹ {get_total_hosting_fun()}
+        
+        </td>
+       </tr>
        
       </tbody>
         </Table>
        </div>
         
-        <p className={styles.detail_service_total}>
+        {/* <p className={styles.detail_service_total}>
         Total Business Worth : ₹ {get_total_hosting_fun()}
-        </p>
+        </p> */}
       </div>
        }
        {/* End of Service Information */}

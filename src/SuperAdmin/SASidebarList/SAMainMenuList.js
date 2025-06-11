@@ -122,6 +122,11 @@ export const SAMainMenuList = [
             },
             {
                 id: 2,
+                menu_name: 'Add Projects',
+                menu_path: '/add-pms',
+            },
+            {
+                id: 3,
                 menu_name: 'Task',
                 menu_path: '/task-list',
             },

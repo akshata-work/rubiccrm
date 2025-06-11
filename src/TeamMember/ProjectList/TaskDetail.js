@@ -27,10 +27,14 @@ import { GetUserList } from '../../CommonFunctions/GetUserList'
 import { GetProjTaskDetails } from './APIDetails/GetProjTaskDetails'
 import { useSelector } from 'react-redux'
 import { useLocation, useNavigate } from 'react-router-dom'
+import UpdateStatusTask from './UpdateStatusTask'
+import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus'
 
 function TaskDetail() {
 
   //API Details
+  const [editModal,setEditModal] = useState(false)
+  const [status_modal,setStatus_modal] = useState(false)
   const [task_id,setTask_id] = useState()
   const navigate = useNavigate()
 
@@ -49,7 +53,7 @@ function TaskDetail() {
       navigate('/project-details')
     }
    }
-  },[location,])
+  },[location,editModal,status_modal])
   
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const [detail_data,setDetail_data] = useState({})
@@ -328,6 +332,26 @@ const handleOnclickOutsideParent = (event) =>
                 }
               }
             }
+
+    //Status
+      const status_arr = PMSTaskStatus
+    
+      const get_satus = (id) =>
+      {
+         if(status_arr.length !== 0)
+         {
+          const result = status_arr.filter((val)=>val.value === id)
+    
+          if(result.length !== 0)
+          {
+            return result[0].name
+          }
+          else
+          {
+            return result[0].name
+          }
+         }
+      }
   return (
     <>
 
@@ -393,7 +417,10 @@ const handleOnclickOutsideParent = (event) =>
     </div>
     </div>
 
-   
+    <button className={styles.top_bar_edit_btn}
+                    onClick={()=> setEditModal(true)}>
+      Edit
+    </button>
     </div> */}
     {/* End of Add Parent and Add Parent Task */}
 
@@ -428,7 +455,11 @@ const handleOnclickOutsideParent = (event) =>
     {detail_data.title ? detail_data.title : '-'}
     </p>
 
-     
+      {/* Edit */}
+      <button className={styles.top_bar_edit_btn}
+                    onClick={()=> setEditModal(true)}>
+      Edit
+    </button>
     </div>
     
     {/* Info Status,assigned,start,due,prority */}
@@ -443,8 +474,10 @@ const handleOnclickOutsideParent = (event) =>
                     <Col md={9} xs={9}>
                     <p className={styles.task_detail_info_status_prority}
                        style={{color: '#D7A70F',
-                               backgroundColor: '#FCF4D9'}}>
-                     {detail_data.status ? CapitalizeFirstLetter(detail_data.status) : '-'}
+                               backgroundColor: '#FCF4D9',
+                               cursor: 'pointer'}}
+                               onClick={()=>setStatus_modal(true)}>
+                     {detail_data.status ? get_satus(detail_data.status) : '-'}
                     </p>
                     </Col>
                  </Row>
@@ -559,7 +592,18 @@ const handleOnclickOutsideParent = (event) =>
       />
     } */}
 
-     
+    
+
+    {
+          status_modal &&
+          <UpdateStatusTask
+          show={status_modal}
+          onHide={()=>setStatus_modal(false)}
+          task_id={task_id}
+          setToast_show={setToast_show}
+          setApi_del_msg={setToast_msg}
+          setColor={setColor}/>
+        }
 
     {
           toast_show &&

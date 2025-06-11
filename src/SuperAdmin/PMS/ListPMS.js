@@ -12,7 +12,6 @@ import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
-import AddPMS from './AddPMS';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import MessageToast from '../CommonComponent/MessageToast';
 import { useSelector } from 'react-redux';
@@ -28,13 +27,13 @@ function ListPMS() {
         const [orignalPms,setOrignalPms] = useState([]) 
         const [loading,setLoading] = useState(false) 
         //Add project
-        const [add_modal,setAdd_modal] = useState(false)
+        // const [add_modal,setAdd_modal] = useState(false)
     
         useEffect(()=>{
 
             getProjectData()
             
-        },[add_modal])
+        },[])
         
         const auth_token = useSelector((state)=>state.crm_authData.token)
         const getProjectData = async() =>
@@ -207,7 +206,7 @@ function ListPMS() {
 
             {/* Add New Project */}
             <div>
-                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
+                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-pms')}>
                  + Add
                 </button>
             </div>
@@ -339,15 +338,7 @@ function ListPMS() {
       {/* End of List */}
 
       {/* Modal */}
-      {
-        add_modal &&
-        <AddPMS
-        show={add_modal}
-        onHide={()=>setAdd_modal(false)}
-        setToast_show={setToast_show}
-        setApi_del_ter_msg={setApi_del_ter_msg}
-        setColor={setColor}/>
-      }
+     
 
       {
         upload_attachment &&

@@ -1,22 +1,17 @@
 export const PMSTaskStatus = [
     {
         id: 1,
-        name: 'In Progress',
-        value: '1'
+        name: 'Pending',
+        value: 'pending'
     },
     {
         id: 2,
-        name: 'On Hold',
-        value: '2'
+        name: 'In-Progress',
+        value: 'in_progress'
     },
     {
         id: 3,
-        name: 'Cancelled',
-        value: '3'
-    },
-    {
-        id: 4,
         name: 'Completed',
-        value: '4'
+        value: 'completed'
     }
 ]

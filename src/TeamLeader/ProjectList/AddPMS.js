@@ -22,8 +22,9 @@ import useGetClients from '../../CustomHooks/useGetClients';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import { useSelector } from 'react-redux';
 import ClearPMSDataModal from './ClearPMSDataModal';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 
-function AddPMS(props) {
+function AddPMS() {
   //FormData
            const [formData,setFormData] = useState({
               project_title: '',
@@ -88,6 +89,10 @@ function AddPMS(props) {
             const reg_id = useSelector((state)=>state.crm_authData.reg_id)
             const role_id = useSelector((state)=>state.crm_authData.role_id)
             const [force_create,setForce_create] = useState(false)
+            const navigate = useNavigate()
+            const [toast_show,setToast_show] = useState(false)
+            const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+            const [color,setColor] = useState('')
            const handleSubmit = async(e) =>
            {
               e.preventDefault()
@@ -153,10 +158,7 @@ function AddPMS(props) {
                    //Editor
                   //  setContent('<p><br></p>')
                   
-                   props.setToast_show(true)
-                   props.setApi_del_ter_msg(res_data.message)
-                   props.setColor('green')
-                   props.onHide()
+                  navigate('/pms')
                 }
                 // else if(res_data.status === '2')
                 // {
@@ -164,10 +166,9 @@ function AddPMS(props) {
                 // }
                 else
                 {
-                  props.setToast_show(true)
-                  props.setApi_del_ter_msg(res_data.error)
-                  props.setColor('red')
-                  props.onHide()
+                  setToast_show(true)
+                  setApi_del_ter_msg(res_data.error)
+                  setColor('red')
                 }
                 }
                 catch(error)
@@ -237,13 +238,13 @@ function AddPMS(props) {
            {
            if(!clear_check)
               {
-                 props.setApi_del_ter_msg('')
+                 
                  setClose_modal(true)
               }
               else
               {
-                
-             props.onHide()
+                navigate('/pms')
+             
               }
            
            }
@@ -339,21 +340,11 @@ function AddPMS(props) {
       const priority = PMSPriority
   return (
     <>
-    <Modal
-   {...props}
-   size="lg"
-   aria-labelledby="contained-modal-title-vcenter"
-   centered
-   className={styles.timeline_modal}>
-   <Modal.Header className='d-flex justify-content-between align-items-center'>
-    <p className={styles.timeline_modal_title}>
+   
+   <div className={styles.pms_add_main_div}>
+     <p className={`${styles.timeline_modal_title} text-start mb-3`}>
          New Project
          </p>
-
-         <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
-       
-   </Modal.Header>
-   <Modal.Body>
     {/* Project Title */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
@@ -614,10 +605,18 @@ function AddPMS(props) {
         Cancel
      </button>
      </div>
-   </Modal.Body>
-   
- </Modal>
+     </div>
   
+  
+   {
+        toast_show &&
+      <MessageToast
+        show={toast_show}
+        setShow={setToast_show}
+        api_msg={api_del_ter_msg}
+      color={color}/>
+      }
+
   {
     close_modal &&
     <ClearPMSDataModal
@@ -625,8 +624,9 @@ function AddPMS(props) {
     onHide={()=>setClose_modal(false)}
     setFormData={setFormData}
     setErrors={setErrors}
-    addOnHide={()=>props.onHide()}
-    setClear_check={setClear_check}/>
+    setClear_check={setClear_check}
+    name='add' //only in pms
+    />
   }
  {/* {console.log('formData:',formData)}
  {console.log('content:', content)} */}

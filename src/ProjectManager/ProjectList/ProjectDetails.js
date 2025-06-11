@@ -28,6 +28,8 @@ import { TbCalendarDue } from "react-icons/tb";
 import { RiTaskLine } from "react-icons/ri";
 import { FiUsers } from "react-icons/fi";
 import ArchieveTask from './ArchieveTask';
+import UpdateStatusTask from './UpdateStatusTask';
+import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -74,12 +76,13 @@ function ProjectDetails() {
     //Add Modal
     const [addModal,setAddModal] = useState(false)
     const [archive_modal,setArchive_modal] = useState(false)
+     const [status_modal,setStatus_modal] = useState(false)
      //Create auto task
      const [auto_task,setAuto_task] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id,archive_modal,auto_task])
+    },[addModal,project_id,archive_modal,auto_task,status_modal])
 
     const getTaskData = async() =>
     {
@@ -168,7 +171,33 @@ function ProjectDetails() {
              setArchive_modal(true)
              setDelete_id(id)
           }
+          
+          
+          const status_fun = (id) =>
+          {
+             setStatus_modal(true)
+             setDelete_id(id)
+          }
 
+  //Status
+  const status_arr = PMSTaskStatus
+
+  const get_satus = (id) =>
+  {
+     if(status_arr.length !== 0)
+     {
+      const result = status_arr.filter((val)=>val.value === id)
+
+      if(result.length !== 0)
+      {
+        return result[0].name
+      }
+      else
+      {
+        return result[0].name
+      }
+     }
+  }
   return (
     <>
     {
@@ -187,7 +216,7 @@ function ProjectDetails() {
           <div className='d-flex gap-3 align-items-center'>
             
              <div className={styles.dummy_name_div}>
-             {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : ''}
+             {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : '-'}
               
             </div>
             <div>
@@ -196,7 +225,7 @@ function ProjectDetails() {
                 {detail_data.project_name ? detail_data.project_name : ''}
                   </span> - <b>Due On:</b> {detail_data.due_date ? 
                                      format(new Date(detail_data.due_date),'do MM yyyy')
-                                     : ''}
+                                     : '-'}
                 </p>
 
             </div>
@@ -239,8 +268,8 @@ function ProjectDetails() {
            <p className={styles.card_title}>
            {detail_data.stats ? 
                       detail_data.stats.completed_tasks !== 'undefined' &&  detail_data.stats.completed_tasks !== null ? 
-                      detail_data.stats.completed_tasks : ''
-                      : ''} completed
+                      detail_data.stats.completed_tasks : '-'
+                      : '-'} completed
            </p> 
  
            {/* <p className={styles.card_subtitle}>
@@ -262,8 +291,8 @@ function ProjectDetails() {
            <p className={styles.card_title}>
            {detail_data.stats ? 
                       detail_data.stats.overdue_tasks !== 'undefined' &&  detail_data.stats.overdue_tasks !== null ? 
-                      detail_data.stats.overdue_tasks : ''
-                      : ''} overdue
+                      detail_data.stats.overdue_tasks : '-'
+                      : '-'} overdue
            </p> 
  
            {/* <p className={styles.card_subtitle}>
@@ -285,8 +314,8 @@ function ProjectDetails() {
            <p className={styles.card_title}>
            {detail_data.stats ? 
                       detail_data.stats.total_subtasks !== 'undefined' &&  detail_data.stats.total_subtasks !== null ? 
-                      detail_data.stats.total_subtasks : ''
-                      : ''} subtask
+                      detail_data.stats.total_subtasks : '-'
+                      : '-'} subtask
            </p> 
  
            {/* <p className={styles.card_subtitle}>
@@ -308,8 +337,8 @@ function ProjectDetails() {
            <p className={styles.card_title}>
            {detail_data.stats ? 
                       detail_data.stats.total_tasks !== 'undefined' &&  detail_data.stats.total_tasks !== null ? 
-                      detail_data.stats.total_tasks : ''
-                      : ''} task
+                      detail_data.stats.total_tasks : '-'
+                      : '-'} task
            </p> 
  
            {/* <p className={styles.card_subtitle}>
@@ -331,8 +360,8 @@ function ProjectDetails() {
            <p className={styles.card_title}>
            {detail_data.stats ? 
                       detail_data.stats.total_team_members !== 'undefined' &&  detail_data.stats.total_team_members !== null ? 
-                      detail_data.stats.total_team_members : ''
-                      : ''} team members
+                      detail_data.stats.total_team_members : '-'
+                      : '-'} team members
            </p> 
  
            {/* <p className={styles.card_subtitle}>
@@ -578,7 +607,7 @@ function ProjectDetails() {
 
                       <td>
                         <div className={styles.list_status_div}>
-                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : '-'}
+                        {val.status !== 'undefined' && val.status !== null ? get_satus(val.status) : '-'}
                         </div>
                       </td>
 
@@ -589,6 +618,7 @@ function ProjectDetails() {
                     </Dropdown.Toggle>
               
                     <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>status_fun(val.id)}>Update Status</Dropdown.Item>
                       <Dropdown.Item onClick={()=>archive_fun(val.id)}>Archive</Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
@@ -648,6 +678,17 @@ function ProjectDetails() {
           setColor={setColor}/>
         }
 
+      {
+          status_modal &&
+          <UpdateStatusTask
+          show={status_modal}
+          onHide={()=>setStatus_modal(false)}
+          task_id={delete_id}
+          setToast_show={setToast_show}
+          setApi_del_msg={setToast_msg}
+          setColor={setColor}/>
+        }
+
     {
       toast_show &&
       <MessageToast
@@ -658,6 +699,7 @@ function ProjectDetails() {
     } 
     </>
    }
+   {console.log('auto_task:',auto_task)}
     </>
     :
     <Loader/>

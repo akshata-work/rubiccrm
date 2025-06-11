@@ -11,7 +11,7 @@ import { LuCopyCheck } from "react-icons/lu";
 import { IoCalendarClearOutline } from "react-icons/io5";
 
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
-import { Col, Row, Table } from 'react-bootstrap';
+import { Col, Dropdown, Row, Table } from 'react-bootstrap';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
@@ -26,6 +26,8 @@ import { GetProjDetails } from './APIDetails/GetProjDetails';
 import { TbCalendarDue } from "react-icons/tb";
 import { RiTaskLine } from "react-icons/ri";
 import { FiUsers } from "react-icons/fi";
+import UpdateStatusTask from './UpdateStatusTask';
+import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -71,12 +73,13 @@ function ProjectDetails() {
     const [data,setData] = useState([])
     //Add Modal
     const [addModal,setAddModal] = useState(false)
-    //Create auto task
-    const [auto_task,setAuto_task] = useState(false)
+     const [status_modal,setStatus_modal] = useState(false)
+     //Create auto task
+     const [auto_task,setAuto_task] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id,auto_task])
+    },[addModal,project_id,auto_task,status_modal])
 
     const getTaskData = async() =>
     {
@@ -119,7 +122,7 @@ function ProjectDetails() {
             setData(sortedData);
         };
 
-    
+   
 
     // Detail page
     const detail_fun = (id) =>
@@ -131,7 +134,6 @@ function ProjectDetails() {
          })
       }
 
-      
 
     //Add Task
     const [toast_show,setToast_show] = useState(false)
@@ -156,7 +158,37 @@ function ProjectDetails() {
           }
         }
       }
+     
+       //archieve
+          const [delete_id,setDelete_id] = useState()
+          
+          
+          
+          const status_fun = (id) =>
+          {
+             setStatus_modal(true)
+             setDelete_id(id)
+          }
 
+  //Status
+  const status_arr = PMSTaskStatus
+
+  const get_satus = (id) =>
+  {
+     if(status_arr.length !== 0)
+     {
+      const result = status_arr.filter((val)=>val.value === id)
+
+      if(result.length !== 0)
+      {
+        return result[0].name
+      }
+      else
+      {
+        return result[0].name
+      }
+     }
+  }
   return (
     <>
     {
@@ -175,13 +207,13 @@ function ProjectDetails() {
           <div className='d-flex gap-3 align-items-center'>
             
              <div className={styles.dummy_name_div}>
-             {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : ''}
+             {detail_data.project_name ? GetFirstLetters(detail_data.project_name) : '-'}
               
             </div>
             <div>
                 <p className={styles.top_bar_lead_name}>
                 <span> 
-                {detail_data.project_name ? detail_data.project_name : '-'}
+                {detail_data.project_name ? detail_data.project_name : ''}
                   </span> - <b>Due On:</b> {detail_data.due_date ? 
                                      format(new Date(detail_data.due_date),'do MM yyyy')
                                      : '-'}
@@ -526,7 +558,8 @@ function ProjectDetails() {
                               </div>
                       </div>
                   </th>
-
+                
+                <th></th>
               </tr>
           </thead>
           <tbody>
@@ -561,11 +594,21 @@ function ProjectDetails() {
 
                       <td>
                         <div className={styles.list_status_div}>
-                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : '-'}
+                        {val.status !== 'undefined' && val.status !== null ? get_satus(val.status) : '-'}
                         </div>
                       </td>
 
-                      
+                      <td>
+                        <Dropdown align="end">
+                    <Dropdown.Toggle className={styles.list_drp}>
+                    Action
+                    </Dropdown.Toggle>
+              
+                    <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>status_fun(val.id)}>Update Status</Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+                        </td>
                   </tr>
               ))}
           </tbody>
@@ -588,7 +631,7 @@ function ProjectDetails() {
         setColor={setColor}/>
     }
     
-    
+   
 
      {
         addModal &&
@@ -601,6 +644,19 @@ function ProjectDetails() {
         setColor={setColor}/>
     }
 
+    
+
+      {
+          status_modal &&
+          <UpdateStatusTask
+          show={status_modal}
+          onHide={()=>setStatus_modal(false)}
+          task_id={delete_id}
+          setToast_show={setToast_show}
+          setApi_del_msg={setToast_msg}
+          setColor={setColor}/>
+        }
+
     {
       toast_show &&
       <MessageToast
@@ -611,6 +667,7 @@ function ProjectDetails() {
     } 
     </>
    }
+   {console.log('auto_task:',auto_task)}
     </>
     :
     <Loader/>

@@ -27,6 +27,8 @@ import { TbCalendarDue } from "react-icons/tb";
 import { RiTaskLine } from "react-icons/ri";
 import { FiUsers } from "react-icons/fi";
 import ArchieveTask from './ArchieveTask';
+import UpdateStatusTask from './UpdateStatusTask';
+import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -73,12 +75,13 @@ function ProjectDetails() {
     //Add Modal
     const [addModal,setAddModal] = useState(false)
     const [archive_modal,setArchive_modal] = useState(false)
+     const [status_modal,setStatus_modal] = useState(false)
      //Create auto task
      const [auto_task,setAuto_task] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id,archive_modal,auto_task])
+    },[addModal,project_id,archive_modal,auto_task,status_modal])
 
     const getTaskData = async() =>
     {
@@ -167,7 +170,33 @@ function ProjectDetails() {
              setArchive_modal(true)
              setDelete_id(id)
           }
+          
+          
+          const status_fun = (id) =>
+          {
+             setStatus_modal(true)
+             setDelete_id(id)
+          }
 
+  //Status
+  const status_arr = PMSTaskStatus
+
+  const get_satus = (id) =>
+  {
+     if(status_arr.length !== 0)
+     {
+      const result = status_arr.filter((val)=>val.value === id)
+
+      if(result.length !== 0)
+      {
+        return result[0].name
+      }
+      else
+      {
+        return result[0].name
+      }
+     }
+  }
   return (
     <>
     {
@@ -577,7 +606,7 @@ function ProjectDetails() {
 
                       <td>
                         <div className={styles.list_status_div}>
-                        {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : '-'}
+                        {val.status !== 'undefined' && val.status !== null ? get_satus(val.status) : '-'}
                         </div>
                       </td>
 
@@ -588,6 +617,7 @@ function ProjectDetails() {
                     </Dropdown.Toggle>
               
                     <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>status_fun(val.id)}>Update Status</Dropdown.Item>
                       <Dropdown.Item onClick={()=>archive_fun(val.id)}>Archive</Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
@@ -642,6 +672,17 @@ function ProjectDetails() {
           show={archive_modal}
           onHide={()=>setArchive_modal(false)}
           delete_id={delete_id}
+          setToast_show={setToast_show}
+          setApi_del_msg={setToast_msg}
+          setColor={setColor}/>
+        }
+
+      {
+          status_modal &&
+          <UpdateStatusTask
+          show={status_modal}
+          onHide={()=>setStatus_modal(false)}
+          task_id={delete_id}
           setToast_show={setToast_show}
           setApi_del_msg={setToast_msg}
           setColor={setColor}/>
