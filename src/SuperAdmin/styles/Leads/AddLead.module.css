@@ -213,6 +213,60 @@
 
 /* End of Form */
 
+/* Multiselect form */
+
+
+.add_cancel_btn_main_div
+{
+    position: relative;
+}
+
+.add_cancel_btn_text_div
+{
+    position: absolute;
+    top: 50px;
+    font-size: 11px;
+    background-color: #484545;
+    padding: 2px 5px;
+    color: #FFFFFF;
+    border-radius: 5px;
+    text-align: center;
+    width: 100%;
+    display: none;
+}
+
+.add_cancel_btn_main_div:hover .add_cancel_btn_text_div
+{
+    display: block;
+}
+
+.cross_btn
+{
+    width: 100%;
+    height: 40px;
+    border-radius: 6px;
+    background-color: #E9ECEF;
+    border: 1px solid #E9ECEF;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: center;
+    color: #6C757D;
+    margin-top: -7px;
+    padding: 0px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.cross_btn:hover
+{
+    background-color: #6C757D;
+    border-color: #6C757D;
+    color: #E9ECEF;
+}
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {
@@ -238,5 +292,35 @@
         padding: 10px;
     }
     /* End of Form */
+
+    /* Multiselect form */
+
+      .add_multiform_btn_main_div
+    {
+        margin-top: 20px;
+    }
+
+    .add_multiform_btn_main_div button
+    {
+        width: 100%!important;
+    }
+    /* End of Multiselect form */
 }
 /* End of Mobile View */
+
+/* Tablet Screen */
+@media only screen and (min-width: 740px) and (max-width: 990px)
+{
+    /* Multiselect form */
+    .add_multiform_btn_main_div
+    {
+        margin-top: 20px;
+    }
+
+    .add_multiform_btn_main_div button 
+    {
+        width: 100% !important;
+    }
+    /* End of Multiselect from */
+}
+/* End of Tablet SCreen */

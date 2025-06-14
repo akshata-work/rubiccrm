@@ -333,8 +333,9 @@ function OtherServiceEdit({props}) {
                                                         >
                                                             <option value='' disabled>Select</option>
                                                             {
-                                                                service_arr.length !== 0 ?
-                                                                service_arr.filter((val)=>val.id !== 4).map((val,index)=>{
+                                                                ((service_arr.length !== 0) &&
+                                                                 (service_arr.filter((val)=>val.status !== 0).length !==0)) ?
+                                                                service_arr.filter((val)=>val.status !== 0).filter((val)=>val.id !== 4).map((val,index)=>{
                                                                   return <option value={val.id} key={index}>{val.service_name}</option>
                                                                 })
                                                                 :

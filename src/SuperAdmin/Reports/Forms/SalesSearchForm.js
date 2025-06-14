@@ -137,7 +137,7 @@ const [clients,setClients] = useState([])
   {
     if(dept_arr_val.length !== 0)
     {
-       const data = dept_arr_val.map((val)=>({
+       const data = dept_arr_val.filter((val)=>val.status !== 0).map((val)=>({
                                         value: val.id,
                                         label: val.department_name
                                       }))
@@ -156,7 +156,7 @@ const [clients,setClients] = useState([])
   {
     if(servcie_arr_val.length !== 0)
     {
-       const data = servcie_arr_val.map((val)=>({
+       const data = servcie_arr_val.filter((val)=>val.status !== 0).map((val)=>({
                                         value: val.id,
                                         label: val.service_name
                                       }))

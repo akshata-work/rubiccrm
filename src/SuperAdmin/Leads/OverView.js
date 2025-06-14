@@ -77,8 +77,12 @@ function OverView() {
 
     //Date Range
        //const [dateRange, setDateRange] = useState({ start: '', end: '' });
+      //  const [dateRange, setDateRange] = useState({ 
+      //    start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+      //   end: new Date(),
+      //  });
        const [dateRange, setDateRange] = useState({ 
-         start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+         start: new Date(),
         end: new Date(),
        });
       

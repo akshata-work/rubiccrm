@@ -11,7 +11,7 @@ import { Col, Dropdown, Form, FormSelect, Row } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 
-import {format} from 'date-fns'
+import {format, isToday, isTomorrow} from 'date-fns'
 import { GetLeadsAPIData } from './GetLeadsAPIData';
 import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 
@@ -19,6 +19,8 @@ import MainUpdateStatusModal from './UpdateStatusModal/MainUpdateStatusModal';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Loader from '../../CommonComponents/Loader';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import { FaRegEdit } from 'react-icons/fa';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -127,6 +129,10 @@ function LeadDetails() {
 
   const [update_status_id,setUpdate_status_id] = useState('')
       const [update_status_modal,setUpdate_status_modal] = useState(false)
+      const [toast_show,setToast_show] = useState(false)
+                 const [api_del_msg,setApi_del_msg] = useState('')
+                 const [color,setColor] = useState('')
+      
       const open_update_modal = (status_id) =>
       {
         setUpdate_status_id(status_id)
@@ -138,6 +144,13 @@ function LeadDetails() {
   const get_state = (id_val) =>
   {
     return 'Goa'
+  }
+
+  //Time line update
+  const edit_timeline_fun = (statusId) =>
+  {
+    setUpdate_status_id(statusId)
+    setUpdate_status_modal(true)
   }
   return (
     <>
@@ -588,10 +601,28 @@ function LeadDetails() {
       
                   {/* Data */}
                   <div>
+                    <div className='d-flex gap-2 align-items-center'>
                       <p className={styles.timeline_title}>
                       {val.status !== 'undefined' && val.status !== null ? get_status(val.status) : ''}
                       </p>
-      
+                      {
+                    val.date &&
+                    <>
+                    {
+                      (isToday(val.date) || isTomorrow(val.date)) &&
+                       <div className={styles.action_view_edit_del_div}
+                                                      onClick={()=>edit_timeline_fun(val.status)}>
+                                                   <FaRegEdit/>
+                                                   <div className={styles.action_text_div}>
+                                                    Edit
+                                                   </div>
+                                                </div>
+                    }
+                    </>
+                   
+                  }
+                      
+                      </div>
                       <p className={styles.timeline_by}>
                       by {val.updated_by_name !== 'undefined' && val.updated_by_name !== null ? 
                       val.updated_by_name : '-'}  {val.date ? 
@@ -605,6 +636,8 @@ function LeadDetails() {
                       </p>
                     
                   </div>
+                  
+                  
                 </div>
             })
           }
@@ -618,12 +651,28 @@ function LeadDetails() {
       {/* End of Content */}
 
        {/* Modal */}
+       {
+        update_status_modal &&
+
             <MainUpdateStatusModal
              show={update_status_modal}
              onHide={()=>setUpdate_status_modal(false)}
              status_id={update_status_id}
              lead_id={lead_id}
-             setStatus_update_check={setStatus_update_check}/>
+             setStatus_update_check={setStatus_update_check}
+              setApi_del_msg={setApi_del_msg}
+             setToast_show={setToast_show}
+             setColor={setColor}/>
+       }
+
+       {
+               toast_show &&
+               <MessageToast
+               show={toast_show}
+               setShow={setToast_show}
+               api_msg={api_del_msg}
+              color={color}/>
+           }
 
       </>
       :

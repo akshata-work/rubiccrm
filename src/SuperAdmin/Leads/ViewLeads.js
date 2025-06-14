@@ -9,12 +9,13 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 import { IoSearch } from "react-icons/io5";
 import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
-import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import { FaAngleDown, FaAngleUp, FaCalendarAlt } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
 
 //Icons
 import { CiMail } from "react-icons/ci";
+import { MdOutlineAssignmentInd } from "react-icons/md";
 
 //Chart
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js';
@@ -36,6 +37,11 @@ import ReallocationModal from './ReallocationModal/ReallocationModal';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 import { format } from 'date-fns';
+
+//Date Range
+import DateRangePicker from 'react-bootstrap-daterangepicker';
+import 'bootstrap/dist/css/bootstrap.css';
+import 'bootstrap-daterangepicker/daterangepicker.css';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -222,15 +228,19 @@ function ViewLeads() {
             
            // Correct way to access custom text
         const mainText = chart.config.options.customText?.main || 'Default Main';
+        const subText = chart.config.options.customText?.sub || 'Default Sub';
 
             ctx.save();
             ctx.font = '500 18px "Inter", sans-serif';
             ctx.fillStyle = '#000000';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-    
+            
+            ctx.fillText(subText, centerX, centerY - 8); //Ref is used since the current value was not coming once the API was getting hit
+
+           ctx.font = '300 14px "Inter", sans-serif';
             // Display "2,300" and "Industry" on two separate lines
-            ctx.fillText(mainText, centerX, centerY); // First line
+            ctx.fillText(mainText, centerX, centerY + 8); // First line
         }
     };
     
@@ -238,8 +248,65 @@ function ViewLeads() {
     const [graph_loading,setGraph_loading] = useState({
       service: false,
       status: false,
-      source: false
+      source: false,
+      industry: false
     })
+    //Industry
+     const industry_doughnut_arr = useGetDoughnutService()
+    const [industry_doughnut,setIndustry_doughnut] = useState([])
+    //console.log('industry_doughnut:',industry_doughnut)
+    useEffect(()=>{
+      if(industry_doughnut_arr.status === '1')
+        {
+          setIndustry_doughnut(industry_doughnut_arr.breakdown)
+          setGraph_loading({
+            ...graph_loading,
+            industry: true
+          })
+        }
+        else
+        {
+          setIndustry_doughnut([])
+          setGraph_loading({
+            ...graph_loading,
+            industry: true
+          })
+        }
+    },[industry_doughnut_arr])
+    
+    const industry_noDataFallback = [
+  {
+    label: 'No Data',
+    value: 1, // Only for rendering the circle
+    color: '#e0e0e0' // Light gray or neutral color
+  }
+];
+    //Industry
+    const isAllZero_industry = (data) => data.every(item => item.value === 0);//If all values are 0.If there is empty array than it will return true
+    const DoughnutSafeData_industry = isAllZero_industry(industry_doughnut) ? industry_noDataFallback : industry_doughnut;
+    const baseDataConfigService_industry = {
+      labels: DoughnutSafeData_industry.map((val)=>val.label),
+      datasets: [
+          {
+              backgroundColor:  DoughnutSafeData_industry.map((val)=>val.color),
+              hoverBackgroundColor:  DoughnutSafeData_industry.map((val)=>val.color)
+          }
+      ]
+  };
+
+    const chart1Data_industry = { ...baseDataConfigService_industry, 
+                         datasets: [{ ...baseDataConfigService_industry.datasets[0], 
+                                        data:  DoughnutSafeData_industry.map((val)=>val.value) 
+                                      }],
+                         customText: { main: 'Industry',sub: 10 }
+                        };
+    
+    const options1_industry = {
+              ...options,
+           customText: { main: 'Industry',sub: 10 }
+   };
+
+   //Service
     //API data
     const service_doughnut_arr = useGetDoughnutService()
     const [service_doughnut,setService_doughnut] = useState([])
@@ -270,7 +337,6 @@ function ViewLeads() {
     color: '#e0e0e0' // Light gray or neutral color
   }
 ];
-
     //Service
     const isAllZero_service = (data) => data.every(item => item.value === 0);//If all values are 0.If there is empty array than it will return true
     const serviceDoughnutSafeData_service = isAllZero_service(service_doughnut) ? noDataFallback : service_doughnut;
@@ -288,12 +354,12 @@ function ViewLeads() {
                          datasets: [{ ...baseDataConfigService.datasets[0], 
                                         data:  serviceDoughnutSafeData_service.map((val)=>val.value) 
                                       }],
-                         customText: { main: 'Service' }
+                         customText: { main: 'Service',sub: 10 }
                         };
     
     const options1 = {
               ...options,
-           customText: { main: 'Service' }
+           customText: { main: 'Service',sub: 10 }
    };
 
   //Status
@@ -333,11 +399,11 @@ function ViewLeads() {
 };
     const chart2Data = { ...baseDataConfigStatus, 
                          datasets: [{ ...baseDataConfigStatus.datasets[0], data: serviceDoughnutSafeData_status.map((val)=>val.value) }],
-                         customText: { main: 'Status'}
+                         customText: { main: 'Status',sub: 10}
                         };
   const options2 = {
     ...options,
-    customText: { main: 'Status' }
+    customText: { main: 'Status',sub: 10 }
     };
 
 //Source
@@ -376,52 +442,16 @@ const baseDataConfigSource = {
 };
     const chart3Data = { ...baseDataConfigSource, 
                          datasets: [{ ...baseDataConfigSource.datasets[0], data: serviceDoughnutSafeData_source.map((val)=>val.value) }],
-                         customText: { main: 'Source' }
+                         customText: { main: 'Source',sub: 10 }
                         };
 
 const options3 = {
     ...options,
-    customText: {  main: 'Source'  }
+    customText: {  main: 'Source',sub: 10  }
    };
 
 
 
-   //Filter
-    //Filter Option
-    const filter_option_ref = useRef(null)
-    const filter_btn_div_ref = useRef(null)
-    const [filter_drp,setFilter_drp] = useState(false);
- 
-    const show_filter_option = () =>
-    { 
-     filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
-     setFilter_drp(!filter_drp)
-
-     filter_btn_div_ref.current.classList.toggle('btn-active'); // bg on cick
-    }
-    
-    //Closing the filter drp when clicked outside the div
-    const handleClickOutside = (event) => 
-     {
-         if(filter_option_ref.current && !filter_option_ref.current.contains(event.target) &&
-         filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
-            {
-             filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-             filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
-            }
-     }
-   
-     useEffect(()=>{
-       if(filter_drp)
-       {
-         document.addEventListener('mousedown',handleClickOutside)
-       }
-       else
-       {
-         document.removeEventListener('mousedown',handleClickOutside)
-       }
-     },[filter_drp])
-    //End of Closing the filter drp when clicked outside the div
 
     const [formData,setFormData] = useState({
         source_id: '',
@@ -436,7 +466,10 @@ const options3 = {
      let updatedFilters = { ...filters };
 
      updatedFilters[name] = value;
-     setFormData(updatedFilters)
+     setFormData({
+      ...formData,
+      [name]: value
+     })
 
     //console.log("updatedFilters:", updatedFilters);
     setFilters(updatedFilters);
@@ -465,17 +498,11 @@ const options3 = {
             setOriginalDataLeads(res_data.leads) //For search bar
             //setTotal_pages(res_data.total_pages) //Set the total pages
 
-            //Hide the box
-            filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-            filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
         }
         else
         {
             setLeadsData([])
             setOriginalDataLeads([])
-            //Hide the box
-            filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-            filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
         }
 
      }
@@ -496,9 +523,6 @@ const options3 = {
         status: ''
     })
     
-     //Hide the box
-     filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-     filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
    }
 
     //Search bar
@@ -654,15 +678,69 @@ const options3 = {
       onHandle_fun(e)
     }
   }
+
+   //Date Range
+         //const [dateRange, setDateRange] = useState({ start: '', end: '' });
+         const [dateRange, setDateRange] = useState({ 
+           start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+          end: new Date(),
+         });
+        
+          // Function to handle date selection
+          const handleEvent = (event, picker) => {
+            setDateRange({
+              start: picker.startDate,
+              end: picker.endDate
+            });
+        
+          };
   return (
     <>
      {
         (loading && graph_loading.service 
           && graph_loading.status &&
-          graph_loading.source ) ?
+          graph_loading.source &&
+        graph_loading.industry ) ?
         <>
     {/* Donghnut Chart */}
-    <div className={styles.chart_main_div}>
+    <div className={styles.chart_date_range_main_div}>
+      <div className={styles.date_range_main_div}>
+       <DateRangePicker onApply={handleEvent} 
+                                 initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+                <div className='dash_date_range_main_div'>
+                 <Form.Control type="text" className='dash_date'
+                               placeholder='Selecct Date Range'
+                                // value={(dateRange.start !== '' && dateRange.end !== '') ?
+                                //   `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
+                                //   : ''
+                                // }
+                                value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
+                               />
+                <FaCalendarAlt className='dash_cal_icon'/>
+      
+            </div>
+                </DateRangePicker>
+      </div>
+      <div className={styles.chart_main_div}>
+       {/* Industry */}
+        <div>
+          {
+            //service_doughnut.length !== 0 &&
+      <>      
+    <Doughnut data={chart1Data_industry} options={options1_industry} plugins={[
+                    doughnutLabel
+                   ]}
+                    className={styles.view_lead_chart} />
+    <p className={styles.view_lead_chart_title}>
+    Industry    
+    </p>
+    </>
+                    // :
+                    // <NoDataFound/>
+                  }
+    
+    
+    </div>
         {/* Service */}
         <div>
           {
@@ -725,12 +803,13 @@ const options3 = {
    
     </div>
     </div>
+    </div>
     {/* End of Donghnut */}
 
       {/* Top Bar */}
       <div className={styles.top_bar_main_div}>
          {/* Seacrh bar & List */}
-         <div className={styles.topbar_search_list}>
+         <div className={`${styles.topbar_search_list} ${styles.lead_topbar_search_list}`}>
          <InputGroup className={styles.top_search_bar}>
         <InputGroup.Text>
         <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
@@ -746,27 +825,113 @@ const options3 = {
       </InputGroup>
 
 
-        {/* Pagination */}
-        <div className='d-flex gap-2 align-items-center'>
-         <Form.Group className='d-flex align-items-center gap-2'>
-            <Form.Label className={styles.top_pag_drp_label}>
-                Showing
-            </Form.Label>
-            <FormSelect name='page_num'
-                        className={styles.top_pag_drp}
-                        onChange={(e)=>handle_pagination_change(e)}>
-                            {
-                                total_pages > 0 &&
-                                Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
-                                  return <option value={val} key={index}>{val}</option>
-                                })
-                            }
-            </FormSelect>
-         </Form.Group>
+        {/* Filter */}
+       <div className={styles.lead_tbl_filter_content}>
+          {/* Source */}
+           <Form.Group className={styles.add_form_grp}>
+            {/* <Form.Label className={styles.add_form_label}>
+            Source
+            </Form.Label> */}
+            <Form.Select name='source_id'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.source_id}
+                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.source_id === "" ? "13px" : "16px",
+                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Source</option>
+                        {
+                            source_arr.length !== 0 ?
+                            source_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.source_name}</option>
+                            })
+                            :
+                            <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
 
-         <p className={styles.top_pag_remain_val}>
-            of <span>{total_pages}</span> result
-         </p>
+          {/* Industry */}
+          <Form.Group className={styles.add_form_grp}>
+            {/* <Form.Label className={styles.add_form_label}>
+            Industry
+            </Form.Label> */}
+            <Form.Select name='industry_id'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.industry_id}
+                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.industry_id === "" ? "13px" : "16px",
+                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Industry</option>
+                        {
+                            ((industry_arr.length !== 0) &&
+                             (industry_arr.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
+                            industry_arr.filter((val)=>val.status ? val.status !== 0 : val).map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.industry_name}</option>
+                            })
+                            :
+                            <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Handled By */}
+          <Form.Group className={styles.add_form_grp}>
+            {/* <Form.Label className={styles.add_form_label}>
+            Handled By
+            </Form.Label> */}
+            <Form.Select name='sales'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.sales}
+                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.sales === "" ? "13px" : "16px",
+                            fontWeight: formData.sales === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Handled By</option>
+                        {
+                      user.length !== 0 ?
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                      :
+                      <option value='' disabled>0 Data</option>
+                     }
+                        
+            </Form.Select>
+          </Form.Group>
+
+           {/* Status */}
+           <Form.Group className={styles.add_form_grp}>
+            {/* <Form.Label className={styles.add_form_label}>
+            Status
+            </Form.Label> */}
+            <Form.Select name='status'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.status === "" ? "13px" : "16px",
+                            fontWeight: formData.status === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Status</option>
+                        {
+                            lead_status.length !== 0 ?
+                            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.status_name}</option>
+                            })
+                            :
+                            <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Clear */}
+          <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
+            Clear
+          </button>
         </div>
          </div>
 
@@ -787,117 +952,7 @@ const options3 = {
                     </Dropdown.Menu>
                   </Dropdown>
             </div>
-            {/* Filter */}
-            <div className='tbl_filter_btn_main_div'>
-                <button className='tbl_filter_btn'
-                        onClick={()=> show_filter_option()}
-                        ref={filter_btn_div_ref}>
-                         <PiSlidersHorizontal/> Filter
-                </button>
-            {/* Filter_drp_content */}
-        <div className={styles.tbl_filter_content} ref={filter_option_ref}>
-          {/* Source */}
-           <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Source
-            </Form.Label>
-            <Form.Select name='source_id'
-                         className={styles.add_form_input}
-                         value={formData.source_id}
-                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.source_id === "" ? "13px" : "16px",
-                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
-                          onChange={(e)=> handle_change(e)}>
-                        <option value='' disabled>Select</option>
-                        {
-                            source_arr.length !== 0 &&
-                            source_arr.map((val,index)=>{
-                                return <option value={val.id} key={index}>{val.source_name}</option>
-                            })
-                        }
-                        
-            </Form.Select>
-          </Form.Group>
-
-          {/* Industry */}
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Industry
-            </Form.Label>
-            <Form.Select name='industry_id'
-                         className={styles.add_form_input}
-                         value={formData.industry_id}
-                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.industry_id === "" ? "13px" : "16px",
-                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
-                          onChange={(e)=> handle_change(e)}>
-                        <option value='' disabled>Select</option>
-                        {
-                            industry_arr.length !== 0 &&
-                            industry_arr.map((val,index)=>{
-                                return <option value={val.id} key={index}>{val.industry_name}</option>
-                            })
-                        }
-                        
-            </Form.Select>
-          </Form.Group>
-
-          {/* Handled By */}
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Handled By
-            </Form.Label>
-            <Form.Select name='sales'
-                         className={styles.add_form_input}
-                         value={formData.sales}
-                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.sales === "" ? "13px" : "16px",
-                            fontWeight: formData.sales === "" ? "300px" : "400", }} 
-                          onChange={(e)=> handle_change(e)}>
-                        <option value='' disabled>Select</option>
-                        {
-                      user.length !== 0 ?
-                      user.map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
-                      })
-                      :
-                      <option value='' disabled>0 Data</option>
-                     }
-                        
-            </Form.Select>
-          </Form.Group>
-
-           {/* Status */}
-           <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Status
-            </Form.Label>
-            <Form.Select name='status'
-                         className={styles.add_form_input}
-                         value={formData.status}
-                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.status === "" ? "13px" : "16px",
-                            fontWeight: formData.status === "" ? "300px" : "400", }} 
-                          onChange={(e)=> handle_change(e)}>
-                        <option value='' disabled>Select</option>
-                        {
-                            lead_status.length !== 0 ?
-                            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
-                                return <option value={val.id} key={index}>{val.status_name}</option>
-                            })
-                            :
-                            <option value='' disabled>0 Data</option>
-                        }
-                        
-            </Form.Select>
-          </Form.Group>
-
-          {/* Clear */}
-          <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
-            Clear
-          </button>
-        </div>
-            </div>
+            
 
             {/* Add New Lead */}
             <div>
@@ -916,6 +971,7 @@ const options3 = {
       <div className={styles.list_main_div}>
         {
             leadsData.length !== 0 ?
+            <>
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
@@ -1109,20 +1165,44 @@ const options3 = {
                         </td>
 
                         <td>
-                        <Dropdown align="end">
-                    <Dropdown.Toggle className={styles.list_drp}>
-                    Action
-                    </Dropdown.Toggle>
-              
-                    <Dropdown.Menu className={styles.list_drp_menu}>
-                      <Dropdown.Item onClick={()=>reallocate_lead(lead.lead_id)}>Reallocation</Dropdown.Item>
-                    </Dropdown.Menu>
-                  </Dropdown>
+                           <div className='action_view_edit_del_div'
+                                onClick={()=>reallocate_lead(lead.lead_id)}>
+                                <MdOutlineAssignmentInd/>
+                            <div className='action_text_div'>
+                                Reallocation
+                            </div>
+                          </div>
                         </td>
                     </tr>
                 ))}
             </tbody>
     </Table>
+
+    {/* Pagination */}
+     <div className='d-flex gap-2 align-items-center mb-3'>
+         <Form.Group className='d-flex align-items-center gap-2'>
+            <Form.Label className={styles.top_pag_drp_label}>
+                Showing
+            </Form.Label>
+            <FormSelect name='page_num'
+                        className={styles.top_pag_drp}
+                        onChange={(e)=>handle_pagination_change(e)}>
+                            {
+                                total_pages > 0 &&
+                                Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                  return <option value={val} key={index}>{val}</option>
+                                })
+                            }
+            </FormSelect>
+         </Form.Group>
+
+         <p className={styles.top_pag_remain_val}>
+            of <span>{total_pages}</span> result
+         </p>
+        </div>
+    </>
+
+    
     :
     <NoDataFound/>
         }

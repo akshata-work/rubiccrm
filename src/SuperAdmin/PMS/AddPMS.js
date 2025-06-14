@@ -410,8 +410,9 @@ function AddPMS() {
                        isInvalid={!!errors.department_id}>
                      <option value='' disabled>Select</option>
                      {
-                      dept.length !== 0 ?
-                      dept.map((val,index)=>{
+                      ((dept.length !== 0) &&
+                    (dept.filter((val)=>val.status !== 0).length !==0 )) ?
+                      dept.filter((val)=>val.status !== 0).map((val,index)=>{
                         return <option value={val.id} key={index}>{val.department_name}</option>
                       })
                       :

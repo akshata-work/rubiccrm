@@ -684,8 +684,9 @@ else
                           >
                         <option value='' disabled>Select</option>
                         {
-                          service_arr.length !== 0 ?
-                          service_arr.map((val,ser_index)=>{
+                          ((service_arr.length !== 0)&&
+                        (service_arr.filter((val)=>val.status !== 0).length !== 0)) ?
+                          service_arr.filter((val)=>val.status !== 0).map((val,ser_index)=>{
                             const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
                                                             .map(item => parseInt(item.service));//getting service name
                                                   

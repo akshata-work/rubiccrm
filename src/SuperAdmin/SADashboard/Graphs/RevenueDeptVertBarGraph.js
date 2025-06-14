@@ -370,10 +370,11 @@ function RevenueDeptVertBarGraph() {
           Object.keys(service_data || {}).length !== 0 && Array.isArray(service_data.datasets) && service_data.datasets.length > 0 ?
           <>
       {
-        service_arr.length !== 0 &&
+        ((service_arr.length !== 0)&&
+      (service_arr.filter((val)=>val.status !== 0).length !== 0)) &&
         <div className={styles.bargraph_service_btn_main_div}>
           {
-          service_arr.map((val,index) => {
+          service_arr.filter((val)=>val.status !== 0).map((val,index) => {
           return <button className={styles.bargraph_service_btn} key={index}
                   onClick={()=>get_service_id(val.id)}
                   style={{textDecoration: val.id === service_id ? 'underline' : 'none'}}>

@@ -606,8 +606,9 @@ function CreateQuotation() {
                           >
                         <option value='' disabled>Select</option>
                         {
-                          service_arr.length !== 0 ?
-                          service_arr.map((val,index_arr)=>{
+                          ((service_arr.length !== 0)&&
+                        (service_arr.filter((val)=>val.status !== 0).length !==0)) ?
+                          service_arr.filter((val)=>val.status !== 0).map((val,index_arr)=>{
                             const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
                                                             .map(item => parseInt(item.service));//getting service name
                                                   

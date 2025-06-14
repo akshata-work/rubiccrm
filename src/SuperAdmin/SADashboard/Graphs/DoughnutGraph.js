@@ -205,7 +205,7 @@ function DoughnutGraph() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-   ctx.fillText(`₹${totalRef.current.toLocaleString()}`, centerX, centerY - 8);
+   ctx.fillText(`₹${totalRef.current.toLocaleString()}`, centerX, centerY - 8); //Ref is used since the current value was not coming once the API was getting hit
 
     ctx.font = '300 14px "Inter", sans-serif';
     ctx.fillText('Revenue', centerX, centerY + 8);

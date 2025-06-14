@@ -1239,8 +1239,9 @@ function AddClient() {
         </p>
         <div className={styles.service_btn_main_div}>
           {
-            service_arr.length !== 0 &&
-            service_arr.map((val,index)=>{
+            ((service_arr.length !== 0) &&
+             (service_arr.filter((val)=>val.status !== 0).length !== 0)) ?
+            service_arr.filter((val)=>val.status !== 0).map((val,index)=>{
               const selectedIds_serv = formData.service_info.map(item => parseInt(item.service_name));//getting service name
               const selectedIds_host = formData.hosting_info.map(item => parseInt(item.service_name));//getting service name
                                                   
@@ -1255,6 +1256,10 @@ function AddClient() {
               {isDisabled && <FaCheck/>} {val.service_name}
               </button>
             })
+            :
+            <p className={styles.add_form_label}>
+              0 Data
+            </p>
           }
           
         </div>

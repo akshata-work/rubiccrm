@@ -18,20 +18,10 @@ import MessageToast from '../CommonComponent/MessageToast';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
-import { EstimatedRevenueLeads } from '../../CommonData/EstimatedRevenueLeads';
 
 function AddLead() {
    
 
-    //Multiselect Dropdown
-    const [selectedOptions, setSelectedOptions] = useState([]);
-    const service_api_data = useGetServices()
-    const service_data = service_api_data.length !== 0 ? service_api_data.filter((val)=>val.is_parent === 1).map((val)=>({
-      ...val,
-      value: val.id,
-      label: val.service_name
-    }))
-    : []
 
     //Lead Status
     const lead_status = useLeadStatus()
@@ -53,8 +43,18 @@ function AddLead() {
         state: '',
         lead_status: '',
         lead_tag: '',
-        estimated_revenue: '',
-        note: ''
+        one_time_revenue: '',
+        monthly_revenue: '',
+        annual_revenue: '',
+        note: '',
+        services: [
+          {
+            parent_service: '',
+            sub_service: '',
+            sub_service_arr:[]
+          }
+        ],
+        
     })
 
     const [errors,setErrors] = useState({
@@ -70,11 +70,18 @@ function AddLead() {
       zip: '',
       city: '',
       state: '',
-      service:'',
       lead_status: '',
       lead_tag: '',
-      estimated_revenue: '',
-      note: ''
+      one_time_revenue: '',
+      monthly_revenue: '',
+      annual_revenue: '',
+      note: '',
+      services: [
+      {
+        parent_service: '',
+        sub_service: ''
+      }
+      ]
     })
 
 
@@ -123,30 +130,30 @@ function AddLead() {
             }
 
         }
-        // else if(name === 'estimated_revenue')
-        // {
-        //   if(value === '')
-        //     {
-        //         //newData[name] = '';
-        //         newData[name] = '';
-        //         setFormData(newData)
-        //       return
-        //     }
-        //     else
-        //     {
-        //       const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-        //       if ((numericValue.match(/\./g) || []).length > 1) {
-        //         e.target.value = ''
-        //         return; // Prevent the change if there's more than one dot
-        //       }
-        //       else
-        //       {
-        //         newData[name] = `₹${numericValue}`;
-        //         setFormData(newData)
-        //       }
+        else if((name === 'one_time_revenue') || (name === 'monthly_revenue') || (name === 'annual_revenue'))
+        {
+          if(value === '')
+            {
+                //newData[name] = '';
+                newData[name] = '';
+                setFormData(newData)
+              return
+            }
+            else
+            {
+              const numericValue = e.target.value.replace(/[^0-9.]/g, "");
+              if ((numericValue.match(/\./g) || []).length > 1) {
+                e.target.value = ''
+                return; // Prevent the change if there's more than one dot
+              }
+              else
+              {
+                newData[name] = `₹${numericValue}`;
+                setFormData(newData)
+              }
 
-        //     }
-        // }
+            }
+        }
         else
         {
             newData[name] = value;
@@ -170,6 +177,149 @@ function AddLead() {
         }
     }
     // End of OnChange
+   
+    // MultiForms
+     //Service
+            const service_arr_data = useGetServices()
+            const [service_arr,setService_arr] = useState([])
+            useEffect(()=>{
+                  if(service_arr_data.length !== 0)
+                  {
+                    const filter_data = service_arr_data.filter((val)=>val.is_parent === 1) //Gives parent services
+                   // console.log('filter_data:',filter_data)
+                    setService_arr(filter_data)
+                  }
+                },[service_arr_data])
+     //Add_forms
+    const handleChange_multiForms = async(e,index_id) =>
+    {
+       const {name,value} = e.target
+       setClear_check(value !== '' ? false : true)
+       
+       if(name === 'parent_service')
+       {
+          //  setFormData((prevData)=>({
+          //   ...prevData,
+          //   services: prevData.services.map((form_val,index)=>
+          //       index_id === index ? {...form_val,[name]: value} : form_val
+          //   )
+          //   }))
+
+            //Creating the sub service arr
+            try
+          {
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/getSubServices/${value}`,{
+              method: 'GET',
+              headers: {
+                  'x-secret-key': process.env.REACT_APP_SECRET_KEY
+              }
+            })
+
+            const res_data = await response.json()
+            if(res_data.status === '1')
+            {
+              setFormData((prevData)=>({
+            ...prevData,
+            services: prevData.services.map((form_val,index)=>
+                index_id === index ? 
+                {...form_val,
+                  parent_service: value,
+                  sub_service_arr: res_data.data,} 
+                : form_val
+            )
+            }))
+            }
+            else
+            {
+             setFormData((prevData)=>({
+            ...prevData,
+            services: prevData.services.map((form_val,index)=>
+                index_id === index ? 
+                {...form_val,
+                   parent_service: value,
+                  sub_service_arr: [],} 
+                : form_val
+            )
+            }))
+            }
+          }
+          catch(error)
+          {
+              console.error('Application errors:',error)
+          }
+       }
+       else
+       {
+        
+        setFormData((prevData)=>({
+            ...prevData,
+            services: prevData.services.map((form_val,index)=>
+                index_id === index ? {...form_val,[name]: value} : form_val
+            )
+            }))
+       }
+         //Clearing the errors
+         if (errors.services && errors.services[index_id]?.[name]) {
+            setErrors((prevData) => ({
+                ...prevData,
+                services: prevData.services.map((form_val, index) =>
+                    index_id === index ? { ...form_val, [name]: '' } : form_val
+                )
+            }));
+        }
+       
+      
+    }
+    
+    //Add Forms
+   const add_form_fun = () =>
+   {
+       setFormData((prevData)=>({
+        ...prevData,
+        services: [
+            ...prevData.services,
+            {
+              parent_service: '',
+              sub_service: '',
+              sub_service_arr: [],
+            }
+        ]
+       }))
+
+       //Because error need to be set for the index also
+       setErrors((prevErrors) => ({
+        ...prevErrors,
+        services: [
+            ...prevErrors.services,
+            {
+              parent_service: '',
+              sub_service: ''
+            }
+        ]
+    }));
+    
+   }
+
+   //Cancel Form
+   const cancel_form_fun = (id) =>
+   {
+      if(formData.services.length !== 1)
+      {
+        setFormData((prevData)=>({
+          ...prevData,
+          services: prevData.services.filter((val,index)=>index!==id)
+        }))
+
+        setErrors((prevData)=>({
+          ...prevData,
+          services: prevData.services.filter((val,index)=>index!==id)
+        }))
+
+      }
+    
+   }
+    // End of Cancel Forms
+    // End of Multiform
 
     //On Submit
     //Acess reg_id
@@ -185,12 +335,7 @@ function AddLead() {
     const handleSubmit = async (e) =>
     {
        e.preventDefault()
-       const formerrors = validate()
-       if(Object.keys(formerrors).length > 0)
-       {
-        setErrors(formerrors)
-       }
-       else
+       if(validate())
        {
         const res_body = {
           reg_id: parseInt(reg_id),
@@ -206,15 +351,16 @@ function AddLead() {
           city: formData.city,
           state: formData.state,
           zipcode: formData.zip,
-          services: selectedOptions.map(val=>
-            val.value
-          ).toString(),
+          // services: formData.services.map((val)=>({
+          //    parent_service: val.parent_service,
+          //    sub_service: val.sub_service
+          // })), //Uncomment once changes done in api
+          services: '1', //Change when Multi service is passed in api
           lead_status_id: parseInt(formData.lead_status),
           lead_tag: formData.lead_tag,
           notes: formData.note,
           status: 1,
-          // estimated_revenue: formData.estimated_revenue.replace('₹',''),
-          estimated_revenue: formData.estimated_revenue,
+          estimated_revenue: formData.one_time_revenue.replace('₹',''), //Later two more values will be added One-time,Monthly,Anual
           referrer_name: formData.refer_name
         }
       //console.log('res_body:',res_body)
@@ -247,76 +393,69 @@ function AddLead() {
         console.error('Application Error:',error)
        }
        }
+       
     }
 
     //Validate
     const validate = () =>
     {
-        const {
-            company_name,
-            full_name,
-            email,
-            mobile_no,
-            industry,
-            reffered_by,
-            source,
-            street,
-            zip,
-            city,
-            state,
-            lead_status,
-            lead_tag,
-            note,
-            website_url,
-        } = {...formData}
-
-        const newErrors = {}
-        
         //const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
         const urlPattern = /^(https?:\/\/)?(www\.)?[\w\-]+\.[a-z]{2,}(\/[^\s]*)?$/i;
-        const isValidUrl = urlPattern.test(website_url);
+        const isValidUrl = urlPattern.test(formData.website_url);
         const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-        const email_check = email.match(emailFormat);
+
+        const newErrors = {
+            company_name: formData.company_name ? '' : 'Company name is required',
+            full_name: formData.full_name ? '' : 'Full name is required',
+            email: formData.email === '' ? 'Email is required' : 
+                   formData.email !== '' && formData.email.match(emailFormat) === null ? 'Valid Email is required' : '',
+            mobile_no: formData.mobile_no === '' ? 'Mobile number is required' : 
+                      formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid mobile number is required' : '',
+            industry: formData.industry ? '' : 'Industry is required',
+            reffered_by: formData.reffered_by ? '' : 'Reffered by required',
+            source: formData.source ?  '' : 'Source is required',
+            street: formData.street ? '' : 'Street is required',
+            zip: formData.zip === '' ? 'Zip Code is required' : 
+                 formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
+            city: formData.city ? '' : 'City is required',
+            state: formData.state ? '' : 'State is required',
+            lead_status: formData.lead_status ? '' : 'Lead status is required',
+            lead_tag: formData.lead_tag ? '' : 'Lead Tag are required',
+            note: formData.note ? '' : 'Note are required',
+            website_url: ((formData.website_url !== '') &&  (!isValidUrl)) ?
+                          'Valid website url is needed' : '',
+            services: formData.services.map((info) => ({
+                parent_service: info.parent_service ? '' : 'Parent Service is required',
+                sub_service: info.sub_service ? '' : 'Sub Service is required',
+            })),
+            one_time_revenue: formData.one_time_revenue !== '' && 
+                               (formData.one_time_revenue === '.' || 
+                               formData.one_time_revenue === '₹.' || 
+                               formData.one_time_revenue === '₹')
+                          ? 'One Time revenue is required' : '',
+            monthly_revenue: formData.monthly_revenue !== '' && 
+                               (formData.monthly_revenue === '.' || 
+                               formData.monthly_revenue === '₹.' || 
+                               formData.monthly_revenue === '₹')
+                          ? 'Monthly revenue is required' : '',
+            annual_revenue: formData.annual_revenue !== '' && 
+                               (formData.annual_revenue === '.' || 
+                               formData.annual_revenue === '₹.' || 
+                               formData.annual_revenue === '₹')
+                          ? 'Annual revenue is required' : '',
+        };
         
-        if(company_name === '') {newErrors.company_name = 'Please enter the company name'}
 
-        if(full_name === '') {newErrors.full_name = 'Please enter the full name'}
-
-        if(email === '') {newErrors.email = 'Please enter email'}
+        setErrors(newErrors);
     
-        if(email !== '' && email_check === null) {newErrors.email = 'Please enter valid email'}
-
-        if(mobile_no === '') {newErrors.mobile_no = 'Please enter the mobile no'}
-
-        if(mobile_no !== '' && mobile_no.length < 10) {newErrors.mobile_no = 'Please enter the valid mobile no'}
-
-        if(industry === '') {newErrors.industry = 'Please select industry'}
-
-        if(reffered_by === '') {newErrors.reffered_by = 'Please select referred by'}
-
-        if(source === '') {newErrors.source = 'Please select the source'}
-
-        if(street === '') {newErrors.street = 'Please enter the street'}
-
-        if(zip === '') {newErrors.zip = 'Please enter the zip'}
-
-        if(zip !== '' && zip.length < 6) {newErrors.zip = 'Please enter the valid zip'}
-
-        if(city === '') {newErrors.city = 'Please enter the city'}
-
-        if(state === '') {newErrors.state = 'Please select state'}
-
-        if(lead_status === '') {newErrors.lead_status = 'Please select lead status'}
-
-        if(lead_tag === '') {newErrors.lead_tag = 'Please select lead tag'}
-
-        if(note === '') {newErrors.note = 'Please enter the note'}
-
-        if(selectedOptions.length === 0) {newErrors.service = 'Please select the services'}
-
-        if((website_url !== '') && (!isValidUrl)) {newErrors.website_url = 'Please enter valid url'}
-    
-        return newErrors
+        // Check if there are no errors
+        return Object.values(newErrors).every( //every returns true if the conditon are met condition is value === ''
+            (value) =>
+                value === '' || // For single fields it checks that there is no error meaning the value is ''
+                (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
+                    Object.values(item).every((val) => val === '')
+                )) // For arrays like coordination_info and service_info
+        );
 
     }
 
@@ -328,9 +467,8 @@ function AddLead() {
         //To check if the formData is not equal to empty
         // const isFormDataFilled = Object.values(formData).every(value => value.trim() !== '');
 
-        // if(isFormDataFilled || selectedOptions.length !== 0) //If form is filled
-        if((clear_check) &&
-           selectedOptions.length === 0)
+        // if(isFormDataFilled ) //If form is filled
+        if((clear_check))
         {
             //setClose_modal(true)
             navigate('/view-leads')
@@ -380,7 +518,6 @@ function AddLead() {
                           }
               }
 
-  const estimated_arr = EstimatedRevenueLeads
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -520,8 +657,9 @@ function AddLead() {
                           isInvalid={!!errors.industry}>
                         <option value='' disabled>Select</option>
               {
-                get_industries.length !== 0 ?
-                 get_industries.map((val,index)=>{
+                ((get_industries.length !== 0) &&
+              (get_industries.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
+                 get_industries.filter((val)=>val.status ? val.status !== 0 : val).map((val,index)=>{
                     return <option value={val.id} key={index}>{val.industry_name}</option>
                  })
                  :
@@ -711,43 +849,104 @@ function AddLead() {
         </Row>
         </>
         {/* End of Address Information */}
-
-        {/* Lead Status */}
-        <>
-        <p className={styles.add_form_subtitle}>
-        Lead Status
-        </p>
-          <Row className='mb-4'>
-          <Col lg={3} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Services <span>*</span>
-            </Form.Label>
-            <Select
-                isMulti
-                options={service_data}
-                value={selectedOptions}
-                onChange={setSelectedOptions}
-                placeholder="Select options..."
-                className={errors.service !== '' && selectedOptions.length === 0 ? 
-                  styles.add_form_multiselect_err
-                  :
-                  styles.add_form_multiselect
+        
+        {/* Lead Services */}
+                 <>
+                <p className={styles.add_form_subtitle}>
+                Lead Services
+                </p>
+                {
+                    formData.services.map((val,ser_index)=>{
+                        return <Row key={ser_index}>
+                            <Col md={11}>
+                        <Row className='mb-3'>
+                          <Col md={6}>
+                          <Form.Group className={styles.add_form_grp}>
+                            <Form.Label className={styles.add_form_label}>
+                           Parent Service <span>*</span>
+                            </Form.Label>
+                            <Form.Select name='parent_service'
+                                         className={styles.add_form_input}
+                                         value={val.parent_service}
+                                         style={{ color: val.parent_service === "" ? "#CBCBCB" : "#000000",
+                                          fontSize: val.parent_service === "" ? "13px" : "16px",
+                                          fontWeight: val.parent_service === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
+                                          onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                                           isInvalid={!!errors.services[ser_index].parent_service}>
+                                        <option value='' disabled>Select</option>
+                                        {
+                                          ((service_arr.length !== 0) &&
+                                        (service_arr.filter((val)=>val.status !== 0).length !== 0)) ?
+                                            service_arr.filter((val)=>val.status !== 0).map((val,index)=>{
+                                                return <option value={val.id} key={index}>{val.service_name}</option>
+                                            })
+                                            :
+                                            <option value='' disabled>0 Data</option>
+                                        }
+                            </Form.Select>
+                            <Form.Control.Feedback type='invalid'>
+                                {errors.services[ser_index].parent_service}
+                            </Form.Control.Feedback>
+                          </Form.Group>
+                          </Col>
+                          <Col md={6}>
+                          <Form.Group className={styles.add_form_grp}>
+                            <Form.Label className={styles.add_form_label}>
+                           Sub Service <span>*</span>
+                            </Form.Label>
+                            <Form.Select name='sub_service'
+                                         className={styles.add_form_input}
+                                         value={val.sub_service}
+                                         style={{ color: val.sub_service === "" ? "#CBCBCB" : "#000000",
+                                          fontSize: val.sub_service === "" ? "13px" : "16px",
+                                          fontWeight: val.sub_service === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
+                                          onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                                           isInvalid={!!errors.services[ser_index].sub_service}>
+                                        <option value='' disabled>Select</option>
+                                        {
+                                         formData.services[ser_index].sub_service_arr.length !== 0 ?
+                                            formData.services[ser_index].sub_service_arr.map((val,index)=>{
+                                                return <option value={val.id} key={index}>{val.service_name}</option>
+                                            })
+                                            :
+                                            <option value='' disabled>0 Data</option>
+                                        }
+                            </Form.Select>
+                            <Form.Control.Feedback type='invalid'>
+                                {errors.services[ser_index].sub_service}
+                            </Form.Control.Feedback>
+                          </Form.Group>
+                          </Col>
+                        </Row>
+                            </Col>
+                
+                            <Col md={1} className='d-flex align-items-center'>
+                            <div className={styles.add_cancel_btn_main_div}>
+                            <button className={styles.cross_btn} onClick={()=>cancel_form_fun(ser_index)}>
+                                X
+                            </button>
+                            <div className={styles.add_cancel_btn_text_div}>
+                              Remove
+                            </div>
+                            </div>
+                            </Col>
+                        </Row>
+                    })
                 }
-                />
+               
+               <div className={styles.add_multiform_btn_main_div}>
+                <button className={`${styles.cross_btn} w-auto mb-4 mt-0`}
+                        onClick={()=>add_form_fun()}>
+                    + Add
+                </button>
+                </div>
+                </>
+                {/* End Coordination Point */}
 
-          {
-            errors.service !== '' && selectedOptions.length === 0 &&
-            <p className='error_form_msg'>
-                 {errors.service}
-            </p>
-          }
-          </Form.Group>
-
-          </Col>
-
-
-          <Col lg={3} md={6}>
+        
+          <Row className='mb-4'>
+          
+          <Col md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Status <span>*</span>
@@ -777,7 +976,7 @@ function AddLead() {
           </Form.Group>
           </Col>
 
-          <Col lg={3} md={6}>
+          <Col md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Tag <span>*</span>
@@ -806,51 +1005,64 @@ function AddLead() {
            </Form.Control.Feedback>
           </Form.Group>
           </Col>
+        </Row>
 
-          <Col lg={3} md={6}>
-           <Form.Group className={styles.add_form_grp}>
+        <Row className='mb-4'>
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Estimated Revenue
-            </Form.Label>
-            <Form.Select name='estimated_revenue'
-                         className={styles.add_form_input}
-                         value={formData.estimated_revenue}
-                         style={{ color: formData.estimated_revenue === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.estimated_revenue === "" ? "13px" : "16px",
-                          fontWeight: formData.estimated_revenue === "" ? "300px" : "400", }}
-                          onChange={(e)=> handleChange(e)}>
-                        <option value='' disabled>Select</option>
-              {
-                estimated_arr.length !== 0 ?
-                 estimated_arr.map((val,index)=>{
-                    return <option value={val.value} key={index}>{val.name}</option>
-                 })
-                 :
-                 <option value='' disabled>0 Data</option>
-              }
-            </Form.Select>
-          </Form.Group>
-
-          {/* <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Estimated Revenue
+            One-time Revenue
             </Form.Label>
             <Form.Control type='text'
-                          name='estimated_revenue'
-                          placeholder='Enter Estimated Revenue'
+                          name='one_time_revenue'
+                          placeholder='Enter One-time Revenue'
                           className={styles.add_form_input}
-                          value={formData.estimated_revenue}
+                          value={formData.one_time_revenue}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.estimated_revenue}/>
+                          isInvalid={!!errors.one_time_revenue}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.estimated_revenue}
+                {errors.one_time_revenue}
             </Form.Control.Feedback>
-          </Form.Group> */}
+          </Form.Group>
           </Col>
 
+          <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Monthly Revenue
+            </Form.Label>
+            <Form.Control type='text'
+                          name='monthly_revenue'
+                          placeholder='Enter Monthly Revenue'
+                          className={styles.add_form_input}
+                          value={formData.monthly_revenue}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.monthly_revenue}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.monthly_revenue}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+           <Col lg={4} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Annual Revenue
+            </Form.Label>
+            <Form.Control type='text'
+                          name='annual_revenue'
+                          placeholder='Enter Annual Revenue'
+                          className={styles.add_form_input}
+                          value={formData.annual_revenue}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.annual_revenue}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.annual_revenue}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
         </Row>
-        </>
-        {/* End of Lead Status*/}
+       
 
         {/* Description Information */}
         <>
@@ -891,8 +1103,8 @@ function AddLead() {
         {/* End of Footer Icon */}
       </div>
       
-      {/* {console.log('selectedServives:',selectedOptions)}
-      {console.log('formData:',formData)} */}
+      
+      {/* {console.log('formData:',formData)} */}
       
 
       {/* Modal */}

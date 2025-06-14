@@ -140,7 +140,7 @@ const [clients,setClients] = useState([])
   {
     if(indus_arr_val.length !== 0)
     {
-       const data = indus_arr_val.map((val)=>({
+       const data = indus_arr_val.filter((val)=>val.status ? val.status !== 0 : val).map((val)=>({
                                         value: val.id,
                                         label: val.industry_name
                                       }))
@@ -159,7 +159,7 @@ const [clients,setClients] = useState([])
   {
     if(servcie_arr_val.length !== 0)
     {
-       const data = servcie_arr_val.map((val)=>({
+       const data = servcie_arr_val.filter((val)=>val.status !== 0).map((val)=>({
                                         value: val.id,
                                         label: val.service_name
                                       }))

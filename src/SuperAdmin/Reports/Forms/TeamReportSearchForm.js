@@ -129,7 +129,7 @@ function TeamReportSearchForm() {
       {
         if(dept_arr_val.length !== 0)
         {
-           const data = dept_arr_val.map((val)=>({
+           const data = dept_arr_val.filter((val)=>val.status !== 0).map((val)=>({
                                             value: val.id,
                                             label: val.department_name
                                           }))

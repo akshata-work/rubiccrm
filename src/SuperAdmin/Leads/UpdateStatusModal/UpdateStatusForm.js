@@ -19,6 +19,7 @@ function UpdateStatusForm({props}) {
                  const [formData,setFormData] = useState({
                   lead_status: props.status_id,
                    notes: '',
+                   expected_closure_date: '' //Pass this date in this function in ViewLeads open_update_modal
                  })
 
                  const [errors,setErrors] = useState({})
@@ -65,7 +66,8 @@ function UpdateStatusForm({props}) {
                       reg_id:reg_id,
                       lead_id: props.lead_id,
                       lead_status: parseInt(formData.lead_status), 
-                      notes:formData.notes
+                      notes:formData.notes,
+                      //expected_closure_date: formData.expected_closure_date uncomment once added in api
                     }
                     //console.log('res_body_update:',res_body)
                     const res_data = await FunUpdateAPI(res_body,auth_token) //pass body
@@ -76,6 +78,7 @@ function UpdateStatusForm({props}) {
                      setFormData({
                       lead_status: '',
                       notes: '',
+                      expected_closure_date: ''
                      })
                      props.setToast_show(true)
                      props.setApi_del_msg(res_data.message)
@@ -167,6 +170,25 @@ function UpdateStatusForm({props}) {
                 {errors.lead_status}
             </Form.Control.Feedback>
           </Form.Group>
+
+          <Form.Group className={styles.add_form_grp}>
+                    <Form.Label className={styles.add_form_label}>
+                    Expected Closure Date
+                    </Form.Label>
+                    <Form.Control type='date'
+                                  min={new Date().toISOString().split("T")[0]}
+                                  name='expected_closure_date'
+                                  className={styles.add_form_input}
+                                  value={formData.expected_closure_date}
+                                  style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
+                                    fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
+                                  onChange={(e)=> handleChange(e)}
+                                   isInvalid={!!errors.expected_closure_date}/>
+                    <Form.Control.Feedback type='invalid'>
+                        {errors.expected_closure_date}
+                    </Form.Control.Feedback>
+                  </Form.Group>
 
         {/* notes */}
        <Form.Group className={styles.add_form_grp}>

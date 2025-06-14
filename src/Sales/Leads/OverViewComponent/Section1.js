@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../../../SuperAdmin/styles/Leads/OverView.module.css'
-import NoDataFound from '../../../SuperAdmin/CommonComponent/NoDataFound'
 
 function Section1({card_data}) {
   
   return (
     <>
     {
-        Object.keys(card_data).length > 0 ?
+        Object.keys(card_data).length > 0 &&
         <>
 
          {/* Card */}
@@ -85,8 +84,6 @@ function Section1({card_data}) {
        </div>
        {/* End of Card */}
         </>
-        :
-        <NoDataFound/>
     }
        
     </>

@@ -457,8 +457,9 @@ function EditModal(props) {
                           isInvalid={!!errors.service_name}>
                         <option value='' disabled>Select</option>
                         {
-                          servcie_arr.length !== 0 ?
-                          servcie_arr.map((val,index)=>{
+                          ((servcie_arr.length !== 0)&&
+                        (servcie_arr.filter((val)=>val.status !== 0).length !== 0)) ?
+                          servcie_arr.filter((val)=>val.status !== 0).map((val,index)=>{
                             return <option value={val.id} key={index}>{val.service_name}</option>
                           })
                           :
@@ -526,7 +527,7 @@ function EditModal(props) {
                         
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
-                {errors.service_name}
+                {errors.package_name}
             </Form.Control.Feedback>
           </Form.Group>
             </>

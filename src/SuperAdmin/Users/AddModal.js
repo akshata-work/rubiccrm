@@ -135,6 +135,7 @@ function AddModal(props) {
                   props.setToast_show(true)
                   props.setApi_del_msg(res_data.message)
                   props.setColor('red')
+                  props.onHide()
                 }
               }
               else
@@ -362,8 +363,9 @@ function AddModal(props) {
                           isInvalid={!!errors.dept}>
                         <option value='' disabled>Select</option>
                         {
-                          dept_arr.length !== 0 ?
-                          dept_arr.map((val,index)=>{
+                          ((dept_arr.length !== 0) &&
+                    (dept_arr.filter((val)=>val.status !== 0).length !==0 )) ?
+                          dept_arr.filter((val)=>val.status !== 0).map((val,index)=>{
                             return <option value={val.id} key={index}>{val.department_name}</option>
                           })
                           :

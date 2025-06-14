@@ -388,8 +388,9 @@ function FollowUp() {
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select</option>
                         {
-                            industry_arr.length !== 0 ?
-                            industry_arr.map((val,index)=>{
+                            ((industry_arr.length !== 0) &&
+                          (industry_arr.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
+                            industry_arr.filter((val)=>val.status ? val.status !== 0 : val).map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.industry_name}</option>
                             })
                             :

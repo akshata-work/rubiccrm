@@ -274,7 +274,7 @@ function ClientDetails() {
 
     const get_industry_type = (id_val) =>
     {
-      if(pay_arr.length !== 0)
+      if(industry_type.length !== 0)
       {
         const result = industry_type.filter((val) => val.id === parseInt(id_val))
         if(result.length !== 0)
@@ -855,10 +855,15 @@ function ClientDetails() {
             })
         }
        <tr>
-        <td colSpan={8} className={styles.detail_service_total}>
+        <td colSpan={6} className={styles.detail_service_total}>
        
-        Total Business Worth : ₹ {get_total_fun()}
+        Total Business Worth : 
         
+        </td>
+
+        <td colSpan={2} className={styles.detail_service_total}
+            style={{textAlign: 'left'}}>
+          ₹ {get_total_fun()}
         </td>
        </tr>
       </tbody>
@@ -957,11 +962,18 @@ function ClientDetails() {
         }
 
         <tr>
-        <td colSpan={8} className={styles.detail_service_total}>
+
+           <td colSpan={7} className={styles.detail_service_total}>
        
-        Total Business Worth : ₹ {get_total_hosting_fun()}
+        Total Business Worth : 
         
         </td>
+
+        <td colSpan={1} className={styles.detail_service_total}
+            style={{textAlign: 'left'}}>
+          ₹ {get_total_hosting_fun()}
+        </td>
+       
        </tr>
        
       </tbody>
