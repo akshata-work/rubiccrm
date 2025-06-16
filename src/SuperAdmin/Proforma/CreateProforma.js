@@ -850,6 +850,7 @@ function CreateProforma() {
    show={close_modal}
    onHide={()=>setClose_modal(false)}
    path='/view-proforma'
+   name='proforma'
    />
 
    {

@@ -505,14 +505,14 @@
 .hosting_form_div
 {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(9, 1fr);
     gap: 11px;
 }
 
 .other_service_form_div
 {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     gap: 11px;
 }
 

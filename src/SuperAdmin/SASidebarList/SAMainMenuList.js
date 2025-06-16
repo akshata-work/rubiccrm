@@ -43,11 +43,16 @@ export const SAMainMenuList = [
         },
         {
             id: 4,
+            menu_name: 'Renewals & Billing',
+            menu_path: '/renewal-and-billings',
+        },
+        {
+            id: 5,
             menu_name: 'Upcoming Terminations',
             menu_path: '/upcoming-terminations',
         },
         {
-            id: 5,
+            id: 6,
             menu_name: 'Terminated Services',
             menu_path: '/terminated-services',
         }
@@ -93,11 +98,6 @@ export const SAMainMenuList = [
                 id: 1,
                 menu_name: 'View Quotations',
                 menu_path: '/view-quotations',
-            },
-            {
-                id: 2,
-                menu_name: 'Renewals & Billing',
-                menu_path: '/renewal-and-billings',
             },
         ]
     },

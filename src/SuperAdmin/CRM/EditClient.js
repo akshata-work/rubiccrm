@@ -36,7 +36,6 @@ function EditClient() {
       email: '',
       phone_no: '',
       number_employee: '',
-      annual_revenue: '',
       gst_no: '',
       source: '',
       referred_by: '',
@@ -93,10 +92,6 @@ function EditClient() {
       website_url: '',
       mobile_no: '',
       email: '',
-      phone_no: '',
-      number_employee: '',
-      annual_revenue: '',
-      gst_no: '',
       source: '',
       referred_by: '',
       refer_name: '',
@@ -148,7 +143,6 @@ function EditClient() {
             email: data.email !== 'undefined' && data.email !== null ? data.email : '',
             phone_no: data.phone_no !== 'undefined' && data.phone_no !== null ? data.phone_no : '',
             number_employee: data.no_of_employees !== 'undefined' && data.no_of_employees !== null ? data.no_of_employees.toString() : '',
-            annual_revenue: data.annual_revenue !== 'undefined' && data.annual_revenue !== null ? `₹${data.annual_revenue}` : '',
             gst_no: data.gst_no !== 'undefined' && data.gst_no !== null ? data.gst_no : '',
             source: data.source !== 'undefined' && data.source !== null ? data.source : '',
             referred_by: data.referred_by !== 'undefined' && data.referred_by !== null ? data.referred_by : '',
@@ -208,35 +202,6 @@ function EditClient() {
               ...formData,
               [name]: val
            })
-       }
-       else if(name === 'annual_revenue')
-       {
-           if(value === '')
-               {
-                   //newData[name] = '';
-                   setFormData({
-                      ...formData,
-                      [name]: ''
-                   })
-                 return
-               }
-               else
-               {
-                 const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                 if ((numericValue.match(/\./g) || []).length > 1) {
-                   e.target.value = ''
-                   return; // Prevent the change if there's more than one dot
-                 }
-                 else
-                 {
-                   //newData[name] = numericValue;
-                   setFormData({
-                      ...formData,
-                      [name]: `₹${numericValue}`
-                   })
-                 }
-   
-               }
        }
        else if(name === 'referred_by')
        {
@@ -306,7 +271,7 @@ function EditClient() {
             mobile_no: formData.mobile_no,
             phone_no: formData.phone_no,
             no_of_employees: parseInt(formData.number_employee),
-            annual_revenue: formData.annual_revenue.replace('₹',''),
+            //annual_revenue: formData.annual_revenue.replace('₹',''),
             gst_no: formData.gst_no,
             source: formData.source,
             referred_by: formData.referred_by,
@@ -370,13 +335,7 @@ function EditClient() {
                      formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
           email: formData.email === '' ? 'Email is required' : 
                  formData.email !== '' && formData.email.match(emailFormat) === null ? 'Valid Email is required' : '',
-          phone_no: formData.phone_no === '' ? 'Phone is required' : 
-                    formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
-          number_employee: formData.number_employee ? '' : 'Number of employees is required',
-          annual_revenue: formData.annual_revenue === '.' || 
-                          formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
-                          'Valid Annual revenue is required' : '',
-          gst_no: formData.gst_no ? '' : 'GST number is required',
+          phone_no: formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
           source: formData.source ?  '' : 'Source is required',
           // coordination_info: formData.coordination_info.map((info) => ({
           //     full_name: info.full_name ? '' : 'Full name is required',
@@ -586,7 +545,7 @@ function EditClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Phone No <span>*</span>
+            Phone No
             </Form.Label>
             <Form.Control type='text'
                           name='phone_no'
@@ -594,11 +553,7 @@ function EditClient() {
                           placeholder='Enter Phone No'
                           className={styles.add_form_input}
                           value={formData.phone_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.phone_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.phone_no}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
           </Col>
 
@@ -614,29 +569,7 @@ function EditClient() {
                           placeholder='Enter Number of Employees'
                           className={styles.add_form_input}
                           value={formData.number_employee}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.number_employee}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.number_employee}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Annual Revenue
-            </Form.Label>
-            <Form.Control type='text'
-                          name='annual_revenue'
-                          placeholder='Enter Annual Revenue'
-                          className={styles.add_form_input}
-                          value={formData.annual_revenue}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.annual_revenue}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.annual_revenue}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
           </Col>
 
@@ -650,11 +583,7 @@ function EditClient() {
                           placeholder='Enter GST No.'
                           className={styles.add_form_input}
                           value={formData.gst_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.gst_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.gst_no}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
           </Col>
           
@@ -971,6 +900,7 @@ function EditClient() {
          show={close_modal}
          onHide={()=>setClose_modal(false)}
          path="/view-clients"
+         name='edit'
          />
       }
 

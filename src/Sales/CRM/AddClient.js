@@ -48,7 +48,6 @@ function AddClient() {
         email: '',
         phone_no: '',
         number_employee: '',
-        annual_revenue: '',
         gst_no: '',
         source: '',
         referred_by: '',
@@ -72,7 +71,7 @@ function AddClient() {
         status: '',
         meeting_of_minutes: '',
         remarks: '',
-            
+        assigned_to_local_storage: ''
         })
        
         //Getting the data from the leads
@@ -156,10 +155,6 @@ function AddClient() {
         website_url: '',
         mobile_no: '',
         email: '',
-        phone_no: '',
-        number_employee: '',
-        annual_revenue: '',
-        gst_no: '',
         source: '',
         referred_by: '',
         refer_name: '',
@@ -168,7 +163,6 @@ function AddClient() {
                 full_name: '',
                 email: '',
                 phone: '',
-                dob: '',
                 designation: '',
             }
         ],
@@ -182,6 +176,63 @@ function AddClient() {
         meeting_of_minutes: '',
         remarks: '',
     })
+   
+     //Get Local STorage
+     useEffect(()=>{
+      //console.log('sessionStorageClient:',sessionStorage.getItem('add_client'))
+      const stored_data = sessionStorage.getItem('add_client')
+      if(stored_data !== null)
+      {
+         try {
+      const parsedData = JSON.parse(stored_data);
+      //console.log('parsedData:',parsedData)
+      setFormData(parsedData);
+      //Setting assigned to data
+      setSelectedOptions(parsedData.assigned_to.length !== 0 ? parsedData.assigned_to : getUser())
+
+      //Set errors for coordination point
+      setErrors(({
+        ...errors,
+        coordination_info: parsedData.coordination_info.length !== 0 ?
+                           parsedData.coordination_info.map((val)=>({
+                              full_name: '',
+                              email: '',
+                              phone: '',
+                              designation: '',
+                           }))
+                           :
+                           {
+                            full_name: '',
+                            email: '',
+                            phone: '',
+                            designation: '',
+                           }
+
+      }))
+    } catch (error) {
+      console.error("Error parsing sessionStorage data:", error);
+    }
+      }
+     },[])
+
+    //  Multiselect dropdown
+    const onHandleChangeAssign = (selectedOptions) =>
+    {
+       setSelectedOptions(selectedOptions)
+
+       //Just to store in the local Storage
+       setFormData((prevData) => {
+
+                     const updatedData = {
+        ...prevData,
+        assigned_to: selectedOptions
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+
+      return updatedData;})
+    }
 
     //OnChange
     const [clear_check,setClear_check] = useState(true)
@@ -189,7 +240,7 @@ function AddClient() {
     {
         const {name,value} = e.target
         setClear_check(value !== '' ? false : true)
-        const newData = {...formData}
+        const updatedFormData = {...formData}
         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
 
         if(name !== 'website_url')
@@ -200,6 +251,9 @@ function AddClient() {
               ...formData,
               [name]: ''
            })
+
+           //To store in local storage
+           updatedFormData[name] = '';
           }
           else
           { 
@@ -212,35 +266,9 @@ function AddClient() {
                 ...formData,
                 [name]: val
              })
-         }
-         else if(name === 'annual_revenue')
-         {
-             if(value === '')
-                 {
-                     //newData[name] = '';
-                     setFormData({
-                        ...formData,
-                        [name]: ''
-                     })
-                   return
-                 }
-                 else
-                 {
-                   const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-                   if ((numericValue.match(/\./g) || []).length > 1) {
-                     e.target.value = ''
-                     return; // Prevent the change if there's more than one dot
-                   }
-                   else
-                   {
-                     //newData[name] = numericValue;
-                     setFormData({
-                        ...formData,
-                        [name]: `₹${numericValue}`
-                     })
-                   }
-     
-                 }
+
+               //To store in local storage
+           updatedFormData[name] = val;
          }
          else if(name === 'referred_by')
         {
@@ -250,6 +278,7 @@ function AddClient() {
                 ...formData,
                 [name]: value
              })
+
             }
             else
             {
@@ -258,7 +287,12 @@ function AddClient() {
                 [name]: value,
                 refer_name: ''
              })
+             
+               //To store in local storage
+           updatedFormData["refer_name"] = '';
             }
+              //To store in local storage
+           updatedFormData[name] = value;
         }
          else
          {
@@ -267,6 +301,9 @@ function AddClient() {
                 ...formData,
                 [name]: value
              })
+
+             //To store in local storage
+           updatedFormData[name] = value;
          }
         }
         }
@@ -276,6 +313,9 @@ function AddClient() {
             ...formData,
             [name]: value
          })
+
+         //To store in local storage
+           updatedFormData[name] = value;
         }
  
          //Clearing errors
@@ -286,6 +326,8 @@ function AddClient() {
                  [name]: null
              })
          }
+    //Storing in sessionStorage
+    sessionStorage.setItem('add_client', JSON.stringify(updatedFormData));
     }
 
     //Add_forms
@@ -294,41 +336,67 @@ function AddClient() {
        const {name,value} = e.target
        setClear_check(value !== '' ? false : true)
        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-
+       
        if(form_name === 'coordination')
        {
 
-       if(urlPattern.test(value))
-        {
-          setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: ''} : form_val
-            )
-          }))
-        }
-        else
-        {
-        if(name === 'phone')
-         {
-          const val = e.target.value.replace(/[^0-9]/g,'')
-          setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: val} : form_val
-            )
-          }))
+      //  if(urlPattern.test(value))
+      //   {
+      //     setFormData((prevData)=>({
+      //       ...prevData,
+      //       coordination_info: prevData.coordination_info.map((form_val,index)=>
+      //           id === index ? {...form_val,[name]: ''} : form_val
+      //       )
+      //     }))
+      //   }
+      //   else
+      //   {
+      //   if(name === 'phone')
+      //    {
+      //     const val = e.target.value.replace(/[^0-9]/g,'')
+      //     setFormData((prevData)=>({
+      //       ...prevData,
+      //       coordination_info: prevData.coordination_info.map((form_val,index)=>
+      //           id === index ? {...form_val,[name]: val} : form_val
+      //       )
+      //     }))
+      //     }
+      //    else
+      //    {
+      //      setFormData((prevData)=>({
+      //       ...prevData,
+      //       coordination_info: prevData.coordination_info.map((form_val,index)=>
+      //           id === index ? {...form_val,[name]: value} : form_val
+      //       )
+      //       }))
+      //    }
+      //   }
+
+      setFormData((prevData) => {
+      // Compute updated coordination_info
+      const updatedCoordination = prevData.coordination_info.map((form_val, index) => {
+        if (id === index) {
+          if (urlPattern.test(value)) {
+            return { ...form_val, [name]: '' };
+          } else if (name === 'phone') {
+            return { ...form_val, [name]: value.replace(/[^0-9]/g, '') };
+          } else {
+            return { ...form_val, [name]: value };
           }
-         else
-         {
-           setFormData((prevData)=>({
-            ...prevData,
-            coordination_info: prevData.coordination_info.map((form_val,index)=>
-                id === index ? {...form_val,[name]: value} : form_val
-            )
-            }))
-         }
         }
+        return form_val;
+      });
+
+      const updatedData = {
+        ...prevData,
+        coordination_info: updatedCoordination,
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+
+      return updatedData;
+    });
          //Clearing the errors
          if (errors.coordination_info && errors.coordination_info[id]?.[name]) {
             setErrors((prevData) => ({
@@ -370,7 +438,6 @@ function AddClient() {
                 full_name: '',
                 email: '',
                 phone: '',
-                dob: '',
                 designation: '',
             }
         ]
@@ -385,14 +452,25 @@ function AddClient() {
     {
       if(formData.coordination_info.length !== 1)
       {
-        setFormData((prevData)=>({
-          ...prevData,
-          coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
-        }))
+        setFormData((prevData)=>{
+          // ...prevData,
+          // coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
+          const updatedData = {
+        ...prevData,
+        coordination_info: prevData.coordination_info.filter((val,index)=>index!==id),
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+       return updatedData;
+        })
+
+         
 
         setErrors((prevData)=>({
           ...prevData,
-          coordination_info: prevData.coordination_info.filter((val,index)=>index!==id)
+          coordination_info: prevData.coordination_info ? 
+                            prevData.coordination_info.filter((val,index)=>index!==id) : []
         }))
 
       }
@@ -416,7 +494,8 @@ function AddClient() {
       setService_check(false)
         if (validateForm()) //If returning true than submits
         {
-          if((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save)
+          // if((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save)
+          if((formData.service_info.length !== 0 || formData.hosting_info.length !== 0))
           {
             
           const res_body = {
@@ -427,8 +506,8 @@ function AddClient() {
               email: formData.email,
               mobile_no: formData.mobile_no,
               phone_no: formData.phone_no,
-              no_of_employees: parseInt(formData.number_employee),
-              annual_revenue: formData.annual_revenue.replace('₹',''),
+              no_of_employees: formData.number_employee !== '' ? parseInt(formData.number_employee) : 0,
+              //annual_revenue: formData.annual_revenue.replace('₹',''),
               gst_no: formData.gst_no,
               source: formData.source,
               referred_by: formData.referred_by,
@@ -464,7 +543,7 @@ function AddClient() {
                 })),
               status: formData.status //commented timebeing
           }
-          //console.log('res_body:',res_body)
+          console.log('res_body:',res_body)
           try
           {
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/add`,{
@@ -479,12 +558,14 @@ function AddClient() {
             console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
+              //Clearing local Storage of form
+              sessionStorage.removeItem('add_client');
              navigate('/view-clients')
             }
             else
             {
               setToast_show(true);
-              setApi_err(res_data.message)
+              setApi_err(res_data.error)
               setColor('red')
             }
           }
@@ -513,20 +594,13 @@ function AddClient() {
                        formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
             email: formData.email === '' ? 'Email is required' : 
                    formData.email !== '' && formData.email.match(emailFormat) === null ? 'Valid Email is required' : '',
-            phone_no: formData.phone_no === '' ? 'Phone is required' : 
-                      formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
-            number_employee: formData.number_employee ? '' : 'Number of employees is required',
-            annual_revenue: formData.annual_revenue === '.' || 
-                            formData.annual_revenue === '₹.' || formData.annual_revenue === '₹' ? 
-                            'Valid Annual revenue is required' : '',
-            gst_no: formData.gst_no ? '' : 'GST number is required',
+            phone_no: formData.phone_no !== '' && formData.phone_no.length < 10 ? 'Valid Phone is required' : '',
             source: formData.source ?  '' : 'Source is required',
             coordination_info: formData.coordination_info.map((info) => ({
                 full_name: info.full_name ? '' : 'Full name is required',
                 email: info.email === '' ? 'Email is required' : 
                        info.email !== '' && info.email.match(emailFormat) === null ? 'Valid Email is required' : '',
                 phone: info.phone === '' ? 'Phone is required' : info.phone !== '' && info.phone.length < 10 ? 'Valid Phone is required' : '',
-                dob: info.dob ? '' : 'Date of birth is required',
                 designation: info.designation ? '' : 'Designation is required',
             })),
             services: (formData.service_info.length === 0 && formData.hosting_info.length === 0)  ? 
@@ -596,6 +670,8 @@ function AddClient() {
            (formData.hosting_info.length === 0) && 
            selectedOptions.length === 0)
         {
+          //Clearing local Storage of form
+              sessionStorage.removeItem('add_client');
           navigate('/view-clients')
         }
         else
@@ -627,7 +703,7 @@ function AddClient() {
      },[service_arr_val])
      const [service_modal,setService_modal] = useState()
      const [service_id,setService_id] = useState()
-     const [service_save,setService_save] = useState(false)
+     //const [service_save,setService_save] = useState(false)
      const service_details_fun = (id) =>
      {
       setService_modal(true)
@@ -667,19 +743,35 @@ function AddClient() {
       {
         const deleted_id_arr = formData.hosting_info.filter((val,index) => index !== id)
         // console.log('deleted_id_arr',deleted_id_arr)
-         setFormData((prevData)=>({
-           ...prevData,
-           hosting_info: deleted_id_arr,
-          }))
+         setFormData((prevData)=>{
+          //  ...prevData,
+          //  hosting_info: deleted_id_arr,
+           const updatedData = {
+        ...prevData,
+        hosting_info: deleted_id_arr,
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+       return updatedData;
+          })
       }
       else
       {
         const deleted_id_arr = formData.service_info.filter((val,index) => index !== id)
        // console.log('deleted_id_arr',deleted_id_arr)
-        setFormData((prevData)=>({
-          ...prevData,
-          service_info: deleted_id_arr,
-         }))
+        setFormData((prevData)=>{
+          // ...prevData,
+          // service_info: deleted_id_arr,
+          const updatedData = {
+        ...prevData,
+        service_info: deleted_id_arr,
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+       return updatedData;
+         })
 
       }
     }
@@ -773,6 +865,8 @@ function AddClient() {
         console.error('Api error:',error)
       }
     }
+
+   
   return (
     <>
     {
@@ -920,7 +1014,7 @@ function AddClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Phone No <span>*</span>
+            Phone No
             </Form.Label>
             <Form.Control type='text'
                           name='phone_no'
@@ -941,54 +1035,30 @@ function AddClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Number of Employees <span>*</span>
+            Number of Employees
             </Form.Label>
             <Form.Control type='text'
                           name='number_employee'
                           placeholder='Enter Number of Employees'
                           className={styles.add_form_input}
                           value={formData.number_employee}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.number_employee}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.number_employee}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
+            
           </Form.Group>
           </Col>
 
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Annual Revenue
-            </Form.Label>
-            <Form.Control type='text'
-                          name='annual_revenue'
-                          placeholder='Enter Annual Revenue'
-                          className={styles.add_form_input}
-                          value={formData.annual_revenue}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.annual_revenue}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.annual_revenue}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            GST No. <span>*</span>
+            GST No.
             </Form.Label>
             <Form.Control type='text'
                           name='gst_no'
                           placeholder='Enter GST No.'
                           className={styles.add_form_input}
                           value={formData.gst_no}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.gst_no}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.gst_no}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
+            
           </Form.Group>
           </Col>
           
@@ -1153,7 +1223,7 @@ function AddClient() {
                   <Col lg={2} md={6} className={styles.coordinate_service_col}>
                   <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
-                    DOB <span>*</span>
+                    DOB
                     </Form.Label>
                     <Form.Control type='date'
                                   max="1999-12-31"
@@ -1163,11 +1233,8 @@ function AddClient() {
                                   style={{ color: val.dob === "" ? "#CBCBCB" : "#000000",
                                     fontSize: val.dob === "" ? "13px" : "16px",
                                     fontWeight: val.dob === "" ? "300px" : "400", }} // Apply red color if placeholder is selected
-                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}
-                                   isInvalid={!!errors.coordination_info[index].dob}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.coordination_info[index].dob}
-                    </Form.Control.Feedback>
+                                  onChange={(e)=> handleChange_multiForms(e,'coordination',index)}/>
+                  
                   </Form.Group>
                   </Col>
         
@@ -1270,11 +1337,13 @@ function AddClient() {
           </p>
         }
         {
-          ((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save) &&
+          // ((formData.service_info.length !== 0 || formData.hosting_info.length !== 0) && service_save) &&
+          ((formData.service_info.length !== 0 || formData.hosting_info.length !== 0)) &&
           <>
           
         {
-           formData.service_info.length !== 0 && service_save &&
+          //  formData.service_info.length !== 0 && service_save &&
+          formData.service_info.length !== 0 &&
            <>
            <div className={styles.list_service_main_div}>
            <p className={styles.add_form_subtitle}>
@@ -1297,6 +1366,10 @@ function AddClient() {
 
                                <th>
                                   Starting Date
+                               </th>
+
+                               <th>
+                                  End Date
                                </th>
 
                                <th>
@@ -1327,6 +1400,10 @@ function AddClient() {
 
               <td>
               {val_ser.starting_date}
+              </td>
+
+              <td>
+              {val_ser.end_date ? val_ser.end_date : '-'}
               </td>
 
               <td>
@@ -1367,12 +1444,16 @@ function AddClient() {
           </tr>
           })
            }
-
            <tr>
                    <td colSpan={6} className={styles.detail_service_total}>
                   
-                   Total Business Worth : ₹{get_total_cost('service')}
+                   Total Business Worth : 
                    
+                   </td>
+
+                   <td colSpan={2} className={styles.detail_service_total}
+                       style={{textAlign: 'left'}}>
+                    ₹{get_total_cost('service')}
                    </td>
                   </tr>
                        </tbody>
@@ -1383,7 +1464,8 @@ function AddClient() {
         }
 
         {
-           formData.hosting_info.length !== 0 && service_save &&
+          //  formData.hosting_info.length !== 0 && service_save &&
+          formData.hosting_info.length !== 0 &&
            <>
            <div className={styles.list_service_main_div}>
            <p className={styles.add_form_subtitle}>
@@ -1411,6 +1493,10 @@ function AddClient() {
 
                                <th>
                                   Starting Date
+                               </th>
+
+                                <th>
+                                  End Date
                                </th>
 
                                <th>
@@ -1445,6 +1531,10 @@ function AddClient() {
 
               <td>
               {val_ser.starting_date}
+              </td>
+
+               <td>
+              {val_ser.end_date ? val_ser.end_date : '-'}
               </td>
 
               <td>
@@ -1487,8 +1577,13 @@ function AddClient() {
          <tr>
                    <td colSpan={7} className={styles.detail_service_total}>
                   
-                   Total Business Worth : ₹{get_total_cost('hosting')}
+                   Total Business Worth : 
                    
+                   </td>
+
+                   <td colSpan={2} className={styles.detail_service_total}
+                       style={{textAlign: 'left'}}>
+                    ₹{get_total_cost('hosting')}
                    </td>
                   </tr>
                        </tbody>
@@ -1618,7 +1713,7 @@ function AddClient() {
                 isMulti
                 options={user}
                 value={selectedOptions}
-                onChange={setSelectedOptions}
+                onChange={onHandleChangeAssign}
                 placeholder="Select"
                 className={errors.assigned_to !== '' && selectedOptions.length === 0 ? 
                   styles.add_form_multiselect_err
@@ -1724,6 +1819,7 @@ function AddClient() {
          show={close_modal}
          onHide={()=>setClose_modal(false)}
          path="/view-clients"
+         name='client'
          />
       }
 
@@ -1735,7 +1831,7 @@ function AddClient() {
         formData={formData}
         setFormData={setFormData}
         service_id={service_id}
-        setService_save={setService_save}
+        //setService_save={setService_save}
         setColor={setColor}/>
       }
 
@@ -1761,7 +1857,7 @@ function AddClient() {
           {/* {console.log('errors:',errors)} */}
       {/* {console.log('service_save:',service_save)} */}
 
-      {console.log('clear_check:',clear_check)}
+      {/* {console.log('clear_check:',clear_check)} */}
 
 
 

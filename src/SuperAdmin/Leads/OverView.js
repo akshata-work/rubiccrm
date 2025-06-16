@@ -5,7 +5,7 @@ import styles from '../styles/Leads/OverView.module.css'
 import Form from 'react-bootstrap/Form';
 import { PiSlidersHorizontal } from "react-icons/pi";
 
-import { format } from 'date-fns';
+import { endOfMonth, format, startOfMonth } from 'date-fns';
 
 //Date Range
 import DateRangePicker from 'react-bootstrap-daterangepicker';
@@ -82,8 +82,8 @@ function OverView() {
       //   end: new Date(),
       //  });
        const [dateRange, setDateRange] = useState({ 
-         start: new Date(),
-        end: new Date(),
+         start: startOfMonth(new Date()),
+        end: endOfMonth(new Date()),
        });
       
         // Function to handle date selection

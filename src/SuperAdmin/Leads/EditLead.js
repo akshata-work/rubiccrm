@@ -45,6 +45,7 @@ function EditLead() {
         monthly_revenue: '',
         annual_revenue: '',
         note: '',
+        expected_closure_date: '',
         services: [
           {
             parent_service: '',
@@ -73,6 +74,7 @@ function EditLead() {
       monthly_revenue: '',
       annual_revenue: '',
       note: '',
+      expected_closure_date: '',
       services: [
       {
         parent_service: '',
@@ -129,6 +131,7 @@ function EditLead() {
         lead_status: data.lead_status_id.toString(),
         lead_tag: data.lead_tag,
         note: data.notes,
+        expected_closure_date: data.expected_closure_date ? data.expected_closure_date : '',
         one_time_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as one_time_revenue
         monthly_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as monthly_revenue
         annual_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as annual_revenue
@@ -443,7 +446,8 @@ function EditLead() {
               notes: formData.note,
               status: 1,
               estimated_revenue: formData.one_time_revenue.replace('₹',''), //Later two more values will be added One-time,Monthly,Anual
-              referrer_name: formData.refer_name
+              referrer_name: formData.refer_name,
+              //expected_closure_date: formData.expected_closure_date, //Uncomment once added in api
             }
           //console.log('res_body:',res_body)
             //API
@@ -1031,7 +1035,7 @@ function EditLead() {
         
           <Row className='mb-4'>
           
-          <Col md={6}>
+          <Col md={4}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Status <span>*</span>
@@ -1061,7 +1065,7 @@ function EditLead() {
           </Form.Group>
           </Col>
 
-          <Col md={6}>
+          <Col md={4}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Tag <span>*</span>
@@ -1089,6 +1093,23 @@ function EditLead() {
                {errors.lead_tag}
            </Form.Control.Feedback>
           </Form.Group>
+          </Col>
+
+          <Col md={4}>
+          <Form.Group className={styles.add_form_grp}>
+                              <Form.Label className={styles.add_form_label}>
+                              Expected Closure Date
+                              </Form.Label>
+                              <Form.Control type='date'
+                                            min={new Date().toISOString().split("T")[0]}
+                                            name='expected_closure_date'
+                                            className={styles.add_form_input}
+                                            value={formData.expected_closure_date}
+                                            style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
+                                              fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
+                                              fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
+                                            onChange={(e)=> handleChange(e)}/>
+                            </Form.Group>
           </Col>
         </Row>
 
@@ -1192,7 +1213,9 @@ function EditLead() {
     <CloseModal
       show={close_modal}
       onHide={() => setClose_modal(false)}
-      path= "/view-leads"/>
+      path= "/view-leads"
+      name='edit'
+      />
 
       {/* Toast */}
       <MessageToast

@@ -74,6 +74,8 @@ function HostingService({props}) {
        const data = package_filtered_arr[0]
        const exist_name = localServiceInfo.hosting_info.length !== 0 ? 
                           localServiceInfo.hosting_info.some((item)=>item.package_id === data.id) ? true : false : false
+        //console.log('exist_name',exist_name)
+
         if(!exist_name)
         {
             setLocalServiceInfo((prevData)=>({
@@ -86,6 +88,7 @@ function HostingService({props}) {
                         package_id: data.id,
                         pay_cycle: '',
                         starting_date: '',
+                        end_date: '',
                         timelines: '',
                         cost: data.cost ? `₹${data.cost}` : '',
                         assigned_to: ''
@@ -101,6 +104,7 @@ function HostingService({props}) {
                 service_name: '',
                 pay_cycle: '',
                 starting_date: '',
+                end_date: '',
                 timelines: '',
                 cost: '',
                 assigned_to: ''
@@ -238,16 +242,28 @@ function HostingService({props}) {
             {
                 
             //Setting in hosting array
-            props.setFormData((prevData) => ({
-                ...prevData,
-                hosting_info: [
+            props.setFormData((prevData) => {
+                // ...prevData,
+                // hosting_info: [
+                //     ...prevData.hosting_info,
+                //     ...localServiceInfo.hosting_info //spread operator to unpack the array of object
+                // ]
+                const updatedData = {
+        ...prevData,
+        hosting_info: [
                     ...prevData.hosting_info,
                     ...localServiceInfo.hosting_info //spread operator to unpack the array of object
                 ]
-              }));
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+
+      return updatedData;
+              });
             
              
-            props.setService_save(true)
+            //props.setService_save(true)
               props.onHide()
               setLocalServiceInfo({
                 hosting_info: []
@@ -271,6 +287,8 @@ function HostingService({props}) {
                 timelines: service.timelines ? '' : 'Timelines is required',
                 pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
                 starting_date: service.starting_date ? '' : 'Starting date is required',
+                end_date: ((service.end_date !== '') && (service.starting_date === service.end_date)) ?
+                                'Start and End date cannot be same.Choose different end date' : '',
                 cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
                       ? 'Cost is required' : '',
                 assigned_to: service.assigned_to ? '' : 'Assigned to is required'
@@ -548,6 +566,29 @@ function HostingService({props}) {
                               </Form.Control.Feedback>
                         </Form.Group>
                         </div>
+
+                        <div>
+                        <Form.Group className={styles.add_form_grp}>
+                        <Form.Label className={styles.add_form_label}>
+                          End Date 
+                        </Form.Label>
+                        <Form.Control type='date'
+                          min={val_ser.starting_date !== '' ? 
+                          new Date(val_ser.starting_date).toISOString().split("T")[0] :
+                          new Date().toISOString().split("T")[0]}
+                          name='end_date'
+                          className={styles.add_form_input}
+                          value={val_ser.end_date}
+                          style={{ color: val_ser.end_date === "" ? "#CBCBCB" : "#000000",
+                          fontSize: val_ser.end_date === "" ? "13px" : "16px",
+                          fontWeight: val_ser.end_date === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
+                          onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                          isInvalid={!!errors.hosting_info[ser_index].end_date}/>
+                        <Form.Control.Feedback type='invalid'>
+                            {errors.hosting_info[ser_index].end_date}
+                        </Form.Control.Feedback>
+                        </Form.Group>
+                        </div>
                        
                         <div>
                             <Form.Group className={styles.add_form_grp}>
@@ -665,10 +706,11 @@ function HostingService({props}) {
             add_editOnHide={()=>props.onHide()}
             setClear_check={setClear_check}/>
           }
+
+          {console.log('errors:',errors)}
     </>
 
     
   )
 }
-
 export default HostingService

@@ -21,6 +21,7 @@ function OtherServiceEdit({props}) {
                 sub_service_arr: [],
                 pay_cycle: "",
                 starting_date: "",
+                end_date: '',
                 timelines: "",
                 cost: "",
                 assigned_to: ""
@@ -72,6 +73,7 @@ function OtherServiceEdit({props}) {
                                sub_service_arr: data[0].sub_service_arr,//acess the array of sub services
                                pay_cycle: data[0].pay_cycle,
                                starting_date: data[0].starting_date,
+                               end_date: data[0].end_date,
                                timelines: data[0].timelines,
                                cost: data[0].cost,
                                assigned_to: data[0].assigned_to
@@ -230,6 +232,7 @@ function OtherServiceEdit({props}) {
                     sub_service_id,
                     pay_cycle,
                     starting_date,
+                    end_date,
                     timelines,
                     cost,
                     assigned_to
@@ -255,6 +258,11 @@ function OtherServiceEdit({props}) {
                 if(starting_date === '')
                 {
                  newErrors.starting_date = 'Please select starting date'
+                }
+
+                if((end_date !== '') && (starting_date === end_date))
+                {
+                 newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
                 }
                 
                 if(timelines === '')
@@ -333,8 +341,8 @@ function OtherServiceEdit({props}) {
                                                         >
                                                             <option value='' disabled>Select</option>
                                                             {
-                                                                ((service_arr.length !== 0) &&
-                                                                 (service_arr.filter((val)=>val.status !== 0).length !==0)) ?
+                                                                ((service_arr.length !== 0)&&
+                                                              (service_arr.filter((val)=>val.status !== 0).length !== 0)) ?
                                                                 service_arr.filter((val)=>val.status !== 0).filter((val)=>val.id !== 4).map((val,index)=>{
                                                                   return <option value={val.id} key={index}>{val.service_name}</option>
                                                                 })
@@ -430,6 +438,31 @@ function OtherServiceEdit({props}) {
                                           </Form.Control.Feedback>
                                     </Form.Group>
                                     </div>
+
+                                     <div>
+                                    <Form.Group className={styles.add_form_grp}>
+                                      <Form.Label className={styles.add_form_label}>
+                                      End Date
+                                      </Form.Label>
+                                      <Form.Control type='date'
+                                                    min={localData.starting_date !== '' ? 
+                                                          new Date(localData.starting_date).toISOString().split("T")[0] :
+                                                         new Date().toISOString().split("T")[0]}
+                                                    name='end_date'
+                                                    className={styles.add_form_input}
+                                                    value={localData.end_date}
+                                                    style={{ color: localData.end_date === "" ? "#CBCBCB" : "#000000",
+                                                      fontSize: localData.end_date === "" ? "13px" : "16px",
+                                                      fontWeight: localData.end_date === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
+                                                    onChange={(e)=> handleChange(e)}
+                                                   isInvalid={!!errors.end_date}/>
+                                          <Form.Control.Feedback type='invalid'>
+                                              {errors.end_date}
+                                          </Form.Control.Feedback>
+                                    </Form.Group>
+                                    </div>
+
+                                     
                                    
                                     <div>
                                         <Form.Group className={styles.add_form_grp}>

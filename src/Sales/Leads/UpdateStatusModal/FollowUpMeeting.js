@@ -281,11 +281,7 @@ const meeting_type_arr = AddMeetingType
                                   style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
                                     fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
                                     fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
-                                  onChange={(e)=> handleChange(e)}
-                                   isInvalid={!!errors.expected_closure_date}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.expected_closure_date}
-                    </Form.Control.Feedback>
+                                  onChange={(e)=> handleChange(e)}/>
                   </Form.Group>
     
            {/* Notes */}

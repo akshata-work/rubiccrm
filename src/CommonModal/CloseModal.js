@@ -6,6 +6,23 @@ import { useNavigate } from 'react-router-dom';
 
 function CloseModal(props) {
     const navigate = useNavigate()
+
+    const close_yes = () =>
+    {
+      if(props.name)
+      {
+      if(props.name === 'client')
+      {
+        sessionStorage.removeItem('add_client');
+      }
+      else if(props.name === 'lead')
+      {
+        sessionStorage.removeItem('add_lead');
+      }
+
+      }
+      navigate(props.path)
+    }
   return (
     <>
       <Modal
@@ -26,7 +43,7 @@ function CloseModal(props) {
         
         <div className={styles.close_btn_main_div}>
         <button className={styles.close_modal_yes_btn}
-                onClick={()=>navigate(props.path)}>
+                onClick={()=>close_yes()}>
            Yes
         </button>
 

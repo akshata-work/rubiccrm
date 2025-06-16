@@ -67,6 +67,10 @@ function Login() {
     dispatch(role_val(''))
     dispatch(token_val(''))
     dispatch(role_id_val(''))
+
+    //Clear sessionStorage form data
+    sessionStorage.removeItem('add_client');
+    sessionStorage.removeItem('add_lead');
   },[])
 
   const onSubmit_fun = async (e) =>

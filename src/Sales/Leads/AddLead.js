@@ -48,6 +48,7 @@ function AddLead() {
         monthly_revenue: '',
         annual_revenue: '',
         note: '',
+        expected_closure_date: '',
         services: [
           {
             parent_service: '',
@@ -77,6 +78,7 @@ function AddLead() {
       monthly_revenue: '',
       annual_revenue: '',
       note: '',
+      expected_closure_date: '',
       services: [
       {
         parent_service: '',
@@ -85,6 +87,38 @@ function AddLead() {
       ]
     })
 
+   
+      //Get Session STorage since data should open in other tab
+         useEffect(()=>{
+          //console.log('sessionStorageLeads:',sessionStorage.getItem('add_lead'))
+          const stored_data = sessionStorage.getItem('add_lead')
+          if(stored_data !== null)
+          {
+             try {
+          const parsedData = JSON.parse(stored_data);
+          //console.log('parsedData:',parsedData)
+          setFormData(parsedData);
+    
+          //Set errors for coordination point
+          setErrors(({
+            ...errors,
+            services: parsedData.services.length !== 0 ?
+                               parsedData.services.map((val)=>({
+                                  parent_service: '',
+                                  sub_service: '',
+                               }))
+                               :
+                               {
+                                parent_service: '',
+                                sub_service: '',
+                               }
+    
+          }))
+        } catch (error) {
+          console.error("Error parsing sessionStorage data:", error);
+        }
+          }
+         },[])
 
     // OnChange
     const [refer_name_check,setRefer_name_check] = useState(false)
@@ -123,6 +157,7 @@ function AddLead() {
             {
               setRefer_name_check(false)
               newData[name] = value;
+               newData['refer_name'] = '';
               setFormData({
                 ...formData,
                 [name]: value,
@@ -145,6 +180,7 @@ function AddLead() {
               const numericValue = e.target.value.replace(/[^0-9.]/g, "");
               if ((numericValue.match(/\./g) || []).length > 1) {
                 e.target.value = ''
+                newData[name] = '';
                 return; // Prevent the change if there's more than one dot
               }
               else
@@ -176,6 +212,9 @@ function AddLead() {
                 [name]: null
             })
         }
+
+        //Storing in sessionStorage
+    sessionStorage.setItem('add_lead', JSON.stringify(newData));
     }
     // End of OnChange
    
@@ -219,29 +258,73 @@ function AddLead() {
             const res_data = await response.json()
             if(res_data.status === '1')
             {
-              setFormData((prevData)=>({
-            ...prevData,
-            services: prevData.services.map((form_val,index)=>
-                index_id === index ? 
-                {...form_val,
-                  parent_service: value,
-                  sub_service_arr: res_data.data,} 
-                : form_val
-            )
-            }))
+            //   setFormData((prevData)=>({
+            // ...prevData,
+            // services: prevData.services.map((form_val,index)=>
+            //     index_id === index ? 
+            //     {...form_val,
+            //       parent_service: value,
+            //       sub_service_arr: res_data.data,} 
+            //     : form_val
+            // )
+            // }))
+             setFormData((prevData) => {
+      const updatedService_info = prevData.services.map((form_val, index) => {
+        if (index_id === index) {
+          return { 
+            ...form_val, 
+            parent_service: value,
+            sub_service_arr: res_data.data,
+            };
+        }
+        return form_val;
+      });
+
+      const updatedData = {
+        ...prevData,
+        services: updatedService_info,
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_lead', JSON.stringify(updatedData));
+
+      return updatedData;
+    });
             }
             else
             {
-             setFormData((prevData)=>({
-            ...prevData,
-            services: prevData.services.map((form_val,index)=>
-                index_id === index ? 
-                {...form_val,
-                   parent_service: value,
-                  sub_service_arr: [],} 
-                : form_val
-            )
-            }))
+            //  setFormData((prevData)=>({
+            // ...prevData,
+            // services: prevData.services.map((form_val,index)=>
+            //     index_id === index ? 
+            //     {...form_val,
+            //        parent_service: value,
+            //       sub_service_arr: [],} 
+            //     : form_val
+            // )
+            // }))
+            setFormData((prevData) => {
+      const updatedService_info = prevData.services.map((form_val, index) => {
+        if (index_id === index) {
+          return { 
+            ...form_val, 
+            parent_service: value,
+            sub_service_arr: [],
+            };
+        }
+        return form_val;
+      });
+
+      const updatedData = {
+        ...prevData,
+        services: updatedService_info,
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_lead', JSON.stringify(updatedData));
+
+      return updatedData;
+    });
             }
           }
           catch(error)
@@ -252,12 +335,34 @@ function AddLead() {
        else
        {
         
-        setFormData((prevData)=>({
-            ...prevData,
-            services: prevData.services.map((form_val,index)=>
-                index_id === index ? {...form_val,[name]: value} : form_val
-            )
-            }))
+        // setFormData((prevData)=>({
+        //     ...prevData,
+        //     services: prevData.services.map((form_val,index)=>
+        //         index_id === index ? {...form_val,[name]: value} : form_val
+        //     )
+        //     }))
+
+         setFormData((prevData) => {
+      const updatedService_info = prevData.services.map((form_val, index) => {
+        if (index_id === index) {
+          return { 
+            ...form_val, 
+            [name]: value
+            };
+        }
+        return form_val;
+      });
+
+      const updatedData = {
+        ...prevData,
+        services: updatedService_info,
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_lead', JSON.stringify(updatedData));
+
+      return updatedData;
+    });
        }
          //Clearing the errors
          if (errors.services && errors.services[index_id]?.[name]) {
@@ -306,14 +411,25 @@ function AddLead() {
    {
       if(formData.services.length !== 1)
       {
-        setFormData((prevData)=>({
-          ...prevData,
-          services: prevData.services.filter((val,index)=>index!==id)
-        }))
+        // setFormData((prevData)=>({
+        //   ...prevData,
+        //   services: prevData.services.filter((val,index)=>index!==id)
+        // }))
+
+        setFormData((prevData)=>{
+          const updatedData = {
+        ...prevData,
+        services: prevData.services.filter((val,index)=>index!==id),
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_lead', JSON.stringify(updatedData));
+       return updatedData;
+        })
 
         setErrors((prevData)=>({
           ...prevData,
-          services: prevData.services.filter((val,index)=>index!==id)
+          services: prevData.services ? prevData.services.filter((val,index)=>index!==id) : []
         }))
 
       }
@@ -362,9 +478,10 @@ function AddLead() {
           notes: formData.note,
           status: 1,
           estimated_revenue: formData.one_time_revenue.replace('₹',''), //Later two more values will be added One-time,Monthly,Anual
-          referrer_name: formData.refer_name
+          referrer_name: formData.refer_name,
+          //expected_closure_date: formData.expected_closure_date, //Uncomment once added in api
         }
-      //console.log('res_body:',res_body)
+      console.log('res_body:',res_body)
        try
        {
          
@@ -377,9 +494,12 @@ function AddLead() {
           body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        //console.log('res_data:',res_data)
+        console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
+
+          //Clearing the local storage data
+          sessionStorage.removeItem('add_lead');
          navigate('/view-leads')
         }
         else
@@ -455,7 +575,7 @@ function AddLead() {
                 value === '' || // For single fields it checks that there is no error meaning the value is ''
                 (Array.isArray(value) && value.every((item) => //isArray checks that the value is Array and
                     Object.values(item).every((val) => val === '')
-                )) // For arrays like coordination_info and service_info
+                )) // For arrays like sevices and service_info
         );
 
     }
@@ -471,6 +591,8 @@ function AddLead() {
         // if(isFormDataFilled ) //If form is filled
         if((clear_check))
         {
+           //Clearing the local storage data
+          sessionStorage.removeItem('add_lead');
             //setClose_modal(true)
             navigate('/view-leads')
         }
@@ -659,7 +781,7 @@ function AddLead() {
                         <option value='' disabled>Select</option>
               {
                 ((get_industries.length !== 0) &&
-                 (get_industries.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
+              (get_industries.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
                  get_industries.filter((val)=>val.status ? val.status !== 0 : val).map((val,index)=>{
                     return <option value={val.id} key={index}>{val.industry_name}</option>
                  })
@@ -876,7 +998,7 @@ function AddLead() {
                                            isInvalid={!!errors.services[ser_index].parent_service}>
                                         <option value='' disabled>Select</option>
                                         {
-                                          ((service_arr.length !== 0) && 
+                                          ((service_arr.length !== 0) &&
                                         (service_arr.filter((val)=>val.status !== 0).length !== 0)) ?
                                             service_arr.filter((val)=>val.status !== 0).map((val,index)=>{
                                                 return <option value={val.id} key={index}>{val.service_name}</option>
@@ -947,7 +1069,7 @@ function AddLead() {
         
           <Row className='mb-4'>
           
-          <Col md={6}>
+          <Col md={4}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Status <span>*</span>
@@ -977,7 +1099,7 @@ function AddLead() {
           </Form.Group>
           </Col>
 
-          <Col md={6}>
+          <Col md={4}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Lead Tag <span>*</span>
@@ -1005,6 +1127,24 @@ function AddLead() {
                {errors.lead_tag}
            </Form.Control.Feedback>
           </Form.Group>
+          </Col>
+
+          <Col md={4}>
+          <Form.Group className={styles.add_form_grp}>
+                    <Form.Label className={styles.add_form_label}>
+                    Expected Closure Date
+                    </Form.Label>
+                    <Form.Control type='date'
+                                  min={new Date().toISOString().split("T")[0]}
+                                  name='expected_closure_date'
+                                  className={styles.add_form_input}
+                                  value={formData.expected_closure_date}
+                                  style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
+                                    fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
+                                  onChange={(e)=> handleChange(e)}/>
+                   
+                  </Form.Group>
           </Col>
         </Row>
 
@@ -1112,7 +1252,9 @@ function AddLead() {
       <CloseModal
         show={close_modal}
         onHide={() => setClose_modal(false)}
-        path= "/view-leads"/>
+        path= "/view-leads"
+        name='lead'
+        />
 
         {/* Toast */}
         <MessageToast
@@ -1123,5 +1265,6 @@ function AddLead() {
     </>
   )
 }
+
 
 export default AddLead

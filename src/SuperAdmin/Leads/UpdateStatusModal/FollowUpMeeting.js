@@ -270,23 +270,19 @@ const meeting_type_arr = AddMeetingType
           </Form.Group>
 
            <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Expected Closure Date
-                    </Form.Label>
-                    <Form.Control type='date'
-                                  min={new Date().toISOString().split("T")[0]}
-                                  name='expected_closure_date'
-                                  className={styles.add_form_input}
-                                  value={formData.expected_closure_date}
-                                  style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
-                                    fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
-                                    fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
-                                  onChange={(e)=> handleChange(e)}
-                                   isInvalid={!!errors.expected_closure_date}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.expected_closure_date}
-                    </Form.Control.Feedback>
-                  </Form.Group>
+                              <Form.Label className={styles.add_form_label}>
+                              Expected Closure Date
+                              </Form.Label>
+                              <Form.Control type='date'
+                                            min={new Date().toISOString().split("T")[0]}
+                                            name='expected_closure_date'
+                                            className={styles.add_form_input}
+                                            value={formData.expected_closure_date}
+                                            style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
+                                              fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
+                                              fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
+                                            onChange={(e)=> handleChange(e)}/>
+                            </Form.Group>
     
            {/* Notes */}
           <Form.Group className={styles.add_form_grp}>

@@ -21,6 +21,7 @@ function OtherServices({props}) {
                     sub_service_id: '',
                     pay_cycle: "",
                     starting_date: "",
+                    end_date: '',
                     timelines: "",
                     cost: "",
                     assigned_to: ""
@@ -36,6 +37,7 @@ function OtherServices({props}) {
                     sub_service_arr: [],
                     pay_cycle: "",
                     starting_date: "",
+                    end_date: '',
                     timelines: "",
                     cost: "",
                     assigned_to: ""
@@ -102,6 +104,7 @@ function OtherServices({props}) {
                             sub_service_id: '',
                             pay_cycle: "",
                             starting_date: "",
+                            end_date: '',
                             timelines: "",
                             cost: "",
                             assigned_to: ""
@@ -118,6 +121,7 @@ function OtherServices({props}) {
                     sub_service_id: '',
                     pay_cycle: "",
                     starting_date: "",
+                    end_date: '',
                     timelines: "",
                     cost: "",
                     assigned_to: ""
@@ -280,16 +284,29 @@ function OtherServices({props}) {
             if (validateForm()) //If returning true than submits
             {
                 //Setting in hosting array
-                props.setFormData((prevData) => ({
-                    ...prevData,
-                    service_info: [
+                props.setFormData((prevData) => {
+                    // ...prevData,
+                    // service_info: [
+                    //     ...prevData.service_info,
+                    //     ...localServiceInfo.service_info //spread operator to unpack the array of object
+                    // ]
+
+                     const updatedData = {
+        ...prevData,
+        service_info: [
                         ...prevData.service_info,
                         ...localServiceInfo.service_info //spread operator to unpack the array of object
                     ]
-                  }));
+      };
+
+      // Save to sessionStorage
+      sessionStorage.setItem('add_client', JSON.stringify(updatedData));
+
+      return updatedData;
+                  });
                 
                 
-                props.setService_save(true)
+                //props.setService_save(true)
                 setLocalServiceInfo({
                   service_info: []
                 })
@@ -308,6 +325,8 @@ function OtherServices({props}) {
                     timelines: service.timelines ? '' : 'Timelines is required',
                     pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
                     starting_date: service.starting_date ? '' : 'Starting date is required',
+                    end_date: ((service.end_date !== '') && (service.starting_date === service.end_date)) ?
+                                'Start and End date cannot be same.Choose different end date' : '',
                     cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
                           ? 'Cost is required' : '',
                     assigned_to: service.assigned_to ? '' : 'Assigned to is required'
@@ -510,6 +529,29 @@ function OtherServices({props}) {
                                              isInvalid={!!errors.service_info[ser_index].starting_date}/>
                                     <Form.Control.Feedback type='invalid'>
                                         {errors.service_info[ser_index].starting_date}
+                                    </Form.Control.Feedback>
+                              </Form.Group>
+                              </div>
+
+                              <div>
+                              <Form.Group className={styles.add_form_grp}>
+                                <Form.Label className={styles.add_form_label}>
+                                End Date 
+                                </Form.Label>
+                                <Form.Control type='date'
+                                               min={val_ser.starting_date !== '' ? 
+                                                    new Date(val_ser.starting_date).toISOString().split("T")[0] :
+                                                    new Date().toISOString().split("T")[0]}
+                                              name='end_date'
+                                              className={styles.add_form_input}
+                                              value={val_ser.end_date}
+                                              style={{ color: val_ser.end_date === "" ? "#CBCBCB" : "#000000",
+                                                fontSize: val_ser.end_date === "" ? "13px" : "16px",
+                                                fontWeight: val_ser.end_date === "" ? "300px" : "400",  }} // Apply red color if placeholder is selected
+                                              onChange={(e)=> handleChange_multiForms(e,ser_index)}
+                                             isInvalid={!!errors.service_info[ser_index].end_date}/>
+                                    <Form.Control.Feedback type='invalid'>
+                                        {errors.service_info[ser_index].end_date}
                                     </Form.Control.Feedback>
                               </Form.Group>
                               </div>

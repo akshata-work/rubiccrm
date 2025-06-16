@@ -22,6 +22,7 @@ function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg,setCol
     sub_service_id: '',
     pay_cycle: "",
     starting_date: "",
+    end_date: '',
     timelines: "",
     cost: "",
     assigned_to: ''
@@ -198,6 +199,7 @@ const server_arr = useGetServerList()
         sub_service_id: formData.sub_service_id,
         pay_cycle: formData.pay_cycle,
         starting_date: formData.starting_date,
+        //end_date: formData.end_date, //Ucomment once added in api
         timelines: formData.timelines,
         cost: formData.cost.replace('₹',''),
         assigned_to: formData.assigned_to
@@ -224,6 +226,7 @@ const server_arr = useGetServerList()
             sub_service_id: '',
             pay_cycle: "",
             starting_date: "",
+            end_date: '',
             timelines: "",
             cost: "",
             assigned_to: "",
@@ -260,6 +263,7 @@ const server_arr = useGetServerList()
         sub_service_id,
         pay_cycle,
         starting_date,
+        end_date,
         timelines,
         cost,
         assigned_to
@@ -281,6 +285,11 @@ const server_arr = useGetServerList()
      if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
      
      if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+
+     if((end_date !== '') && (starting_date === end_date))
+      {
+        newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
+      }
 
      if(timelines === '') {newErrors.timelines = 'Please enter timelines'}
 
@@ -568,6 +577,30 @@ const pay_cycle_arr = AddPayScale
                           isInvalid={!!errors.starting_date}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.starting_date}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
+
+        <Col md={6}>
+        {/* End Date */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            End Date 
+            </Form.Label>
+            <Form.Control type='date'
+                          name='end_date'
+                          min={formData.starting_date !== '' ? 
+                              new Date(formData.starting_date).toISOString().split("T")[0] :
+                              new Date().toISOString().split("T")[0]}
+                          className={styles.add_form_input}
+                          value={formData.end_date}
+                          style={{ color: formData.end_date === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.end_date === "" ? "13px" : "16px",
+                            fontWeight: formData.end_date === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.end_date}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.end_date}
             </Form.Control.Feedback>
           </Form.Group>
         </Col>

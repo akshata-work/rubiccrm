@@ -30,6 +30,7 @@ function EditModal(props) {
                 sub_service_id: '',
                 pay_cycle: "",
                 starting_date: "",
+                end_date: '',
                 timelines: "",
                 cost: "",
                 assigned_to: ""
@@ -123,6 +124,7 @@ function EditModal(props) {
                     sub_service_id: data.sub_service_id !== 'undefined' && data.sub_service_id !== null ? data.sub_service_id : '',
                     pay_cycle: data.pay_cycle !== 'undefined' && data.pay_cycle !== null ? data.pay_cycle : '',
                     starting_date: data.starting_date ? format(new Date(data.starting_date), 'yyyy-MM-dd') : '',
+                    end_date: data.end_date ? format(new Date(data.end_date), 'yyyy-MM-dd') : '',
                     timelines: data.timelines !== 'undefined' && data.timelines !== null ? data.timelines : '',
                     cost: data.cost !== 'undefined' && data.cost !== null ? `₹${data.cost}` : '',
                     assigned_to: data.assigned_to ? data.assigned_to : ''
@@ -234,6 +236,7 @@ function EditModal(props) {
                     sub_service_id: formData.sub_service_id,
                     pay_cycle: formData.pay_cycle,
                     starting_date: formData.starting_date,
+                    //end_date: formData.end_date, //Uncomment once added api
                     timelines: formData.timelines,
                     cost: formData.cost.replace('₹',''),
                     assigned_to: formData.assigned_to
@@ -260,6 +263,7 @@ function EditModal(props) {
                         sub_service_id: '',
                         pay_cycle: "",
                         starting_date: "",
+                        end_date: '',
                         timelines: "",
                         cost: "",
                         assigned_to: ''
@@ -297,6 +301,7 @@ function EditModal(props) {
                      sub_service_id,
                      pay_cycle,
                      starting_date,
+                     end_date,
                      timelines,
                      cost,
                      assigned_to
@@ -318,6 +323,11 @@ function EditModal(props) {
                   if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
                   
                   if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+
+                   if((end_date !== '') && (starting_date === end_date))
+                  {
+                     newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
+                  }
              
                   if(timelines === '') {newErrors.timelines = 'Please enter timelines'}
              
@@ -611,6 +621,29 @@ function EditModal(props) {
                 {errors.starting_date}
             </Form.Control.Feedback>
           </Form.Group>
+
+                  {/* End Date */}
+          <Form.Group className={styles.add_form_grp}>
+                      <Form.Label className={styles.add_form_label}>
+                      End Date 
+                      </Form.Label>
+                      <Form.Control type='date'
+                                    name='end_date'
+                                    min={formData.starting_date !== '' ? 
+                                        new Date(formData.starting_date).toISOString().split("T")[0] :
+                                        new Date().toISOString().split("T")[0]}
+                                    className={styles.add_form_input}
+                                    value={formData.end_date}
+                                    style={{ color: formData.end_date === "" ? "#CBCBCB" : "#000000",
+                                      fontSize: formData.end_date === "" ? "13px" : "16px",
+                                      fontWeight: formData.end_date === "" ? "300px" : "400", }}
+                                    onChange={(e)=> handleChange(e)}
+                                    isInvalid={!!errors.end_date}/>
+                      <Form.Control.Feedback type='invalid'>
+                          {errors.end_date}
+                      </Form.Control.Feedback>
+          </Form.Group>
+          
 
 
           {/* Timelines */}

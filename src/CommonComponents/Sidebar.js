@@ -100,6 +100,10 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
       dispatch(reg_id_val(''))
       dispatch(role_val(''))
       dispatch(token_val(''))
+
+      //Clearing session Storage of forms
+      sessionStorage.removeItem('add_client');
+      sessionStorage.removeItem('add_lead');
   }
   
   //Redux Data

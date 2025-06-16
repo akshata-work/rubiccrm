@@ -27,40 +27,40 @@ ChartJS.register(
 
 function WeekTeamPerformance() {
    //API
-     useEffect(()=>{
-       getGraphData()
-     },[])
+    //  useEffect(()=>{
+    //    getGraphData()
+    //  },[])
      
-     const auth_token = useSelector((state)=>state.crm_authData.token)
-     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-     const [data_arr,setData_arr] = useState({})
-     const getGraphData = async() =>
-     {
-       try
-       {
-          const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/team-performance/${reg_id}`,{
-           method: 'GET',
-           headers: {
-               'x-auth-token' : auth_token
-           }
-       })
+    //  const auth_token = useSelector((state)=>state.crm_authData.token)
+    //  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+    //  const [data_arr,setData_arr] = useState({})
+    //  const getGraphData = async() =>
+    //  {
+    //    try
+    //    {
+    //       const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/team-performance/${reg_id}`,{
+    //        method: 'GET',
+    //        headers: {
+    //            'x-auth-token' : auth_token
+    //        }
+    //    })
    
-       const res_data = await response.json()
-       //console.log('res_data_team:',res_data)
-       if(res_data.status === '1')
-         {
-           setData_arr(res_data.data)
-         }
-         else
-         {
-           setData_arr({})
-         }
-       }
-       catch(error)
-       {
-         console.error('Api error:',error)
-       }
-     }
+    //    const res_data = await response.json()
+    //    //console.log('res_data_team:',res_data)
+    //    if(res_data.status === '1')
+    //      {
+    //        setData_arr(res_data.data)
+    //      }
+    //      else
+    //      {
+    //        setData_arr({})
+    //      }
+    //    }
+    //    catch(error)
+    //    {
+    //      console.error('Api error:',error)
+    //    }
+    //  }
     
     const team_options = {
         indexAxis: 'y',
@@ -174,19 +174,29 @@ function WeekTeamPerformance() {
   return (
     <>
     {
-        Object.keys(data_arr || {}).length !== 0 && Array.isArray(data_arr.datasets) && data_arr.datasets.length > 0 ?
+        // Object.keys(data_arr || {}).length !== 0 && Array.isArray(data_arr.datasets) && data_arr.datasets.length > 0 ?
         <Bar data={{
-          labels: data_arr.labels,
-          datasets:  data_arr.datasets.map((val) => ({
-            label: val.label ?? '',
-            data: val.data ?? [],
-            backgroundColor: val.backgroundColor ?? 'transparent',
-            hoverBackgroundColor: val.backgroundColor ?? 'transparent', // Dark blue on hover
+          // labels: data_arr.labels,
+          // datasets:  data_arr.datasets.map((val) => ({
+          //   label: val.label ?? '',
+          //   data: val.data ?? [],
+          //   backgroundColor: val.backgroundColor ?? 'transparent',
+          //   hoverBackgroundColor: val.backgroundColor ?? 'transparent', // Dark blue on hover
+          //   borderRadius: 20,
+          // }))
+           labels: ['Vikram', 'Rahul', 'Rohit', 'Sachin'],
+    datasets: [
+        {
+            label: 'Performance',
+            data: [60, 70, 50, 120],
+            backgroundColor: ['#2DCFF5', '#2DCFF5', '#2DCFF5', '#2DCFF5'],
+            hoverBackgroundColor: ['#1888AF', '#1888AF', '#1888AF', '#1888AF'], // Dark blue on hover
             borderRadius: 20,
-          }))
+        }
+      ]
       }} options={team_options} />
-      :
-      <NoDataFound/>
+      // :
+      // <NoDataFound/>
 
     }
     </>
