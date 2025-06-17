@@ -24,12 +24,17 @@ import { format } from 'date-fns';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import { useSelector } from 'react-redux';
 import { GetProjDetails } from './APIDetails/GetProjDetails';
-import { TbCalendarDue } from "react-icons/tb";
+import { TbCalendarDue, TbPlayerStop } from "react-icons/tb";
 import { RiTaskLine } from "react-icons/ri";
 import { FiUsers } from "react-icons/fi";
 import ArchieveTask from './ArchieveTask';
 import UpdateStatusTask from './UpdateStatusTask';
 import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
+
+//Icons
+import { VscDebugStart } from "react-icons/vsc";
+import { IoMdPause } from "react-icons/io";
+import { RxResume } from "react-icons/rx";
 
 const CreateAutoTaskModal =lazy(()=>import('./CreateAutoTaskModal'));
 
@@ -77,12 +82,13 @@ function ProjectDetails() {
     const [addModal,setAddModal] = useState(false)
     const [archive_modal,setArchive_modal] = useState(false)
      const [status_modal,setStatus_modal] = useState(false)
+  const [task_status,setTask_status] = useState('New')
      //Create auto task
      const [auto_task,setAuto_task] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id,archive_modal,auto_task,status_modal])
+    },[addModal,project_id,archive_modal,auto_task,status_modal,task_status])
 
     const getTaskData = async() =>
     {
@@ -197,6 +203,13 @@ function ProjectDetails() {
         return result[0].name
       }
      }
+  }
+
+  //Task Status
+  const task_status_fun = (id,name) =>
+  {
+    //Remove this code on api integration since the status data will come from api
+   setTask_status(name)
   }
   return (
     <>
@@ -606,8 +619,56 @@ function ProjectDetails() {
                       </td>
 
                       <td>
+                        <div className='d-flex gap-3'>
+
                         <div className={styles.list_status_div}>
                         {val.status !== 'undefined' && val.status !== null ? get_satus(val.status) : '-'}
+                        </div>
+                        
+                        {
+                          task_status !== 'Stopped' &&
+                          task_status === 'New' ?
+                           <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'In Progress')}//Later when integrating api remove the 'In Progress'
+                              >
+                          <VscDebugStart/>
+                        <div className='action_text_div'>
+                            Start
+                        </div>
+                        </div>
+                        :
+                        task_status === 'In Progress' ?
+                         <div className='d-flex gap-2'>
+                          <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'Paused')}>
+                          <IoMdPause/>
+                        <div className='action_text_div'>
+                            Pause
+                        </div>
+                        </div>
+
+                        <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'Stopped')}>
+                          <TbPlayerStop/>
+                        <div className='action_text_div'>
+                            Stop
+                        </div>
+                        </div>
+                         </div>
+                        :
+                        task_status === 'Paused' ?
+                        <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'In Progress')}>
+                          <RxResume/>
+                        <div className='action_text_div'>
+                            Resume
+                        </div>
+                        </div>
+                        :
+                        ''
+                         
+                        }
+                        
                         </div>
                       </td>
 
@@ -699,7 +760,7 @@ function ProjectDetails() {
     } 
     </>
    }
-   {/* {console.log('auto_task:',auto_task)} */}
+   {console.log('auto_task:',auto_task)}
     </>
     :
     <Loader/>

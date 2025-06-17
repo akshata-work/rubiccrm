@@ -410,6 +410,7 @@ function ViewLeads() {
 const source_doughnut_arr = useGetDoughnutSource()
 //console.log('source_doughnut:',source_doughnut)
 const [source_doughnut,setSource_doughnut] = useState([])
+//const chartRef_source = useRef(null); // Ref to Chart instance
   useEffect(()=>{
     if(source_doughnut_arr.status === '1')
       {
@@ -450,6 +451,31 @@ const options3 = {
     customText: {  main: 'Source',sub: 10  }
    };
 
+// Show tooltip of highest value on first load
+// useEffect(() => {
+//   if (!chartRef_source.current) return;
+
+//   const chart = chartRef_source.current;
+//   console.log('chart:',chart)
+//   const data = serviceDoughnutSafeData_source.map((val) => val.value);
+
+//   if (!data.length) return;
+
+//   const maxIndex = data.indexOf(Math.max(...data));
+
+//   const segment = chart.getDatasetMeta(0).data[maxIndex];
+
+//   if (segment) {
+//     chart.setActiveElements([
+//       { datasetIndex: 0, index: maxIndex }
+//     ]);
+//     chart.tooltip.setActiveElements(
+//       [{ datasetIndex: 0, index: maxIndex }],
+//       { x: segment.x, y: segment.y }
+//     );
+//     chart.update();
+//   }
+// },[serviceDoughnutSafeData_source]); // Trigger only when data updates
 
 
 
@@ -790,6 +816,7 @@ const options3 = {
         <Doughnut data={chart3Data} options={options3} plugins={[
                         doughnutLabel
                        ]}
+                       //ref={chartRef_source}
                         className={styles.view_lead_chart} />
         <p className={styles.view_lead_chart_title}>
          Source    

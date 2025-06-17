@@ -286,6 +286,11 @@ const server_arr = useGetServerList()
      
      if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
 
+      if((starting_date !== '') && (starting_date > end_date))
+      {
+        newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
+      }
+
      if((end_date !== '') && (starting_date === end_date))
       {
         newErrors.end_date = 'Start and End date cannot be same.Choose different end date'

@@ -21,7 +21,7 @@ import ClearUploadAttachmentDataModal from './ClearUploadAttachmentDataModal';
 function UploadAttachmentModal(props) {
   //FormData
   const [formData,setFormData] = useState({
-   file_name: '',
+   // file_name: '',
     link: '',
     note: ''
  })
@@ -29,10 +29,10 @@ function UploadAttachmentModal(props) {
 
  const [errors,setErrors] = useState({
 
-  file_name: '',
+//   file_name: '',
   link: '',
   note: '',
-  file_name_link: ''
+//   file_name_link: ''
  })
 
 
@@ -40,30 +40,30 @@ function UploadAttachmentModal(props) {
  const [clear_check,setClear_check] = useState(true)
  const handleChange = (e) =>
  {
-
-    setErrors({
-        ...errors,
-        file_name_link: ''
-    })
+  
+   //  setErrors({
+   //      ...errors,
+   //      file_name_link: ''
+   //  })
 
     const {name,value} = e.target
     setClear_check(value !== '' ? false : true)
     const newData = {...formData}
-    if(name === 'file_name')
-      {
-       const selectedFile = e.target.files[0];
-       if (selectedFile) {
-          setFormData({
-           ...formData,
-           [name]: selectedFile
-          })
-       }
-      }
-      else
-      {
+   //  if(name === 'file_name')
+   //    {
+   //     const selectedFile = e.target.files[0];
+   //     if (selectedFile) {
+   //        setFormData({
+   //         ...formData,
+   //         [name]: selectedFile
+   //        })
+   //     }
+   //    }
+   //    else
+   //    {
         newData[name] = value;
         setFormData(newData) 
-      }
+      // }
 
      //Clearing errors
      if(!!errors[name])
@@ -94,15 +94,15 @@ function UploadAttachmentModal(props) {
       try
       {
         var formdata = new FormData()
-           if(formData.file_name !== '')
-           {
-            formdata.append('files',formData.file_name)
-           }
-           if(formData.link !== '')
-           {
+         //   if(formData.file_name !== '')
+         //   {
+         //    formdata.append('files',formData.file_name)
+         //   }
+         //   if(formData.link !== '')
+         //   {
             formdata.append('file_url',formData.link)
             formdata.append('file_note',formData.note)
-           }
+         //   }
            formdata.append('uploaded_by',role_id)
            
               
@@ -123,7 +123,7 @@ function UploadAttachmentModal(props) {
       if(res_data.status === '1')
       {
         setFormData({
-          file_name: '',
+          //file_name: '',
           link: '',
           note: ''
          })
@@ -156,6 +156,7 @@ function UploadAttachmentModal(props) {
  const validate = () =>
  {
      const {
+      link,
     note
      } = {...formData}
 
@@ -163,15 +164,23 @@ function UploadAttachmentModal(props) {
 
      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
      
-     if((formData.file_name === '') && (formData.link === '')) 
-        {newErrors.file_name_link = 'Please upload the attachment or enter the link'}
+   //   if((formData.file_name === '') && (formData.link === '')) 
+   //      {newErrors.file_name_link = 'Please upload the attachment or enter the link'}
 
-      if((formData.link !== '') && (!urlPattern.test(formData.link)))
+   if(link === '') 
+   {newErrors.link = 'Please enter the link'}
+
+      if((link !== '') && (!urlPattern.test(link)))
       {
          newErrors.link = 'Please enter valid the file link'
       }
 
-      if((formData.link !== '') && (note === ''))
+      // if((link !== '') && (note === ''))
+      //   {
+      //      newErrors.note = 'Please enter note'
+      //   }
+
+      if(note === '')
         {
            newErrors.note = 'Please enter note'
         }
@@ -199,12 +208,12 @@ function UploadAttachmentModal(props) {
 
 
 //Upload Agreement
-const upload_agreeRef = useRef()
+// const upload_agreeRef = useRef()
 
-const handleButtonClick = () => 
-{
-upload_agreeRef.current.click(); // Triggers the file input click  
-};
+// const handleButtonClick = () => 
+// {
+// upload_agreeRef.current.click(); // Triggers the file input click  
+// };
 
 
 return (
@@ -229,14 +238,14 @@ Upload Attachment
 
 {/* Attachments */}
 <>
-<p className={`${styles.add_form_label} mb-0`}>
+{/* <p className={`${styles.add_form_label} mb-0`}>
 Attachment <span>*</span>
-</p>
+</p> */}
 
 
 
 
-<Form.Group className={styles.add_form_grp}>
+{/* <Form.Group className={styles.add_form_grp}>
 <Form.Label className={styles.add_form_label}>
 Upload Attachment
 </Form.Label>
@@ -262,11 +271,11 @@ Upload Attachment
 
 <p className={`${styles.add_form_label} mb-0  text-center`}>
 OR
-</p>
+</p> */}
 {/* Link */}
 <Form.Group className={styles.add_form_grp}>
 <Form.Label className={styles.add_form_label}>
-Link
+Link <span>*</span>
 </Form.Label>
 <Form.Control type='text'
              name='link'
@@ -275,7 +284,8 @@ Link
              value={formData.link}
              onChange={(e)=> handleChange(e)}
              isInvalid={!!errors.link}
-             style={{pointerEvents: formData.file_name !== '' ? 'none' : 'auto'}}/>
+             //style={{pointerEvents: formData.file_name !== '' ? 'none' : 'auto'}}
+             />
 <Form.Control.Feedback type='invalid'>
    {errors.link}
 </Form.Control.Feedback>
@@ -283,19 +293,19 @@ Link
 {/* </Col>
 </Row> */}
 
-{
+{/* {
     errors.file_name_link !== '' &&
     <p className='error_form_msg'>
         {errors.file_name_link}
     </p>
-}
+} */}
 
 {/* Note */}
-{
-    formData.link !== '' &&
+{/* {
+    formData.link !== '' && */}
 <Form.Group className={styles.add_form_grp}>
 <Form.Label className={styles.add_form_label}>
-Note
+Note <span>*</span>
 </Form.Label>
 <Form.Control as='textarea'
               rows={3}
@@ -309,7 +319,7 @@ Note
    {errors.note}
 </Form.Control.Feedback>
 </Form.Group>
-}
+{/* } */}
 
 </>
 

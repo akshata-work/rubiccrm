@@ -11,16 +11,16 @@ function ClearUploadAttachmentDataModal(props) {
     {
         props.setClear_check(true)
         props.setFormData({
-             file_name: '',
+             //file_name: '',
       link: '',
       note: ''
          })
 
      props.setErrors({
-         file_name: '',
+         //file_name: '',
       link: '',
       note: '',
-      file_name_link: ''
+     /// file_name_link: ''
          })
 
      props.onHide()
@@ -62,5 +62,6 @@ function ClearUploadAttachmentDataModal(props) {
     </>
   )
 }
+
 
 export default ClearUploadAttachmentDataModal

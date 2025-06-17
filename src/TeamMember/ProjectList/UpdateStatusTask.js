@@ -215,7 +215,7 @@ function UpdateStatusTask(props) {
     <>
        <Modal
    {...props}
-   size="lg"
+   size="md"
    aria-labelledby="contained-modal-title-vcenter"
    centered
    className={styles.timeline_modal}>

@@ -286,7 +286,11 @@ function HostingService({props}) {
                 package_id: service.package_id ? '' : 'Package name is required',
                 timelines: service.timelines ? '' : 'Timelines is required',
                 pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
-                starting_date: service.starting_date ? '' : 'Starting date is required',
+                starting_date: (service.starting_date === '') ? 
+                                  'Starting date is required' :
+                                  ((service.starting_date !== '') && (service.starting_date > service.end_date)) ?
+                                  "Start date cannot be a date after end date.Choose valid start date"
+                                  : '',
                 end_date: ((service.end_date !== '') && (service.starting_date === service.end_date)) ?
                                 'Start and End date cannot be same.Choose different end date' : '',
                 cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'

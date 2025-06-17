@@ -16,8 +16,16 @@ import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import { format } from 'date-fns';
 import { useSelector } from 'react-redux';
-import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import Loader from '../../CommonComponents/Loader';
+import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
+import UpdateStatusTask from '../ProjectList/UpdateStatusTask';
+import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+
+//Icons
+import { VscDebugStart } from "react-icons/vsc";
+import { IoMdPause } from "react-icons/io";
+import { RxResume } from "react-icons/rx";
+import { TbPlayerStop } from "react-icons/tb";
 
 function TaskList() {
 
@@ -26,10 +34,12 @@ function TaskList() {
   //Add project
   const [add_modal,setAdd_modal] = useState(false)
   const [loading,setLoading] = useState(false)
+  const [status_modal,setStatus_modal] = useState(false)
+  const [task_status,setTask_status] = useState('New')//This will be empty on load on api integration
 
   useEffect(()=>{
       getTaskData()
-  },[add_modal])
+  },[add_modal,status_modal,task_status])
 
   const auth_token = useSelector((state)=>state.crm_authData.token)
    const getTaskData = async() =>
@@ -151,6 +161,40 @@ const [color,setColor] = useState('')
       onHandle_fun(e)
     }
   }
+
+   const [task_id,setTask_id] = useState()
+   const status_fun = (id) =>
+      {
+        setStatus_modal(true)
+        setTask_id(id)
+      }
+  
+      //Status
+        const status_arr = PMSTaskStatus
+      const get_satus = (id) =>
+    {
+       if(status_arr.length !== 0)
+       {
+        const result = status_arr.filter((val)=>val.value === id)
+  
+        if(result.length !== 0)
+        {
+          return result[0].name
+        }
+        else
+        {
+          return result[0].name
+        }
+       }
+    }
+  
+     //Task Status
+    // const [task_status,setTask_status] = useState('New') keep state empty onload once api integration is done
+    const task_status_fun = (id,name) =>
+    {
+      //Remove this code on api integration since the status data will come from api
+     setTask_status(name)
+    }
   
 return (
 <>
@@ -306,6 +350,8 @@ return (
                           </div>
                   </div>
               </th>
+
+              <th></th>
               
           </tr>
       </thead>
@@ -348,12 +394,71 @@ return (
                     </td>
 
                     <td>
-                      <div className={styles.list_status_div}
-                           style={{backgroundColor: '#EDF1F5'}}
-                           >
-                      {val.status !== 'undefined' && val.status !== null ? CapitalizeFirstLetter(val.status) : '-'}
-                     </div>
+                     <div className='d-flex gap-3'>
+
+                        <div className={styles.list_status_div}
+                            style={{backgroundColor: '#EDF1F5'}}>
+                        {val.status !== 'undefined' && val.status !== null ? get_satus(val.status) : '-'}
+                        </div>
+                        
+                        {
+                          task_status !== 'Stopped' &&
+                          task_status === 'New' ?
+                           <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'In Progress')}//Later when integrating api remove the 'In Progress'
+                              >
+                          <VscDebugStart/>
+                        <div className='action_text_div'>
+                            Start
+                        </div>
+                        </div>
+                        :
+                        task_status === 'In Progress' ?
+                         <div className='d-flex gap-2'>
+                          <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'Paused')}>
+                          <IoMdPause/>
+                        <div className='action_text_div'>
+                            Pause
+                        </div>
+                        </div>
+
+                        <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'Stopped')}>
+                          <TbPlayerStop/>
+                        <div className='action_text_div'>
+                            Stop
+                        </div>
+                        </div>
+                         </div>
+                        :
+                        task_status === 'Paused' ?
+                        <div className='action_view_edit_del_div'
+                              onClick={()=>task_status_fun(val.id,'In Progress')}>
+                          <RxResume/>
+                        <div className='action_text_div'>
+                            Resume
+                        </div>
+                        </div>
+                        :
+                        ''
+                         
+                        }
+                        
+                        </div>
                     </td>
+
+                     <td>
+                        <Dropdown align="end">
+                    <Dropdown.Toggle className={styles.list_drp}>
+                    Action
+                    </Dropdown.Toggle>
+              
+                    <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>status_fun(val.id)}>Update Status</Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+                        </td>
 
                     
                 </tr>
@@ -365,6 +470,26 @@ return (
   }
 </div>
 {/* End of List */}
+
+ {
+          status_modal &&
+          <UpdateStatusTask
+          show={status_modal}
+          onHide={()=>setStatus_modal(false)}
+          task_id={task_id}
+          setToast_show={setToast_show}
+          setApi_del_msg={setApi_del_ter_msg}
+          setColor={setColor}/>
+        }
+  
+      {
+        toast_show &&
+      <MessageToast
+        show={toast_show}
+        setShow={setToast_show}
+        api_msg={api_del_ter_msg}
+      color={color}/>
+      }
   </>
   :
   <Loader/>

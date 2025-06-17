@@ -353,7 +353,11 @@ function CreateProforma() {
         const newErrors = {
             client_id: formData.client_id ? '' : 'Select the company name',
             client_name: formData.client_name ? '' : 'Enter the client name',
-            date: formData.date ? '' : 'Select the date',
+            date: (formData.date === '') ? 
+              'Date is required' :
+              ((formData.date !== '') && (formData.date > formData.validity_date)) ?
+              "Date cannot be a date after end date.Choose valid date"
+              : '',
             addr: formData.addr ? '' : 'Enter the address',
             validity_date: formData.validity_date ? '' : 'Select the validity date',
             ...((formData.validity_date !== '') && (formData.date === formData.validity_date) && {
@@ -551,7 +555,9 @@ function CreateProforma() {
           Validity Date <span>*</span>
           </Form.Label>
           <Form.Control type='date'
-                        min={new Date().toISOString().split("T")[0]}
+                       min={formData.date !== '' ? 
+                              new Date(formData.date).toISOString().split("T")[0] :
+                              new Date().toISOString().split("T")[0]}
                         name='validity_date'
                         className={styles.add_form_input}
                         value={formData.validity_date}

@@ -10,13 +10,13 @@ function ClearAttachmentTabModal(props) {
     {
         props.setClear_check(true)
         props.setFormData({
-      file_name: '',
+      //file_name: '',
        link: '',
        note: ''
       })
 
      props.setErrors({
-      file_name: '',
+      //file_name: '',
        link: '',
        note: ''
       })

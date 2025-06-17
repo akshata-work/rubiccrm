@@ -275,6 +275,11 @@ function EditPMS(props) {
                     if(project_manager_id === '') {newErrors.project_manager_id = 'Please select user'}
            
                     if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+
+                    if((starting_date !== '') && (starting_date > due_date))
+      {
+        newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
+      }
            
                     if(due_date === '') {newErrors.due_date = 'Please select the due date'}
                     
@@ -571,7 +576,9 @@ function EditPMS(props) {
             </Form.Label>
             <Form.Control type='date'
                           name='due_date'
-                          min={new Date().toISOString().split("T")[0]}
+                           min={formData.starting_date !== '' ? 
+                              new Date(formData.starting_date).toISOString().split("T")[0] :
+                              new Date().toISOString().split("T")[0]}
                           className={styles.add_form_input}
                           value={formData.due_date}
                           style={{ color: formData.due_date === "" ? "#CBCBCB" : "#000000",
