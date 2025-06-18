@@ -168,7 +168,7 @@
 
 .overview_client_title_div
 {
-    /* width: 236px; */
+    width: 236px;
     background: #1992BC;
     display: flex;
     justify-content: center;
@@ -207,7 +207,7 @@
 
 .overview_client_name_div
 {
-    /* width: 236px; */
+    width: 236px;
     background: #1992BC;
     display: flex;
     align-items: center;  

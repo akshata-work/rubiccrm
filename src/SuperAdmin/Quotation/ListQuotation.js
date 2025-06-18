@@ -136,7 +136,7 @@ function ListQuotation() {
          const contentRef_export = useRef(null)
          const export_tbl = useReactToPrint({
            contentRef: contentRef_export,
-           documentTitle: 'Leads List'
+           documentTitle: 'Quotation List'
          })
 
          //CSV

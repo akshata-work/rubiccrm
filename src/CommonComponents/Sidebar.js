@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 //Css
 import styles from  '../styles/CommonComponents/Sidebar.module.css'
@@ -7,7 +7,7 @@ import styles from  '../styles/CommonComponents/Sidebar.module.css'
 import logo from '../assets/logo.png'
 
 
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FaAngleDown } from 'react-icons/fa6';
 import { GoDotFill } from "react-icons/go";
 
@@ -25,9 +25,71 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
 
   //Toggle Drp
   const navigate = useNavigate()
-  const toggle_drp_fun = (index,first_path) =>
+  const location = useLocation();
+const [activeDropdownIndex, setActiveDropdownIndex] = useState(null);
+
+useEffect(() => {
+  const currentPath = location.pathname;
+
+   const matchedIndex = main_list.findIndex(menu =>
+    menu.submenu &&
+    menu.sub_menu_arr.some(sub =>
+      currentPath === sub.menu_path || 
+      (sub.extra_paths && sub.extra_paths.some(extra => currentPath === extra))
+    )
+  );
+
+  //console.log('matchedIndex:',matchedIndex)
+  if(matchedIndex !== -1) //findIndex returns the position of the first element which satisfies the condition inside findIndex if it does'nt staisfy than it returns -1
+  {
+    //Removing other drp which are open
+        drp_ref.current.forEach((el)=>{
+          if(el)
+          {
+            el.classList.remove(styles.sidebar_display_drp)
+          }
+        })
+
+        //Removing other active class of drp title 
+        drp_title_ref.current.forEach((el)=>{
+          if(el)
+          {
+            el.classList.remove(styles.sidebar_active_drp_link)
+          }
+        })
+
+    drp_ref.current[matchedIndex].classList.add(styles.sidebar_display_drp)
+  drp_title_ref.current[matchedIndex].classList.add(styles.sidebar_active_drp_link)
+  setOpenDropdown(matchedIndex)
+  }
+  else //Without dropdown
+  {
+    //Removing other drp which are open
+        drp_ref.current.forEach((el)=>{
+          if(el)
+          {
+            el.classList.remove(styles.sidebar_display_drp)
+          }
+        })
+
+        //Removing other active class of drp title 
+        drp_title_ref.current.forEach((el)=>{
+          if(el)
+          {
+            el.classList.remove(styles.sidebar_active_drp_link)
+          }
+        })
+    setOpenDropdown(null)
+  }
+  
+
+  setActiveDropdownIndex(matchedIndex);
+}, [location.pathname]);
+
+  const toggle_drp_fun = (index,first_path,isActiveDropdown) =>
   {
       navigate(first_path);
+      setActiveDropdownIndex(isActiveDropdown ? null : index)
 
       if(openDropdown === index)
       {
@@ -110,6 +172,9 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
   const user_role = useSelector((state)=> state.crm_authData.role)
   const fname = useSelector((state)=>state.crm_authData.fname)
   const lname = useSelector((state)=>state.crm_authData.lname)
+
+
+
   return (
     <>
       <div className={styles.sidebar_main_div} ref={sidebar_ref}>
@@ -128,7 +193,7 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
       {/* Main Menu */}
       <>
 
-      <ul className={styles.sidebar_menu_ul}>
+      {/* <ul className={styles.sidebar_menu_ul}>
         {
           main_list.map((val,index) => {
             return val.submenu ? 
@@ -186,7 +251,80 @@ function Sidebar({main_list,sidebar_ref,drp_ref,drp_title_ref,openDropdown,setOp
          
 
 
-      </ul>
+      </ul> */}
+
+      <ul className={styles.sidebar_menu_ul}>
+  {main_list.map((val, index) => {
+    const isActiveDropdown = index === activeDropdownIndex;
+
+    return val.submenu ? (
+      <li className={styles.sidebar_drp_li} key={index}>
+        <div
+          className={styles.sidebar_drp_main_div}
+           ref={(el) => drp_title_ref.current[index] = el}
+          //onClick={() => setActiveDropdownIndex(isActiveDropdown ? null : index)}
+          onClick={(e)=>toggle_drp_fun(index,val.sub_menu_arr[0].menu_path,isActiveDropdown)}
+        >
+          <p className="m-0 d-flex gap-2 align-items-center">
+            <val.icon_val className={styles.sidebar_icon} />
+            <span>{val.name}</span>
+          </p>
+          <FaAngleDown className={styles.sidebar_drp_angle_icon} />
+        </div>
+
+        <ul
+          className={styles.sidebar_drp_ul}
+          ref={(el) => drp_ref.current[index] = el}
+          style={{ display: isActiveDropdown ? 'block' : 'none' }}
+        >
+          {val.sub_menu_arr.map((sub_val, idx) => (
+            <li key={idx}>
+              <NavLink to={sub_val.menu_path}
+                           className={({ isActive }) => {
+                            return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` : styles.sidebar_drp_link;
+                          }}
+                           onTouchStart={(e) => {
+                           navigate(sub_val.menu_path);
+                           toggle_mob_fun(); // Call your sidebar close function
+                           }} 
+                           >
+                <div className={styles.siberbar_drp_link_sub_div}>
+                  <GoDotFill className={styles.sidebar_drp_dot_icon} />
+                  <span>{sub_val.menu_name}</span>
+                </div>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ) : (
+      <li key={index}>
+        <NavLink
+          to={val.path}
+          className={({ isActive }) =>
+            isActive
+              ? `${styles.sidebar_active_link} ${styles.sidebar_link}`
+              : val.extra_paths_main && val.extra_paths_main.some(extra => location.pathname.startsWith(extra)) ?
+              `${styles.sidebar_active_link} ${styles.sidebar_link}` 
+              :styles.sidebar_link
+          }
+          onClick={() => {
+            setActiveDropdownIndex(null);
+            remove_active_drp_fun()
+            toggle_mob_fun();
+          }}
+          onTouchStart={(e) => {
+                           navigate(val.path);
+                           toggle_mob_fun(); // Call your sidebar close function
+                           }}
+        >
+          <val.icon_val className={styles.sidebar_icon} />
+          <span>{val.name}</span>
+        </NavLink>
+      </li>
+    );
+  })}
+</ul>
       </>
       </div>
 

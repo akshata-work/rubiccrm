@@ -17,6 +17,7 @@ export const SAMainMenuList = [
         name: 'Dashboard',
         path: '/dashboard',
         submenu: false,
+        extra_paths_main: [],
         icon_val: LuLayoutDashboard,
     },
     {
@@ -30,31 +31,37 @@ export const SAMainMenuList = [
             id: 1,
             menu_name: 'View All Clients',
             menu_path: '/view-clients',
+            extra_paths: ['/cilent-details', '/edit-client'] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'Add Client',
             menu_path: '/add-client',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 3,
             menu_name: 'Services',
             menu_path: '/services',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 4,
             menu_name: 'Renewals & Billing',
             menu_path: '/renewal-and-billings',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 5,
             menu_name: 'Upcoming Terminations',
             menu_path: '/upcoming-terminations',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 6,
             menu_name: 'Terminated Services',
             menu_path: '/terminated-services',
+            extra_paths: [] // Add related paths here
         }
         ]
     },
@@ -69,21 +76,25 @@ export const SAMainMenuList = [
             id: 1,
             menu_name: 'Overview',
             menu_path: '/overview-leads',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'View Leads',
             menu_path: '/view-leads',
+            extra_paths: ['/lead-details','/edit-lead'] // Add related paths here
         },
         {
             id: 3,
             menu_name: 'Add Lead',
-            menu_path: '/add-lead'
+            menu_path: '/add-lead',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 4,
             menu_name: 'Follow-ups',
             menu_path: '/follow-ups',
+            extra_paths: [] // Add related paths here
         }
         ]
     },
@@ -98,6 +109,7 @@ export const SAMainMenuList = [
                 id: 1,
                 menu_name: 'View Quotations',
                 menu_path: '/view-quotations',
+                extra_paths: ['/create-quotation','/quotation-details','/edit-quotation'] // Add related paths here
             },
         ]
     },
@@ -105,6 +117,7 @@ export const SAMainMenuList = [
         id: 5,
         name: 'Proforma',
         path: '/view-proforma',
+        extra_paths_main: ['/create-proforma','/proforma-details','/edit-proforma'], // Add related paths here
         submenu: false,
         icon_val: LiaFileInvoiceSolid,
     },
@@ -119,16 +132,19 @@ export const SAMainMenuList = [
                 id: 1,
                 menu_name: 'Projects',
                 menu_path: '/pms',
+                extra_paths: ['/project-details'] // Add related paths here
             },
             {
                 id: 2,
                 menu_name: 'Add Projects',
                 menu_path: '/add-pms',
+                extra_paths: [] // Add related paths here
             },
             {
                 id: 3,
                 menu_name: 'Task',
                 menu_path: '/task-list',
+                extra_paths: ['/pms-task-details',] // Add related paths here
             },
             ]
     },
@@ -136,6 +152,7 @@ export const SAMainMenuList = [
         id: 7,
         name: 'Internal Tasks',
         path: '/internal-tasks',
+        extra_paths_main: ['/internal-task-details'],
         submenu: false,
         icon_val: CgNotes,
     },
@@ -150,11 +167,13 @@ export const SAMainMenuList = [
             id: 1,
             menu_name: 'Servers',
             menu_path: '/servers',
+            extra_paths: ['/server-details',] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'Packages',
             menu_path: '/packages',
+             extra_paths: [] // Add related paths here
         }
         ]
     },
@@ -163,6 +182,7 @@ export const SAMainMenuList = [
         name: 'Users',
         path: '/users',
         submenu: false,
+         extra_paths_main: [],
         icon_val: FaRegUser,
     },
     {
@@ -176,21 +196,25 @@ export const SAMainMenuList = [
             id: 1,
             menu_name: 'Departments',
             menu_path: '/master-departments',
+             extra_paths: [] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'Services',
             menu_path: '/master-services',
+             extra_paths: [] // Add related paths here
         },
         {
             id: 3,
             menu_name: 'Industries',
             menu_path: '/master-industries',
+             extra_paths: [] // Add related paths here
         },
         {
             id: 4,
             menu_name: 'Task Template',
             menu_path: '/task-template',
+             extra_paths: [] // Add related paths here
         }
         ]
     },
@@ -205,31 +229,37 @@ export const SAMainMenuList = [
             id: 1,
             menu_name: 'Sales Report',
             menu_path: '/sales-report-form',
+            extra_paths: ['/sales-report-result',] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'Active Clientele Report',
             menu_path: '/active-clientele-report-form',
+            extra_paths: ['/active-clientele-report-result',] // Add related paths here
         },
         {
             id: 3,
             menu_name: 'Team Report',
             menu_path: '/team-report-form',
+            extra_paths: ['/team-report-result',] // Add related paths here
         },
         {
             id: 4,
             menu_name: 'Terminations Report',
             menu_path: '/terminations-report',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 5,
             menu_name: 'Server Report',
             menu_path: '/server-report',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 6,
             menu_name: 'Renewal Report',
             menu_path: '/renewal-report',
+            extra_paths: [] // Add related paths here
         }
         ]
     },

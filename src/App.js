@@ -201,7 +201,6 @@ function App() {
           <Route path='view-proforma' element={<ListProforma/>}/>
           <Route path='create-proforma' element={<CreateProforma/>}/>
           <Route path='proforma-details' element={<ProformaDetails/>}/>
-          <Route path='proforma-details' element={<ProformaDetails/>}/>
           <Route path='edit-proforma' element={<ProformaEdit/>}/>
 
           {/* Tasks */}

@@ -9,6 +9,7 @@ export const SidebarList = [
         name: 'Dashboard',
         path: '/dashboard',
         submenu: false,
+         extra_paths_main: [],
         icon_val: LuLayoutDashboard,
     },
     {
@@ -22,26 +23,31 @@ export const SidebarList = [
             id: 1,
             menu_name: 'View All Clients',
             menu_path: '/view-clients',
+            extra_paths: ['/cilent-details', '/edit-client'] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'Add Client',
             menu_path: '/add-client',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 3,
             menu_name: 'Services',
             menu_path: '/services',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 4,
             menu_name: 'Upcoming Terminations',
             menu_path: '/upcoming-terminations',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 5,
             menu_name: 'Terminated Services',
             menu_path: '/terminated-services',
+            extra_paths: [] // Add related paths here
         }
         ]
     },
@@ -56,21 +62,25 @@ export const SidebarList = [
             id: 1,
             menu_name: 'Overview',
             menu_path: '/overview-leads',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 2,
             menu_name: 'View Leads',
             menu_path: '/view-leads',
+            extra_paths: ['/lead-details','/edit-lead'] // Add related paths here
         },
         {
             id: 3,
             menu_name: 'Add Lead',
-            menu_path: '/add-lead'
+            menu_path: '/add-lead',
+            extra_paths: [] // Add related paths here
         },
         {
             id: 4,
             menu_name: 'Follow-ups',
             menu_path: '/follow-ups',
+            extra_paths: [] // Add related paths here
         }
         ]
     },
@@ -78,6 +88,7 @@ export const SidebarList = [
         id: 7,
         name: 'Internal Tasks',
         path: '/internal-tasks',
+        extra_paths_main: ['/internal-task-details'],
         submenu: false,
         icon_val: CgNotes,
     }

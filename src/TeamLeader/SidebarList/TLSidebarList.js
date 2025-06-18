@@ -10,6 +10,7 @@ export const TLSidebarList = [
         name: 'Projects',
         path: '/pms',
         submenu: false,
+        extra_paths_main: ['/project-details','/pms-task-details'],
         icon_val: FiPieChart,
     },
     {
@@ -17,6 +18,7 @@ export const TLSidebarList = [
         name: 'Add Projects',
         path: '/add-pms',
         submenu: false,
+        extra_paths_main: [],
         icon_val: MdAddChart,
     },
     {
@@ -24,6 +26,7 @@ export const TLSidebarList = [
         name: 'Task',
         path: '/task-list',
         submenu: false,
+        extra_paths_main: [],
         icon_val: CgNotes,
     },
 ]

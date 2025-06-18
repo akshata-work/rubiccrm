@@ -128,96 +128,308 @@ function ViewLeads() {
 
     // Doughnut Chart
 
-    const options = {
-        responsive: true,
-        interaction: {
-            mode: 'index', // Ensures all datasets at the same index are shown
-            intersect: true, // Ensures tooltip appears even if hovering between points
-          },
-        plugins: {
-            legend: {
-                display: false,
-            },
-            tooltip: {
-                enabled: false, // Disable default tooltip
-                external: function (context) {
-                  let tooltipEl = document.getElementById('chart-tooltip-doughnut');
+    // const options = {
+    //     responsive: true,
+    //     interaction: {
+    //         mode: 'index', // Ensures all datasets at the same index are shown
+    //         intersect: true, // Ensures tooltip appears even if hovering between points
+    //       },
+    //     plugins: {
+    //         legend: {
+    //             display: false,
+    //         },
+    //         tooltip: {
+    //             enabled: false, // Disable default tooltip
+    //             external: function (context) {
+    //               let tooltipEl = document.getElementById('chart-tooltip-doughnut');
               
-                  if (!tooltipEl) {
-                    tooltipEl = document.createElement('div');
-                    tooltipEl.id = 'chart-tooltip-doughnut';
-                    // tooltipEl.style.width = '100px';
-                    tooltipEl.style.position = 'absolute';
-                    tooltipEl.style.background = '#ffffff';
-                    tooltipEl.style.border = '1px solid #EEEEEE';
-                    tooltipEl.style.borderRadius = '24px 24px 24px 0px';
-                    tooltipEl.style.padding = '10px 15px';
-                    tooltipEl.style.pointerEvents = 'none';
-                    tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
-                    tooltipEl.style.transition = 'all 0.2s ease-out';
-                    tooltipEl.style.zIndex = '10'
-                    document.body.appendChild(tooltipEl);
-                  }
+    //               if (!tooltipEl) {
+    //                 tooltipEl = document.createElement('div');
+    //                 tooltipEl.id = 'chart-tooltip-doughnut';
+    //                 // tooltipEl.style.width = '100px';
+    //                 tooltipEl.style.position = 'absolute';
+    //                 tooltipEl.style.background = '#ffffff';
+    //                 tooltipEl.style.border = '1px solid #EEEEEE';
+    //                 tooltipEl.style.borderRadius = '24px 24px 24px 0px';
+    //                 tooltipEl.style.padding = '10px 15px';
+    //                 tooltipEl.style.pointerEvents = 'none';
+    //                 tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
+    //                 tooltipEl.style.transition = 'all 0.2s ease-out';
+    //                 tooltipEl.style.zIndex = '10'
+    //                 document.body.appendChild(tooltipEl);
+    //               }
               
-                  const tooltipModel = context.tooltip;
-                  if (tooltipModel.opacity === 0) {
-                    tooltipEl.style.opacity = 0;
-                    return;
-                  }
+    //               const tooltipModel = context.tooltip;
+    //               if (tooltipModel.opacity === 0) {
+    //                 tooltipEl.style.opacity = 0;
+    //                 return;
+    //               }
               
-                  // Check if all datasets appear
-                  //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
+    //               // Check if all datasets appear
+    //               //console.log("Tooltip Data Points:", tooltipModel.dataPoints);
               
-                  let innerHtml = `<div style="display: flex; flex-direction: column; position: relative; z-index:15">`;
+    //               let innerHtml = `<div style="display: flex; flex-direction: column; position: relative; z-index:15">`;
               
-                  tooltipModel.dataPoints.forEach((point) => {
-                    const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
-                    //Adding another div to the innerHTML
-                    innerHtml += `
-                        <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase;
-                                      word-break: break-word;">
-                        ${label}
-                        </span>
-                        <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
-                        ${label === 'No Data' ? '0' : raw.toLocaleString()}
-                        </span>
-                        `;
-                  });
+    //               tooltipModel.dataPoints.forEach((point) => {
+    //                 const { dataset, raw,label } = point; //dataset gives borderColor,label and raw gives data
+    //                 //Adding another div to the innerHTML
+    //                 innerHtml += `
+    //                     <span style="font-size: 12px; font-weight: 600; color: #131313; margin-bottom: 0px; text-transform: uppercase;
+    //                                   word-break: break-word;">
+    //                     ${label}
+    //                     </span>
+    //                     <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
+    //                     ${label === 'No Data' ? '0' : raw.toLocaleString()}
+    //                     </span>
+    //                     `;
+    //               });
               
-                  innerHtml += `</div>`;
-                  tooltipEl.innerHTML = innerHtml;
+    //               innerHtml += `</div>`;
+    //               tooltipEl.innerHTML = innerHtml;
           
-                  // Get chart position the tooltip position
-                  const chartRect = context.chart.canvas.getBoundingClientRect();
-                  const tooltipWidth = tooltipEl.offsetWidth || 180;
-                  const tooltipHeight = tooltipEl.offsetHeight || 50;
+    //               // Get chart position the tooltip position
+    //               const chartRect = context.chart.canvas.getBoundingClientRect();
+    //               const tooltipWidth = tooltipEl.offsetWidth || 180;
+    //               const tooltipHeight = tooltipEl.offsetHeight || 50;
           
-                  let left = chartRect.left + window.scrollX + tooltipModel.caretX + 15;
-                  let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
+    //               let left = chartRect.left + window.scrollX + tooltipModel.caretX + 15;
+    //               let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
           
-                  // Prevent overflowing right
-                  if (left + tooltipWidth > window.innerWidth) {
-                      left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
-                  }
+    //               // Prevent overflowing right
+    //               if (left + tooltipWidth > window.innerWidth) {
+    //                   left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
+    //               }
           
-                  // Prevent overflowing left
-                  if (left < 10) {
-                      left = 10;
-                  }
+    //               // Prevent overflowing left
+    //               if (left < 10) {
+    //                   left = 10;
+    //               }
           
-                  // Prevent overflowing top
-                  if (top < 10) {
-                      top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
-                  }
+    //               // Prevent overflowing top
+    //               if (top < 10) {
+    //                   top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
+    //               }
           
-                  tooltipEl.style.left = `${left}px`;
-                  tooltipEl.style.top = `${top}px`;
-                  tooltipEl.style.opacity = 1;
-                }
-              },
+    //               tooltipEl.style.left = `${left}px`;
+    //               tooltipEl.style.top = `${top}px`;
+    //               tooltipEl.style.opacity = 1;
+    //             }
+    //           },
+    //     },
+    //     cutout: '80%'
+    // };
+  
+    //To show the tooltip on load
+    const generateOptions = (tooltipId, customText) => {
+  let tooltipShown = false; // closure variable
+
+  return {
+    responsive: true,
+    interaction: {
+      mode: 'index',
+      intersect: true,
+    },
+    customText: customText,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        enabled: false,
+        external: function (context) {
+          const tooltipModel = context.tooltip;
+
+          let tooltipEl = document.getElementById(tooltipId);
+          if (!tooltipEl) {
+            tooltipEl = document.createElement('div');
+            tooltipEl.id = tooltipId;
+            tooltipEl.style.position = 'absolute';
+            tooltipEl.style.background = '#ffffff';
+            tooltipEl.style.border = '1px solid #EEEEEE';
+            tooltipEl.style.borderRadius = '24px 24px 24px 0px';
+            tooltipEl.style.padding = '10px 15px';
+            tooltipEl.style.pointerEvents = 'none'; // don't capture mouse
+            tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
+            tooltipEl.style.transition = 'all 0.2s ease-out';
+            tooltipEl.style.zIndex = '10';
+            document.body.appendChild(tooltipEl);
+          }
+          
+          if (tooltipModel.opacity === 0) {
+            // tooltipEl.style.opacity = 0;
+            // return;
+            const chart = context.chart;
+
+  const data = chart.data.datasets?.[0]?.data || [];
+if (!data.length) return; //If from api the data is coming empty so that the page does'nt break
+
+const maxValue = Math.max(...data);
+if (maxValue === -Infinity) return; //If from api the data is coming empty so that the page does'nt break
+
+const maxIndex = data.indexOf(maxValue);
+const segment = chart.getDatasetMeta(0).data?.[maxIndex];
+if (!segment) return; //If from api the data is coming empty so that the page does'nt break
+
+  const label = chart.data.labels[maxIndex];
+  const value = data[maxIndex];
+  const color = chart.data.datasets[0].backgroundColor[maxIndex];
+
+  const innerHtml = `
+    <div style="display: flex; flex-direction: column;">
+      <span style="font-size: 12px; font-weight: 600; color: #131313;">${label}</span>
+      <span style="font-size: 16px; color: ${color}; font-weight: 700">${value.toLocaleString()}</span>
+    </div>`;
+
+  tooltipEl.innerHTML = innerHtml;
+
+   const chartRect = context.chart.canvas.getBoundingClientRect();
+          const tooltipWidth = tooltipEl.offsetWidth || 180;
+          const tooltipHeight = tooltipEl.offsetHeight || 50;
+
+          let left = chartRect.left + window.scrollX + tooltipModel.caretX + 15;
+          let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
+
+          if (left + tooltipWidth > window.innerWidth) {
+            left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
+          }
+          if (left < 10) left = 10;
+          if (top < 10) {
+            top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
+          }
+
+          tooltipEl.style.left = `${left}px`;
+          tooltipEl.style.top = `${top}px`;
+  tooltipEl.style.opacity = 1;
+  return; // prevent normal hover tooltip rendering
+          }
+
+          let innerHtml = `<div style="display: flex; flex-direction: column;">`;
+
+          tooltipModel.dataPoints.forEach((point) => {
+            const { dataset, raw, label } = point;
+            innerHtml += `
+              <span style="font-size: 12px; font-weight: 600; color: #131313;">
+                ${label}
+              </span>
+              <span style="font-size: 16px; color: ${dataset.backgroundColor[point.dataIndex]}; font-weight: 700">
+                ${label === 'No Data' ? '0' : raw.toLocaleString()}
+              </span>
+            `;
+          });
+
+          innerHtml += `</div>`;
+          tooltipEl.innerHTML = innerHtml;
+
+          const chartRect = context.chart.canvas.getBoundingClientRect();
+          const tooltipWidth = tooltipEl.offsetWidth || 180;
+          const tooltipHeight = tooltipEl.offsetHeight || 50;
+
+          let left = chartRect.left + window.scrollX + tooltipModel.caretX + 15;
+          let top = chartRect.top + window.scrollY + tooltipModel.caretY - tooltipHeight - 10;
+
+          if (left + tooltipWidth > window.innerWidth) {
+            left = chartRect.left + window.scrollX + tooltipModel.caretX - tooltipWidth - 15;
+          }
+          if (left < 10) left = 10;
+          if (top < 10) {
+            top = chartRect.top + window.scrollY + tooltipModel.caretY + 10;
+          }
+
+          tooltipEl.style.left = `${left}px`;
+          tooltipEl.style.top = `${top}px`;
+          tooltipEl.style.opacity = 1;
         },
-        cutout: '80%'
-    };
+      },
+    },
+    animation: {
+      onComplete: (animation) => {
+        if (tooltipShown) return; // prevent repeat
+        tooltipShown = true; // mark as done
+
+        const chart = animation.chart;
+        const data = chart.data.datasets?.[0]?.data || [];
+if (!data.length) return;
+
+const maxValue = Math.max(...data);
+if (maxValue === -Infinity) return;
+
+const maxIndex = data.indexOf(maxValue);
+const segment = chart.getDatasetMeta(0).data?.[maxIndex];
+if (!segment) return;
+
+
+        if (segment) {
+          chart.setActiveElements([{ datasetIndex: 0, index: maxIndex }]);
+          chart.tooltip.setActiveElements(
+            [{ datasetIndex: 0, index: maxIndex }],
+            { x: segment.x, y: segment.y }
+          );
+          chart.update();
+        }
+      },
+    },
+    cutout: '80%',
+  };
+};
+
+ // Handle mouse leave - restore highest tooltip
+  const handleMouseLeave = (e) => {
+     //console.log('Mouse left canvas', e.target);
+    // Get canvas from event target
+    const canvas = e.target;
+
+    // Get Chart instance by canvas id
+    const chart = ChartJS.getChart(canvas);
+
+    if (!chart) return;
+
+    const data = chart.data.datasets?.[0]?.data || [];
+    //console.log('data:',data)
+if (!data.length) return;
+
+const maxValue = Math.max(...data);
+if (maxValue === -Infinity) return;
+
+const maxIndex = data.indexOf(maxValue);
+const segment = chart.getDatasetMeta(0).data?.[maxIndex];
+if (!segment) return;
+
+    if (segment) {
+      chart.setActiveElements([{ datasetIndex: 0, index: maxIndex }]);
+      chart.tooltip.setActiveElements(
+        [{ datasetIndex: 0, index: maxIndex }],
+        { x: segment.x, y: segment.y }
+      );
+      chart.update();
+    }
+  };
+
+  // Handle mouse enter - clear active tooltip so hover works
+  const handleMouseEnter = (e) => {
+     //console.log('Mouse enter canvas', e.target);
+    const canvas = e.target;
+    const chart = ChartJS.getChart(canvas);
+    if (!chart) return;
+
+    chart.setActiveElements([]);
+    chart.tooltip.setActiveElements([], { x: 0, y: 0 });
+    chart.update();
+  };
+
+  //To clear the tooltip from the DOM which comes on load so that it is not shown in other places
+  useEffect(() => {
+  return () => {
+    const tooltipIds = [
+      'chart-tooltip-doughnut-1',
+      'chart-tooltip-doughnut-2',
+      'chart-tooltip-doughnut-3',
+      'chart-tooltip-doughnut-4',
+    ];
+
+    tooltipIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+  };
+}, []);
     
     const doughnutLabel = {
         id: 'doughnutLabel',
@@ -301,10 +513,17 @@ function ViewLeads() {
                          customText: { main: 'Industry',sub: 10 }
                         };
     
-    const options1_industry = {
-              ...options,
-           customText: { main: 'Industry',sub: 10 }
-   };
+  //   const options1_industry = {
+  //             ...options,
+  //          customText: { main: 'Industry',sub: 10 }
+  //  };
+  
+  //Need to set the option this way so that tooltip id is different for each graph
+  //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
+  const options1_industry = generateOptions('chart-tooltip-doughnut-1', {
+  main: 'Industry',
+  sub: 10
+});
 
    //Service
     //API data
@@ -357,10 +576,17 @@ function ViewLeads() {
                          customText: { main: 'Service',sub: 10 }
                         };
     
-    const options1 = {
-              ...options,
-           customText: { main: 'Service',sub: 10 }
-   };
+  //   const options1 = {
+  //             ...options,
+  //          customText: { main: 'Service',sub: 10 }
+  //  };
+  
+   //Need to set the option this way so that tooltip id is different for each graph
+  //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
+  const options1 = generateOptions('chart-tooltip-doughnut-2', {
+  main: 'Service',
+  sub: 10
+});
 
   //Status
   //API data
@@ -401,16 +627,22 @@ function ViewLeads() {
                          datasets: [{ ...baseDataConfigStatus.datasets[0], data: serviceDoughnutSafeData_status.map((val)=>val.value) }],
                          customText: { main: 'Status',sub: 10}
                         };
-  const options2 = {
-    ...options,
-    customText: { main: 'Status',sub: 10 }
-    };
+  // const options2 = {
+  //   ...options,
+  //   customText: { main: 'Status',sub: 10 }
+  //   };
+  
+   //Need to set the option this way so that tooltip id is different for each graph
+  //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
+  const options2 = generateOptions('chart-tooltip-doughnut-3', {
+  main: 'Status',
+  sub: 10
+});
 
 //Source
 const source_doughnut_arr = useGetDoughnutSource()
 //console.log('source_doughnut:',source_doughnut)
 const [source_doughnut,setSource_doughnut] = useState([])
-//const chartRef_source = useRef(null); // Ref to Chart instance
   useEffect(()=>{
     if(source_doughnut_arr.status === '1')
       {
@@ -446,38 +678,18 @@ const baseDataConfigSource = {
                          customText: { main: 'Source',sub: 10 }
                         };
 
-const options3 = {
-    ...options,
-    customText: {  main: 'Source',sub: 10  }
-   };
-
-// Show tooltip of highest value on first load
-// useEffect(() => {
-//   if (!chartRef_source.current) return;
-
-//   const chart = chartRef_source.current;
-//   console.log('chart:',chart)
-//   const data = serviceDoughnutSafeData_source.map((val) => val.value);
-
-//   if (!data.length) return;
-
-//   const maxIndex = data.indexOf(Math.max(...data));
-
-//   const segment = chart.getDatasetMeta(0).data[maxIndex];
-
-//   if (segment) {
-//     chart.setActiveElements([
-//       { datasetIndex: 0, index: maxIndex }
-//     ]);
-//     chart.tooltip.setActiveElements(
-//       [{ datasetIndex: 0, index: maxIndex }],
-//       { x: segment.x, y: segment.y }
-//     );
-//     chart.update();
-//   }
-// },[serviceDoughnutSafeData_source]); // Trigger only when data updates
+// const options3 = {
+//     ...options,
+//     customText: {  main: 'Source',sub: 10  }
+//    };
 
 
+ //Need to set the option this way so that tooltip id is different for each graph
+  //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
+const options3 = generateOptions('chart-tooltip-doughnut-4', {
+  main: 'Source',
+  sub: 10
+});
 
     const [formData,setFormData] = useState({
         source_id: '',
@@ -756,6 +968,8 @@ const options3 = {
     <Doughnut data={chart1Data_industry} options={options1_industry} plugins={[
                     doughnutLabel
                    ]}
+                   onMouseLeave={handleMouseLeave}
+                   onMouseEnter={handleMouseEnter}
                     className={styles.view_lead_chart} />
     <p className={styles.view_lead_chart_title}>
     Industry    
@@ -775,6 +989,8 @@ const options3 = {
     <Doughnut data={chart1Data} options={options1} plugins={[
                     doughnutLabel
                    ]}
+                   onMouseLeave={handleMouseLeave}
+                   onMouseEnter={handleMouseEnter}
                     className={styles.view_lead_chart} />
     <p className={styles.view_lead_chart_title}>
     Service    
@@ -795,6 +1011,8 @@ const options3 = {
     <Doughnut data={chart2Data} options={options2} plugins={[
                     doughnutLabel
                    ]}
+                   onMouseLeave={handleMouseLeave}
+               onMouseEnter={handleMouseEnter}
                     className={styles.view_lead_chart} />
      <p className={styles.view_lead_chart_title}>
     Status    
@@ -813,10 +1031,12 @@ const options3 = {
       {
         //source_doughnut.length !== 0 &&
         <>
-        <Doughnut data={chart3Data} options={options3} plugins={[
+        <Doughnut //ref={chartRef_source}
+                  data={chart3Data} options={options3} plugins={[
                         doughnutLabel
                        ]}
-                       //ref={chartRef_source}
+                       onMouseLeave={handleMouseLeave}
+               onMouseEnter={handleMouseEnter}
                         className={styles.view_lead_chart} />
         <p className={styles.view_lead_chart_title}>
          Source    

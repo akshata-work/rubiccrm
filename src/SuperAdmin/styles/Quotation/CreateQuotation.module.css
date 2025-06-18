@@ -258,8 +258,10 @@
 
 .create_powered_logo_img
 {
-    width: 68px;
-    height: 19px;
+    /* width: 68px;
+    height: 19px; */
+    width: 52px;
+    height: 18px;
     
 }
 
