@@ -143,14 +143,18 @@ const server_arr = useGetServerList()
             setFormData({
               ...formData,
               service_name: value,
+              sub_service_id: '', //Since on change of the service the sub service shouldn't show first value selected
               server_name: '',
               package_name: '',
             })
           }
           else
-          {
-            newData[name] = value;
-            setFormData(newData)
+          { 
+            setFormData({
+              ...formData,
+              [name]: value,
+              sub_service_id: '' //Since on change of the service the sub service shouldn't show first value selected
+            })
           }
            
         }
@@ -705,7 +709,6 @@ const pay_cycle_arr = AddPayScale
           setErrors={setErrors}
           setClear_check={setClear_check}/>
         }
-
     </>
   )
 }

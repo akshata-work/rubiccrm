@@ -543,7 +543,7 @@ function AddClient() {
                 })),
               status: formData.status //commented timebeing
           }
-          console.log('res_body:',res_body)
+          //console.log('res_body:',res_body)
           try
           {
             const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/add`,{
@@ -555,12 +555,12 @@ function AddClient() {
               body: JSON.stringify(res_body)
             })
             const res_data = await response.json()
-            console.log('res_data:',res_data)
+            //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
               //Clearing local Storage of form
               sessionStorage.removeItem('add_client');
-             navigate('/view-clients')
+             navigate(lead_id !== '' ? '/view-leads' : '/view-clients')
             }
             else
             {
@@ -672,7 +672,7 @@ function AddClient() {
         {
           //Clearing local Storage of form
               sessionStorage.removeItem('add_client');
-          navigate('/view-clients')
+        navigate(lead_id !== '' ? '/view-leads' : '/view-clients')
         }
         else
         {
@@ -1818,7 +1818,7 @@ function AddClient() {
         <CloseModal
          show={close_modal}
          onHide={()=>setClose_modal(false)}
-         path="/view-clients"
+         path={lead_id !== '' ? '/view-leads' : '/view-clients'}
          name='client'
          />
       }

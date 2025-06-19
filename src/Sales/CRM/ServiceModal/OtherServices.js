@@ -211,6 +211,7 @@ function OtherServices({props}) {
                         id === index ? 
                         {...form_val,
                          service_id: props.formData.services,
+                         sub_service_id: '', //Since on change of the service the sub service shouldn't show first value selected
                          [name]: value} : form_val
                     )
                     }))

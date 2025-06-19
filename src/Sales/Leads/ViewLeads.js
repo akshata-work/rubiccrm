@@ -42,6 +42,7 @@ import DateRangePicker from 'react-bootstrap-daterangepicker';
 import 'bootstrap/dist/css/bootstrap.css';
 import 'bootstrap-daterangepicker/daterangepicker.css';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
+import useGetDoughnutIndustry from './useGetDoughnutIndustry';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -90,8 +91,14 @@ function ViewLeads() {
             //console.log('res_data_list:',res_data)
             if(res_data.status === '1')
             {
-                setLeadsData(res_data.leads)
-                setOriginalDataLeads(res_data.leads) //For search bar
+              const data = res_data.leads.map((val)=>({
+                ...val,
+                created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
+                closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+              }))
+              //console.log('res_data_list_data:',data)
+                setLeadsData(data)
+                setOriginalDataLeads(data) //For search bar
                 setTotal_pages(res_data.total_pages)
                 setLoading(true)
             }
@@ -270,7 +277,7 @@ const segment = chart.getDatasetMeta(0).data?.[maxIndex];
 if (!segment) return; //If from api the data is coming empty so that the page does'nt break
 
   const label = chart.data.labels[maxIndex];
-  const value = data[maxIndex];
+  const value = chart.data.labels[maxIndex] !== "No Data" ? data[maxIndex] : 0; //When there is no data coming from the api than it should show 0 in place of 1 since in the fallback 
   const color = chart.data.datasets[0].backgroundColor[maxIndex];
 
   const innerHtml = `
@@ -383,6 +390,7 @@ if (!segment) return;
     if (!chart) return;
 
     const data = chart.data.datasets?.[0]?.data || [];
+    //console.log('data:',data)
 if (!data.length) return;
 
 const maxValue = Math.max(...data);
@@ -464,7 +472,7 @@ if (!segment) return;
       industry: false
     })
     //Industry
-     const industry_doughnut_arr = useGetDoughnutService()
+     const industry_doughnut_arr = useGetDoughnutIndustry()
     const [industry_doughnut,setIndustry_doughnut] = useState([])
     //console.log('industry_doughnut:',industry_doughnut)
     useEffect(()=>{
@@ -732,8 +740,13 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         //console.log('res_data_filter:',res_data)
         if(res_data.status === '1')
         {
-            setLeadsData(res_data.leads)
-            setOriginalDataLeads(res_data.leads) //For search bar
+          const data = res_data.leads.map((val)=>({
+                ...val,
+                created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
+                closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+              }))
+            setLeadsData(data)
+            setOriginalDataLeads(data) //For search bar
             //setTotal_pages(res_data.total_pages) //Set the total pages
 
         }
@@ -775,12 +788,13 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             //Filtering
             const filtered_data = originalDataLeads.filter((val)=>
              val.created_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-             val.lead_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.full_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
              val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.closure_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-             val.estimated_revenue?.toLowerCase().includes(e.target.value.toLowerCase()) 
+             val.estimated_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
+
             )
              
             //console.log('filtered_data:',filtered_data)
@@ -832,12 +846,13 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
 
       //CSV
       const headers = [
-        { label: 'Lead Name', key: 'lead_name' },
-        { label: 'Industry', key: 'industry' },
+        { label: 'Created Date', key: 'created_date' },
+        { label: 'Lead Name', key: 'full_name' },
         { label: 'Company Name', key: 'company_name' },
         { label: 'Handled By', key: 'sales_representative' },
-        { label: 'Source', key: 'source' },
-        { label: 'Status', key: 'status' }
+        { label: 'Status', key: 'status' },
+        { label: 'Estimated Closure Date', key: 'closure_date' },
+         { label: 'Estimated Revenue', key: 'estimated_revenue' }
       ];
       const downloadCSV = () => {
         if(leadsData.length !== 0)
@@ -1228,10 +1243,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                             Date <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  
-                                           //onClick={() => handleSort('created_date')}
+                                           onClick={() => handleSort('created_date')}
                                   />
                                 <FaAngleDown className={styles.list_angle} 
-                                             //onClick={() => handleSort('created_date')}
+                                             onClick={() => handleSort('created_date')}
                                   />
                                 </div>
                         </div>
@@ -1240,8 +1255,8 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                         <div className='d-flex gap-2 align-items-center'>
                             Lead Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('lead_name')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_name')}/>
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('full_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('full_name')}/>
                                 </div>
                         </div>
                     </th>
@@ -1253,14 +1268,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                                 </div>
                         </div>
                     </th>
-                    <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                            Lead Source <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source')}/>
-                                </div>
-                        </div>
-                    </th>
+                    
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Status <div className='d-flex gap-0 flex-column'>
@@ -1287,10 +1295,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                             Closure Date <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  
-                                           //onClick={() => handleSort('closure_date')}
+                                           onClick={() => handleSort('closure_date')}
                                   />
                                 <FaAngleDown className={styles.list_angle} 
-                                             //onClick={() => handleSort('closure_date')}
+                                             onClick={() => handleSort('closure_date')}
                                   />
                                 </div>
                         </div>
@@ -1301,10 +1309,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                             Est. Revenue <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  
-                                           //onClick={() => handleSort('estimated_revenue')}
+                                           onClick={() => handleSort('estimated_revenue')}
                                   />
                                 <FaAngleDown className={styles.list_angle} 
-                                             //onClick={() => handleSort('estimated_revenue')}
+                                             onClick={() => handleSort('estimated_revenue')}
                                   />
                                 </div>
                         </div>
@@ -1320,9 +1328,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                     <tr key={index}>
                          <td>{index+1}</td>
                           <td>
-                        {lead.created_date ? 
+                        {
+                        lead.created_date !== '-' ? 
                         <div className={styles.list_status_div}>
-                       {format(new Date(lead.created_date),'dd-MM-yyyy')}
+                       {lead.created_date}
                         </div>
                         : '-'}  
                         </td>
@@ -1331,7 +1340,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                                  onClick={() => lead_detail_fun(lead.lead_id)}>
                                 
                                 <p>
-                            {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : '-'}
+                            {lead.full_name !== 'undefined' && lead.full_name !== null ? lead.full_name : '-'}
                             </p>
                             </div>
                             
@@ -1346,18 +1355,6 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                             </div>
                             
                         </td>
-                        <td>
-                        {
-                        lead.source !== 'undefined' && lead.source !== null ? 
-                        <div
-                        className={styles.list_status_div}
-                        style={{ backgroundColor: 'transparent' }}
-                    >
-                        {lead.source}
-                    </div> 
-                    : '-'}
-                            
-                        </td>
                         <td style={{color: lead.color_code
                         }}>
                         {lead.status !== 'undefined' && lead.status !== null ? lead.status : '-'}
@@ -1369,10 +1366,11 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                         </td>
                         
                          <td>
-                        {lead.closure_date ? 
+                        {
+                        lead.closure_date !== '-' ? 
                         <div className={styles.list_status_div}
                              style={GetDate7or15DaysDiff(lead.closure_date)}>
-                       {format(new Date(lead.closure_date),'dd-MM-yyyy')}
+                       {lead.closure_date}
                         </div>
                         : '-'}  
                         </td>
@@ -1386,7 +1384,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
 
                         <td>
                           {
-                            lead.status !== "Closed Won" ?
+                            lead.lead_status_id !== 6 ?
                         <Dropdown align="end">
       <Dropdown.Toggle className={`${styles.list_drp} ${styles.leads_list_drp}`}>
       Update Status
@@ -1404,10 +1402,16 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
       </Dropdown.Menu>
                         </Dropdown>
                         :
-                        <button className={`${styles.list_drp} ${styles.leads_list_drp}`}
+                        <>
+                        {
+                          ((lead.lead_status_id === 6) && (!lead.client_id)) && //the status is "Close Won" and client_id is !== null
+                          <button className={`${styles.list_drp} ${styles.leads_list_drp}`}
                                 onClick={()=>convert_client(lead.lead_id)}>
                           Convert into Client
                         </button>
+                        }
+                        </>
+                        
                           }
                         </td>
 

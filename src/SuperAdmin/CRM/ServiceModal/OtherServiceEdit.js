@@ -145,7 +145,8 @@ function OtherServiceEdit({props}) {
                               ...localData,
                               service_id: props.edit_service_id,
                               [name]: value,
-                              sub_service_arr: sub_ser_arr
+                              sub_service_arr: sub_ser_arr,
+                              sub_service_id: '', //Since on change of the service the sub service shouldn't show first value selected
                              })
                             
                           }

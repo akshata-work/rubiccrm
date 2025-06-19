@@ -377,7 +377,7 @@ function SADashboard() {
       </div>
 
       {/* Bar Graph */}
-      <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div}`}>
+      {/* <div className={`${styles.tbl_graph_div} ${styles.tbl_hori_bar_graph_div}`}>
       <div className={styles.team_graph_div}>
         <p>
         Team Performance 
@@ -394,7 +394,7 @@ function SADashboard() {
         
       </div>
       
-      </div>
+      </div> */}
 
        {/* Top 10 */}
       <div className={styles.meeting_tab_div}>

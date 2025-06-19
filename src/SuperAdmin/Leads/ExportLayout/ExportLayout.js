@@ -6,6 +6,7 @@ import { Table } from 'react-bootstrap'
 import NoDataFound from '../../CommonComponent/NoDataFound'
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
+import { format } from 'date-fns'
 
 
 function ExportLayout() {
@@ -35,8 +36,13 @@ function ExportLayout() {
                 //console.log('res_data_print:',res_data)
                 if(res_data.status === '1')
                 {
+                     const data = res_data.leads.map((val)=>({
+                                    ...val,
+                                    created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
+                                    closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                                  }))
                     //console.log(res_data)
-                    setData(res_data.leads)
+                    setData(data)
                 }
                 else
                 {
@@ -63,19 +69,25 @@ function ExportLayout() {
                    <thead>
                              <tr>
                                  <th></th>
-                                 <th>Name 
+                                 <th>Date 
                                  </th>
                                  <th>
-                                 Company 
+                                 Lead Name 
                                  </th>
                                  <th>
-                                 Source
+                                 Company
                                  </th>
                                  <th>
                                  Status 
                                  </th>
                                  <th>
-                                 Handled By 
+                                 Handled By
+                                 </th>
+                                 <th>
+                                 Closure Date
+                                 </th>
+                                 <th>
+                                 Est. Revenue
                                  </th>
                              </tr>
                          </thead>
@@ -84,25 +96,33 @@ function ExportLayout() {
                                  <tr key={index}>
                                      <td>{index+1}</td>
                                      <td>
-                                     {val.lead_name !== 'undefined' && val.lead_name !== null ? val.lead_name : '-'}
+                                     {val.created_date  ? val.created_date : '-'}
                                          
                                      </td>
                                      
                                      <td>
-                                     {val.company_name !== 'undefined' && val.company_name !== null ? val.company_name : '-'}
+                                     {val.full_name ? val.full_name : '-'}
                                      </td>
                                     
              
                                      <td>
-                                     {val.source !== 'undefined' && val.source !== null ? val.source : '-'}
+                                     {val.company_name ? val.company_name : '-'}
                                          
                                      </td>
                                      <td>
-                                     {val.status !== 'undefined' && val.status !== null ? val.status : '-'}
+                                     {val.status ? val.status : '-'}
                                      </td>
              
                                      <td>
-                                     {val.sales_representative !== 'undefined' && val.sales_representative !== null ? val.sales_representative : '-'}
+                                     {val.sales_representative ? val.sales_representative : '-'}
+                                     </td>
+
+                                     <td>
+                                     {val.closure_date ? val.closure_date : '-'}
+                                     </td>
+
+                                     <td>
+                                     {val.estimated_revenue ? `₹${val.estimated_revenue}` : '-'}
                                      </td>
              
                                  </tr>

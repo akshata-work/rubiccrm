@@ -63,6 +63,11 @@
     overflow: visible !important;
 }
 
+.list_main_table
+{
+    border-color: #EFF3F5;
+}
+
 .list_main_table thead th
 {
     font-weight: 400;
@@ -83,6 +88,11 @@
     vertical-align: middle;
     height: 60px;
     word-break: break-all;
+}
+
+.list_main_table tbody tr:last-child
+{
+    border-color: transparent;
 }
 
 .task_tbl_date_attahment_main_div

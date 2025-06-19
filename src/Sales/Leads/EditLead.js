@@ -115,51 +115,64 @@ function EditLead() {
     {
       const data = res_data.data.lead
       //console.log('edit_detail:',data)
+
+      //Storing service array. since i need to getSubService which is await.So need to do Promise.all in order to make await work
+      let services_arr = [];
+
+      if (data.services && data.services.length !== 0) {
+      services_arr = await Promise.all(
+       data.services.map(async (val) => ({
+        parent_service: val.service_id ? val.service_id : '',
+        sub_service: val.sub_service_id ? val.sub_service_id : '',
+        sub_service_arr:val.service_id ? await getSubService(val.service_id) : []
+      }))
+     );
+     } 
+     else {
+      services_arr = [{
+       parent_service: '',
+       sub_service: '',
+       sub_service_arr:[]
+     }];
+    }
       setFormData({
-        company_name: data.company_name,
-        full_name: data.full_name,
-        email: data.email,
-        mobile_no: data.mobile_number,
-        website_url: data.website_url,
-        industry: data.industry_id.toString(),
-        reffered_by: data.referred_by.toString(),
-        source: data.source_id.toString(),
-        street: data.street,
-        zip: data.zipcode,
-        city: data.city,
-        state: data.state,
-        lead_status: data.lead_status_id.toString(),
-        lead_tag: data.lead_tag,
-        note: data.notes,
-        expected_closure_date: data.expected_closure_date ? data.expected_closure_date : '',
+        company_name: data.company_name ? data.company_name :'',
+        full_name: data.full_name ? data.full_name : '',
+        email: data.email ? data.email : '',
+        mobile_no: data.mobile_number ? data.mobile_number :'',
+        website_url: data.website_url ? data.website_url : '',
+        industry: data.industry_id ? data.industry_id.toString() :'',
+        reffered_by: data.referred_by ? data.referred_by.toString() : '',
+        source: data.source_id ? data.source_id.toString() : '',
+        street: data.street ? data.street : '',
+        zip: data.zipcode ? data.zipcode : '',
+        city: data.city ? data.city : '',
+        state: data.state ? data.state : '',
+        lead_status: data.lead_status_id ? data.lead_status_id.toString() : '',
+        lead_tag: data.lead_tag ? data.lead_tag : '',
+        note: data.notes ? data.notes : '',
+        expected_closure_date: data.estimated_closure_date ? data.estimated_closure_date : '',
         one_time_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as one_time_revenue
-        monthly_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as monthly_revenue
-        annual_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as annual_revenue
-        refer_name: data.referrer_name,
-        //services: data.services, //Uncheck once coming from api
-        services: [
-      {
-        parent_service: '',
-        sub_service: '',
-        sub_service_arr:[]
-      }
-      ] //Remove this later once fixed in api
+        monthly_revenue: data.estimated_revenue_monthly !== '' ? `₹${data.estimated_revenue_monthly}` : '', //Later when chages are done from api it will come as monthly_revenue
+        annual_revenue: data.estimated_revenue_annually !== '' ? `₹${data.estimated_revenue_annually}` : '', //Later when chages are done from api it will come as annual_revenue
+        refer_name: data.referrer_name ? data.referrer_name : '',
+        services: services_arr,
       })
 
       setRefer_name_check(data.referred_by.toString() === '0' ? true : false)
 
       //Errors uncomment once data is coming from api
-      //  setErrors({
-      //   ...errors,
-      //   services: data.services && data.services.length !== 0 ?
-      //         data.service.map((val)=>({
-      //           parent_service: '',
-      //           sub_service: ''
-      //         })) : {
-      //           parent_service: '',
-      //          sub_service: ''
-      //         }
-      // })
+       setErrors({
+        ...errors,
+        services: (data.services && data.services.length !== 0) ?
+              data.services.map((val)=>({
+                parent_service: '',
+                sub_service: ''
+              })) : {
+                parent_service: '',
+               sub_service: ''
+              }
+      })
       
       //Loading
       setLoading(true)
@@ -279,6 +292,34 @@ function EditLead() {
                   }
                 },[service_arr_data])
      //Add_forms
+     const getSubService = async(id) =>
+      {
+        try
+        {
+          const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/getSubServices/${id}`,{
+          method: 'GET',
+          headers: {
+              'x-secret-key': process.env.REACT_APP_SECRET_KEY
+          }
+        })
+                    
+        const res_data = await response.json()
+        //console.log('edit_sub_service:',res_data)
+        if(res_data.status === '1')
+        {
+          return res_data.data
+        }
+        else
+        {
+          return []
+        }
+        }
+        catch(error)
+        {
+           console.error('Application errors:',error)
+        }
+      }
+
     const handleChange_multiForms = async(e,index_id) =>
     {
        const {name,value} = e.target
@@ -286,55 +327,19 @@ function EditLead() {
        
        if(name === 'parent_service')
        {
-          //  setFormData((prevData)=>({
-          //   ...prevData,
-          //   services: prevData.services.map((form_val,index)=>
-          //       index_id === index ? {...form_val,[name]: value} : form_val
-          //   )
-          //   }))
-
             //Creating the sub service arr
-            try
-          {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}masters/getSubServices/${value}`,{
-              method: 'GET',
-              headers: {
-                  'x-secret-key': process.env.REACT_APP_SECRET_KEY
-              }
-            })
-
-            const res_data = await response.json()
-            if(res_data.status === '1')
-            {
-              setFormData((prevData)=>({
+            const sub_ser_data = await getSubService(value)
+          setFormData((prevData)=>({
             ...prevData,
             services: prevData.services.map((form_val,index)=>
                 index_id === index ? 
                 {...form_val,
                   parent_service: value,
-                  sub_service_arr: res_data.data,} 
+                  sub_service: '', //Since on change of the service the sub service shouldn't show first value selected
+                  sub_service_arr: sub_ser_data,} 
                 : form_val
             )
             }))
-            }
-            else
-            {
-             setFormData((prevData)=>({
-            ...prevData,
-            services: prevData.services.map((form_val,index)=>
-                index_id === index ? 
-                {...form_val,
-                   parent_service: value,
-                  sub_service_arr: [],} 
-                : form_val
-            )
-            }))
-            }
-          }
-          catch(error)
-          {
-              console.error('Application errors:',error)
-          }
        }
        else
        {
@@ -436,20 +441,21 @@ function EditLead() {
               city: formData.city,
               state: formData.state,
               zipcode: formData.zip,
-              // services: formData.services.map((val)=>({
-             //    parent_service: val.parent_service,
-             //    sub_service: val.sub_service
-             // })), //Uncomment once changes done in api
-          services: '1', //Change when Multi service is passed in api
+              services: formData.services.map((val)=>({
+                service_id: val.parent_service,
+                sub_service_id: val.sub_service
+              })), 
               lead_status_id: parseInt(formData.lead_status),
               lead_tag: formData.lead_tag,
               notes: formData.note,
               status: 1,
-              estimated_revenue: formData.one_time_revenue.replace('₹',''), //Later two more values will be added One-time,Monthly,Anual
+              estimated_revenue: formData.one_time_revenue.replace('₹',''),
+              estimated_revenue_monthly: formData.monthly_revenue.replace('₹',''),
+              estimated_revenue_annually: formData.annual_revenue.replace('₹',''),
               referrer_name: formData.refer_name,
-              //expected_closure_date: formData.expected_closure_date, //Uncomment once added in api
+               estimated_closure_date: formData.expected_closure_date,
             }
-          //console.log('res_body:',res_body)
+         // console.log('res_body:',res_body)
             //API
             try{
              const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/${parseInt(lead_id)}`,{
@@ -462,7 +468,7 @@ function EditLead() {
              })
 
              const res_data = await response.json()
-             console.log('res_data:',res_data)
+             //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
               navigate('/view-leads')

@@ -529,7 +529,7 @@ function FollowUp() {
                       </td>
                       <td>
                           {
-                            lead.status !== "Closed Won" &&
+                            lead.lead_status_id !== 6 &&
                         <Dropdown align="end">
       <Dropdown.Toggle className={`${styles.list_drp} ${styles.leads_list_drp}`}>
       Update Status

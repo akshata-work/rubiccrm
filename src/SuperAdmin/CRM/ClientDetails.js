@@ -28,6 +28,7 @@ import useGetHosting from './CommonFunction/useGetHosting';
 import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { RiDeleteBin5Line } from "react-icons/ri";
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
 
 
 
@@ -296,7 +297,56 @@ function ClientDetails() {
           }
         })
       }
-   return (
+
+      const [reffer_user,setReffer_user] = useState([])
+      useEffect(()=>{
+        getUser()
+      },[])
+                            
+      const getUser = async() =>
+      {
+        try
+        {
+          const res_data = await GetUserList(auth_token);
+          //console.log('user list:',res_data)
+          if(res_data.status === '1')
+          {
+            setReffer_user(res_data.data)
+          }
+          else 
+          {
+            setReffer_user([])
+          }
+          }
+          catch(error)
+          {
+            console.error('API error:',error)
+          }
+      }
+
+      
+     
+      const getReferName = (id) =>
+      {
+        if(id !== '0')
+        {
+          const referredUser = reffer_user.find(val => val.id === parseInt(id)); //if reffer_user is empty array or match is not found than it will return undefined
+          if(referredUser)
+          {
+            return `${referredUser.first_name} ${referredUser.last_name}`
+          }
+          else
+          {
+            return '-'
+          }
+        }
+        else
+        {
+          return 'Other'
+        }
+      }
+   
+      return (
     <>
     {
       loading ?
@@ -366,7 +416,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.email !== 'undefined' && clientData.email !== null ?
+              clientData.email  ?
               clientData.email : '-'
             }
            </p>
@@ -383,7 +433,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.phone_no !== 'undefined' && clientData.phone_no !== null ?
+              clientData.phone_no  ?
               clientData.phone_no : '-'
             }
            </p>
@@ -400,7 +450,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.status !== 'undefined' && clientData.status !== null ?
+              clientData.status ?
               clientData.status === 1 ? 'Active' : 'In Active' : '-'
             }
             </p>
@@ -431,7 +481,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.company_name !== 'undefined' && clientData.company_name !== null ?
+              clientData.company_name ?
               clientData.company_name : '-'
             }
            </p>
@@ -448,7 +498,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.industry_type !== 'undefined' && clientData.industry_type !== null ?
+              clientData.industry_type ?
               get_industry_type(clientData.industry_type) : '-'
             }
            </p>
@@ -465,7 +515,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.website_url !== 'undefined' && clientData.website_url !== null ?
+              clientData.website_url ?
               clientData.website_url : '-'
             }
            </p>
@@ -482,7 +532,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.email !== 'undefined' && clientData.email !== null ?
+              clientData.email ?
               clientData.email : '-'
             }
            </p>
@@ -499,7 +549,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.phone_no !== 'undefined' && clientData.phone_no !== null ?
+              clientData.phone_no ?
               clientData.phone_no : '-'
             }
            </p>
@@ -516,7 +566,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.mobile_no !== 'undefined' && clientData.mobile_no !== null ?
+              clientData.mobile_no ?
               clientData.mobile_no : '-'
             }
            </p>
@@ -533,7 +583,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.no_of_employees !== 'undefined' && clientData.no_of_employees !== null ?
+              clientData.no_of_employees ?
               clientData.no_of_employees : '-'
             }
            </p>
@@ -553,7 +603,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.annual_revenue !== 'undefined' && clientData.annual_revenue !== null ?
+              clientData.annual_revenue ?
               `₹ ${clientData.annual_revenue}` : '-'
             }
            </p>
@@ -570,7 +620,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.gst_no !== 'undefined' && clientData.gst_no !== null ?
+              clientData.gst_no ?
               clientData.gst_no : '-'
             }
            </p>
@@ -586,10 +636,9 @@ function ClientDetails() {
 
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           {
-              clientData.referred_by ?
-              clientData.referred_by : '-'
-            }
+            {
+           clientData.referred_by && reffer_user.length !== 0 ? getReferName(clientData.referred_by): '-'
+          }
            </p>
            </Col>
           </Row>
@@ -604,7 +653,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={`${styles.detail_content_info} mb-1`}>
            {
-              clientData.company_name!== 'undefined' && clientData.company_name !== null ?
+              clientData.company_name ?
               clientData.company_name : '-'
             }
            </p>
@@ -639,16 +688,16 @@ function ClientDetails() {
            <Col md={10} xs={10} className={styles.details_addr_col_right}>
            <p className={styles.detail_content_info}>
            {
-              clientData.street!== 'undefined' && clientData.street !== null ?
+              clientData.street ?
               clientData.street : '-'
             }, {
-              clientData.city !== 'undefined' && clientData.city !== null ?
+              clientData.city ?
               clientData.city : '-'
             }, {
-              clientData.state !== 'undefined' && clientData.state !== null ?
+              clientData.state ?
               get_state(clientData.state) : '-'
             }, {
-              clientData.pincode !== 'undefined' && clientData.pincode !== null ?
+              clientData.pincode ?
               clientData.pincode : '-'
             }
            </p>
@@ -695,25 +744,25 @@ function ClientDetails() {
                 <td>{index+1}</td>
                 <td>
                 {
-              val.full_name !== 'undefined' && val.full_name !== null ?
+              val.full_name ?
               val.full_name : '-'
             }
                 </td>
                 <td>
                 {
-              val.designation !== 'undefined' && val.designation !== null ?
+              val.designation ?
               get_designation(val.designation) : '-'
             }
                 </td>
                 <td>
                 {
-              val.email !== 'undefined' && val.email !== null ?
+              val.email ?
               val.email : '-'
             }
                 </td>
                 <td>
                 {
-              val.phone !== 'undefined' && val.phone !== null ?
+              val.phone ?
               val.phone : '-'
             }
                 </td>
@@ -909,14 +958,14 @@ function ClientDetails() {
                 </td>
                 <td>
                 {
-              val.server.name !== 'undefined' && val.server.name !== null ?
+              val.server.name ?
               val.server.name : '-'
             }
                 </td>
 
                 <td>
                 {
-              val.server.type !== 'undefined' && val.server.type !== null ?
+              val.server.type ?
               val.server.type : '-'
             }
                 </td>
@@ -1013,13 +1062,13 @@ function ClientDetails() {
                 {/* Data */}
                 <div>
                     <p className={styles.timeline_title}>
-                    {val.name !== 'undefined' && val.name !== null ? val.name : '-'} - <span>
-                      {val.date !== 'undefined' && val.date !== null ? val.date : '-'}
+                    {val.name ? val.name : '-'} - <span>
+                      {val.date ? val.date : '-'}
                       </span>
                     </p>
     
                     <p className={styles.timeline_by}>
-                    {val.by !== 'undefined' && val.by !== null ? val.by : '-'}
+                    {val.by ? val.by : '-'}
                     </p>
                     
                     {/* Timeline Detail */}
@@ -1036,15 +1085,12 @@ function ClientDetails() {
           
                             <div>
                               <p className={styles.timeline_info_title}>
-                              {info_val.meeting_name !== 'undefined' && 
-                              info_val.meeting_name !== null ? 
+                              {info_val.meeting_name  ? 
                               info_val.meeting_name : '-'}
                               </p>
                               <p className={styles.timeline_info_lead}>
-                              {info_val.desg !== 'undefined' && 
-                              info_val.desg !== null ? 
-                              info_val.desg : '-'} <span>.</span> {info_val.date_by !== 'undefined' && 
-                                  info_val.date_by !== null ? 
+                              {info_val.desg  ? 
+                              info_val.desg : '-'} <span>.</span> {info_val.date_by ? 
                                   info_val.date_by : '-'}                    
                               </p>
                             </div>

@@ -274,6 +274,7 @@ function AddLead() {
           return { 
             ...form_val, 
             parent_service: value,
+            sub_service: '', //Since on change of the service the sub service shouldn't show first value selected
             sub_service_arr: res_data.data,
             };
         }
@@ -309,6 +310,7 @@ function AddLead() {
           return { 
             ...form_val, 
             parent_service: value,
+            sub_service: '', //Since on change of the service the sub service shouldn't show first value selected
             sub_service_arr: [],
             };
         }
@@ -468,20 +470,21 @@ function AddLead() {
           city: formData.city,
           state: formData.state,
           zipcode: formData.zip,
-          // services: formData.services.map((val)=>({
-          //    parent_service: val.parent_service,
-          //    sub_service: val.sub_service
-          // })), //Uncomment once changes done in api
-          services: '1', //Change when Multi service is passed in api
+          services: formData.services.map((val)=>({
+             service_id: val.parent_service,
+             sub_service_id: val.sub_service
+          })), 
           lead_status_id: parseInt(formData.lead_status),
           lead_tag: formData.lead_tag,
           notes: formData.note,
           status: 1,
-          estimated_revenue: formData.one_time_revenue.replace('₹',''), //Later two more values will be added One-time,Monthly,Anual
+          estimated_revenue: formData.one_time_revenue.replace('₹',''),
+          estimated_revenue_monthly: formData.monthly_revenue.replace('₹',''),
+          estimated_revenue_annually: formData.annual_revenue.replace('₹',''),
           referrer_name: formData.refer_name,
-          //expected_closure_date: formData.expected_closure_date, //Uncomment once added in api
+          estimated_closure_date: formData.expected_closure_date,
         }
-      console.log('res_body:',res_body)
+      //console.log('res_body:',res_body)
        try
        {
          
@@ -494,7 +497,7 @@ function AddLead() {
           body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
 
