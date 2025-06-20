@@ -152,9 +152,9 @@ function EditLead() {
         lead_tag: data.lead_tag ? data.lead_tag : '',
         note: data.notes ? data.notes : '',
         expected_closure_date: data.estimated_closure_date ? data.estimated_closure_date : '',
-        one_time_revenue: data.estimated_revenue !== '' ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as one_time_revenue
-        monthly_revenue: data.estimated_revenue_monthly !== '' ? `₹${data.estimated_revenue_monthly}` : '', //Later when chages are done from api it will come as monthly_revenue
-        annual_revenue: data.estimated_revenue_annually !== '' ? `₹${data.estimated_revenue_annually}` : '', //Later when chages are done from api it will come as annual_revenue
+        one_time_revenue: data.estimated_revenue  ? `₹${data.estimated_revenue}` : '', //Later when chages are done from api it will come as one_time_revenue
+        monthly_revenue: data.estimated_revenue_monthly  ? `₹${data.estimated_revenue_monthly}` : '', //Later when chages are done from api it will come as monthly_revenue
+        annual_revenue: data.estimated_revenue_annually ? `₹${data.estimated_revenue_annually}` : '', //Later when chages are done from api it will come as annual_revenue
         refer_name: data.referrer_name ? data.referrer_name : '',
         services: services_arr,
       })
@@ -168,10 +168,10 @@ function EditLead() {
               data.services.map((val)=>({
                 parent_service: '',
                 sub_service: ''
-              })) : {
+              })) : [{
                 parent_service: '',
                sub_service: ''
-              }
+              }]
       })
       
       //Loading
@@ -1233,6 +1233,7 @@ function EditLead() {
       :
       <Loader/>
     }
+
   </>
   )
 }

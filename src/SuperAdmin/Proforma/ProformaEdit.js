@@ -151,20 +151,20 @@ const gst_arr = AddGST
       
       setErrors({
         ...errors,
-        item: data_items !== 'undefined' && data_items !== null ?
+        item: (data_items && data_items.length !== 0) ?
               data_items.map((val)=>({
                 service: '',
                 quantity: '',
                 unit: '',
                 rate: '',
                 amount:''
-              })) : {
+              })) : [{
                 service: '',
                 quantity: '',
                 unit: '',
                 rate: '',
                 amount:''
-              }
+              }]
       })
       setLoading(true)
      }
