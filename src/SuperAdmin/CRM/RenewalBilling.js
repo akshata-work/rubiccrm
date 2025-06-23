@@ -145,9 +145,11 @@ function RenewalBilling() {
      const [api_del_msg,setApi_del_msg] = useState('')
      const [color,setColor] = useState('')
      const [client_id,setClient_id] = useState()
-    const renewalStatus = (id) =>
+     const [expiry_date,setExpiry_date] = useState()
+    const renewalStatus = (id,exp_date) =>
     {
         setClient_id(id)
+        setExpiry_date(exp_date)
         setRenewal_status_modal(true)
     }
 
@@ -399,7 +401,7 @@ function RenewalBilling() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item onClick={()=>renewalStatus(val.client_id)}>Update Renewal Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=>renewalStatus(val.client_id,val.end_date)}>Update Renewal Status</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -428,6 +430,7 @@ function RenewalBilling() {
         show={renewal_status_modal}
         onHide={()=>setRenewal_status_modal(false)}
         client_id={client_id}
+        expiry_date={expiry_date}
         setApi_del_msg={setApi_del_msg}
         setToast_show={setToast_show}
         setColor={setColor}/>

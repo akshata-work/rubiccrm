@@ -33,7 +33,6 @@ import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus'
 function TaskDetail() {
 
   //API Details
-  const [editModal,setEditModal] = useState(false)
   const [status_modal,setStatus_modal] = useState(false)
   const [task_id,setTask_id] = useState()
   const navigate = useNavigate()
@@ -53,7 +52,7 @@ function TaskDetail() {
       navigate('/project-details')
     }
    }
-  },[location,editModal,status_modal])
+  },[location,status_modal])
   
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const [detail_data,setDetail_data] = useState({})
@@ -455,11 +454,7 @@ const handleOnclickOutsideParent = (event) =>
     {detail_data.title ? detail_data.title : '-'}
     </p>
 
-      {/* Edit */}
-      <button className={styles.top_bar_edit_btn}
-                    onClick={()=> setEditModal(true)}>
-      Edit
-    </button>
+     
     </div>
     
     {/* Info Status,assigned,start,due,prority */}

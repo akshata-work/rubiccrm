@@ -34,7 +34,7 @@ function RenewalExportLayout() {
                 })
 
                 const res_data = await response.json()
-                //console.log('res_data:',res_data)
+                console.log('res_data:',res_data)
                 if(res_data.status === '1')
                 {
                     const data_changed = res_data.data.map((val)=>({
@@ -95,6 +95,9 @@ function RenewalExportLayout() {
                                  <th>
                                  Cost
                                  </th>
+                                  <th>
+                                 Date
+                                 </th>
                                  <th>
                                  Pay Cycle 
                                  </th>
@@ -118,7 +121,17 @@ function RenewalExportLayout() {
                                      {val.cost !== 'undefined' && val.cost !== null ? `₹${val.cost}` : '-'}
                                          
                                      </td>
-             
+                                    
+                                    <td>
+                          
+                        {val.renewal_date ? 
+                        <div className={styles.list_status_div}>
+                        {format(new Date(val.renewal_date),'dd-MM-yyyy')}
+                        </div>
+                        : '-'}
+                        
+                        </td>
+
                                      <td>
                                      {val.pay_cycle !== 'undefined' && val.pay_cycle !== null ? getPayCycle(val.pay_cycle) : '-'}
                                      </td>

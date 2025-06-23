@@ -249,7 +249,9 @@ function SADashboard() {
         </div>
          
          {/* Div 2 */}
-         <div className={styles.dash_revenue_main_div}>
+         <div className={styles.dash_revenue_main_div}
+              style={{cursor: 'pointer'}}
+              onClick={()=>navigate('/view-clients')}>
            <div>
             <p className={styles.dash_revenue_title}>
             Total Sales
@@ -272,7 +274,9 @@ function SADashboard() {
         </div>
 
         {/* Div 3 */}
-        <div className={styles.dash_revenue_main_div}>
+        <div className={styles.dash_revenue_main_div}
+             style={{cursor: 'pointer'}}
+              onClick={()=>navigate('/pms')}>
            <div>
             <p className={styles.dash_revenue_title}>
             On Going
@@ -295,7 +299,9 @@ function SADashboard() {
         </div>
 
         {/* Div 4 */}
-        <div className={styles.dash_revenue_main_div}>
+        <div className={styles.dash_revenue_main_div}
+              style={{cursor: 'pointer'}}
+              onClick={()=>navigate('/view-leads')}>
            <div>
             <p className={styles.dash_revenue_title}>
             Total Leads

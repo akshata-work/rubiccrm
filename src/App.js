@@ -30,7 +30,6 @@ import Users from './SuperAdmin/Users/Users';
 import ListServer from './SuperAdmin/Server/ListServer';
 import ServerDetails from './SuperAdmin/Server/ServerDetails';
 import ListQuotation from './SuperAdmin/Quotation/ListQuotation';
-import RenewalBilling from './SuperAdmin/Quotation/RenewalBilling';
 import CreateQuotation from './SuperAdmin/Quotation/CreateQuotation';
 import ListTasks from './SuperAdmin/Tasks/ListTasks';
 import ListPMS from './SuperAdmin/PMS/ListPMS';
@@ -43,6 +42,7 @@ import ListProforma from './SuperAdmin/Proforma/ListProforma';
 import CreateProforma from './SuperAdmin/Proforma/CreateProforma';
 import ProformaDetails from './SuperAdmin/Proforma/ProformaDetails';
 import CRMServices from './SuperAdmin/CRM/Services/Services';
+import RenewalBilling from './SuperAdmin/CRM/RenewalBilling';
 import UpcomingTermination from './SuperAdmin/CRM/UpcomingTermination';
 import TerminatedServices from './SuperAdmin/CRM/TerminatedServices';
 import EditQuotation from './SuperAdmin/Quotation/EditQuotation';
@@ -183,6 +183,7 @@ function App() {
           <Route path='services' element={<CRMServices/>}/>
           <Route path='upcoming-terminations' element={<UpcomingTermination/>}/>
           <Route path='terminated-services' element={<TerminatedServices/>}/>
+          <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>
           {/* Users */}
           <Route path='users' element={<Users/>}/>
           {/* Servers */}
@@ -192,7 +193,6 @@ function App() {
 
           {/* Quotation */}
           <Route path='view-quotations' element={<ListQuotation/>}/>
-          <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>
           <Route path= 'create-quotation' element={<CreateQuotation/>}/>
           <Route path= 'edit-quotation' element={<EditQuotation/>}/>
           <Route path= 'quotation-details' element={<QuotationDetails/>}/>

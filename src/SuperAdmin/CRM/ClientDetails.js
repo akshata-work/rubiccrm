@@ -387,7 +387,7 @@ function ClientDetails() {
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
-          Edit
+          Edit Profile
          </button>
 
          {/* Dots */}

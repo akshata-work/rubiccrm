@@ -58,14 +58,14 @@ function ListNotOnBoarded() {
                 const data = res_data.data.map((val)=>({
                   ...val,
                   service_code_str: val.services !== 'undefined' && val.services !== null && val.services.length !== 0 ?
-                                     val.services.map((val)=>val.serviceDetail.service_code).toString() : '',
+                                     val.services.map((val)=>val.serviceDetail ? val.serviceDetail.service_code : '').toString() : '-',
                   status_name: val.status !== 'undefined' && val.status !== null ?
-                               val.status === 1 ? 'Active' : 'In Active' : '',
+                               val.status === 1 ? 'Active' : 'In Active' : '-',
                   assigned_to_name: val.assigned_to !== 'undefined' && val.assigned_to !== null ?
                                      getUserName(val.assigned_to,res_data_user) : ''
                 }))
 
-                //console.log('data:',data)
+                console.log('data:',data)
                 setLeads(data)
                 setOrignalLeads(data) //For search bar
                 setLoading(true)
@@ -280,17 +280,17 @@ function ListNotOnBoarded() {
                           
                       </td>
                       <td>
-                      {lead.service_code_str !== 'undefined' && lead.service_code_str !== null ? lead.service_code_str : '-'}
+                      {lead.service_code_str ? lead.service_code_str : '-'}
                           
                       </td>
 
                       <td>
-                      {lead.assigned_to_name !== 'undefined' && lead.assigned_to_name !== null ? lead.assigned_to_name : '-'}
+                      {lead.assigned_to_name}
                           
                       </td>
 
                       <td>
-                        {lead.status_name !== 'undefined' && lead.status_name !== null ? lead.status_name : '-'}
+                        {lead.status_name}
                         </td>
                        
                        <td>

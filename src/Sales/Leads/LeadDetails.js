@@ -187,7 +187,7 @@ function LeadDetails() {
             {/* Edit */}
            <button className={styles.top_bar_edit_btn}
                    onClick={()=>edit_fun()}>
-            Edit
+            Edit Profile
            </button>
 
            {/* Action */}

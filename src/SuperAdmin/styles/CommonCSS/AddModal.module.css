@@ -512,6 +512,24 @@
 }
 
 /* End of Password icon */
+
+/* Update renewal status of renewal and billings */
+.renewal_update_status_add_cancel_btn_main_div
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.renewal_update_status_add_cancel_btn_div
+{
+    display: flex;
+    gap: 10px;
+}
+/* End of Update Status of renewal and billings */
+
 /* Mobile screen */
 @media only screen and (max-width: 500px)
 {

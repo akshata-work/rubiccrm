@@ -51,11 +51,11 @@ function ListOnBoarding() {
                    const data = res_data.data.map((val)=>({
                      ...val,
                      client_name_str: val.client !== 'undefined' && val.client !== null && Object.keys(val.client).length > 0 ?
-                                      val.client.company_name : '',
-                     onboarding_date_format: val.onboarding_date !== 'undefined' && val.onboarding_date !== null ?
-                                              format(new Date(val.onboarding_date),'dd-MM-yyyy'): '', 
+                                      val.client.company_name : '-',
+                     onboarding_date_format: val.onboarding_date ?
+                                              format(new Date(val.onboarding_date),'dd-MM-yyyy'): '-', 
                       status_str: val.status !== 'undefined' && val.status !== null ?
-                                  val.status === 1 ? 'Active' : 'In Active': '', 
+                                  val.status === 1 ? 'Active' : 'In Active': '-', 
                    }))
    
                    //console.log('data:',data)
@@ -249,11 +249,11 @@ function ListOnBoarding() {
                      <tr key={index}>
                           <td>{index+1}</td>
                          <td>
-                         {lead.client_name_str !== 'undefined' && lead.client_name_str !== null ? lead.client_name_str : '-'}
+                         {lead.client_name_str}
                              
                          </td>
                          <td>
-                         {lead.onboarding_date_format !== 'undefined' && lead.onboarding_date_format !== null ? lead.onboarding_date_format : '-'}
+                         {lead.onboarding_date_format}
                              
                          </td>
    
@@ -268,7 +268,7 @@ function ListOnBoarding() {
                          </td>
 
                          <td>
-                           {lead.status_str !== 'undefined' && lead.status_str !== null ? lead.status_str : '-'}
+                           {lead.status_str}
                            </td>
                           
                           <td>

@@ -12,6 +12,13 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RenewalStatus } from '../../../CommonData/RenewalStatus';
 import ClearStatusDataForm from './ClearStatusDataForm';
+import { format } from 'date-fns';
+import { FaCalendarAlt } from 'react-icons/fa';
+
+//Date Range
+import DateRangePicker from 'react-bootstrap-daterangepicker';
+import 'bootstrap/dist/css/bootstrap.css';
+import 'bootstrap-daterangepicker/daterangepicker.css';
 
 function StatusModal(props) {
    //FormData
@@ -19,9 +26,15 @@ function StatusModal(props) {
     renewal_status: '',
     renewal_date: '',
     renewal_remarks: '',
+    next_renewal_date: ''
  })
 
- const [errors,setErrors] = useState({})
+ const [errors,setErrors] = useState({
+    renewal_status: '',
+    renewal_date: '',
+    renewal_remarks: '',
+    next_renewal_date: ''
+ })
 
 
  // OnChange
@@ -61,7 +74,7 @@ function StatusModal(props) {
      {
          setErrors({
              ...errors,
-             [name]: null
+             [name]: ''
          })
      }
  }
@@ -91,6 +104,8 @@ function StatusModal(props) {
           renewal_date: formData.renewal_date,
         }),
         renewal_remarks: formData.renewal_remarks,
+        //next_renewal_date: '' //Uncomment after adding in the api
+
       }
       //console.log('res_body:',res_body)
       
@@ -141,6 +156,7 @@ function StatusModal(props) {
         renewal_status,
         renewal_date,
         renewal_remarks,
+        next_renewal_date,
      } = {...formData}
 
      const newErrors = {}
@@ -152,6 +168,11 @@ function StatusModal(props) {
 
      if(renewal_remarks === '') {newErrors.renewal_remarks = 'Please enter the remarks'}
 
+     if((dateRange.start === '' && dateRange.end === ''))
+     {
+       newErrors.next_renewal_date = 'Please enter the next renewal date'
+     }
+
      return newErrors
 
  }
@@ -160,13 +181,13 @@ function StatusModal(props) {
  const [close_modal,setClose_modal] = useState(false)
   const close_fun = () =>
   {
-    if(!clear_check)
+    if((clear_check) && (dateRange.start === '' && dateRange.end === ''))
     {
-      setClose_modal(true)
+       props.onHide()
     }
     else
     {
-      props.onHide()
+      setClose_modal(true)
     }
                                                                
   }
@@ -174,6 +195,26 @@ function StatusModal(props) {
 
  //Renewal Status
  const renewal_arr = RenewalStatus
+
+ //DateRange picker
+ const [dateRange, setDateRange] = useState({ 
+   start: '',
+  end: '',
+ });
+ 
+   // Function to handle date selection
+   const handleEvent = (event, picker) => {
+     setDateRange({
+       start: picker.startDate,
+       end: picker.endDate
+     });
+ 
+     //Clearing Date range error
+     setErrors({
+      ...errors,
+      next_renewal_date: ''
+     })
+   };
 return (
 <>
 <Modal
@@ -191,6 +232,8 @@ className={styles.timeline_modal}>
   
 </Modal.Header>
 <Modal.Body>
+
+
   {/* Renewal Status */}
   <Form.Group className={styles.add_form_grp}>
     <Form.Label className={styles.add_form_label}>
@@ -245,6 +288,43 @@ className={styles.timeline_modal}>
       </Form.Group>
    }
 
+   {/* Next Renewal Date */}
+    <Form.Group className={styles.add_form_grp}>
+    <Form.Label className={styles.add_form_label}>
+    Next Renewal Date <span>*</span>
+    </Form.Label>
+
+     <DateRangePicker onApply={handleEvent}  
+                      initialSettings={{
+                      minDate: format(new Date(),'MM/dd/yyyy'),
+                      }}>
+      <div className='dash_date_range_main_div'>
+      <Form.Control type="text" 
+                    className={styles.add_form_input}
+                    placeholder='Select the Next Renewal Date'
+                    
+                    style={{
+                      borderColor: errors.next_renewal_date === '' ? '#DCE0E4' : '#dc3545'
+                    }}
+                     value={
+                            (dateRange.start !== '' && dateRange.end !== '') ?
+                            `${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`
+                            : ''
+                          }
+                             />
+      <FaCalendarAlt className='dash_cal_icon'/>
+    
+          </div>
+              </DateRangePicker>
+    {
+      errors.next_renewal_date !== '' &&
+      <p className='error_form_msg'>
+        {errors.next_renewal_date}
+      </p>
+    }
+    </Form.Group>
+
+
 
 {/* Remarks */}
 <Form.Group className={styles.add_form_grp}>
@@ -265,7 +345,12 @@ className={styles.timeline_modal}>
   </Form.Group>
 
 
-<div className={styles.add_btn_main_div}>
+<div className={styles.renewal_update_status_add_cancel_btn_main_div}>
+  <p className={`${styles.add_form_label} mb-0`}>
+    Expiry Date: {props.expiry_date ? format(new Date(props.expiry_date),'dd-MM-yyyy') : ''} 
+  </p>
+
+  <div className={styles.renewal_update_status_add_cancel_btn_div}>
 <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
    Save
 </button>
@@ -273,6 +358,7 @@ className={styles.timeline_modal}>
 <button className={styles.close_btn} onClick={()=>close_fun()}>
    Cancel
 </button>
+</div>
 </div>
 </Modal.Body>
 
@@ -288,6 +374,8 @@ className={styles.timeline_modal}>
     add_editOnHide={()=>props.onHide()}
     setClear_check={setClear_check}/>
   }
+
+{/* {console.log('dateRange:',dateRange)} */}
 </>
 )
 }
