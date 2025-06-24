@@ -122,7 +122,7 @@ function QuotationDetails() {
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
-          Edit Profile
+          Edit Quotation
          </button>
 
       </div>

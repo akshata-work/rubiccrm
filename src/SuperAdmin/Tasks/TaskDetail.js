@@ -208,7 +208,7 @@ function TaskDetail() {
       <div className='d-flex gap-3 align-items-center'>
          <button className={styles.top_bar_edit_btn}
                          onClick={()=>edit_fun()}>
-                  Edit Profile
+                  Edit Task
                  </button>
       
       </div>

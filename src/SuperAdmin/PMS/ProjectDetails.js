@@ -252,7 +252,7 @@ function ProjectDetails() {
            {/* Edit */}
            <button className={styles.top_bar_edit_btn}
                     onClick={()=>setEdit_modal(true)}>
-              Edit Profile
+              Edit Project
             </button>
             {/* Create Auto Task */}
            <button className={styles.top_bar_task_btn} 

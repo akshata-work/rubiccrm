@@ -459,7 +459,7 @@ const handleOnclickOutsideParent = (event) =>
       {/* Edit */}
       <button className={styles.top_bar_edit_btn}
                     onClick={()=> setEditModal(true)}>
-      Edit Profile
+      Edit Task
     </button>
     </div>
     

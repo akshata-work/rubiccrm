@@ -94,7 +94,7 @@ function ServerDetails() {
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
-          Edit Profile
+          Edit Server
          </button>
 
          {/* Dots */}
