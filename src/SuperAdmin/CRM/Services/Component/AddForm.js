@@ -376,7 +376,7 @@ const pay_cycle_arr = AddPayScale
   return (
     <>
     <Row>
-      <Col md={6}>
+      <Col md={4}>
         {/* name */}
         <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -407,7 +407,7 @@ const pay_cycle_arr = AddPayScale
           </Form.Group>
       </Col>
 
-      <Col md={6}>
+      <Col md={4}>
        {/* service */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -438,6 +438,37 @@ const pay_cycle_arr = AddPayScale
             </Form.Control.Feedback>
           </Form.Group>
       </Col>
+
+       <Col md={4}>
+        {/* Sub Services */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Sub Services <span>*</span>
+            </Form.Label>
+            <Form.Select name='sub_service_id'
+                         className={styles.add_form_input}
+                         value={formData.sub_service_id}
+                         style={{ color: formData.sub_service_id === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.sub_service_id === "" ? "13px" : "16px",
+                          fontWeight: formData.sub_service_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.sub_service_id}>
+                        <option value='' disabled>Select</option>
+                        {
+                          sub_service_arr.length !== 0 ?
+                          sub_service_arr.map((val,index)=>{
+                            return <option value={val.id} key={index}>{val.service_name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.sub_service_id}
+            </Form.Control.Feedback>
+          </Form.Group>
+        </Col>
     </Row>
        
           {
@@ -506,38 +537,7 @@ const pay_cycle_arr = AddPayScale
           }
        
        <Row>
-        <Col md={6}>
-        {/* Sub Services */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Sub Services <span>*</span>
-            </Form.Label>
-            <Form.Select name='sub_service_id'
-                         className={styles.add_form_input}
-                         value={formData.sub_service_id}
-                         style={{ color: formData.sub_service_id === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.sub_service_id === "" ? "13px" : "16px",
-                          fontWeight: formData.sub_service_id === "" ? "300px" : "400", }} 
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.sub_service_id}>
-                        <option value='' disabled>Select</option>
-                        {
-                          sub_service_arr.length !== 0 ?
-                          sub_service_arr.map((val,index)=>{
-                            return <option value={val.id} key={index}>{val.service_name}</option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                        }
-                        
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.sub_service_id}
-            </Form.Control.Feedback>
-          </Form.Group>
-        </Col>
-
-        <Col md={6}>
+       <Col md={4}>
          {/* Pay Cycle */}
          <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -568,7 +568,7 @@ const pay_cycle_arr = AddPayScale
           </Form.Group>
         </Col>
 
-        <Col md={6}>
+        <Col md={4}>
         {/* Starting Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -590,7 +590,7 @@ const pay_cycle_arr = AddPayScale
           </Form.Group>
         </Col>
 
-        <Col md={6}>
+        <Col md={4}>
         {/* End Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -614,7 +614,7 @@ const pay_cycle_arr = AddPayScale
           </Form.Group>
         </Col>
 
-        <Col md={6}>
+        <Col md={4}>
          {/* Timelines */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -633,7 +633,7 @@ const pay_cycle_arr = AddPayScale
           </Form.Group>
         </Col>
 
-        <Col md={6}>
+        <Col md={4}>
         {/* Cost */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
@@ -652,7 +652,7 @@ const pay_cycle_arr = AddPayScale
           </Form.Group>
         </Col>
 
-        <Col md={6}>
+        <Col md={4}>
          {/* Assigned To */}
         <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>

@@ -622,6 +622,11 @@
     {
         flex-wrap: wrap;
     }
+
+    .top_search_bar
+    {
+        width: 100%
+    }
     /* End of Top Bar */
 
 
@@ -707,8 +712,7 @@
 
     .lead_tbl_filter_content
     {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        flex-direction: column;
     }
     /* End of Lead */
 
@@ -777,7 +781,7 @@
      width: 100%
     }
 
-    .lead_topbar_search_list
+    /* .lead_topbar_search_list
     {
         flex-direction: column;
     }
@@ -786,8 +790,15 @@
     {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-    }
+    } */
     /* End of Lead */
+
+    /* Reports Top Bar*/
+    .report_top_bar_main_div
+    {
+        flex-direction: row;
+    }
+    /* End of Reports Top Bar */
 
      
 }

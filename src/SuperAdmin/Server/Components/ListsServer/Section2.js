@@ -179,12 +179,7 @@ function Section2({getListServer}) {
          {/* Filter,Add,Action */}
          <div className={styles.topbar_filt_add_action_div}>
             <div className={styles.topbar_filt_add_div}>
-            {/* Filter */}
-            <div>
-                <button className='tbl_filter_btn'>
-                         <PiSlidersHorizontal/> Filter
-                </button>
-            </div>
+            
 
 
             {/* Add New Lead */}

@@ -276,28 +276,7 @@ function SalesReport() {
              />
          </InputGroup>
          
-         {/* Pagination */}
-                 <div className='d-flex gap-2 align-items-center'>
-                  <Form.Group className='d-flex align-items-center gap-2'>
-                     <Form.Label className={styles.top_pag_drp_label}>
-                         Showing
-                     </Form.Label>
-                     <FormSelect name='page_num'
-                                 className={styles.top_pag_drp}
-                                 onChange={(e)=>handle_pagination_change(e)}>
-                                     {
-                                         total_pages > 0 &&
-                                         Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
-                                           return <option value={val} key={index}>{val}</option>
-                                         })
-                                     }
-                     </FormSelect>
-                  </Form.Group>
-         
-                  <p className={styles.top_pag_remain_val}>
-                     of <span>{total_pages}</span> result
-                  </p>
-                 </div>
+        
    
             </div>
    
@@ -330,6 +309,7 @@ function SalesReport() {
          <div className={styles.list_main_div}>
            {
                clients.length !== 0 ?
+               <>
          <Table className={styles.list_main_table} responsive>
          <thead>
                    <tr>
@@ -425,6 +405,29 @@ function SalesReport() {
                    ))}
                </tbody>
        </Table>
+        {/* Pagination */}
+                 <div className='d-flex gap-2 align-items-center mb-3'>
+                  <Form.Group className='d-flex align-items-center gap-2'>
+                     <Form.Label className={styles.top_pag_drp_label}>
+                         Showing
+                     </Form.Label>
+                     <FormSelect name='page_num'
+                                 className={styles.top_pag_drp}
+                                 onChange={(e)=>handle_pagination_change(e)}>
+                                     {
+                                         total_pages > 0 &&
+                                         Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                           return <option value={val} key={index}>{val}</option>
+                                         })
+                                     }
+                     </FormSelect>
+                  </Form.Group>
+         
+                  <p className={styles.top_pag_remain_val}>
+                     of <span>{total_pages}</span> result
+                  </p>
+                 </div>
+       </>
        :
        <NoDataFound/>
            }

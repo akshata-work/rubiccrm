@@ -25,6 +25,7 @@ import { format } from 'date-fns';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import TerminationLayout from './ExportLayout/TerminationLayout';
 import { TerminationCSV } from './CSV/TerminationCSV';
+import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 
 function TerminationsReport() {
   const [leadsData,setLeadsData] = useState([])
@@ -67,10 +68,16 @@ function TerminationsReport() {
           console.log('res_data_list:',res_data)
           if(res_data.status === '1')
           {
-              setLeadsData(res_data.leads)
-              setOriginalDataLeads(res_data.leads) //For search bar
-              setTotal_pages(res_data.total_pages)
-              setLoading(true)
+              const data = res_data.leads.map((val)=>({
+                              ...val,
+                              created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
+                              closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                            }))
+                            //console.log('res_data_list_data:',data)
+                              setLeadsData(data)
+                              setOriginalDataLeads(data) //For search bar
+                              setTotal_pages(res_data.total_pages)
+                              setLoading(true)
           }
           else
           {
@@ -104,43 +111,6 @@ function TerminationsReport() {
   })
   }
 
- 
- //Filter
-  //Filter Option
-  const filter_option_ref = useRef(null)
-  const filter_btn_div_ref = useRef(null)
-  const [filter_drp,setFilter_drp] = useState(false);
-
-  const show_filter_option = () =>
-  { 
-   filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
-   setFilter_drp(!filter_drp)
-
-   filter_btn_div_ref.current.classList.toggle('btn-active'); // bg on cick
-  }
-  
-  //Closing the filter drp when clicked outside the div
-  const handleClickOutside = (event) => 
-   {
-       if(filter_option_ref.current && !filter_option_ref.current.contains(event.target) &&
-       filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
-          {
-           filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-           filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
-          }
-   }
- 
-   useEffect(()=>{
-     if(filter_drp)
-     {
-       document.addEventListener('mousedown',handleClickOutside)
-     }
-     else
-     {
-       document.removeEventListener('mousedown',handleClickOutside)
-     }
-   },[filter_drp])
-  //End of Closing the filter drp when clicked outside the div
 
   const [formData,setFormData] = useState({
       source_id: '',
@@ -155,7 +125,10 @@ function TerminationsReport() {
    let updatedFilters = { ...filters };
 
    updatedFilters[name] = value;
-   setFormData(updatedFilters)
+    setFormData({
+      ...formData,
+      [name]: value
+     })
 
   //console.log("updatedFilters:", updatedFilters);
   setFilters(updatedFilters);
@@ -180,21 +153,20 @@ function TerminationsReport() {
       //console.log('res_data_filter:',res_data)
       if(res_data.status === '1')
       {
-          setLeadsData(res_data.leads)
-          setOriginalDataLeads(res_data.leads) //For search bar
+           const data = res_data.leads.map((val)=>({
+                          ...val,
+                          created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
+                          closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                        }))
+                      setLeadsData(data)
+                      setOriginalDataLeads(data) //For search bar
           //setTotal_pages(res_data.total_pages) //Set the total pages
 
-          //Hide the box
-          filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-          filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
       }
       else
       {
           setLeadsData([])
           setOriginalDataLeads([])
-          //Hide the box
-          filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-          filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
       }
 
    }
@@ -215,9 +187,6 @@ function TerminationsReport() {
       status: ''
   })
   
-   //Hide the box
-   filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-   filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
  }
 
   //Search bar
@@ -231,11 +200,13 @@ function TerminationsReport() {
          {
           //Filtering
           const filtered_data = originalDataLeads.filter((val)=>
-           val.lead_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-           val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-           val.source?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-           val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
-           val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase())
+            val.created_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.full_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
+             val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.closure_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.estimated_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
           )
            
           //console.log('filtered_data:',filtered_data)
@@ -265,17 +236,18 @@ const handle_pagination_change = (e) =>
     const contentRef = useRef(null)
     const export_tbl = useReactToPrint({
       contentRef: contentRef,
-      documentTitle: 'Leads List'
+      documentTitle: 'Termination Report'
     })
 
     //CSV
     const headers = [
-      { label: 'Lead Name', key: 'lead_name' },
-      { label: 'Industry', key: 'industry' },
-      { label: 'Company Name', key: 'company_name' },
-      { label: 'Handled By', key: 'sales_representative' },
-      { label: 'Source', key: 'source' },
-      { label: 'Status', key: 'status' }
+      { label: 'Created Date', key: 'created_date' },
+        { label: 'Lead Name', key: 'full_name' },
+        { label: 'Company Name', key: 'company_name' },
+        { label: 'Handled By', key: 'sales_representative' },
+        { label: 'Status', key: 'status' },
+        { label: 'Estimated Closure Date', key: 'closure_date' },
+         { label: 'Estimated Revenue', key: 'estimated_revenue' }
     ];
 
    //Date Range
@@ -334,7 +306,7 @@ return (
       <>
 
     {/* Top Bar */}
-    <div className={styles.top_bar_main_div}>
+    <div className={`${styles.top_bar_main_div} ${styles.report_top_bar_main_div}`}>
        {/* Seacrh bar & List */}
        <div className={styles.topbar_search_list}>
        <InputGroup className={styles.top_search_bar}>
@@ -350,33 +322,9 @@ return (
         placeholder="Search Leads"
         />
     </InputGroup>
-
-
-      {/* Pagination */}
-      <div className='d-flex gap-2 align-items-center'>
-       <Form.Group className='d-flex align-items-center gap-2'>
-          <Form.Label className={styles.top_pag_drp_label}>
-              Showing
-          </Form.Label>
-          <FormSelect name='page_num'
-                      className={styles.top_pag_drp}
-                      onChange={(e)=>handle_pagination_change(e)}>
-                          {
-                              total_pages > 0 &&
-                              Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
-                                return <option value={val} key={index}>{val}</option>
-                              })
-                          }
-          </FormSelect>
-       </Form.Group>
-
-       <p className={styles.top_pag_remain_val}>
-          of <span>{total_pages}</span> result
-       </p>
-      </div>
        </div>
 
-       {/* Filter,Add,Action */}
+       {/* Add,Action */}
        <div className={`${styles.topbar_filt_add_action_div} ${styles.lead_topbar_filt_add_action_div}`}>
           <div className={`${styles.topbar_filt_add_div} ${styles.lead_topbar_filt_add_div}`}>
               <DateRangePicker onApply={handleEvent} 
@@ -395,7 +343,126 @@ return (
                     </div>
                         </DateRangePicker>
 
-            {/* Export */}
+           
+         
+
+         
+          </div>
+      
+       </div>
+    </div>
+
+     {/* Filter */}
+        <div className={styles.top_bar_main_div}>
+       <div className={styles.lead_tbl_filter_content}>
+          {/* Source */}
+           <Form.Group>
+            {/* <Form.Label className={styles.add_form_label}>
+            Source
+            </Form.Label> */}
+            <Form.Select name='source_id'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.source_id}
+                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.source_id === "" ? "13px" : "16px",
+                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Source</option>
+                        {
+                            source_arr.length !== 0 ?
+                            source_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.source_name}</option>
+                            })
+                            :
+                            <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Industry */}
+          <Form.Group>
+            {/* <Form.Label className={styles.add_form_label}>
+            Industry
+            </Form.Label> */}
+            <Form.Select name='industry_id'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.industry_id}
+                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.industry_id === "" ? "13px" : "16px",
+                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Industry</option>
+                        {
+                            ((industry_arr.length !== 0) &&
+                             (industry_arr.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
+                            industry_arr.filter((val)=>val.status ? val.status !== 0 : val).map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.industry_name}</option>
+                            })
+                            :
+                            <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Handled By */}
+          <Form.Group>
+            {/* <Form.Label className={styles.add_form_label}>
+            Handled By
+            </Form.Label> */}
+            <Form.Select name='sales'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.sales}
+                         style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.sales === "" ? "13px" : "16px",
+                            fontWeight: formData.sales === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Handled By</option>
+                        {
+                      user.length !== 0 ?
+                      user.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                      :
+                      <option value='' disabled>0 Data</option>
+                     }
+                        
+            </Form.Select>
+          </Form.Group>
+
+           {/* Status */}
+           <Form.Group>
+            {/* <Form.Label className={styles.add_form_label}>
+            Status
+            </Form.Label> */}
+            <Form.Select name='status'
+                         className={`${styles.add_form_input} ${styles.lead_filter_input}`}
+                         value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.status === "" ? "13px" : "16px",
+                            fontWeight: formData.status === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handle_change(e)}>
+                        <option value='' disabled>Select Status</option>
+                        {
+                            lead_status.length !== 0 ?
+                            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.status_name}</option>
+                            })
+                            :
+                            <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+          </Form.Group>
+
+          {/* Clear */}
+          <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
+            Clear
+          </button>
+        </div>
+
+         {/* Export */}
           <div>
              <Dropdown align="end">
                   <Dropdown.Toggle className={styles.list_drp}
@@ -409,239 +476,193 @@ return (
                   </Dropdown.Menu>
                 </Dropdown>
           </div>
-          {/* Filter */}
-          <div className='tbl_filter_btn_main_div'>
-              <button className='tbl_filter_btn'
-                      onClick={()=> show_filter_option()}
-                      ref={filter_btn_div_ref}>
-                       <PiSlidersHorizontal/> Filter
-              </button>
-          {/* Filter_drp_content */}
-      <div className={styles.tbl_filter_content} ref={filter_option_ref}>
-        {/* Source */}
-         <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Source
-          </Form.Label>
-          <Form.Select name='source_id'
-                       className={styles.add_form_input}
-                       value={formData.source_id}
-                       style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.source_id === "" ? "13px" : "16px",
-                          fontWeight: formData.source_id === "" ? "300px" : "400", }} 
-                        onChange={(e)=> handle_change(e)}>
-                      <option value='' disabled>Select</option>
-                      {
-                          source_arr.length !== 0 ?
-                          source_arr.map((val,index)=>{
-                              return <option value={val.id} key={index}>{val.source_name}</option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                      }
-                      
-          </Form.Select>
-        </Form.Group>
+        </div>
 
-        {/* Industry */}
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Industry
-          </Form.Label>
-          <Form.Select name='industry_id'
-                       className={styles.add_form_input}
-                       value={formData.industry_id}
-                       style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.industry_id === "" ? "13px" : "16px",
-                          fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
-                        onChange={(e)=> handle_change(e)}>
-                      <option value='' disabled>Select</option>
-                      {
-                          ((industry_arr.length !== 0)&&
-                        (industry_arr.filter((val)=>val.status ? val.status !== 0 : val).length !== 0)) ?
-                          industry_arr.filter((val)=>val.status ? val.status !== 0 : val).map((val,index)=>{
-                              return <option value={val.id} key={index}>{val.industry_name}</option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                      }
-                      
-          </Form.Select>
-        </Form.Group>
-
-        {/* Handled By */}
-        <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Handled By
-          </Form.Label>
-          <Form.Select name='sales'
-                       className={styles.add_form_input}
-                       value={formData.sales}
-                       style={{ color: formData.sales === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.sales === "" ? "13px" : "16px",
-                          fontWeight: formData.sales === "" ? "300px" : "400", }} 
-                        onChange={(e)=> handle_change(e)}>
-                      <option value='' disabled>Select</option>
-                      {
-                      user.length !== 0 ?
-                      user.map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
-                      })
-                      :
-                      <option value='' disabled>0 Data</option>
-                     }
-                      
-          </Form.Select>
-        </Form.Group>
-
-         {/* Status */}
-         <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Status
-          </Form.Label>
-          <Form.Select name='status'
-                       className={styles.add_form_input}
-                       value={formData.status}
-                       style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.status === "" ? "13px" : "16px",
-                          fontWeight: formData.status === "" ? "300px" : "400", }} 
-                        onChange={(e)=> handle_change(e)}>
-                      <option value='' disabled>Select</option>
-                      {
-                          lead_status.length !== 0 ?
-                          lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
-                              return <option value={val.id} key={index}>{val.status_name}</option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                      }
-                      
-          </Form.Select>
-        </Form.Group>
-
-        {/* Clear */}
-        <button className={styles.no_filter_option} onClick={()=>no_filter_fun()}>
-          Clear
-        </button>
-      </div>
-          </div>
-
-         
-          </div>
-      
-       </div>
-
-    </div>
+    
     {/* End of Top Bar */}
 
     {/* List */}
     <div className={styles.list_main_div}>
       {
           leadsData.length !== 0 ?
-    <Table className={styles.list_main_table} responsive>
-    <thead>
-              <tr>
-                  <th></th>
-                  <th>
-                      <div className='d-flex gap-2 align-items-center'>
-                          Lead Name <div className='d-flex gap-0 flex-column'>
-                               {/* 'name' This name the name coming from the api should be same */}
-                              <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('lead_name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('lead_name')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Company Name <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('company_name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Lead Source <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Status <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Handled By <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} 
-                              onClick={() => handleSort('sales_representative')}
-                              />
-                              <FaAngleDown className={styles.list_angle} 
-                              onClick={() => handleSort('sales_representative')}
-                              />
-                              </div>
-                      </div>
-                  </th>
-                  
-              </tr>
-          </thead>
-          <tbody>
-              {leadsData.map((lead,index) => (
-                  <tr key={index}>
-                       <td>{index+1}</td>
-                      <td>
-                          <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
-                               onClick={() => lead_detail_fun(lead.lead_id)}>
-                              
-                              <p>
-                          {lead.lead_name !== 'undefined' && lead.lead_name !== null ? lead.lead_name : '-'}
-                          </p>
-                          </div>
-                          
-                      </td>
+          <>
+   <Table className={styles.list_main_table} responsive>
+      <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Date <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  
+                                           onClick={() => handleSort('created_date')}
+                                  />
+                                <FaAngleDown className={styles.list_angle} 
+                                             onClick={() => handleSort('created_date')}
+                                  />
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Lead Name <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('full_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('full_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Company <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Status <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                            Handled By <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} 
+                                onClick={() => handleSort('sales_representative')}
+                                />
+                                <FaAngleDown className={styles.list_angle} 
+                                onClick={() => handleSort('sales_representative')}
+                                />
+                                </div>
+                        </div>
+                    </th>
 
-                      <td>
-                          <div className={styles.list_info_img_div}>
-                             
-                              <p>
-                          {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
-                          </p>
-                          </div>
-                          
-                      </td>
-                      <td>
-                      {
-                      lead.source !== 'undefined' && lead.source !== null ? 
-                      <div
-                      className={styles.list_status_div}
-                      style={{ backgroundColor: 'transparent' }}
-                  >
-                      {lead.source}
-                  </div> 
-                  : '-'}
-                          
-                      </td>
-                      <td style={{color: lead.color_code
-                      }}>
-                      {lead.status !== 'undefined' && lead.status !== null ? lead.status : '-'}
-                      </td>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Closure Date <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  
+                                           onClick={() => handleSort('closure_date')}
+                                  />
+                                <FaAngleDown className={styles.list_angle} 
+                                             onClick={() => handleSort('closure_date')}
+                                  />
+                                </div>
+                        </div>
+                    </th>
 
-                      <td>
-                      {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
-                          
-                      </td>
-                     
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Est. Revenue <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  
+                                           onClick={() => handleSort('estimated_revenue')}
+                                  />
+                                <FaAngleDown className={styles.list_angle} 
+                                             onClick={() => handleSort('estimated_revenue')}
+                                  />
+                                </div>
+                        </div>
+                    </th>
+                    
+                    <th></th>
 
-                      
-                  </tr>
-              ))}
-          </tbody>
-  </Table>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {leadsData.map((lead,index) => (
+                    <tr key={index}>
+                         <td>{index+1}</td>
+                          <td>
+                        {
+                        lead.created_date !== '-' ? 
+                        <div className={styles.list_status_div}>
+                       {lead.created_date}
+                        </div>
+                        : '-'}  
+                        </td>
+                        <td>
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                 onClick={() => lead_detail_fun(lead.lead_id)}>
+                                
+                                <p>
+                            {lead.full_name !== 'undefined' && lead.full_name !== null ? lead.full_name : '-'}
+                            </p>
+                            </div>
+                            
+                        </td>
+
+                        <td>
+                            <div className={styles.list_info_img_div}>
+                               
+                                <p>
+                            {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
+                            </p>
+                            </div>
+                            
+                        </td>
+                        <td style={{color: lead.color_code
+                        }}>
+                        {lead.status !== 'undefined' && lead.status !== null ? lead.status : '-'}
+                        </td>
+
+                        <td>
+                        {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
+                            
+                        </td>
+                        
+                         <td>
+                        {
+                        lead.closure_date !== '-' ? 
+                        <div className={styles.list_status_div}
+                             style={GetDate7or15DaysDiff(lead.closure_date)}>
+                       {lead.closure_date}
+                        </div>
+                        : '-'}  
+                        </td>
+
+                                                 <td>
+                        {lead.estimated_revenue ? 
+                        `₹${lead.estimated_revenue}`
+                        : '-'}  
+                        </td>
+
+
+                       
+
+                    </tr>
+                ))}
+            </tbody>
+    </Table>
+  {/* Pagination */}
+       <div className='d-flex gap-2 align-items-center mb-3'>
+           <Form.Group className='d-flex align-items-center gap-2'>
+              <Form.Label className={styles.top_pag_drp_label}>
+                  Showing
+              </Form.Label>
+              <FormSelect name='page_num'
+                          className={styles.top_pag_drp}
+                          onChange={(e)=>handle_pagination_change(e)}>
+                              {
+                                  total_pages > 0 &&
+                                  Array.from({ length: total_pages }, (_, i) => i + 1).map((val,index)=>{
+                                    return <option value={val} key={index}>{val}</option>
+                                  })
+                              }
+              </FormSelect>
+           </Form.Group>
+  
+           <p className={styles.top_pag_remain_val}>
+              of <span>{total_pages}</span> result
+           </p>
+          </div>
+  </>
   :
   <NoDataFound/>
       }

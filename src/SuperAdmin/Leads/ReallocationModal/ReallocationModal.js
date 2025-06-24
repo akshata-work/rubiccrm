@@ -188,7 +188,7 @@ return (
       {/* User Role */}
  <Form.Group className={styles.add_form_grp}>
     <Form.Label className={styles.add_form_label}>
-   User Role <span>*</span>
+   Assigned To <span>*</span>
     </Form.Label>
     <Form.Select name='user_role'
                  className={styles.add_form_input}

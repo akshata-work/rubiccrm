@@ -348,8 +348,15 @@ button
 {
    font-size: 12px!important;
    padding: 12px 12px 12px 15px!important;
+   display: flex;
+   align-items: center;
+   gap: 10px;
 }
 
+.message_toast_icon
+{
+  font-size: 12px;
+}
 /* Footer take top icon div */
 .footer_take_top_icon_div
 {
@@ -409,6 +416,20 @@ button
     color: #FFFFFF;
     background-color: #1992BC;
     border-color: #1992BC;
+}
+
+.action_view_del_ter_div
+{
+  border: 1px solid #dc3545;
+    background-color: #FFFFFF;
+    color: #dc3545;
+}
+
+.action_view_del_ter_div:hover
+{
+    color: #FFFFFF;
+    background-color: #dc3545;
+    border-color: #dc3545;
 }
 
 .action_text_div
@@ -519,13 +540,13 @@ button
 /* End of Mini Screen */
 
  /* Screen 1200px to 1280px Styles for 13-inch MacBook Pro (M2/M3)*/
- @media screen and (min-width: 1200px) and (max-width: 1280px)
+ /* @media screen and (min-width: 1200px) and (max-width: 1280px)
  {
   .app_main_content_div
   {
     margin-inline-start: 20rem;
   }
- }
+ } */
  /* End of screen 1092px to 1199px */
 
    /* Styles for 14-inch MacBook Pro (M2/M3/M4 Pro/Max) */

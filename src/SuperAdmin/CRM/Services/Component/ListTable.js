@@ -22,7 +22,6 @@ import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { GetServiceList } from '../GetServiceList';
 import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
-import { GetFirstLetters } from '../../../../CommonFunctions/GetFirstLetters';
 
 
 
@@ -119,7 +118,7 @@ function ListTable({add_check,setAdd_check}) {
         const result = pay_cycle_arr.filter((val)=>val.value === id)
         if(result.length !== 0)
           {
-              return GetFirstLetters(result[0].name)
+              return result[0].name
           }
           else
           {
@@ -308,7 +307,7 @@ function ListTable({add_check,setAdd_check}) {
                           </div>
 
                           {/* Termination */}
-                          <div className='action_view_edit_del_div' 
+                          <div className='action_view_edit_del_div action_view_del_ter_div' 
                                onClick={()=>termination_fun(val.id)}>
                              <RiIndeterminateCircleLine />
                              <div className='action_text_div'>
@@ -317,7 +316,7 @@ function ListTable({add_check,setAdd_check}) {
                           </div>
 
                            {/* Delete */}
-                           <div className='action_view_edit_del_div'
+                           <div className='action_view_edit_del_div action_view_del_ter_div'
                                 onClick={()=>del_fun(val.id)}>
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>

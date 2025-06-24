@@ -201,7 +201,7 @@ function ListTable({add_check,setAdd_check}) {
                           </div>
 
                            {/* Delete */}
-                           <div className='action_view_edit_del_div'
+                           <div className='action_view_edit_del_div action_view_del_ter_div'
                                 onClick={()=>delete_fun(val.id)}>
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>

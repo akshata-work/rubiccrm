@@ -726,7 +726,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
      if(queryString)
      {
         const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
-        //console.log(url); // This will update dynamically based on checkboxes
+        console.log(url); // This will update dynamically based on checkboxes
        
         const response = await fetch(url,{
             method: 'GET',
@@ -736,7 +736,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             }
         })
         const res_data = await response.json()
-        //console.log('res_data_filter:',res_data)
+        console.log('res_data_filter:',res_data)
         if(res_data.status === '1')
         {
           const data = res_data.leads.map((val)=>({
@@ -1089,7 +1089,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         {/* Filter */}
        <div className={styles.lead_tbl_filter_content}>
           {/* Source */}
-           <Form.Group className={styles.add_form_grp}>
+           <Form.Group>
             {/* <Form.Label className={styles.add_form_label}>
             Source
             </Form.Label> */}
@@ -1114,7 +1114,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
           </Form.Group>
 
           {/* Industry */}
-          <Form.Group className={styles.add_form_grp}>
+          <Form.Group>
             {/* <Form.Label className={styles.add_form_label}>
             Industry
             </Form.Label> */}
@@ -1140,7 +1140,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
           </Form.Group>
 
           {/* Handled By */}
-          <Form.Group className={styles.add_form_grp}>
+          <Form.Group>
             {/* <Form.Label className={styles.add_form_label}>
             Handled By
             </Form.Label> */}
@@ -1165,7 +1165,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
           </Form.Group>
 
            {/* Status */}
-           <Form.Group className={styles.add_form_grp}>
+           <Form.Group>
             {/* <Form.Label className={styles.add_form_label}>
             Status
             </Form.Label> */}

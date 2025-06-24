@@ -76,12 +76,12 @@ export const SidebarList = [
             menu_path: '/add-lead',
             extra_paths: [] // Add related paths here
         },
-        {
-            id: 4,
-            menu_name: 'Follow-ups',
-            menu_path: '/follow-ups',
-            extra_paths: [] // Add related paths here
-        }
+        // {
+        //     id: 4,
+        //     menu_name: 'Follow-ups',
+        //     menu_path: '/follow-ups',
+        //     extra_paths: [] // Add related paths here
+        // }
         ]
     },
     {

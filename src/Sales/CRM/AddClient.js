@@ -1427,7 +1427,7 @@ function AddClient() {
                           </div>
                           
                            {/* Delete */}
-                           <div className='action_view_edit_del_div'
+                           <div className='action_view_edit_del_div action_view_del_ter_div'
                                 onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>
@@ -1558,7 +1558,7 @@ function AddClient() {
                           </div>
 
                            {/* Delete */}
-                           <div className='action_view_edit_del_div'
+                           <div className='action_view_edit_del_div action_view_del_ter_div'
                                 onClick={()=>delete_service_info(ser_index,val_ser.service_id)}>
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>

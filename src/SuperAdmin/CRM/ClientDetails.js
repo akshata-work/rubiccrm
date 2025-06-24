@@ -785,7 +785,7 @@ function ClientDetails() {
               </div>
 
               {/* Delete */}
-              <div className='action_view_edit_del_div'
+              <div className='action_view_edit_del_div action_view_del_ter_div'
                    onClick={()=>delete_fun(val.id)}>
                 <RiDeleteBin5Line/>
                 <div className='action_text_div'>
@@ -891,7 +891,7 @@ function ClientDetails() {
               </div>
 
               {/* Termination */}
-              <div className='action_view_edit_del_div' 
+              <div className='action_view_edit_del_div action_view_del_ter_div' 
                    onClick={()=>termination_fun(val.id)}>
                   <RiIndeterminateCircleLine />
                 <div className='action_text_div'>

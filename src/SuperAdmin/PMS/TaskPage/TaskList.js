@@ -229,23 +229,6 @@ return (
   </InputGroup>
 
 
-    {/* Pagination */}
-    <div className='d-flex gap-2 align-items-center'>
-     <Form.Group className='d-flex align-items-center gap-2'>
-        <Form.Label className={styles.top_pag_drp_label}>
-            Showing
-        </Form.Label>
-        <FormSelect name='page_num'
-                    className={styles.top_pag_drp}>
-                    <option value='1'>1</option>
-                    <option value='20'>20</option>
-        </FormSelect>
-     </Form.Group>
-
-     <p className={styles.top_pag_remain_val}>
-        of <span>60</span> result
-     </p>
-    </div>
      </div>
 
      {/* Filter,Add,Action */}

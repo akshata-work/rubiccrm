@@ -175,35 +175,12 @@ function ListPMS() {
       </InputGroup>
 
 
-        {/* Pagination */}
-        <div className='d-flex gap-2 align-items-center'>
-         <Form.Group className='d-flex align-items-center gap-2'>
-            <Form.Label className={styles.top_pag_drp_label}>
-                Showing
-            </Form.Label>
-            <FormSelect name='page_num'
-                        className={styles.top_pag_drp}>
-                        <option value='1'>1</option>
-                        <option value='20'>20</option>
-            </FormSelect>
-         </Form.Group>
-
-         <p className={styles.top_pag_remain_val}>
-            of <span>60</span> result
-         </p>
-        </div>
          </div>
 
          {/* Filter,Add,Action */}
          <div className={styles.topbar_filt_add_action_div}>
             <div className={styles.topbar_filt_add_div}>
-            {/* Filter */}
-            <div>
-                <button className='tbl_filter_btn'>
-                         <PiSlidersHorizontal/> Filter
-                </button>
-            </div>
-
+            
             {/* Add New Project */}
             <div>
                 <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-pms')}>
