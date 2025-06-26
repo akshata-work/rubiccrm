@@ -4,7 +4,7 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 
-import { Form, InputGroup, Table } from 'react-bootstrap';
+import { Dropdown, Form, InputGroup, Table } from 'react-bootstrap';
 
 //Icons
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
@@ -12,23 +12,57 @@ import NoDataFound from '../CommonComponent/NoDataFound';
 import Loader from '../../CommonComponents/Loader';
 import { IoSearch } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
-import useTerminatedServices from '../../CustomHooks/useTerminatedServices';
 import { format } from 'date-fns';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
+import { useSelector } from 'react-redux';
+import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
+import MessageToast from '../CommonComponent/MessageToast';
 
 function TerminatedServices() {
    //Data
           const [up_termination,setUp_termination] = useState([])
           const [originalData,setOriginalData] = useState([])
-          const data_arr = useTerminatedServices()
           const [loading,setLoading] = useState(false)
+          const [updateStatusModal,setUpdateStatusModal] = useState(false)
           useEffect(()=>{
-            
-              setUp_termination(data_arr)  
-              setOriginalData(data_arr)
-              setLoading(true)
-            
-          },[data_arr])
+            getData()
+          },[updateStatusModal])
+         
+           const auth_token = useSelector((state)=>state.crm_authData.token)
+    //console.log(auth_token)
+    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+
+          const getData = async() =>
+          {
+            try
+               {
+                 const response = await fetch(`${process.env.REACT_APP_BASE_URL}clientService/terminated?reg_id=${reg_id}`,
+                 {
+                   method: 'GET',
+                   headers: {
+                       'x-auth-token': auth_token
+                   }
+                 })
+   
+                 const res_data = await response.json()
+                 //console.log('res_data_terminated:',res_data)
+                 if(res_data.status === '1')
+                 {
+                    setUp_termination(res_data.data)  
+                    setOriginalData(res_data.data)
+                    setLoading(true)
+                 }
+                 else
+                 {
+                    setUp_termination([])  
+                    setOriginalData([])
+                 }
+               }
+               catch(error)
+               {
+                   console.error('Application errors:',error)
+               }
+          }
       
           //Sorting
           const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -79,6 +113,18 @@ const onkey_down = (e) =>
     {
       onHandle_fun(e)
     }
+  }
+
+  //Update Status
+  //Toast
+        const [toast_show,setToast_show] = useState(false)
+                  const [api_del_msg,setApi_del_msg] = useState('')
+                  const [color,setColor] = useState('')
+  const [client_id,setClient_id] = useState()
+  const update_status = (id) =>
+  {
+    setClient_id(id)
+    setUpdateStatusModal(true)
   }
   return (
     <>
@@ -162,6 +208,7 @@ const onkey_down = (e) =>
                         </div>
                     </th>
                    
+                   <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -197,7 +244,17 @@ const onkey_down = (e) =>
                         {val.remarks !== 'undefined' && val.remarks !== null ? val.remarks : '-'}
                         </td>
 
-                        
+                        <td>
+                             <Dropdown align="end">
+      <Dropdown.Toggle className={styles.list_drp}>
+      Action
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu className={styles.list_drp_menu}>
+        <Dropdown.Item onClick={()=>update_status(val.client_id)}>Update Status</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+                        </td>
                        
                     </tr>
                 ))}
@@ -214,6 +271,27 @@ const onkey_down = (e) =>
       :
       <Loader/>
     }
+
+     {
+            updateStatusModal &&
+            <UpdateStatusModal
+            show={updateStatusModal}
+            onHide={()=> setUpdateStatusModal(false)}
+            client_id={client_id}
+            setApi_del_msg={setApi_del_msg}
+            setToast_show={setToast_show}
+            setColor={setColor}/>
+          }
+
+          {/* Toast */}
+          {
+                  toast_show &&
+                  <MessageToast
+                  show={toast_show}
+                  setShow={setToast_show}
+                  api_msg={api_del_msg}
+                  color={color}/>
+              }
     </>
   )
 }

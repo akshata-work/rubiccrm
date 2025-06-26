@@ -24,6 +24,9 @@ import ExportLayout from './ExportLayout/ExportLayout';
 import useGetSources from '../../CustomHooks/useGetSources';
 import MessageToast from '../CommonComponent/MessageToast';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
+import AssignToModal from './ListActionModal/AssignToModal';
+import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
+import { format } from 'date-fns';
 const Archieve = lazy(() => import('./Archieve'));
 
 function ViewClients() {
@@ -34,13 +37,14 @@ function ViewClients() {
       const [total_pages,setTotal_pages] = useState()
       const [loading,setLoading] = useState(false)
       const [archive_modal,setArchive_modal] = useState(false)
+      const [updateStatusModal,setUpdateStatusModal] = useState(false)
       
        //Token
         const auth_token = useSelector((state)=>state.crm_authData.token)
 
       useEffect(()=>{
          get_clent_list()
-      },[page_id,archive_modal])
+      },[page_id,archive_modal,updateStatusModal])
 
       const get_clent_list = async() =>
       {
@@ -59,7 +63,8 @@ function ViewClients() {
         {
             const data = res_data.clients.filter((val)=>val.status === 1).map((val)=>({
                 ...val,
-                status_name: val.status === 1 ? 'Active' : 'In Active'
+                status_name: val.status === 1 ? 'Active' : 'In Active',
+                created_date_format: val.created_date ? format(new Date(val.created_date),'dd-MM-yyyy') : '-'
             }))
             //console.log('res_data_list:',data)
           setClients(data)
@@ -128,7 +133,8 @@ function ViewClients() {
                 val.industry_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.mobile_no?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.current_revenue?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status_name?.toLowerCase().includes(e.target.value.toLowerCase())
+                val.status_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.created_date_format?.toLowerCase().includes(e.target.value.toLowerCase())
             )
             setClients(filteredData)
         }
@@ -380,6 +386,30 @@ function ViewClients() {
       onHandle_fun(e)
     }
   }
+
+  //Assign to
+  const [assignToModal,setAssignToModal] = useState(false)
+  const assign_to = (id) =>
+  {
+    setClient_id(id)
+    setAssignToModal(true)
+  }
+
+  //Update Status
+  const update_status = (id) =>
+  {
+    setClient_id(id)
+    setUpdateStatusModal(true)
+  }
+
+  const edit_fun = (id) =>
+   {
+    navigate('/edit-client',{
+      state: {
+        edit_id_val: id
+      }
+    })
+   }
   return (
     <>
     {
@@ -539,6 +569,14 @@ function ViewClients() {
                     </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
+                    Date <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('created_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('created_date_format')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                    <div className='d-flex gap-2 align-items-center'>
                     Status <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_name')}/>
                                 <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_name')}/>
@@ -584,6 +622,10 @@ function ViewClients() {
                         `₹ ${val.current_revenue}`
                         : '-'}
                         </td>
+                        
+                        <td>
+                        {val.created_date_format}
+                        </td>
 
                         <td style={{color: val.status === 1 ? 'green' : '#dc3545'}}>
                         {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : '-'}
@@ -597,6 +639,9 @@ function ViewClients() {
 
       <Dropdown.Menu className={styles.list_drp_menu}>
         <Dropdown.Item onClick={()=>service_pg(val.id)}>Add Service</Dropdown.Item>
+        <Dropdown.Item onClick={()=>assign_to(val.id)}>Assigned To</Dropdown.Item>
+        <Dropdown.Item onClick={()=>update_status(val.id)}>Update Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=>edit_fun(val.id)}>Edit Profile</Dropdown.Item>
         <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
@@ -638,7 +683,29 @@ function ViewClients() {
      
      
 
-      {/* Toast */}
+      {/* Modal */}
+      {
+        assignToModal &&
+        <AssignToModal
+        show={assign_to}
+        onHide={()=> setAssignToModal(false)}
+        client_id={client_id}
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}
+        setColor={setColor}/>
+      }
+
+      {
+        updateStatusModal &&
+        <UpdateStatusModal
+        show={updateStatusModal}
+        onHide={()=> setUpdateStatusModal(false)}
+        client_id={client_id}
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}
+        setColor={setColor}/>
+      }
+
       {
         archive_modal &&
         <Archieve

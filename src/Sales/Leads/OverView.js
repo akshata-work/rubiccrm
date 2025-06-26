@@ -21,44 +21,6 @@ import Loader from '../../CommonComponents/Loader';
 
 function OverView() {
 
-   
-
-   //Filter Option
-   const filter_option_ref = useRef(null)
-   const filter_btn_div_ref = useRef(null)
-   const [filter_drp,setFilter_drp] = useState(false);
-
-   const show_filter_option = () =>
-   { 
-    filter_option_ref.current.classList.toggle(styles.tbl_filter_content_display)
-    setFilter_drp(!filter_drp)
-
-    filter_btn_div_ref.current.classList.toggle('btn-active'); // bg on cick
-   }
-   
-   //Closing the filter drp when clicked outside the div
-   const handleClickOutside = (event) => 
-    {
-        if(filter_option_ref.current && !filter_option_ref.current.contains(event.target) &&
-        filter_btn_div_ref.current && !filter_btn_div_ref.current.contains(event.target))
-           {
-            filter_option_ref.current.classList.remove(styles.tbl_filter_content_display)
-            filter_btn_div_ref.current.classList.remove('btn-active'); // bg on cick
-           }
-    }
-  
-    useEffect(()=>{
-      if(filter_drp)
-      {
-        document.addEventListener('mousedown',handleClickOutside)
-      }
-      else
-      {
-        document.removeEventListener('mousedown',handleClickOutside)
-      }
-    },[filter_drp])
-   //End of Closing the filter drp when clicked outside the div
-  
    //Onchange filter check box
    const [arr,setArr] = useState([])
    const handle_change = (e) =>
@@ -81,11 +43,10 @@ function OverView() {
       //    start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
       //   end: new Date(),
       //  });
-
        const [dateRange, setDateRange] = useState({ 
-               start: startOfMonth(new Date()),
-              end: endOfMonth(new Date()),
-             });
+         start: startOfMonth(new Date()),
+        end: endOfMonth(new Date()),
+       });
       
         // Function to handle date selection
         const handleEvent = (event, picker) => {
@@ -209,6 +170,38 @@ function OverView() {
     <div className={styles.overview_content_main_div}>
       {/* Top bar */}
       <div className={styles.over_view_top_bar_main_div}>
+         {/* Filter */}
+        <div className='tbl_filter_btn_main_div'>
+
+        {/* Filter_drp_content */}
+        <div className={styles.tbl_filter_content}>
+          {/* Pitched */}
+          <Form.Check 
+            type='checkbox'
+            label='Pitched'
+            className={styles.tbl_filter_check}
+            value='Pitched'
+            onChange={(e)=>handle_change(e)}/>
+
+          {/* Expected */}
+          <Form.Check 
+            type='checkbox'
+            label='Expected'
+            className={styles.tbl_filter_check}
+            value='Expected'
+            onChange={(e)=>handle_change(e)}/>
+
+           {/* Closed */}
+           <Form.Check 
+            type='checkbox'
+            label='Closed'
+            className={styles.tbl_filter_check}
+            value='Closed'
+            onChange={(e)=>handle_change(e)}/>
+        </div>
+        </div>
+        {/* End of Filter */}
+
         {/* Date Filter */}
         <div className={`${styles.over_filter_date_main_div} d-flex gap-3 align-items-center`}>
         <p className={styles.overview_filter_by_name}>
@@ -239,42 +232,7 @@ function OverView() {
         </div>
         {/* End of Date Filter */}
 
-        {/* Filter */}
-        <div className='tbl_filter_btn_main_div'>
-        <button className='tbl_filter_btn'
-                onClick={()=> show_filter_option()}
-                ref={filter_btn_div_ref}>
-         <PiSlidersHorizontal/> Filter
-        </button>
-
-        {/* Filter_drp_content */}
-        <div className={styles.tbl_filter_content} ref={filter_option_ref}>
-          {/* Pitched */}
-          <Form.Check 
-            type='checkbox'
-            label='Pitched'
-            className={styles.tbl_filter_check}
-            value='Pitched'
-            onChange={(e)=>handle_change(e)}/>
-
-          {/* Expected */}
-          <Form.Check 
-            type='checkbox'
-            label='Expected'
-            className={styles.tbl_filter_check}
-            value='Expected'
-            onChange={(e)=>handle_change(e)}/>
-
-           {/* Closed */}
-           <Form.Check 
-            type='checkbox'
-            label='Closed'
-            className={styles.tbl_filter_check}
-            value='Closed'
-            onChange={(e)=>handle_change(e)}/>
-        </div>
-        </div>
-        {/* End of Filter */}
+       
       </div>
      {
       (loading.stats ||

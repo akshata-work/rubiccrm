@@ -83,6 +83,11 @@
     color: #FFFFFF;
 }
 
+.top_bar_update_btn
+{
+    width: 133px;
+}
+
 .onboarding_btn:hover
 {
    border-color: #227F9E;
@@ -224,6 +229,17 @@
     background-color: #FFFFFF;
     padding: 30px 20px;
     margin-top: 15px;
+    height: 480px;
+}
+
+.detail_quotation_main_div
+{
+    height: 300px;
+}
+
+.detail_proforma_main_div
+{
+    height: 300px;
 }
 
 .detail_timeline_data_div

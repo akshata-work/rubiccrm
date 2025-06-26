@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 //Css
 import styles from '../../styles/ExportLayout/ExportLayout.module.css'
@@ -8,6 +8,7 @@ import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
 import useGetClients from '../../../CustomHooks/useGetClients'
 import NoDataFound from '../../CommonComponent/NoDataFound'
+import { format } from 'date-fns'
 
 function ExportLayout() {
     const clients = useGetClients()
@@ -38,12 +39,15 @@ function ExportLayout() {
                                  Current Revenue 
                                  </th>
                                  <th>
+                                 Date 
+                                 </th>
+                                 <th>
                                  Status 
                                  </th>
                              </tr>
                          </thead>
                          <tbody>
-                             {clients.map((val,index) => (
+                             {clients.filter((val)=>val.status === 1).map((val,index) => (
                                  <tr key={index}>
                                      {/* <td>
                                          <Form.Check
@@ -71,6 +75,10 @@ function ExportLayout() {
                                      {val.current_revenue !== 'undefined' && val.current_revenue !== null ? 
                                      `₹ ${val.current_revenue}`
                                      : '-'}
+                                     </td>
+
+                                     <td>
+                                     {val.created_date ? format(new Date(val.created_date),'dd-MM-yyyy') : '-'}
                                      </td>
              
                                      <td>

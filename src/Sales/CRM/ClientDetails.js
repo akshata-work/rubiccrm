@@ -29,6 +29,7 @@ import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { RiDeleteBin5Line } from "react-icons/ri";
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
+import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
 
 
 
@@ -57,6 +58,8 @@ function ClientDetails() {
     const [contact_add_modal,setContact_add_modal] = useState(false)
     const [contact_del_modal,setContact_del_modal] = useState(false)
 
+    const [updateStatusModal,setUpdateStatusModal] = useState(false)
+
     useEffect(()=>{
       if(location.state !== null)
       {
@@ -71,7 +74,7 @@ function ClientDetails() {
       {
         navigate('/view-clients')
       }
-    },[location,termination_modal,service_modal,contact_modal,contact_add_modal,contact_del_modal])
+    },[location,termination_modal,service_modal,contact_modal,contact_add_modal,contact_del_modal,updateStatusModal])
    
     //Token
     const auth_token = useSelector((state) => state.crm_authData.token)
@@ -342,7 +345,13 @@ function ClientDetails() {
           return 'Other'
         }
       }
-   
+    
+      //Update Status
+       const update_status = () =>
+  {
+    setUpdateStatusModal(true)
+  }
+
       return (
     <>
     {
@@ -377,7 +386,13 @@ function ClientDetails() {
 
       {/* Edit Action button */}
       <div className='d-flex gap-2'>
-       
+        
+         {/* Update Status */}
+         <button className={`${styles.top_bar_edit_btn} ${styles.top_bar_update_btn}`}
+                 onClick={()=>update_status()}>
+          Update Status
+         </button>
+
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
@@ -444,7 +459,7 @@ function ClientDetails() {
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
            {
-              clientData.status ?
+              clientData.status !== 'undefined' &&  clientData.status !== null ?
               clientData.status === 1 ? 'Active' : 'In Active' : '-'
             }
             </p>
@@ -1034,7 +1049,7 @@ function ClientDetails() {
       <Col lg={4} className='pe-0'>
      
 
-      {/* Timeline */}
+      {/* Project */}
       <div className={styles.detail_timeline_meeting_main_div}>
         <p className={styles.detail_content_main_title}>
         Projects
@@ -1104,6 +1119,147 @@ function ClientDetails() {
         
 
       </div>
+
+       {/* Quotation */}
+      <div className={`${styles.detail_timeline_meeting_main_div} ${styles.detail_quotation_main_div}`}>
+        <p className={styles.detail_content_main_title}>
+        Quotation
+        </p>
+
+        {/* TimeLine */}
+        {
+          timeline_dummy_data.length !== 0 ?
+          timeline_dummy_data.map((val,index) => {
+              return <div className={styles.detail_timeline_data_div} key={index}>
+                <div className={styles.timeline_dot_main_div}>
+                  <div className={styles.timeline_dots_div}></div>
+                  {
+                     index !== timeline_dummy_data.length - 1 &&
+                     <div className={styles.timeline_dot_divider}></div>
+                  }
+                </div>
+    
+                {/* Data */}
+                <div>
+                    <p className={styles.timeline_title}>
+                    {val.name ? val.name : '-'} - <span>
+                      {val.date ? val.date : '-'}
+                      </span>
+                    </p>
+    
+                    <p className={styles.timeline_by}>
+                    {val.by ? val.by : '-'}
+                    </p>
+                    
+                    {/* Timeline Detail */}
+                    {
+                      val.info.length !== 0 &&
+                      val.info.map((info_val,info_index) => {
+                          return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
+                            <div className={styles.timeline_info_img_div}>
+                                {
+                                  GetFirstLetters(info_val.name)
+                                
+                                }
+                            </div>
+          
+                            <div>
+                              <p className={styles.timeline_info_title}>
+                              {info_val.meeting_name  ? 
+                              info_val.meeting_name : '-'}
+                              </p>
+                              <p className={styles.timeline_info_lead}>
+                              {info_val.desg  ? 
+                              info_val.desg : '-'} <span>.</span> {info_val.date_by ? 
+                                  info_val.date_by : '-'}                    
+                              </p>
+                            </div>
+                          </div>
+                      })
+                    }
+                </div>
+              </div>
+          })
+          :
+          <div className={styles.no_data_found_main_div}>
+                  No Quotation found for this client
+          </div>
+        }
+        {/* End of TimeLine */}
+
+        
+
+      </div>
+
+      {/* Proforma */}
+      <div className={`${styles.detail_timeline_meeting_main_div} ${styles.detail_proforma_main_div}`}>
+        <p className={styles.detail_content_main_title}>
+        Proforma
+        </p>
+
+        {
+          timeline_dummy_data.length !== 0 ?
+          timeline_dummy_data.map((val,index) => {
+              return <div className={styles.detail_timeline_data_div} key={index}>
+                <div className={styles.timeline_dot_main_div}>
+                  <div className={styles.timeline_dots_div}></div>
+                  {
+                     index !== timeline_dummy_data.length - 1 &&
+                     <div className={styles.timeline_dot_divider}></div>
+                  }
+                </div>
+    
+                {/* Data */}
+                <div>
+                    <p className={styles.timeline_title}>
+                    {val.name ? val.name : '-'} - <span>
+                      {val.date ? val.date : '-'}
+                      </span>
+                    </p>
+    
+                    <p className={styles.timeline_by}>
+                    {val.by ? val.by : '-'}
+                    </p>
+                    
+                    {/* Timeline Detail */}
+                    {
+                      val.info.length !== 0 &&
+                      val.info.map((info_val,info_index) => {
+                          return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
+                            <div className={styles.timeline_info_img_div}>
+                                {
+                                  GetFirstLetters(info_val.name)
+                                
+                                }
+                            </div>
+          
+                            <div>
+                              <p className={styles.timeline_info_title}>
+                              {info_val.meeting_name  ? 
+                              info_val.meeting_name : '-'}
+                              </p>
+                              <p className={styles.timeline_info_lead}>
+                              {info_val.desg  ? 
+                              info_val.desg : '-'} <span>.</span> {info_val.date_by ? 
+                                  info_val.date_by : '-'}                    
+                              </p>
+                            </div>
+                          </div>
+                      })
+                    }
+                </div>
+              </div>
+          })
+          :
+          <div className={styles.no_data_found_main_div}>
+                  No Proforma found for this client
+          </div>
+        }
+        {/* End of TimeLine */}
+
+        
+
+      </div>
      
 
       </Col>
@@ -1113,7 +1269,17 @@ function ClientDetails() {
 
       {/* Modal */}
      
-    
+    {
+        updateStatusModal &&
+        <UpdateStatusModal
+        show={updateStatusModal}
+        onHide={()=> setUpdateStatusModal(false)}
+        client_id={clientId}
+        setApi_del_msg={setApi_del_ter_msg}
+        setToast_show={setToast_show}
+        setColor={setColor}/>
+      }
+
     {
       service_modal &&
       <EditModal

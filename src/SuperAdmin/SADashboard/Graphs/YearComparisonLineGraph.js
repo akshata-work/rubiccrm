@@ -125,14 +125,27 @@ function YearComparisonLineGraph() {
         
             tooltipModel.dataPoints.forEach((point) => {
               const { dataset, raw } = point; //dataset gives borderColor,label and raw gives data
+              const extra = dataset.extraInfo?.[0]; // Use [datasetIndex] if multiple items
               //Adding another div to the innerHTML
               innerHtml += `
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                <div>
                 <div>
                   <span style="width: 12px; height: 12px; background: ${dataset.borderColor}; border-radius: 4px; display: inline-block;"></span>
                   <span style="font-size: 14px; color: #131313">${dataset.label}</span>
                 </div>
-                  <span style="font-size: 14px; color: #131313; font-weight: 600">${raw.toLocaleString()}</span>
+                  <div>
+                    <span style="font-size: 14px; color: #131313; margin-bottom: 10px;">
+                    Revenue: ₹${raw.toLocaleString()}
+                    </span>
+                    ${extra ? `
+                        <div style="font-size: 13px; color: #131313">
+                        Average: ₹${extra.avgClientPay.toLocaleString()}
+                        </div>
+                        <div style="font-size: 13px; color: #131313">
+                        Client: ${extra.totalClients}
+                        </div>
+                    ` : ''}
+                    </div>
                 </div>
               `;
             });
@@ -219,7 +232,8 @@ function YearComparisonLineGraph() {
                   labels: data_arr.labels,
                   datasets: data_arr.datasets.map((val) => ({
                     label: val.label ?? '',
-                    data: val.data ?? [],
+                    data: val.data.map((val_rev)=>val_rev.revenue) ?? [],
+                    extraInfo: val.data,
                     borderColor: val.borderColor ?? 'transparent',
                     backgroundColor: val.backgroundColor ?? 'transparent',
                     tension: 0.4,

@@ -41,8 +41,8 @@ function RevenueDeptVertBarGraph() {
   //API Reveune
   const [revenue_data,setRevenue_data] = useState({})
   const [revenueSelected, setRevenueSelected] = useState([
-    { value: format(new Date(new Date().setMonth(new Date().getMonth() - 1)),'MM'), label: format(new Date(new Date().setMonth(new Date().getMonth() - 1)),'MMM yyyy') },
-    { value: format(new Date(),'MM'), label: format(new Date(),'MMM yyyy') },
+    { value: format(new Date(new Date().setMonth(new Date().getMonth() - 1)),'MM-yyyy') , label: format(new Date(new Date().setMonth(new Date().getMonth() - 1)),'MMM-yyyy') },
+    { value: format(new Date(),'MM-yyyy'), label: format(new Date(),'MMM-yyyy') },
   ]);
   useEffect(()=>{
     getGraphRevenueData()
@@ -53,22 +53,24 @@ function RevenueDeptVertBarGraph() {
   
   const getGraphRevenueData = async() =>
     {
-      const year = revenueSelected.length !== 0 ? revenueSelected.map((val)=>val.value).toString() : ''
-      //console.log('year:',year)
-        let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/revenue-comparison/${reg_id}?years=${year}`; 
-        
-        //console.log('reveue_url:',apiUrl)
+      const res_body = {
+        months: revenueSelected.map((val)=>val.value).toString()
+      }
+      //console.log('res_body:',res_body)
         try
         {
-            const response = await fetch(apiUrl,{
-                method: 'GET',
+            const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/revenue-comparison/${reg_id}`,
+              {
+                method: 'POST',
                 headers: {
+                  'Content-Type': 'application/json',
                     'x-auth-token' : auth_token
-                }
+                },
+              body: JSON.stringify(res_body)
             })
 
             const res_data = await response.json()
-            //console.log('res_data_revenue:',res_data)
+            //console.log('res_data_revenue_month:',res_data)
             if(res_data.status === '1')
             {
               setRevenue_data(res_data.data)
@@ -302,52 +304,52 @@ function RevenueDeptVertBarGraph() {
   //Months 
   const months = [
     {
-      value: '01',
-      label: `Jan ${format(new Date(),'yyyy')}`
+      value: `01-${format(new Date(),'yyyy')}`,
+      label: `Jan-${format(new Date(),'yyyy')}`
     },
     {
-      value: '02',
-      label:`Feb ${format(new Date(),'yyyy')}`
+      value: `02-${format(new Date(),'yyyy')}`,
+      label:`Feb-${format(new Date(),'yyyy')}`
     },
     {
-      value: '03',
-      label: `Mar ${format(new Date(),'yyyy')}`
+      value: `03-${format(new Date(),'yyyy')}`,
+      label: `Mar-${format(new Date(),'yyyy')}`
     },
     {
-      value: '04',
-      label: `Apr ${format(new Date(),'yyyy')}`
+      value: `04-${format(new Date(),'yyyy')}`,
+      label: `Apr-${format(new Date(),'yyyy')}`
     },
     {
-      value: '05',
-      label: `May ${format(new Date(),'yyyy')}`
+      value: `05-${format(new Date(),'yyyy')}`,
+      label: `May-${format(new Date(),'yyyy')}`
     },
     {
-      value: '06',
-      label: `Jun ${format(new Date(),'yyyy')}`
+      value: `06-${format(new Date(),'yyyy')}`,
+      label: `Jun-${format(new Date(),'yyyy')}`
     },
     {
-      value: '07',
-      label: `Jul ${format(new Date(),'yyyy')}`
+      value: `07-${format(new Date(),'yyyy')}`,
+      label: `Jul-${format(new Date(),'yyyy')}`
     },
     {
-      value: '08',
-      label: `Aug ${format(new Date(),'yyyy')}`
+      value: `08-${format(new Date(),'yyyy')}`,
+      label: `Aug-${format(new Date(),'yyyy')}`
     },
     {
-      value: '09',
-      label: `Sept ${format(new Date(),'yyyy')}`
+      value: `09-${format(new Date(),'yyyy')}`,
+      label: `Sept-${format(new Date(),'yyyy')}`
     },
     {
-      value: '10',
-      label: `Oct ${format(new Date(),'yyyy')}`
+      value: `10-${format(new Date(),'yyyy')}`,
+      label: `Oct-${format(new Date(),'yyyy')}`
     },
     {
-      value: '11',
-      label: `Nov ${format(new Date(),'yyyy')}`
+      value: `11-${format(new Date(),'yyyy')}`,
+      label: `Nov-${format(new Date(),'yyyy')}`
     },
     {
-      value: '12',
-      label: `Dec ${format(new Date(),'yyyy')}`
+      value: `12-${format(new Date(),'yyyy')}`,
+      label: `Dec-${format(new Date(),'yyyy')}`
     }
   ]
 
@@ -388,9 +390,9 @@ function RevenueDeptVertBarGraph() {
       labels: revenue_data.labels,
       datasets: revenue_data.datasets.map((val) => ({
         label: val.label ?? '',
-        data: val.data ?? [],
+        data: val.data.map((val_rev)=>val_rev.revenue) ?? [],
         backgroundColor: val.backgroundColor ?? 'transparent',
-        extraInfo: val.extraInfo,
+        extraInfo: val.data,
         borderRadius: 6, // Rounded corners
       //   barPercentage: 0.3,    // Thinner bars
       //  categoryPercentage: 0.1, // Closer bars
