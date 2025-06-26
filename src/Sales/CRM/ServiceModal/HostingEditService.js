@@ -246,6 +246,11 @@ function HostingEditService({props}) {
                   newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
                 }
 
+                if(end_date === '')
+                {
+                 newErrors.end_date = 'Please select end date'
+                }
+
             if((end_date !== '') && (starting_date === end_date))
                 {
                  newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
@@ -448,7 +453,7 @@ function HostingEditService({props}) {
                         <div>
                         <Form.Group className={styles.add_form_grp}>
                         <Form.Label className={styles.add_form_label}>
-                          End Date
+                          End Date <span>*</span>
                         </Form.Label>
                         <Form.Control type='date'
                           min={localData.starting_date !== '' ? 

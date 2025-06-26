@@ -62,6 +62,7 @@ import TerminationsReport from './SuperAdmin/Reports/TerminationsReport';
 import ServerReport from './SuperAdmin/Reports/ServerReport';
 import RenewalReport from './SuperAdmin/Reports/RenewalReport';
 import AddPMS from './SuperAdmin/PMS/AddPMS';
+import Revenue from './SuperAdmin/CRM/Revenue';
 
 
 //Sales
@@ -75,6 +76,8 @@ import SalesEditClient from './Sales/CRM/EditClient';
 import SalesCRMServices from './Sales/CRM/Services/Services';
 import SalesUpcomingTermination from './Sales/CRM/UpcomingTermination';
 import SalesTerminatedServices from './Sales/CRM/TerminatedServices';
+import SalesRenewalBilling from './Sales/CRM/RenewalBilling'
+import SalesRevenue from './Sales/CRM/Revenue';
 //Leads
 import SalesOverView from './Sales/Leads/OverView';
 import SalesViewLeads from './Sales/Leads/ViewLeads';
@@ -184,6 +187,7 @@ function App() {
           <Route path='upcoming-terminations' element={<UpcomingTermination/>}/>
           <Route path='terminated-services' element={<TerminatedServices/>}/>
           <Route path= 'renewal-and-billings' element={<RenewalBilling/>}/>
+          <Route path= 'revenue' element={<Revenue/>}/>
           {/* Users */}
           <Route path='users' element={<Users/>}/>
           {/* Servers */}
@@ -274,6 +278,8 @@ function App() {
           <Route path='services' element={<SalesCRMServices/>}/>
           <Route path='upcoming-terminations' element={<SalesUpcomingTermination/>}/>
           <Route path='terminated-services' element={<SalesTerminatedServices/>}/>
+           <Route path= 'renewal-and-billings' element={<SalesRenewalBilling/>}/>
+           <Route path= 'revenue' element={<SalesRevenue/>}/>
 
            {/* Leads */}
            <Route path='overview-leads' element={<SalesOverView/>}/>

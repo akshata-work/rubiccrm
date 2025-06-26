@@ -102,7 +102,7 @@ function EditModal(props) {
                 try
             {
               
-              const res_data = await GetServiceList(auth_token)
+              const res_data = await GetServiceList(auth_token,reg_id)
 
               if(res_data.status === '1')
               {
@@ -240,7 +240,7 @@ function EditModal(props) {
                     sub_service_id: formData.sub_service_id,
                     pay_cycle: formData.pay_cycle,
                     starting_date: formData.starting_date,
-                    //end_date: formData.end_date, //Uncomment once added api
+                    end_date: formData.end_date,
                     timelines: formData.timelines,
                     cost: formData.cost.replace('₹',''),
                     assigned_to: formData.assigned_to
@@ -332,6 +332,8 @@ function EditModal(props) {
                 {
                   newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
                 }
+                
+                if(end_date === '') {newErrors.end_date = 'Please select the end date'}
 
                    if((end_date !== '') && (starting_date === end_date))
                   {
@@ -634,7 +636,7 @@ function EditModal(props) {
                   {/* End Date */}
           <Form.Group className={styles.add_form_grp}>
                       <Form.Label className={styles.add_form_label}>
-                      End Date 
+                      End Date <span>*</span>
                       </Form.Label>
                       <Form.Control type='date'
                                     name='end_date'

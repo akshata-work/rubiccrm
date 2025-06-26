@@ -10,17 +10,21 @@ import { IoSearch } from "react-icons/io5";
 import { Dropdown, FormSelect, Table } from 'react-bootstrap';
 import { PiSlidersHorizontal } from "react-icons/pi";
 import { FaPlus } from "react-icons/fa6";
-import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import { FaAngleDown, FaAngleUp, FaCalendarAlt } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import { useNavigate } from 'react-router-dom';
 import NoDataFound from '../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import { AddPayScale } from '../../CommonData/AddPayScale';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
-import { format } from 'date-fns';
+import { endOfMonth, format, startOfMonth } from 'date-fns';
 import Loader from '../../CommonComponents/Loader';
 import { useReactToPrint } from 'react-to-print';
 import RenewalExportLayout from './ExportLayout/RenewalExportLayout';
+//Date Range
+import DateRangePicker from 'react-bootstrap-daterangepicker';
+import 'bootstrap/dist/css/bootstrap.css';
+import 'bootstrap-daterangepicker/daterangepicker.css';
 
 const StatusModal =lazy(()=>import('./RenewalStatusModal/StatusModal')) ;
 const MessageToast =lazy(()=>import('../CommonComponent/MessageToast')) ;
@@ -28,9 +32,13 @@ const MessageToast =lazy(()=>import('../CommonComponent/MessageToast')) ;
 function RenewalBilling() {
 
     const [renewal_status_modal,setRenewal_status_modal] = useState(false)
+     const [dateRange, setDateRange] = useState({ 
+            start: startOfMonth(new Date()),
+           end: endOfMonth(new Date()),
+          });
       useEffect(()=>{
                        getRenewal()
-                   },[renewal_status_modal])
+                   },[renewal_status_modal,dateRange.start,dateRange.end])
                    
                    const auth_token = useSelector((state)=>state.crm_authData.token)
                    const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -40,7 +48,15 @@ function RenewalBilling() {
                      
                        try
                        {
-                           const response = await fetch(`${process.env.REACT_APP_BASE_URL}clientService/renewals?reg_id=${reg_id}`,{
+                        const from_date = format(new Date(dateRange.start),'yyyy-MM-dd')
+                        const end_date = format(new Date(dateRange.end),'yyyy-MM-dd')
+                        let apiUrl = `${process.env.REACT_APP_BASE_URL}clientService/renewals?reg_id=${reg_id}`
+                        if(from_date && end_date)
+                        {
+                          apiUrl += `&from_date=${from_date}&to_date=${end_date}`
+                        }
+                        //console.log('apiUrl:',apiUrl)
+                           const response = await fetch(apiUrl,{
                                method: 'GET',
                                headers: {
                                    'x-auth-token' : auth_token
@@ -53,7 +69,8 @@ function RenewalBilling() {
                            {
                                const data_changed = res_data.data.map((val)=>({
                                    ...val,
-                                   service_name: val.serviceDetail.service_name
+                                   service_name: val.serviceDetail ? val.serviceDetail.service_name : '',
+                                   renewal_date_format: val.renewal_date ? format(new Date(val.renewal_date),'dd-MM-yyyy') : '-'
                                }))
                                //console.log('res_data:',data_changed)
                                setBills(data_changed)
@@ -68,7 +85,7 @@ function RenewalBilling() {
                        }
                        catch(error)
                        {
-                           console.error('Api error:'.error)
+                           console.error('Api error:',error)
                        }
                    }
 
@@ -109,7 +126,7 @@ function RenewalBilling() {
                         val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                         val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                         val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                        val.renewal_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.renewal_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                         val.pay_cycle?.toLowerCase().includes(e.target.value.toLowerCase()) 
                     )
 
@@ -231,6 +248,16 @@ function RenewalBilling() {
       onHandle_fun(e)
     }
   }
+
+  //Date Range
+           //const [dateRange, setDateRange] = useState({ start: '', end: '' });
+            // Function to handle date selection
+            const handleEvent = (event, picker) => {
+              setDateRange({
+                start: picker.startDate,
+                end: picker.endDate
+              });
+            }
   return (
     <>
     {
@@ -255,28 +282,31 @@ function RenewalBilling() {
     </InputGroup>
 
 
-      {/* Pagination */}
-      <div className='d-flex gap-2 align-items-center'>
-       <Form.Group className='d-flex align-items-center gap-2'>
-          <Form.Label className={styles.top_pag_drp_label}>
-              Showing
-          </Form.Label>
-          <FormSelect name='page_num'
-                      className={styles.top_pag_drp}>
-                      <option value='1'>1</option>
-                      <option value='20'>20</option>
-          </FormSelect>
-       </Form.Group>
-
-       <p className={styles.top_pag_remain_val}>
-          of <span>60</span> result
-       </p>
-      </div>
+      
        </div>
 
        {/* Filter,Add,Action */}
        <div className={styles.topbar_filt_add_action_div}>
           <div className={styles.topbar_filt_add_div}>
+            {/* DateRange */}
+          <div>
+               <DateRangePicker onApply={handleEvent} 
+                                                       initialSettings={{ startDate: new Date(), endDate: new Date() }}>
+                                      <div className='dash_date_range_main_div'>
+                                       <Form.Control type="text" className='dash_date'
+                                                     placeholder='Selecct Date Range'
+                                                      // value={(dateRange.start !== '' && dateRange.end !== '') ?
+                                                      //   `${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`
+                                                      //   : ''
+                                                      // }
+                                                      value={`${format(dateRange.start,'dd MMMM yyyy')} to ${format(dateRange.end,'dd MMMM yyyy')}`}
+                                                     />
+                                      <FaCalendarAlt className='dash_cal_icon'/>
+                            
+                                  </div>
+                                      </DateRangePicker>
+          </div>
+
              {/* Export */}
              <div>
                 <Dropdown align="end">
@@ -292,12 +322,7 @@ function RenewalBilling() {
                                                 </Dropdown>
             </div>
 
-          {/* Filter */}
-          <div>
-              <button className='tbl_filter_btn'>
-                       <PiSlidersHorizontal/> Filter
-              </button>
-          </div>
+          
           
 
           </div>
@@ -343,8 +368,8 @@ function RenewalBilling() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -372,7 +397,7 @@ function RenewalBilling() {
                                                    
                         </td>
                         <td>
-                        {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '-'}  
+                        {val.service_name && val.service_name !== '' ? val.service_name : '-'}  
                         </td>
 
                         <td>
@@ -381,10 +406,10 @@ function RenewalBilling() {
 
                         <td>
                           
-                        {val.renewal_date ? 
+                        {val.renewal_date_format !== '-' ? 
                         <div className={styles.list_status_div}
                              style={GetDate7or15DaysDiff(val.renewal_date)}>
-                        {format(new Date(val.renewal_date),'dd-MM-yyyy')}
+                        {val.renewal_date_format}
                         </div>
                         : '-'}
                         

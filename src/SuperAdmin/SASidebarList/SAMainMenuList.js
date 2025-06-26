@@ -62,6 +62,12 @@ export const SAMainMenuList = [
             menu_name: 'Terminated Services',
             menu_path: '/terminated-services',
             extra_paths: [] // Add related paths here
+        },
+        {
+            id: 7,
+            menu_name: 'Revenue',
+            menu_path: '/revenue',
+            extra_paths: [] // Add related paths here
         }
         ]
     },

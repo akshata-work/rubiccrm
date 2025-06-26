@@ -25,7 +25,6 @@ import useGetSources from '../../CustomHooks/useGetSources';
 import MessageToast from '../CommonComponent/MessageToast';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 const Archieve = lazy(() => import('./Archieve'));
-const Onboarding = lazy(() => import('./Onboarding'));
 
 function ViewClients() {
   
@@ -113,8 +112,6 @@ function ViewClients() {
              })
           }
 
-    // OnBoarding
-    const [onboarding,setOnboarding] = useState(false)
 
 
     //Search bar
@@ -599,7 +596,6 @@ function ViewClients() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        {/* <Dropdown.Item onClick={()=>setOnboarding(true)}>Onboarding</Dropdown.Item> */}
         <Dropdown.Item onClick={()=>service_pg(val.id)}>Add Service</Dropdown.Item>
         <Dropdown.Item onClick={()=>delete_lead(val.id)}>Delete</Dropdown.Item>
       </Dropdown.Menu>
@@ -639,13 +635,7 @@ function ViewClients() {
       {/* End of List */}
      
      {/* Modal */}
-     {
-        onboarding &&
-        <Onboarding
-        show={onboarding}
-        onHide={()=> setOnboarding(false)}
-        />
-     }
+     
      
 
       {/* Toast */}

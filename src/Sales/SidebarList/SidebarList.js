@@ -39,14 +39,26 @@ export const SidebarList = [
         },
         {
             id: 4,
+            menu_name: 'Renewals & Billing',
+            menu_path: '/renewal-and-billings',
+            extra_paths: [] // Add related paths here
+        },
+        {
+            id: 5,
             menu_name: 'Upcoming Terminations',
             menu_path: '/upcoming-terminations',
             extra_paths: [] // Add related paths here
         },
         {
-            id: 5,
+            id: 6,
             menu_name: 'Terminated Services',
             menu_path: '/terminated-services',
+            extra_paths: [] // Add related paths here
+        },
+        {
+            id: 7,
+            menu_name: 'Revenue',
+            menu_path: '/revenue',
             extra_paths: [] // Add related paths here
         }
         ]

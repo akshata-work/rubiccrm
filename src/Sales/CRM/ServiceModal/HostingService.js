@@ -291,7 +291,9 @@ function HostingService({props}) {
                                   ((service.starting_date !== '') && (service.starting_date > service.end_date)) ?
                                   "Start date cannot be a date after end date.Choose valid start date"
                                   : '',
-                end_date: ((service.end_date !== '') && (service.starting_date === service.end_date)) ?
+                end_date: (service.end_date === '') ?
+                          'End Date is required' :
+                          ((service.end_date !== '') && (service.starting_date === service.end_date)) ?
                                 'Start and End date cannot be same.Choose different end date' : '',
                 cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
                       ? 'Cost is required' : '',
@@ -574,7 +576,7 @@ function HostingService({props}) {
                         <div>
                         <Form.Group className={styles.add_form_grp}>
                         <Form.Label className={styles.add_form_label}>
-                          End Date 
+                          End Date <span>*</span>
                         </Form.Label>
                         <Form.Control type='date'
                           min={val_ser.starting_date !== '' ? 
@@ -711,7 +713,7 @@ function HostingService({props}) {
             setClear_check={setClear_check}/>
           }
 
-          {console.log('errors:',errors)}
+          {/* {console.log('errors:',errors)} */}
     </>
 
     

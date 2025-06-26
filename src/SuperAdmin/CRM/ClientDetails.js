@@ -35,7 +35,6 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 
 
 //Modal
-const Onboarding = lazy(() => import('./Onboarding'));
 const EditModal = lazy(() => import('./Services/Modals/EditModal'));
 const EditHostingModal = lazy(() => import('./DetailsCorrdServiceHostingModal/EditHostingModal')) ;
 //Contact
@@ -140,8 +139,6 @@ function ClientDetails() {
       return result
     }
    
-    // Onoarding
-    const [onboarding,setOnboarding] = useState(false)
 
     //Status
     const status_arr = AddStatusCRM
@@ -380,10 +377,7 @@ function ClientDetails() {
 
       {/* Edit Action button */}
       <div className='d-flex gap-2'>
-        {/* OnBoarding */}
-        {/* <button className={`${styles.onboarding_btn} tbl_add_btn`} onClick={()=>setOnboarding(true)}>
-          Onboarding
-        </button> */}
+       
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
@@ -1118,13 +1112,7 @@ function ClientDetails() {
     {/* End of Content */}
 
       {/* Modal */}
-     {
-      onboarding &&
-      <Onboarding
-      show={onboarding}
-      onHide={()=>setOnboarding(false)}
-      />
-     }
+     
     
     {
       service_modal &&

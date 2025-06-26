@@ -23,6 +23,7 @@ import { Col, Row } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import useGetServices from '../../../CustomHooks/useGetServices';
+import { format } from 'date-fns';
 
 
 ChartJS.register(
@@ -40,8 +41,8 @@ function RevenueDeptVertBarGraph() {
   //API Reveune
   const [revenue_data,setRevenue_data] = useState({})
   const [revenueSelected, setRevenueSelected] = useState([
-    { value: 2024, label: 2024 },
-    { value: 2025, label: 2025 },
+    { value: format(new Date(new Date().setMonth(new Date().getMonth() - 1)),'MM'), label: format(new Date(new Date().setMonth(new Date().getMonth() - 1)),'MMM yyyy') },
+    { value: format(new Date(),'MM'), label: format(new Date(),'MMM yyyy') },
   ]);
   useEffect(()=>{
     getGraphRevenueData()
@@ -298,6 +299,58 @@ function RevenueDeptVertBarGraph() {
   }));
   //console.log('years:',years)
 
+  //Months 
+  const months = [
+    {
+      value: '01',
+      label: `Jan ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '02',
+      label:`Feb ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '03',
+      label: `Mar ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '04',
+      label: `Apr ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '05',
+      label: `May ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '06',
+      label: `Jun ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '07',
+      label: `Jul ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '08',
+      label: `Aug ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '09',
+      label: `Sept ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '10',
+      label: `Oct ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '11',
+      label: `Nov ${format(new Date(),'yyyy')}`
+    },
+    {
+      value: '12',
+      label: `Dec ${format(new Date(),'yyyy')}`
+    }
+  ]
+
   const get_service_name = () =>
   {
     if(service_arr.length!==0)
@@ -323,10 +376,10 @@ function RevenueDeptVertBarGraph() {
       <div className={`${styles.dash_line_graph_main_div} ${styles.dash_bar_graph_main_div}`}>
       <Select
                 isMulti
-                options={years}
+                options={months}
                 value={revenueSelected}
                 onChange={setRevenueSelected}
-                placeholder="Select Years"
+                placeholder="Select Months"
                 className={`${styles.add_form_multiselect} ${styles.add_form_multiselect_revenue_wise}`}/>
       {
         Object.keys(revenue_data || {}).length !== 0 && Array.isArray(revenue_data.datasets) && revenue_data.datasets.length > 0 ?

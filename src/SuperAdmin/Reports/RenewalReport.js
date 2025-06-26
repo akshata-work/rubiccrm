@@ -20,7 +20,10 @@ import useGetSources from '../../CustomHooks/useGetSources';
 import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Loader from '../../CommonComponents/Loader';
 import { useReactToPrint } from 'react-to-print';
+//Date Range
 import DateRangePicker from 'react-bootstrap-daterangepicker';
+import 'bootstrap/dist/css/bootstrap.css';
+import 'bootstrap-daterangepicker/daterangepicker.css';
 import { format } from 'date-fns';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import RenewalLayout from './ExportLayout/RenewalLayout';

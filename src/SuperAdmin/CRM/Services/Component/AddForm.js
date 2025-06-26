@@ -203,7 +203,7 @@ const server_arr = useGetServerList()
         sub_service_id: formData.sub_service_id,
         pay_cycle: formData.pay_cycle,
         starting_date: formData.starting_date,
-        //end_date: formData.end_date, //Ucomment once added in api
+        end_date: formData.end_date, 
         timelines: formData.timelines,
         cost: formData.cost.replace('₹',''),
         assigned_to: formData.assigned_to
@@ -294,6 +294,8 @@ const server_arr = useGetServerList()
       {
         newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
       }
+     
+      if(end_date === '') {newErrors.end_date = 'Please select the end date'}
 
      if((end_date !== '') && (starting_date === end_date))
       {
@@ -594,7 +596,7 @@ const pay_cycle_arr = AddPayScale
         {/* End Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            End Date 
+            End Date <span>*</span>
             </Form.Label>
             <Form.Control type='date'
                           name='end_date'

@@ -522,11 +522,12 @@ function AddClient() {
               remarks: formData.remarks,
               current_revenue: get_total_cost('total'),
               contact_persons: formData.coordination_info,
-              services: formData.service_info.map((val)=>({ //Time been pass this way later need to change
+              services: formData.service_info.map((val)=>({
                   service_name: val.service_name,
                   sub_service_id: val.sub_service_id,
                   pay_cycle: val.pay_cycle,
                   starting_date: val.starting_date,
+                  end_date: val.end_date,
                   timelines: val.timelines,
                   cost: val.cost.replace('₹',''),
                   assigned_to: val.assigned_to
@@ -537,6 +538,7 @@ function AddClient() {
                   package_id: val.package_id,
                   pay_cycle: val.pay_cycle,
                   starting_date: val.starting_date,
+                  end_date: val.end_date,
                   timelines: val.timelines,
                   cost: val.cost.replace('₹',''),
                   assigned_to: val.assigned_to

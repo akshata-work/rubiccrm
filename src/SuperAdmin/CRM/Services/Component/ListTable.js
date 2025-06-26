@@ -46,11 +46,12 @@ function ListTable({add_check,setAdd_check}) {
           },[edit_modal,termination_modal,del_modal,add_check])
           
           const auth_token = useSelector((state)=>state.crm_authData.token)
+          const reg_id = useSelector((state)=>state.crm_authData.reg_id)
           const getData = async() =>
           {
             try
             {
-              const res_data = await GetServiceList(auth_token)
+              const res_data = await GetServiceList(auth_token,reg_id)
               //console.log('res_data_list:',res_data)
               if(res_data.status === '1')
               {
