@@ -241,7 +241,7 @@ function App() {
 
 
           {/* Dummy Proforma */}
-          <Route path='dummy-proforma' element={<DummyProformaPage/>}/>
+          {/* <Route path='dummy-proforma' element={<DummyProformaPage/>}/> */}
          
           </Route>
         }
