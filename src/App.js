@@ -122,6 +122,7 @@ import TMPMSTaskDetail from './TeamMember/ProjectList/TaskDetail';
 import TMProjectDetails from './TeamMember/ProjectList/ProjectDetails';
 import TMTaskList from './TeamMember/TaskList/TaskList';
 import TMAddPMS from './TeamMember/ProjectList/AddPMS';
+import DummyProformaPage from './SuperAdmin/Proforma/PrintProforma/DummyProformaPage';
 
 
 function App() {
@@ -237,6 +238,10 @@ function App() {
           <Route path='terminations-report' element={<TerminationsReport/>}/>
           <Route path='server-report' element={<ServerReport/>}/>
           <Route path='renewal-report' element={<RenewalReport/>}/>
+
+
+          {/* Dummy Proforma */}
+          <Route path='dummy-proforma' element={<DummyProformaPage/>}/>
          
           </Route>
         }

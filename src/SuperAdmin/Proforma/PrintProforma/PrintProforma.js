@@ -81,12 +81,36 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                 </p>
               </div>
 
-              <div>
+              <div className={styles.invoice_company_proforma_title_main_div}>
                 <p className={styles.invoice_company_proforma_title}>
                   Proforma Invoice
                 </p>
               </div>
             </div>
+            {/* Date and info */}
+            <div className={styles.invoice_date_other_info_main_div}>
+            <div className={styles.invoice_date_other_info_div}>
+              <div className={styles.invoice_date_other_title_info_div}>
+                <p className={styles.invoice_date_other_info_title}>
+                  #
+                </p>
+                 <p className={styles.invoice_date_other_info}>
+                  : ST-041
+                </p>
+              </div>
+            </div>
+            <div className={styles.invoice_date_other_info_div}>
+              <div className={styles.invoice_date_other_title_info_div}>
+                <p className={styles.invoice_date_other_info_title}>
+                  #
+                </p>
+                 <p className={styles.invoice_date_other_info}>
+                  : ST-041
+                </p>
+              </div>
+            </div>
+            </div>
+            {/* End of Date and info */}
          </div>
       </div>
       </>

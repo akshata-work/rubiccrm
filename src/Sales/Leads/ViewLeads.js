@@ -432,9 +432,15 @@ if (!segment) return;
       'chart-tooltip-doughnut-4',
     ];
 
-    tooltipIds.forEach((id) => {
+    // tooltipIds.forEach((id) => {
+    //   const el = document.getElementById(id);
+    //   if (el) el.remove();
+    // });
+     tooltipIds.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.remove();
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el);
+      }
     });
   };
 }, []);

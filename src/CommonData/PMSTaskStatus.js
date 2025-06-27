@@ -1,7 +1,7 @@
 export const PMSTaskStatus = [
     {
         id: 1,
-        name: 'Pending',
+        name: 'Pending',//When create task
         value: 'pending'
     },
     {
@@ -13,5 +13,10 @@ export const PMSTaskStatus = [
         id: 3,
         name: 'Completed',
         value: 'completed'
+    },
+    {
+        id: 4,
+        name: 'On Hold',
+        value: 'on_hold'
     }
 ]

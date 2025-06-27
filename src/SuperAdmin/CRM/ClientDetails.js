@@ -866,7 +866,13 @@ function ClientDetails() {
                 <td>
                 {
               val.pay_cycle !== 'undefined' && val.pay_cycle !== null ?
-              get_pay_cycle(val.pay_cycle) : '-'
+              <div className='label_main_div'>
+              {GetFirstLetters(get_pay_cycle(val.pay_cycle)) }
+              <div className='label_text_div'>
+                {get_pay_cycle(val.pay_cycle)}
+                </div>
+                </div>
+                : '-'
             }
                 </td>
                 <td>

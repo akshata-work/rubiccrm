@@ -369,7 +369,31 @@ function RevenueDeptVertBarGraph() {
     }
   }
 
-  
+  //OnChange for Multiselect for Revenue
+  const handleRevenuwMonth = (newValue, actionMeta) =>
+  {
+    if (actionMeta.action === 'deselect-option' || actionMeta.action === 'remove-value') {
+          // Prevent deselection if it would result in less than 2 selected options
+          if (newValue && newValue.length < 2) //Minimun two value are there
+          {
+            return; // Do not update state
+          }
+        }
+    setRevenueSelected(newValue || []); // Update state with new value, or empty array if cleared
+  }
+
+   //OnChange for Multiselect for Service
+  const handleRevenuwYear = (newValue, actionMeta) =>
+  {
+    if (actionMeta.action === 'deselect-option' || actionMeta.action === 'remove-value') {
+          // Prevent deselection if it would result in less than 2 selected options
+          if (newValue && newValue.length < 2) //Minimun two value are there
+          {
+            return; // Do not update state
+          }
+        }
+    setServiceSelected(newValue || []); // Update state with new value, or empty array if cleared
+  }
 
   return (
     <>
@@ -380,7 +404,7 @@ function RevenueDeptVertBarGraph() {
                 isMulti
                 options={months}
                 value={revenueSelected}
-                onChange={setRevenueSelected}
+                onChange={handleRevenuwMonth}
                 placeholder="Select Months"
                 className={`${styles.add_form_multiselect} ${styles.add_form_multiselect_revenue_wise}`}/>
       {
@@ -418,7 +442,7 @@ function RevenueDeptVertBarGraph() {
                 isMulti
                 options={years}
                 value={serviceSelected}
-                onChange={setServiceSelected}
+                onChange={handleRevenuwYear}
                 placeholder="Select Years"
                 className={styles.add_form_multiselect}/>
         {

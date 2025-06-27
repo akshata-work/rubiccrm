@@ -431,9 +431,15 @@ if (!segment) return;
       'chart-tooltip-doughnut-4',
     ];
 
-    tooltipIds.forEach((id) => {
+    // tooltipIds.forEach((id) => {
+    //   const el = document.getElementById(id);
+    //   if (el) el.remove();
+    // });
+     tooltipIds.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.remove();
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el);
+      }
     });
   };
 }, []);
@@ -808,7 +814,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
        
 //Lead Status
   const lead_status = useLeadStatus()
-  //console.log('lead_status:',lead_status)
+  console.log('lead_status:',lead_status)
     //Open Update modal
    const [update_status_id,setUpdate_status_id] = useState('')
    const [lead_id,setLead_id] = useState()

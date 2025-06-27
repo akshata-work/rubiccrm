@@ -17,24 +17,30 @@
 .invoice_div
 {
     border: 1px solid #9b9b9bfa;
-     height: 100vh; 
+     /* height: 100vh;  */
     width: 100%;
 }
 
 .invoice_company_info_main_div
 {
-    display: flex;
+    /* display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    align-items: center; */
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    /* gap: 10px; */
     padding: 10px;
+    /* width: 80%; */
 }
+
 
 .invoice_company_logo_main_div
 {
+    width: 100%;
     height: 100%;
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
 .print_logo
@@ -46,8 +52,8 @@
 .invoice_company_name
 {
     font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 0px;
+    font-weight: 700;
+    margin-bottom: 5px;
     color: #000000;
 }
 
@@ -58,10 +64,62 @@
     color: #000000;
 }
 
+.invoice_company_proforma_title_main_div
+{
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    height: 100%;
+    /* margin-right:-100px; */
+}
+
 .invoice_company_proforma_title
 {
    font-size: 40px;
-   font-weight: 400;
+   font-weight: 500;
    margin-bottom: 0px;
    float: inline-end;
 }
+
+/* Date and other info */
+.invoice_date_other_info_main_div
+{
+    border-top: 1px solid #9b9b9bfa;
+    border-bottom: 1px solid #9b9b9bfa;
+ 
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+.invoice_date_other_info_div
+{
+    padding: 10px;
+    border-right: 1px solid #9b9b9bfa;
+    /* width: 106%; */
+}
+
+.invoice_date_other_info_div:last-child
+{
+    border-right: none;
+}
+
+.invoice_date_other_title_info_div
+{
+    display: grid;
+    grid-template-columns: repeat(2,2fr);
+}
+.invoice_date_other_info_title
+{
+    font-size: 15px;
+    color: #9b9b9bfa;
+    margin-bottom: 0px;
+}
+
+.invoice_date_other_info
+{
+     font-size: 15px;
+     font-weight: 500;
+    color: #000000;
+    margin-bottom: 0px;
+}
+/* End of Date and other info */

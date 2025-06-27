@@ -37,11 +37,10 @@ function TaskList() {
     const [loading,setLoading] = useState(false)
     const [archive_modal,setArchive_modal] = useState(false)
     const [status_modal,setStatus_modal] = useState(false)
-     const [task_status,setTask_status] = useState('New')//This will be empty on load on api integration
 
     useEffect(()=>{
         getTaskData()
-    },[add_modal,archive_modal,status_modal,task_status])
+    },[add_modal,archive_modal,status_modal])
 
     const auth_token = useSelector((state)=>state.crm_authData.token)
      const getTaskData = async() =>
@@ -198,41 +197,64 @@ function TaskList() {
   }
 
    //Task Status
-  // const [task_status,setTask_status] = useState('New') keep state empty onload once api integration is done
-  const task_status_fun = (id,name) =>
-  {
-    //Remove this code on api integration since the status data will come from api
-   setTask_status(name)
-  }
+  //Task Status
+     const task_status_fun = async(id,name) =>
+     {
+         try
+       {
+         const res_body = {
+           date: format(new Date(),'yyyy-MM-dd'),
+           time: format(new Date(),'kk:mm')
+         }
+         //console.log('res_body_track:',res_body)
+         const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/track_tasks/${id}/${name}`,{
+             method: 'POST',
+             headers: {
+               'Content-Type' : 'application/json',
+               'x-auth-token': auth_token
+             },
+             body: JSON.stringify(res_body)
+            })
+            const res_data = await response.json()
+            //console.log('res_data_task:',res_data)
+            if(res_data.status === '1')
+            {
+             getTaskData()
+            }
+         }
+         catch(error)
+         {
+           console.log('API error:',error)
+         }
+      
+     }
 return (
-<>
+  <>
+    {loading ? (
+      <>
+        {/* Top Bar */}
+        <div className={styles.top_bar_main_div}>
+          {/* Seacrh bar & List */}
+          <div className={styles.topbar_search_list}>
+            <InputGroup className={styles.top_search_bar}>
+              <InputGroup.Text>
+                <IoSearch
+                  style={{ color: search_val !== "" ? "#4F4F4F" : "#2A2A3C80" }}
+                />
+              </InputGroup.Text>
+              <Form.Control
+                name="search_val"
+                value={search_val}
+                onChange={(e) => onHandle_fun(e)}
+                onKeyDown={(e) => onkey_down(e)}
+                style={{ color: search_val !== "" ? "#4F4F4F" : "#2A2A3C80" }}
+                placeholder="Search Task"
+              />
+            </InputGroup>
+          </div>
 
-  {
-    loading ? 
-    <>
-   {/* Top Bar */}
-   <div className={styles.top_bar_main_div}>
-     {/* Seacrh bar & List */}
-     <div className={styles.topbar_search_list}>
-     <InputGroup className={styles.top_search_bar}>
-    <InputGroup.Text>
-    <IoSearch style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}/>
-    </InputGroup.Text>
-    <Form.Control
-       name='search_val'
-       value={search_val}
-       onChange={(e)=>onHandle_fun(e)}
-       onKeyDown={(e)=>onkey_down(e)}
-       style={{color: search_val !== '' ? '#4F4F4F' : '#2A2A3C80'}}
-      placeholder="Search Task"
-      />
-  </InputGroup>
-
-
-     </div>
-
-     {/* Filter,Add,Action */}
-     {/* <div className={styles.topbar_filt_add_action_div}>
+          {/* Filter,Add,Action */}
+          {/* <div className={styles.topbar_filt_add_action_div}>
         <div className={styles.topbar_filt_add_div}>
         <div>
             <button className='tbl_filter_btn'>
@@ -249,257 +271,338 @@ return (
         </div>
 
      </div> */}
+        </div>
+        {/* End of Top Bar */}
 
-  </div>
-  {/* End of Top Bar */}
+        {/* List */}
+        <div className={styles.list_main_div}>
+          {data.length !== 0 ? (
+            <Table className={styles.list_main_table} responsive>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Task{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        {/* 'name' This name the name coming from the api should be same */}
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("title")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("title")}
+                        />
+                      </div>
+                    </div>
+                  </th>
 
-  {/* List */}
-  <div className={styles.list_main_div}>
-    {
-        data.length !== 0 ?
-  <Table className={styles.list_main_table} responsive>
-  <thead>
-            <tr>
-                <th></th>
-                <th>
-                    <div className='d-flex gap-2 align-items-center'>
-                    Task <div className='d-flex gap-0 flex-column'>
-                             {/* 'name' This name the name coming from the api should be same */}
-                            <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('title')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('title')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Description{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("description")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("description")}
+                        />
+                      </div>
                     </div>
-                </th>
-                
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Description <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('description')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('description')}/>
-                            </div>
-                    </div>
-                </th>
+                  </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Priority <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('priority')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Priority{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("priority")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("priority")}
+                        />
+                      </div>
                     </div>
-                </th>
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Due Date <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('due_date_format')}/>
-                            </div>
+                  </th>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Due Date{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("due_date_format")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("due_date_format")}
+                        />
+                      </div>
                     </div>
-                </th>
+                  </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Est Hrs <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('estimated_hours')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Est Hrs{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("estimated_hours")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("estimated_hours")}
+                        />
+                      </div>
                     </div>
-                </th>
+                  </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Project <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('project_name')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_name')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Project{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("project_name")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("project_name")}
+                        />
+                      </div>
                     </div>
-                </th>
+                  </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                PM <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('project_manager_name')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('project_manager_name')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      PM{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("project_manager_name")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("project_manager_name")}
+                        />
+                      </div>
                     </div>
-                </th>
+                  </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Subtask Count <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('subtask_count')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('subtask_count')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Subtask Count{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("subtask_count")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("subtask_count")}
+                        />
+                      </div>
                     </div>
-                </th>
+                  </th>
 
-                <th>
-                <div className='d-flex gap-2 align-items-center'>
-                Status <div className='d-flex gap-0 flex-column'>
-                            <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
-                            </div>
+                  <th>
+                    <div className="d-flex gap-2 align-items-center">
+                      Status{" "}
+                      <div className="d-flex gap-0 flex-column">
+                        <FaAngleUp
+                          className={styles.list_angle}
+                          onClick={() => handleSort("status")}
+                        />
+                        <FaAngleDown
+                          className={styles.list_angle}
+                          onClick={() => handleSort("status")}
+                        />
+                      </div>
                     </div>
-                </th>
+                  </th>
 
-                <th></th>
-                
-            </tr>
-        </thead>
-        <tbody>
-              {data.map((val,index) => (
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((val, index) => (
                   <tr key={index}>
-                       <td>{index+1}</td>
-                      <td>
-                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} onClick={() => detail_fun(val.id)}>
-                         
-                        {val.title !== 'undefined' && val.title !== null ? val.title : '-'}
-                          
-                        </div>
-                          
-                      </td>
-                      <td>
-                      {val.description !== 'undefined' && val.description !== null ? val.description : '-'}
-                          
-                      </td>
-                      <td>
-                      {val.priority !== 'undefined' && val.priority !== null ? getpriority(val.priority) : '-'}
-                      </td>
-                      <td>
-                      {val.due_date_format !== 'undefined' && val.due_date_format !== null ? val.due_date_format : '-'}
-                      </td>
-                      <td>
-                      {val.estimated_hours !== 'undefined' && val.estimated_hours !== null ? val.estimated_hours : '-'}
-                      </td>
+                    <td>{index + 1}</td>
+                    <td>
+                      <div
+                        className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`}
+                        onClick={() => detail_fun(val.id)}
+                      >
+                        {val.title !== "undefined" && val.title !== null
+                          ? val.title
+                          : "-"}
+                      </div>
+                    </td>
+                    <td>
+                      {val.description !== "undefined" &&
+                      val.description !== null
+                        ? val.description
+                        : "-"}
+                    </td>
+                    <td>
+                      {val.priority !== "undefined" && val.priority !== null
+                        ? getpriority(val.priority)
+                        : "-"}
+                    </td>
+                    <td>
+                      {val.due_date_format !== "undefined" &&
+                      val.due_date_format !== null
+                        ? val.due_date_format
+                        : "-"}
+                    </td>
+                    <td>
+                      {val.estimated_hours !== "undefined" &&
+                      val.estimated_hours !== null
+                        ? val.estimated_hours
+                        : "-"}
+                    </td>
 
-                      <td>
-                      {val.project_name !== 'undefined' && val.project_name !== null ? val.project_name : '-'}
-                      </td>
+                    <td>
+                      {val.project_name !== "undefined" &&
+                      val.project_name !== null
+                        ? val.project_name
+                        : "-"}
+                    </td>
 
-                      <td>
-                      {val.project_manager_name !== 'undefined' && val.project_manager_name !== null ? val.project_manager_name : '-'}
-                      </td>
+                    <td>
+                      {val.project_manager_name !== "undefined" &&
+                      val.project_manager_name !== null
+                        ? val.project_manager_name
+                        : "-"}
+                    </td>
 
-                      <td>
-                      {val.subtask_count !== 'undefined' && val.subtask_count !== null ? val.subtask_count : '-'}
-                      </td>
+                    <td>
+                      {val.subtask_count !== "undefined" &&
+                      val.subtask_count !== null
+                        ? val.subtask_count
+                        : "-"}
+                    </td>
 
-                      <td>
-                       <div className='d-flex gap-3'>
-
-                        <div className={styles.list_status_div}
-                            style={{backgroundColor: '#EDF1F5'}}>
-                        {val.status !== 'undefined' && val.status !== null ? get_satus(val.status) : '-'}
-                        </div>
-                        
-                        {
-                          task_status !== 'Stopped' &&
-                          task_status === 'New' ?
-                           <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'In Progress')}//Later when integrating api remove the 'In Progress'
-                              >
-                          <VscDebugStart/>
-                        <div className='action_text_div'>
-                            Start
-                        </div>
-                        </div>
-                        :
-                        task_status === 'In Progress' ?
-                         <div className='d-flex gap-2'>
-                          <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'Paused')}>
-                          <IoMdPause/>
-                        <div className='action_text_div'>
-                            Pause
-                        </div>
+                    <td>
+                      <div className="d-flex gap-3">
+                        <div
+                          className={styles.list_status_div}
+                          style={{ backgroundColor: "#EDF1F5" }}
+                        >
+                          {val.status !== "undefined" && val.status !== null
+                            ? get_satus(val.status)
+                            : "-"}
                         </div>
 
-                        <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'Stopped')}>
-                          <TbPlayerStop/>
-                        <div className='action_text_div'>
-                            Stop
-                        </div>
-                        </div>
-                         </div>
-                        :
-                        task_status === 'Paused' ?
-                        <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'In Progress')}>
-                          <RxResume/>
-                        <div className='action_text_div'>
-                            Resume
-                        </div>
-                        </div>
-                        :
-                        ''
-                         
-                        }
-                        
-                        </div>
-                      </td>
+                        {val.status !== "completed" &&
+                        val.status === "pending" ? (
+                          <div
+                            className="action_view_edit_del_div"
+                            onClick={() => task_status_fun(val.id, "start")} //start is the name need to pass in the api url
+                          >
+                            <VscDebugStart />
+                            <div className="action_text_div">Start</div>
+                          </div>
+                        ) : val.status === "in_progress" ? (
+                          <div className="d-flex gap-2">
+                            <div
+                              className="action_view_edit_del_div"
+                              onClick={() => task_status_fun(val.id, "pause")}
+                            >
+                              <IoMdPause />
+                              <div className="action_text_div">Pause</div>
+                            </div>
 
-                      <td>
-                        <Dropdown align="end">
-                    <Dropdown.Toggle className={styles.list_drp}>
-                    Action
-                    </Dropdown.Toggle>
-              
-                    <Dropdown.Menu className={styles.list_drp_menu}>
-                      <Dropdown.Item onClick={()=>status_fun(val.id)}>Update Status</Dropdown.Item>
-                      <Dropdown.Item onClick={()=>archive_fun(val.id)}>Archive</Dropdown.Item>
-                    </Dropdown.Menu>
-                  </Dropdown>
-                        </td>
+                            <div
+                              className="action_view_edit_del_div"
+                              onClick={() =>
+                                task_status_fun(val.id, "complete")
+                              }
+                            >
+                              <TbPlayerStop />
+                              <div className="action_text_div">Complete</div>
+                            </div>
+                          </div>
+                        ) : val.status === "on_hold" ? (
+                          <div
+                            className="action_view_edit_del_div"
+                            onClick={() => task_status_fun(val.id, "resume")}
+                          >
+                            <RxResume />
+                            <div className="action_text_div">Resume</div>
+                          </div>
+                        ) : (
+                          ""
+                        )}
+                      </div>
+                    </td>
 
-                      
+                    <td>
+                      <Dropdown align="end">
+                        <Dropdown.Toggle className={styles.list_drp}>
+                          Action
+                        </Dropdown.Toggle>
+
+                        <Dropdown.Menu className={styles.list_drp_menu}>
+                          <Dropdown.Item onClick={() => status_fun(val.id)}>
+                            Update Status
+                          </Dropdown.Item>
+                          <Dropdown.Item onClick={() => archive_fun(val.id)}>
+                            Archive
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                    </td>
                   </tr>
-              ))}
-          </tbody>
-</Table>
-:
-<NoDataFound/>
-    }
-  </div>
-  {/* End of List */}
+                ))}
+              </tbody>
+            </Table>
+          ) : (
+            <NoDataFound />
+          )}
+        </div>
+        {/* End of List */}
 
-   {
-          archive_modal &&
+        {archive_modal && (
           <ArchieveTask
-          show={archive_modal}
-          onHide={()=>setArchive_modal(false)}
-          delete_id={delete_id}
-          setToast_show={setToast_show}
-          setApi_del_msg={setApi_del_ter_msg}
-          setColor={setColor}/>
-        }
+            show={archive_modal}
+            onHide={() => setArchive_modal(false)}
+            delete_id={delete_id}
+            setToast_show={setToast_show}
+            setApi_del_msg={setApi_del_ter_msg}
+            setColor={setColor}
+          />
+        )}
 
-        {
-          status_modal &&
+        {status_modal && (
           <UpdateStatusTask
-          show={status_modal}
-          onHide={()=>setStatus_modal(false)}
-          task_id={delete_id}
-          setToast_show={setToast_show}
-          setApi_del_msg={setApi_del_ter_msg}
-          setColor={setColor}/>
-        }
-  
-      {
-        toast_show &&
-      <MessageToast
-        show={toast_show}
-        setShow={setToast_show}
-        api_msg={api_del_ter_msg}
-      color={color}/>
-      }
-    </>
-    :
-    <Loader/>
-  }
+            show={status_modal}
+            onHide={() => setStatus_modal(false)}
+            task_id={delete_id}
+            setToast_show={setToast_show}
+            setApi_del_msg={setApi_del_ter_msg}
+            setColor={setColor}
+          />
+        )}
 
-</>
-)
+        {toast_show && (
+          <MessageToast
+            show={toast_show}
+            setShow={setToast_show}
+            api_msg={api_del_ter_msg}
+            color={color}
+          />
+        )}
+      </>
+    ) : (
+      <Loader />
+    )}
+  </>
+);
 }
 
 export default TaskList

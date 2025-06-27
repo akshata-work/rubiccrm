@@ -115,17 +115,36 @@ export const SAMainMenuList = [
                 id: 1,
                 menu_name: 'View Quotations',
                 menu_path: '/view-quotations',
-                extra_paths: ['/create-quotation','/quotation-details','/edit-quotation'] // Add related paths here
+                extra_paths: ['/quotation-details','/edit-quotation'] // Add related paths here
             },
+            {
+                id: 1,
+                menu_name: 'Create Quotations',
+                menu_path: '/create-quotation',
+                extra_paths: [] // Add related paths here
+            }
         ]
     },
     {
         id: 5,
         name: 'Proforma',
         path: '/view-proforma',
-        extra_paths_main: ['/create-proforma','/proforma-details','/edit-proforma'], // Add related paths here
-        submenu: false,
+        submenu: true,
         icon_val: LiaFileInvoiceSolid,
+        sub_menu_arr: [
+            {
+                id: 1,
+                menu_name: 'View Proforma',
+                menu_path: '/view-proforma',
+                extra_paths: ['/proforma-details','/edit-proforma'] // Add related paths here
+            },
+            {
+                id: 1,
+                menu_name: 'Create Proforma',
+                menu_path: '/create-proforma',
+                extra_paths: [] // Add related paths here
+            }
+        ]
     },
     {
         id: 6,

@@ -213,6 +213,27 @@ function ListQuotation() {
       onHandle_fun(e)
     }
   }
+
+  // Client detail page
+   // Detail page
+          const client_detail_fun = (id) =>
+          {
+             navigate('/cilent-details',{
+                state:{
+                    client_id: id
+                }
+             })
+          }
+
+     //Edit
+    const edit_fun = (id) =>
+    {
+        navigate('/edit-quotation',{
+            state: {
+              edit_id_val: id
+            }
+          })
+    }
   return (
     <>
     {
@@ -345,7 +366,10 @@ function ListQuotation() {
                       </div>
                       </td>
                       <td>
+                        <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                               onClick={() => client_detail_fun(val.client_id)}>
                           {val.client_name !== 'undefined' && val.client_name !== null ? val.client_name : '-'} 
+                        </div>
                       </td>
 
                         <td>
@@ -387,8 +411,10 @@ function ListQuotation() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        {/* <Dropdown.Item>Update Payment Status</Dropdown.Item> */}
+        <Dropdown.Item onClick={()=> edit_fun(val.id)}>Edit Quotation</Dropdown.Item>
+        <Dropdown.Item>Update Status</Dropdown.Item>
         <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
+        <Dropdown.Item>Archive</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>

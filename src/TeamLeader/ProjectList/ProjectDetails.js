@@ -82,13 +82,12 @@ function ProjectDetails() {
     const [addModal,setAddModal] = useState(false)
     const [archive_modal,setArchive_modal] = useState(false)
      const [status_modal,setStatus_modal] = useState(false)
-  const [task_status,setTask_status] = useState('New')
      //Create auto task
      const [auto_task,setAuto_task] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id,archive_modal,auto_task,status_modal,task_status])
+    },[addModal,project_id,archive_modal,auto_task,status_modal])
 
     const getTaskData = async() =>
     {
@@ -103,7 +102,7 @@ function ProjectDetails() {
           }
          })
          const res_data = await response.json()
-         //console.log('res_data_details:',res_data)
+         //console.log('res_data_task:',res_data)
          if(res_data.status === '1')
          {
           const data = res_data.data.map((val)=>({
@@ -193,23 +192,48 @@ function ProjectDetails() {
      if(status_arr.length !== 0)
      {
       const result = status_arr.filter((val)=>val.value === id)
-
+      
       if(result.length !== 0)
       {
         return result[0].name
       }
       else
       {
-        return result[0].name
+        return
       }
      }
   }
 
   //Task Status
-  const task_status_fun = (id,name) =>
+  const task_status_fun = async(id,name) =>
   {
-    //Remove this code on api integration since the status data will come from api
-   setTask_status(name)
+      try
+    {
+      const res_body = {
+        date: format(new Date(),'yyyy-MM-dd'),
+        time: format(new Date(),'kk:mm')
+      }
+      //console.log('res_body_track:',res_body)
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/track_tasks/${id}/${name}`,{
+          method: 'POST',
+          headers: {
+            'Content-Type' : 'application/json',
+            'x-auth-token': auth_token
+          },
+          body: JSON.stringify(res_body)
+         })
+         const res_data = await response.json()
+         //console.log('res_data_task:',res_data)
+         if(res_data.status === '1')
+         {
+          getTaskData()
+         }
+      }
+      catch(error)
+      {
+        console.log('API error:',error)
+      }
+   
   }
   return (
     <>
@@ -626,10 +650,10 @@ function ProjectDetails() {
                         </div>
                         
                         {
-                          task_status !== 'Stopped' &&
-                          task_status === 'New' ?
+                          val.status !== 'completed' &&
+                          val.status === 'pending' ?
                            <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'In Progress')}//Later when integrating api remove the 'In Progress'
+                              onClick={()=>task_status_fun(val.id,'start')}//start is the name need to pass in the api url
                               >
                           <VscDebugStart/>
                         <div className='action_text_div'>
@@ -637,10 +661,10 @@ function ProjectDetails() {
                         </div>
                         </div>
                         :
-                        task_status === 'In Progress' ?
+                        val.status === 'in_progress' ?
                          <div className='d-flex gap-2'>
                           <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'Paused')}>
+                              onClick={()=>task_status_fun(val.id,'pause')}>
                           <IoMdPause/>
                         <div className='action_text_div'>
                             Pause
@@ -648,17 +672,17 @@ function ProjectDetails() {
                         </div>
 
                         <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'Stopped')}>
+                              onClick={()=>task_status_fun(val.id,'complete')}>
                           <TbPlayerStop/>
                         <div className='action_text_div'>
-                            Stop
+                            Complete
                         </div>
                         </div>
                          </div>
                         :
-                        task_status === 'Paused' ?
+                        val.status === 'on_hold' ?
                         <div className='action_view_edit_del_div'
-                              onClick={()=>task_status_fun(val.id,'In Progress')}>
+                              onClick={()=>task_status_fun(val.id,'resume')}>
                           <RxResume/>
                         <div className='action_text_div'>
                             Resume
@@ -760,14 +784,13 @@ function ProjectDetails() {
     } 
     </>
    }
-   {console.log('auto_task:',auto_task)}
+   {/* {console.log('auto_task:',auto_task)} */}
     </>
     :
     <Loader/>
   }
 
 
-    {/* {console.log('auto_task:',auto_task)} */}
     </>
   )
 }

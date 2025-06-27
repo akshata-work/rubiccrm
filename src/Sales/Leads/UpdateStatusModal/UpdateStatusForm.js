@@ -170,8 +170,10 @@ function UpdateStatusForm({props}) {
                 {errors.lead_status}
             </Form.Control.Feedback>
           </Form.Group>
-
-           <Form.Group className={styles.add_form_grp}>
+         
+         {
+            props.status_id !== 7 &&
+            <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
                     Expected Closure Date
                     </Form.Label>
@@ -185,6 +187,8 @@ function UpdateStatusForm({props}) {
                                     fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
                                   onChange={(e)=> handleChange(e)}/>
                   </Form.Group>
+         }
+          
 
         {/* notes */}
        <Form.Group className={styles.add_form_grp}>
