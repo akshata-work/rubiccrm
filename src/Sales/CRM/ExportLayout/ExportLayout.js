@@ -47,7 +47,7 @@ function ExportLayout() {
                              </tr>
                          </thead>
                          <tbody>
-                             {clients.filter((val)=>val.status === 1).map((val,index) => (
+                             {clients.map((val,index) => (
                                  <tr key={index}>
                                      {/* <td>
                                          <Form.Check

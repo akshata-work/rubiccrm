@@ -473,10 +473,7 @@ return (
                     </td>
 
                     <td>
-                      {val.project_manager_name !== "undefined" &&
-                      val.project_manager_name !== null
-                        ? val.project_manager_name
-                        : "-"}
+                      {val.project_manager_name ? val.project_manager_name : "-"}
                     </td>
 
                     <td>

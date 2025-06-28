@@ -18,6 +18,7 @@ function useGetServerList() {
                  })
    
                  const res_data = await response.json()
+                 //console.log('res_data:',res_data)
                  if(res_data.status === 1)
                  {
                     setServer(res_data.data)

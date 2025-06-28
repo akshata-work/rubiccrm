@@ -272,7 +272,7 @@ function ListTable({add_check,setAdd_check}) {
                                                    
                         </td>
                       <td>
-                      {val.service_name !== 'undefined' && val.service_name !== null ? val.service_name : '-'}
+                      {val.service_name ? val.service_name : '-'}
                           
                       </td>
 

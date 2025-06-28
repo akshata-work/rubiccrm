@@ -20,7 +20,11 @@ function Client() {
         const [clients_data,setClients_data] = useState([])
        
         useEffect(()=>{
-            setClients_data(client_arr.slice(0, 10))
+            if(client_arr.length !== 0)
+            {
+             setClients_data(client_arr.slice(0, 10))
+            }
+        
         },[client_arr])
         
         //Sorting

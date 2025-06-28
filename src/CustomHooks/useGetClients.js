@@ -19,7 +19,8 @@ function useGetClients() {
                 const res_data = await response.json()
                 if(res_data.status === '1')
                 {
-                    setClient(res_data.clients)
+                    const data = res_data.clients.filter((val)=>val.status === 1) //If no match than empty array
+                    setClient(data)
                 }
                 else
                 {

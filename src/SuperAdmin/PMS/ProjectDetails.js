@@ -627,7 +627,7 @@ function ProjectDetails() {
                           
                       </td>
                       <td>
-                      {val.parentTaskName !== 'undefined' && val.parentTaskName !== null ? val.parentTaskName : '-'}
+                      {val.parentTaskName ? val.parentTaskName : '-'}
                           
                       </td>
 
