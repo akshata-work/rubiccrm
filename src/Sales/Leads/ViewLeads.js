@@ -1504,7 +1504,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
     }
          {/* Export */}
               <div className={styles.print_content} ref={contentRef}>
-               <ExportLayout/>
+               <ExportLayout data={leadsData}/>
               </div>
         </>
         :

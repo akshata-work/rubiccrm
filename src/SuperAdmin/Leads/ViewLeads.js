@@ -814,7 +814,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
        
 //Lead Status
   const lead_status = useLeadStatus()
-  console.log('lead_status:',lead_status)
+  //console.log('lead_status:',lead_status)
     //Open Update modal
    const [update_status_id,setUpdate_status_id] = useState('')
    const [lead_id,setLead_id] = useState()
@@ -1503,7 +1503,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
     }
          {/* Export */}
               <div className={styles.print_content} ref={contentRef}>
-               <ExportLayout/>
+               <ExportLayout data={leadsData}/>
               </div>
         </>
         :

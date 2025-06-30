@@ -7,39 +7,11 @@ import styles from '../../styles/ExportLayout/ExportLayout.module.css'
 import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
 import NoDataFound from '../../CommonComponent/NoDataFound'
-import { useSelector } from 'react-redux'
-import { GetUserList } from '../../../CommonFunctions/GetUserList'
 import { format } from 'date-fns'
 import { AddUserRole } from '../../../CommonData/AddUserRole'
 
-function ExportLayout() {
-    const auth_token = useSelector((state)=>state.crm_authData.token)
-    const [users,setUsers] = useState([])
-    useEffect(()=>{
-            getUserData()
-              
-          },[])
-    
-          const getUserData = async () =>
-          {
-            try
-            {
-                 const res_data = await GetUserList(auth_token)
-                 //console.log('res_data:',res_data)
-                 if(res_data.status === '1')
-                {
-                    setUsers(res_data.data)
-                }
-                else
-                {
-                    setUsers([])
-                }
-            }
-            catch(error)
-            {
-                console.error('API error:',error)
-            }
-          }
+function ExportLayout({users}) {
+  
      //User Role
         const user_role_arr = AddUserRole
         const get_user_role = (rol_name) =>
@@ -71,6 +43,7 @@ function ExportLayout() {
       <Table className={styles.list_main_table} responsive>
       <thead>
                 <tr>
+                    <th></th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
                            First Name
@@ -109,6 +82,7 @@ function ExportLayout() {
             <tbody>
                 {users.map((val,index) => (
                     <tr key={index}>
+                        <td>{index+1}</td>
                         <td>
                         {val.first_name !== 'undefined' && val.first_name !== null ? val.first_name : '-'}
                             

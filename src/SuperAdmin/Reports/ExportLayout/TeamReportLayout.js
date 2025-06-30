@@ -6,11 +6,9 @@ import styles from '../../styles/ExportLayout/ExportLayout.module.css'
 //Images
 import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
-import useGetClients from '../../../CustomHooks/useGetClients'
 import NoDataFound from '../../CommonComponent/NoDataFound'
 
-function TeamReportLayout() {
-    const clients = useGetClients() //Change based on the search result. Refer Print Profoma or Print Quotation
+function TeamReportLayout({clients}) {
   return (
     <>
       <div className={styles.export_layout_main_div}>

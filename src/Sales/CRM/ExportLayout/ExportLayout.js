@@ -6,12 +6,10 @@ import styles from '../../../SuperAdmin/styles/ExportLayout/ExportLayout.module.
 //Images
 import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
-import useGetClients from '../../../CustomHooks/useGetClients'
 import NoDataFound from '../../../SuperAdmin/CommonComponent/NoDataFound'
 import { format } from 'date-fns'
 
-function ExportLayout() {
-    const clients = useGetClients()
+function ExportLayout({clients}) {
   return (
     <>
       <div className={styles.export_layout_main_div}>

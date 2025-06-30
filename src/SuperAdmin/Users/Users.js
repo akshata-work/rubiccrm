@@ -364,7 +364,7 @@ function Users() {
 
       {/* Export */}
             <div className={styles.print_content} ref={contentRef}>
-             <ExportLayout/>
+             <ExportLayout users={users}/>
             </div>
         </>
         :

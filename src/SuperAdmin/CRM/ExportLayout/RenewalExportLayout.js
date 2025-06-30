@@ -4,56 +4,11 @@ import styles from '../../styles/ExportLayout/ExportLayout.module.css'
 import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
 import NoDataFound from '../../CommonComponent/NoDataFound'
-import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
 import { format } from 'date-fns'
-import CapitalizeFirstLetter from '../../../CommonFunctions/CapitalizeFirstLetter'
 import { AddPayScale } from '../../../CommonData/AddPayScale'
 
-function RenewalExportLayout() {
-    const [data,setData] = useState([])
-    const auth_token = useSelector((state)=>state.crm_authData.token)
-        const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-    useEffect(()=>{
-           //API
-           getRenewal()
-          
-       },[])
-    
-    
-       const getRenewal = async() =>
-        {
-          
-            try
-            {
-                const response = await fetch(`${process.env.REACT_APP_BASE_URL}clientService/renewals?reg_id=${reg_id}`,{
-                    method: 'GET',
-                    headers: {
-                        'x-auth-token' : auth_token
-                    }
-                })
-
-                const res_data = await response.json()
-                console.log('res_data:',res_data)
-                if(res_data.status === '1')
-                {
-                    const data_changed = res_data.data.map((val)=>({
-                        ...val,
-                        service_name: val.serviceDetail.service_name
-                    }))
-                    setData(data_changed)
-                }
-                else
-                {
-                    setData([])
-                }
-            }
-            catch(error)
-            {
-                console.error('Api error:'.error)
-            }
-        }
-
+function RenewalExportLayout({data}) {
+   
         //Pay Cycle
                          const pay_cycle_arr = AddPayScale
                     

@@ -727,7 +727,7 @@ function ViewClients() {
     }
       {/* Export */}
       <div className={styles.print_content} ref={contentRef}>
-       <ExportLayout/>
+       <ExportLayout clients={clients}/>
       </div>
       </>
       :

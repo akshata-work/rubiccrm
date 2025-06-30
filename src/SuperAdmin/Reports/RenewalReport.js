@@ -677,7 +677,7 @@ return (
 
        {/* Export */}
             <div className={styles.print_content} ref={contentRef}>
-             <RenewalLayout/>
+             <RenewalLayout data={leadsData}/>
             </div>
       </>
       :

@@ -437,7 +437,7 @@ function SalesReport() {
         
          {/* Export */}
          <div className={styles.print_content} ref={contentRef}>
-          <SalesExportLayout/> {/* Pass the client data array */}
+          <SalesExportLayout clients={clients}/> {/* Pass the client data array */}
          </div>
          </>
          :

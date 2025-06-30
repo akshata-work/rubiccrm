@@ -446,7 +446,7 @@ function ListQuotation() {
 
        {/* Export */}
        <div className={styles.print_content} ref={contentRef_export}>
-               <ExportLayout/>
+               <ExportLayout data={quotation}/>
               </div>
         </>
         :

@@ -433,7 +433,7 @@ function ActiveClienteleReport() {
         
          {/* Export */}
          <div className={styles.print_content} ref={contentRef}>
-          <ActiveClienteleLayout/> {/* Pass the client data array */}
+          <ActiveClienteleLayout clients={clients}/> {/* Pass the client data array */}
          </div>
          </>
          :

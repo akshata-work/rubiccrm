@@ -442,7 +442,7 @@ function RenewalBilling() {
     {/* End of List */}
     {/* Export */}
     <div className={styles.print_content} ref={contentRef}>
-        <RenewalExportLayout/>
+        <RenewalExportLayout data={bills}/>
     </div>
         </>
         :

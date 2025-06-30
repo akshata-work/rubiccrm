@@ -4,51 +4,11 @@ import styles from '../../styles/ExportLayout/ExportLayout.module.css'
 import logo from '../../../assets/logo.png'
 import { Table } from 'react-bootstrap'
 import NoDataFound from '../../CommonComponent/NoDataFound'
-import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
 import { format } from 'date-fns'
 import CapitalizeFirstLetter from '../../../CommonFunctions/CapitalizeFirstLetter'
 
-function ExportLayout() {
-    const [data,setData] = useState([])
-    const auth_token = useSelector((state)=>state.crm_authData.token)
-        const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-    useEffect(()=>{
-           //API
-           getQuotation_list()
-          
-       },[])
-    
-    
-       const getQuotation_list = async () =>
-        {
-          try
-          {
-            
-           const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/list`,{
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-auth-token' : auth_token
-            }
-           })
-    
-           const res_data = await response.json()
-           //console.log('res_data_print:',res_data)
-           if(res_data.status === '1')
-           {
-            setData(res_data.data)
-           }
-           else
-           {
-            setData([])
-           }
-          }
-          catch(error)
-          {
-            console.log('Api error:',error)
-          }
-        }
+function ExportLayout({data}) {
+   
   return (
     <>
       <div className={styles.export_layout_main_div}>

@@ -433,7 +433,7 @@ function TeamReport() {
         
          {/* Export */}
          <div className={styles.print_content} ref={contentRef}>
-          <TeamReportLayout/> {/* Pass the client data array */}
+          <TeamReportLayout clients={clients}/> {/* Pass the client data array */}
          </div>
          </>
          :

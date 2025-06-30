@@ -9,8 +9,8 @@ import { Table } from 'react-bootstrap'
 import useGetClients from '../../../CustomHooks/useGetClients'
 import NoDataFound from '../../CommonComponent/NoDataFound'
 
-function ActiveClienteleLayout() {
-     const clients = useGetClients() //Change based on the search result. Refer Print Profoma or Print Quotation
+function ActiveClienteleLayout({clients}) {
+     //const clients = useGetClients() //Change based on the search result. Refer Print Profoma or Print Quotation
   return (
     <>
       <div className={styles.export_layout_main_div}>
