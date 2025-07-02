@@ -324,7 +324,7 @@ function EditClient() {
 
   const validateForm = () => {
       const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-      const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+      const urlPattern = /^(https?:\/\/)?(www\.)?[\w\-]+\.[a-z]{2,}(\/[^\s]*)?$/i;  // 'i' flag added for case
       const newErrors = {
           company_name: formData.company_name ? '' : 'Company name is required',
           industry_type: formData.industry_type ? '' : 'Industry type is required',
@@ -562,7 +562,7 @@ function EditClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Number of Employees <span>*</span>
+            Number of Employees
             </Form.Label>
             <Form.Control type='text'
                           name='number_employee'
@@ -576,7 +576,7 @@ function EditClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            GST No. <span>*</span>
+            GST No.
             </Form.Label>
             <Form.Control type='text'
                           name='gst_no'

@@ -230,7 +230,24 @@
     padding: 30px 20px;
     margin-top: 15px;
     height: 480px;
+    overflow-y: auto;
 }
+
+/* Custom Scrollbar */
+/* width */
+.detail_timeline_meeting_main_div::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  /* Track */
+   
+  /* Handle */
+ .detail_timeline_meeting_main_div::-webkit-scrollbar-thumb {
+    background: #EDF1F5; 
+    border-radius: var(--border-radius);
+  }
+
+/* End of Custom Scroll bar */
 
 .detail_quotation_main_div
 {
@@ -246,6 +263,7 @@
 {
     display: flex;
     gap: 10px;
+    margin-bottom: 20px;
 }
 
 .timeline_dot_main_div

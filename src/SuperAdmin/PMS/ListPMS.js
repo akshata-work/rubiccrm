@@ -56,7 +56,6 @@ function ListPMS() {
                         duration: (val.start_date  && val.due_date) ? 
                                   `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
                                   : '-',
-                        task: '1/5',//Remove after passing from the api
                     }))
                     //console.log('data:',data)
                     setPms(data)
@@ -110,7 +109,7 @@ function ListPMS() {
                 const filteredData = orignalPms.filter((val)=>
                     val.project_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.task?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.totalTasks?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.reporter_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
                 )
@@ -224,8 +223,8 @@ function ListPMS() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                     Task <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('task')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('task')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('totalTasks')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('totalTasks')}/>
                                 </div>
                         </div>
                     </th>
@@ -281,7 +280,7 @@ function ListPMS() {
                         </td>
 
                         <td>
-                        {val.task !== 'undefined' && val.task !== null ? val.task : '-'}
+                        {val.totalTasks !== 'undefined' && val.totalTasks !== null ? val.totalTasks : '-'}
                         </td>
 
                         <td>

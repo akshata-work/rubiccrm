@@ -23,7 +23,7 @@ import { Col, Row } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import useGetServices from '../../../CustomHooks/useGetServices';
-import { format } from 'date-fns';
+import { addMonths, format } from 'date-fns';
 
 
 ChartJS.register(
@@ -249,9 +249,11 @@ function RevenueDeptVertBarGraph() {
     },[service_arr_val])
     const [service_id,setService_id] = useState(1)
     const [service_data,setService_data] = useState({})
+    const previousYear = new Date().getFullYear() - 1;
+    const currentYear = new Date().getFullYear();
     const [serviceSelected, setServiceSelected] = useState([
-      { value: 2024, label: 2024 },
-      { value: 2025, label: 2025 },
+        { value: previousYear, label: previousYear },
+  { value: currentYear, label: currentYear }
     ]);
     useEffect(()=>{
       getGraphService()
@@ -295,63 +297,24 @@ function RevenueDeptVertBarGraph() {
       }
 
       const startYear = 2024;
-  const years = Array.from({ length: 1000 }, (_, i) => ({
-    value: startYear + i,
-    label: startYear + i
-  }));
+  const years = Array.from({ length: 1000 }, (_, i) => {
+  const year = startYear + i;
+  return {
+    value: year,
+    label: year
+  };
+});
   //console.log('years:',years)
 
   //Months 
-  const months = [
-    {
-      value: `01-${format(new Date(),'yyyy')}`,
-      label: `Jan-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `02-${format(new Date(),'yyyy')}`,
-      label:`Feb-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `03-${format(new Date(),'yyyy')}`,
-      label: `Mar-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `04-${format(new Date(),'yyyy')}`,
-      label: `Apr-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `05-${format(new Date(),'yyyy')}`,
-      label: `May-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `06-${format(new Date(),'yyyy')}`,
-      label: `Jun-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `07-${format(new Date(),'yyyy')}`,
-      label: `Jul-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `08-${format(new Date(),'yyyy')}`,
-      label: `Aug-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `09-${format(new Date(),'yyyy')}`,
-      label: `Sept-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `10-${format(new Date(),'yyyy')}`,
-      label: `Oct-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `11-${format(new Date(),'yyyy')}`,
-      label: `Nov-${format(new Date(),'yyyy')}`
-    },
-    {
-      value: `12-${format(new Date(),'yyyy')}`,
-      label: `Dec-${format(new Date(),'yyyy')}`
-    }
-  ]
+  const startDate = new Date(2024, 0); // Jan 2024
+  const months = Array.from({ length: 1000 }, (_, i) => {
+  const date = addMonths(startDate, i);
+  return {
+    value: format(date, 'MM-yyyy'),
+    label: format(date, 'MMM-yyyy')
+  };
+});
 
   const get_service_name = () =>
   {
@@ -490,6 +453,8 @@ function RevenueDeptVertBarGraph() {
       </div>
       </Col>
      </Row>
+
+     {/* {console.log('serviceSelected:',serviceSelected)} */}
     </>
   )
 }

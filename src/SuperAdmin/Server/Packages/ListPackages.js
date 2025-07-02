@@ -50,7 +50,7 @@ function ListPackages()
        {
           const data = res_data.data.map((val)=>({
             ...val,
-            server_name: val.Server ? val.Server.name : ''
+            server_name: val.Server ? val.Server.name ? val.Server.name : '-' : '-'
           }))
           setServer_package(data)
           setOriginalPackage(data)
@@ -90,11 +90,11 @@ function ListPackages()
             if(e.target.value !== '')
             {
                 const filteredData = originalServerPackage.filter((val)=>
-                    val.server_name.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.server_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.package_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.space_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.bandwidth_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.cost.toString()?.toLowerCase().includes(e.target.value.toLowerCase())
+                    val.space_gb?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.bandwidth_gb?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.cost?.toString().toLowerCase().includes(e.target.value.toLowerCase())
                 )
                 setServer_package(filteredData)
             }
@@ -237,7 +237,7 @@ function ListPackages()
                             <div className={styles.list_info_img_div}>
                                 
                                 <p>
-                            {val.server_name !== 'undefined' && val.server_name !== null ? val.server_name : '-'}
+                            {val.server_name}
                             </p>
                             </div>
                             

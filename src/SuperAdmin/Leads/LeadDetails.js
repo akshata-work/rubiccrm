@@ -129,13 +129,15 @@ function LeadDetails() {
 
   const [update_status_id,setUpdate_status_id] = useState('')
       const [update_status_modal,setUpdate_status_modal] = useState(false)
+      const [est_closure_date,setEst_closure_date] = useState()
       const [toast_show,setToast_show] = useState(false)
                  const [api_del_msg,setApi_del_msg] = useState('')
                  const [color,setColor] = useState('')
       
-      const open_update_modal = (status_id) =>
+      const open_update_modal = (status_id,est_date) =>
       {
         setUpdate_status_id(status_id)
+        setEst_closure_date(est_date)
          setUpdate_status_modal(true)
       }
 
@@ -202,7 +204,7 @@ function LeadDetails() {
          {
            lead_status.length !== 0 &&
            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
-             return <Dropdown.Item onClick={()=>open_update_modal(val.id)} key={index}>
+             return <Dropdown.Item onClick={()=>open_update_modal(val.id,lead_data.estimated_closure_date)} key={index}>
                {val.status_name}
              </Dropdown.Item>
            })
@@ -659,6 +661,7 @@ function LeadDetails() {
              onHide={()=>setUpdate_status_modal(false)}
              status_id={update_status_id}
              lead_id={lead_id}
+             est_closure_date={est_closure_date}
              setStatus_update_check={setStatus_update_check}
               setApi_del_msg={setApi_del_msg}
              setToast_show={setToast_show}

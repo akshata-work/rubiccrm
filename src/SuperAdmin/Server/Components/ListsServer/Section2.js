@@ -66,7 +66,8 @@ function Section2({getListServer}) {
             {
                 const data = res_data.data.map((val)=>({
                     ...val,
-                    server_type_name: val.type !== 'undefined' && val.type !== null ? getServertype(val.type) : ''
+                    server_type_name: val.type !== 'undefined' && val.type !== null ? getServertype(val.type) : '',
+                    renewal_date_format: val.renewal_date ? format(new Date(val.renewal_date),'dd-MM-yyyy') : '',
                 }))
                 setServer(data)
                 setOriginalServer(data)
@@ -113,10 +114,10 @@ function Section2({getListServer}) {
             const filteredData = originalServer.filter((val)=>
                 val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.server_type_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.renewal_cost.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.renewal_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.space_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.bandwidth_gb.toString()?.toLowerCase().includes(e.target.value.toLowerCase())
+                val.renewal_cost?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.renewal_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.space_gb?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.bandwidth_gb?.toString().toLowerCase().includes(e.target.value.toLowerCase())
             )
             setServer(filteredData)
         }
@@ -232,8 +233,8 @@ function Section2({getListServer}) {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Renewal Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('renewal_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('renewal_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -281,12 +282,12 @@ function Section2({getListServer}) {
                         </td>
                         <td>
                         {
-                        val.renewal_date ? 
+                        val.renewal_date_format ? 
                         <div
                         className={styles.list_status_div}
                         style={GetDate7or15DaysDiff(val.renewal_date)}
                     >
-                        {format(new Date(val.renewal_date),'dd-MM-yyyy')}
+                        {val.renewal_date_format}
                     </div> 
                     : '-'}
                             

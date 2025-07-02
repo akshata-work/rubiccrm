@@ -48,8 +48,12 @@ function TerminatedServices() {
                  //console.log('res_data_terminated:',res_data)
                  if(res_data.status === '1')
                  {
-                    setUp_termination(res_data.data)  
-                    setOriginalData(res_data.data)
+                   const data = res_data.data.map((val)=>({
+                                          ...val,
+                      termination_date_format: val.termination_date ? format(new Date(val.termination_date),'dd-MM-yyyy') : '',
+                    }))
+                    setUp_termination(data)  
+                    setOriginalData(data)
                     setLoading(true)
                  }
                  else
@@ -85,7 +89,7 @@ function TerminatedServices() {
                           val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                           val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                           val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                          val.termination_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                          val.termination_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                           val.remarks?.toLowerCase().includes(e.target.value.toLowerCase()) 
                       )
                       setUp_termination(filteredData)
@@ -193,8 +197,8 @@ const onkey_down = (e) =>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('termination_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('termination_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('termination_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('termination_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -231,10 +235,10 @@ const onkey_down = (e) =>
                         </td>
 
                         <td>
-                        {val.termination_date ? 
+                        {val.termination_date_format ? 
                         <div className={styles.list_status_div}
                              style={GetDate7or15DaysDiff(val.termination_date)}>
-                       {format(new Date(val.termination_date),'dd-MM-yyyy')}
+                       {val.termination_date_format}
                         </div>
                         : '-'}  
                         </td>

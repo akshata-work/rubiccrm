@@ -96,30 +96,30 @@ function ClientDetails() {
     }
 
    //Timeline arr
-   const timeline_dummy_data = [
-    // {
-    //     id:  1,
-    //     name: "Digital Marketing",
-    //     date: "13-Feb-23",
-    //     by: "Project description",
-    //     info:[
-    //         {
-    //             id: 1,
-    //             name: 'Vikash Kumar',
-    //             meeting_name: "Meeting with Design Team",
-    //             desg: "Complete",
-    //             date_by: " 12 November 2025, by Vikash Kumar"
-    //         },
-    //     ]
-    // },
-    // {
-    //     id:  2,
-    //     name: "Digital Marketing",
-    //     date: "14-Feb-23",
-    //     by: "Project description",
-    //     info:[]
-    // }
-   ]
+  //  const timeline_dummy_data = [
+  //   {
+  //       id:  1,
+  //       name: "Digital Marketing",
+  //       date: "13-Feb-23",
+  //       by: "Project description",
+  //       info:[
+  //           {
+  //               id: 1,
+  //               name: 'Vikash Kumar',
+  //               meeting_name: "Meeting with Design Team",
+  //               desg: "Complete",
+  //               date_by: " 12 November 2025, by Vikash Kumar"
+  //           },
+  //       ]
+  //   },
+  //   {
+  //       id:  2,
+  //       name: "Digital Marketing",
+  //       date: "14-Feb-23",
+  //       by: "Project description",
+  //       info:[]
+  //   }
+  // ]
 
    //Edit Page
    const edit_fun = () =>
@@ -352,6 +352,35 @@ function ClientDetails() {
     setUpdateStatusModal(true)
   }
 
+  //Project Details page
+        const proj_detail_fun = (id) =>
+        {
+           navigate('/project-details',{
+            state: {
+                projId: id
+            }
+           })
+        }
+
+    //Quotation Detail page
+    const quotation_detail_fun = (id) =>
+    {
+      navigate('/quotation-details',{
+        state: {
+            quotation_id: id
+        }
+      })
+    }
+
+    //Proforma details
+    const proforma_detail_fun = (id) =>
+        {
+          navigate('/proforma-details',{
+            state: {
+                proforma_id: id
+            }
+          })
+        }
       return (
     <>
     {
@@ -1063,31 +1092,34 @@ function ClientDetails() {
 
         {/* TimeLine */}
         {
-          timeline_dummy_data.length !== 0 ?
-          timeline_dummy_data.map((val,index) => {
+          clientData.projects.length !== 0 ?
+          clientData.projects.map((val,index) => {
               return <div className={styles.detail_timeline_data_div} key={index}>
                 <div className={styles.timeline_dot_main_div}>
                   <div className={styles.timeline_dots_div}></div>
-                  {
-                     index !== timeline_dummy_data.length - 1 &&
+                  {/* {
+                     index !== clientData.projects.length - 1 &&
                      <div className={styles.timeline_dot_divider}></div>
-                  }
+                  } */}
                 </div>
     
                 {/* Data */}
                 <div>
                     <p className={styles.timeline_title}>
-                    {val.name ? val.name : '-'} - <span>
-                      {val.date ? val.date : '-'}
+                      {
+                        val.project_name ? <span style={{cursor: 'pointer'}}
+                            onClick={() => proj_detail_fun(val.id)}>{val.project_name}</span> : '-'
+                      } : <span>
+                      {val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy') : '-'}
                       </span>
                     </p>
     
-                    <p className={styles.timeline_by}>
+                    {/* <p className={styles.timeline_by}>
                     {val.by ? val.by : '-'}
-                    </p>
+                    </p> */}
                     
                     {/* Timeline Detail */}
-                    {
+                    {/* {
                       val.info.length !== 0 &&
                       val.info.map((info_val,info_index) => {
                           return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
@@ -1111,7 +1143,7 @@ function ClientDetails() {
                             </div>
                           </div>
                       })
-                    }
+                    } */}
                 </div>
               </div>
           })
@@ -1134,31 +1166,34 @@ function ClientDetails() {
 
         {/* TimeLine */}
         {
-          timeline_dummy_data.length !== 0 ?
-          timeline_dummy_data.map((val,index) => {
+          clientData.quotations.length !== 0 ?
+          clientData.quotations.map((val,index) => {
               return <div className={styles.detail_timeline_data_div} key={index}>
                 <div className={styles.timeline_dot_main_div}>
                   <div className={styles.timeline_dots_div}></div>
-                  {
-                     index !== timeline_dummy_data.length - 1 &&
+                  {/* {
+                     index !== clientData.quotations.length - 1 &&
                      <div className={styles.timeline_dot_divider}></div>
-                  }
+                  } */}
                 </div>
     
                 {/* Data */}
                 <div>
                     <p className={styles.timeline_title}>
-                    {val.name ? val.name : '-'} - <span>
-                      {val.date ? val.date : '-'}
+                      {
+                        val.quotation_number ? <span style={{cursor: 'pointer'}}
+                            onClick={() => quotation_detail_fun(val.id)}>{val.quotation_number}</span> : '-'
+                      } : <span>
+                      {val.quotation_date ? format(new Date(val.quotation_date),'dd-MM-yyyy') : '-'}
                       </span>
                     </p>
     
-                    <p className={styles.timeline_by}>
+                    {/* <p className={styles.timeline_by}>
                     {val.by ? val.by : '-'}
-                    </p>
+                    </p> */}
                     
                     {/* Timeline Detail */}
-                    {
+                    {/* {
                       val.info.length !== 0 &&
                       val.info.map((info_val,info_index) => {
                           return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
@@ -1182,7 +1217,7 @@ function ClientDetails() {
                             </div>
                           </div>
                       })
-                    }
+                    } */}
                 </div>
               </div>
           })
@@ -1204,31 +1239,34 @@ function ClientDetails() {
         </p>
 
         {
-          timeline_dummy_data.length !== 0 ?
-          timeline_dummy_data.map((val,index) => {
+          clientData.proforma_invoices.length !== 0 ?
+          clientData.proforma_invoices.map((val,index) => {
               return <div className={styles.detail_timeline_data_div} key={index}>
                 <div className={styles.timeline_dot_main_div}>
                   <div className={styles.timeline_dots_div}></div>
-                  {
-                     index !== timeline_dummy_data.length - 1 &&
+                  {/* {
+                     index !== clientData.proforma_invoices.length - 1 &&
                      <div className={styles.timeline_dot_divider}></div>
-                  }
+                  } */}
                 </div>
     
                 {/* Data */}
                 <div>
                     <p className={styles.timeline_title}>
-                    {val.name ? val.name : '-'} - <span>
-                      {val.date ? val.date : '-'}
+                      {
+                        val.invoice_number ? <span style={{cursor: 'pointer'}}
+                            onClick={() => proforma_detail_fun(val.id)}>{val.invoice_number}</span> : '-'
+                      } : <span>
+                      {val.invoice_date ? format(new Date(val.invoice_date),'dd-MM-yyyy') : '-'}
                       </span>
                     </p>
     
-                    <p className={styles.timeline_by}>
+                    {/* <p className={styles.timeline_by}>
                     {val.by ? val.by : '-'}
-                    </p>
+                    </p> */}
                     
                     {/* Timeline Detail */}
-                    {
+                    {/* {
                       val.info.length !== 0 &&
                       val.info.map((info_val,info_index) => {
                           return <div className='d-flex gap-3 align-items-center mb-3' key={info_index}>
@@ -1252,7 +1290,7 @@ function ClientDetails() {
                             </div>
                           </div>
                       })
-                    }
+                    } */}
                 </div>
               </div>
           })

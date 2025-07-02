@@ -51,8 +51,12 @@ function ListProforma() {
                //console.log('res_data_list:',res_data)
                if(res_data.status === '1')
                {
-                setData(res_data.data)
-                setOriginalData(res_data.data)
+                const data = res_data.data.map((val)=>({
+                  ...val,
+                  validity_date_format: val.validity_date ? format(new Date(val.validity_date),'dd-MM-yyyy') : '',
+                 }))
+                setData(data)
+                setOriginalData(data)
                 setLoading(true)
                }
                else
@@ -100,7 +104,7 @@ function ListProforma() {
                     const filtered_data = originalData.filter((val)=>
                       val.invoice_number?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                      val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.validity_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.validity_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.payment_status?.toLowerCase().includes(e.target.value.toLowerCase())
                     )
@@ -230,8 +234,8 @@ function ListProforma() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                     Validity Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -276,12 +280,12 @@ function ListProforma() {
 
                         <td>
                         {
-                        val.validity_date ? 
+                        val.validity_date_format ? 
                         <div
                         className={styles.list_status_div}
                         style={GetDate7or15DaysDiff(val.validity_date)}
                     >
-                         {format(new Date(val.validity_date),'dd-MM-yyyy')}
+                         {val.validity_date_format}
                     </div> 
                     : '-'}
                             

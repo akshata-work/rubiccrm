@@ -2,7 +2,7 @@
 
 export const GetFirstLetters = (info_val) => {
   if (!info_val || typeof info_val !== 'string') {
-    return '';
+    return '-';
   }
 
   const words = info_val.trim().split(/\s+/); // split by spaces, remove extra spaces

@@ -53,8 +53,13 @@ function Users() {
              //console.log('res_data:',res_data)
              if(res_data.status === '1')
             {
-                setUsers(res_data.data)
-                setOrignalUser(res_data.data)
+              const data = res_data.data.map((val)=>({
+                ...val,
+                user_role_format : val.user_role ? get_user_role(val.user_role) : '-',
+                joining_date_format : val.joining_date ? format(new Date(val.joining_date),'dd-MM-yyyy') : '-'
+              }))
+                setUsers(data)
+                setOrignalUser(data)
                 setLoading(true)
             }
             else
@@ -92,8 +97,8 @@ function Users() {
                 val.last_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.email?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.mobile_number?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.user_role?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.joining_date?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                val.user_role_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.joining_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) 
             )
             setUsers(filteredData)
         }
@@ -116,7 +121,7 @@ function Users() {
         }
         else
         {
-            return ''
+            return '-'
         }
        }
     }
@@ -258,8 +263,8 @@ function Users() {
                     <div className='d-flex gap-2 align-items-center'>
                            Role <div className='d-flex gap-0 flex-column'>
                               {/* last_login This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('user_role')}/> 
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('user_role')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('user_role_format')}/> 
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('user_role_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -268,8 +273,8 @@ function Users() {
                     <div className='d-flex gap-2 align-items-center'>
                            Joining Date <div className='d-flex gap-0 flex-column'>
                               {/* last_login This name the name coming from the api should be same */}
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('joining_date')}/> 
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('joining_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('joining_date_format')}/> 
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('joining_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -308,12 +313,11 @@ function Users() {
                         </td>
 
                         <td>
-                        {val.user_role !== 'undefined' && val.user_role !== null ? get_user_role(val.user_role) : '-'}
+                        {val.user_role_format}
                         </td>
 
                         <td>
-                        {val.joining_date ?
-                                format(new Date(val.joining_date),'dd-MM-yyyy') : ''}
+                        {val.joining_date_format}
                             
                         </td>
                         

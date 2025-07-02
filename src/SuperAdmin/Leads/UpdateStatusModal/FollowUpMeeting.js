@@ -22,7 +22,7 @@ function FollowUpMeeting({props}) {
                 meeting_title:"", 
                 notes: '',
                 meeting_type: '',
-                expected_closure_date: '' //Pass this date in this function in ViewLeads open_update_modal
+                expected_closure_date: props.est_closure_date
              })
          
              const [errors,setErrors] = useState({})
@@ -101,7 +101,9 @@ function FollowUpMeeting({props}) {
                       meeting_title:formData.meeting_title, 
                      notes:formData.notes, 
                      meeting_type: formData.meeting_type,
-                     //expected_closure_date: formData.expected_closure_date uncomment once added in api
+                      ...(formData.expected_closure_date !== '' && {
+                       expected_closure_date: formData.expected_closure_date
+                      })
                      }
                      //console.log('res_body_update:',res_body)
                      const res_data = await FunUpdateAPI(res_body,auth_token) //pass body

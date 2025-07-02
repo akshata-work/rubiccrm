@@ -585,7 +585,7 @@ function AddClient() {
 
     const validateForm = () => {
         const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-        const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+        const urlPattern = /^(https?:\/\/)?(www\.)?[\w\-]+\.[a-z]{2,}(\/[^\s]*)?$/i;  // 'i' flag added for case
         const newErrors = {
             company_name: formData.company_name ? '' : 'Company name is required',
             industry_type: formData.industry_type ? '' : 'Industry type is required',

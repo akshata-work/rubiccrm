@@ -44,21 +44,9 @@ function CreateTask(props) {
                 const {name,value} = e.target
                 setClear_check(value !== '' ? false : true)
                 const newData = {...formData}
-                if(name === 'attachment_url')
-                  {
-                   const selectedFile = e.target.files[0];
-                   if (selectedFile) {
-                      setFormData({
-                       ...formData,
-                       [name]: selectedFile
-                      })
-                   }
-                  }
-                  else
-                  {
-                    newData[name] = value;
+
+                newData[name] = value;
                     setFormData(newData)
-                  }
                        
          
                  //Clearing errors
@@ -110,7 +98,7 @@ function CreateTask(props) {
             })
 
             const res_data = await response.json()
-            //console.log('res_data:',res_data)
+            // console.log('res_data:',res_data)
             if(res_data.success)
             {
               setFormData({
@@ -156,6 +144,8 @@ function CreateTask(props) {
                  } = {...formData}
 
                  const newErrors = {}
+
+                 const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
          
                  if(subject === '') {newErrors.subject = 'Please enter the title'}
         
@@ -166,6 +156,11 @@ function CreateTask(props) {
                  if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
     
                  if(attachment_url === '') {newErrors.attachment_url = 'Please enter the attachment url'}
+
+                  if((attachment_url !== '') && (!urlPattern.test(attachment_url)))
+                 {
+                   newErrors.attachment_url = 'Please enter valid the attachment url'
+                  }
     
                  if(desc === '') {newErrors.desc = 'Please enter the description'}
     
@@ -341,36 +336,23 @@ function CreateTask(props) {
      
 
         {/* Attachment URL  */}
-        <Form.Group className={styles.add_form_grp}>
-              <Form.Label className={styles.add_form_label}>
-              Attachment URL <span>*</span>
-               </Form.Label>
-                  <div className={styles.upload_doc_div}
-                        style={{borderColor: errors.attachment_url !== '' ? '#dc3545' : '#DCE0E4',
-                           color: errors.attachment_url !== '' ? '#dc3545' : '#2D2E2E'
-                   }}
-                   onClick={()=>handleButtonClick()}>
-                      {
-                           formData.attachment_url === '' ?
-                           <><span>Upload here</span> <FiUpload/></> :
-                           formData.attachment_url.name
-                       }
-                  </div>
-               <input
-                       type="file"
-                       accept="image/*,application/pdf"
+
+         <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Attachment URL <span>*</span>
+         </Form.Label>
+         <Form.Control type='text'
                        name='attachment_url'
-                       ref={attachment_documentRef}
-                       style={{ display: 'none' }}
-                       onChange={(e)=>handleChange(e)}
-               />
-               {
-                   errors.attachment_url !== '' &&
-                   <p className='error_form_msg'>
-                       {errors.attachment_url}
-                   </p>
-               }
-               </Form.Group>
+                       placeholder='Enter Attachment URL'
+                       className={styles.add_form_input}
+                       value={formData.attachment_url}
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.attachment_url}/>
+         <Form.Control.Feedback type='invalid'>
+             {errors.attachment_url}
+         </Form.Control.Feedback>
+       </Form.Group>
+
 
          {/* Description */}
     <Form.Group className={styles.add_form_grp}>

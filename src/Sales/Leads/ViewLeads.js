@@ -820,10 +820,12 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
    const [update_status_id,setUpdate_status_id] = useState('')
    const [lead_id,setLead_id] = useState()
          const [update_status_modal,setUpdate_status_modal] = useState(false)
-         const open_update_modal = (status_id,lead_id_val) =>
+         const [est_closure_date,setEst_closure_date] = useState()
+         const open_update_modal = (status_id,lead_id_val,est_date) =>
          {
             setLead_id(lead_id_val)
            setUpdate_status_id(status_id)
+           setEst_closure_date(est_date ? est_date : '')
             setUpdate_status_modal(true)
          }
 
@@ -1400,7 +1402,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         {
                   lead_status.length !== 0 &&
                   lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
-                    return <Dropdown.Item onClick={()=>open_update_modal(val.id,lead.lead_id)} key={index}>
+                    return <Dropdown.Item onClick={()=>open_update_modal(val.id,lead.lead_id,lead.estimated_closure_date)} key={index}>
                       {val.status_name}
                     </Dropdown.Item>
                   })
@@ -1477,6 +1479,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
              onHide={()=>setUpdate_status_modal(false)}
              status_id={update_status_id}
              lead_id={lead_id}
+             est_closure_date={est_closure_date}
              setStatus_update_check={setStatus_update_check}
              setApi_del_msg={setApi_del_msg}
              setToast_show={setToast_show}

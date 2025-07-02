@@ -22,7 +22,7 @@ function FollowUpMeeting({props}) {
                 meeting_title:"", 
                 notes: '',
                 meeting_type: '',
-                expected_closure_date: '' //Pass this date in this function in ViewLeads open_update_modal
+                expected_closure_date: props.est_closure_date
              })
          
              const [errors,setErrors] = useState({})
@@ -101,7 +101,9 @@ function FollowUpMeeting({props}) {
                       meeting_title:formData.meeting_title, 
                      notes:formData.notes, 
                      meeting_type: formData.meeting_type,
-                     //expected_closure_date: formData.expected_closure_date uncomment once added in api
+                      ...(formData.expected_closure_date !== '' && {
+                       expected_closure_date: formData.expected_closure_date
+                      })
                      }
                      //console.log('res_body_update:',res_body)
                      const res_data = await FunUpdateAPI(res_body,auth_token) //pass body
@@ -270,19 +272,19 @@ const meeting_type_arr = AddMeetingType
           </Form.Group>
 
            <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    Expected Closure Date
-                    </Form.Label>
-                    <Form.Control type='date'
-                                  min={new Date().toISOString().split("T")[0]}
-                                  name='expected_closure_date'
-                                  className={styles.add_form_input}
-                                  value={formData.expected_closure_date}
-                                  style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
-                                    fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
-                                    fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
-                                  onChange={(e)=> handleChange(e)}/>
-                  </Form.Group>
+                              <Form.Label className={styles.add_form_label}>
+                              Expected Closure Date
+                              </Form.Label>
+                              <Form.Control type='date'
+                                            min={new Date().toISOString().split("T")[0]}
+                                            name='expected_closure_date'
+                                            className={styles.add_form_input}
+                                            value={formData.expected_closure_date}
+                                            style={{ color: formData.expected_closure_date === "" ? "#CBCBCB" : "#000000",
+                                              fontSize: formData.expected_closure_date === "" ? "13px" : "16px",
+                                              fontWeight: formData.expected_closure_date === "" ? "300px" : "400", }}
+                                            onChange={(e)=> handleChange(e)}/>
+                            </Form.Group>
     
            {/* Notes */}
           <Form.Group className={styles.add_form_grp}>

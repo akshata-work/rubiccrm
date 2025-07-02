@@ -37,12 +37,15 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import {format} from 'date-fns'
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import MessageToast from '../CommonComponent/MessageToast';
+import UpdateStatus from './UpdateStatus';
+import { InternalTaskStatus } from '../../CommonData/InternalTaskStatus';
 
 function TaskDetail() {
   
   const location = useLocation()
   const navigate = useNavigate()
   const [taskId,setTaskId] = useState()
+   const [update_status_modal,setUpdate_status_modal] = useState(false)
   useEffect(()=>{
    if(location.state !== null)
    {
@@ -57,7 +60,7 @@ function TaskDetail() {
    {
     navigate('/internal-tasks')
    }
-  },[])
+  },[location,update_status_modal])
 
   //Details
    const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -67,7 +70,7 @@ function TaskDetail() {
   const getDetails = async(id) =>
   {
     const res_data = await GetTaskDetails(id,auth_token,reg_id)
-    console.log('res_data:',res_data)
+    //console.log('res_data:',res_data)
     if(res_data.success)
     {
       setData_detail(res_data.task)
@@ -192,6 +195,37 @@ function TaskDetail() {
                     }
                 }
             }
+  
+  //Status
+        const status_arr = InternalTaskStatus
+      
+        const get_satus = (id) =>
+        {
+           if(status_arr.length !== 0)
+           {
+            const result = status_arr.filter((val)=>val.value === id)
+      
+            if(result.length !== 0)
+            {
+              return result[0].name
+            }
+            else
+            {
+              return result[0].name
+            }
+           }
+        }
+  
+   //Update Status
+      const [update_status,setUpdate_status] = useState('')
+      const update_fun = (task_val) =>
+      {
+        if(task_val)
+        {
+        setUpdate_status(task_val)
+        setUpdate_status_modal(true)
+        }
+      }
   return (
     <>
        {
@@ -236,8 +270,10 @@ function TaskDetail() {
                   <Col md={9} xs={9}>
                   <p className={styles.task_detail_info_status_prority}
                      style={{color: '#D7A70F',
-                             backgroundColor: '#FCF4D9'}}>
-                  {data_detail.status ? CapitalizeFirstLetter(data_detail.status) : '-'}
+                             backgroundColor: '#FCF4D9',
+                             cursor: 'pointer'}}
+                             onClick={()=>update_fun(data_detail.status)}>
+                  {data_detail.status ? get_satus(data_detail.status) : '-'}
                   </p>
                   </Col>
                </Row>
@@ -678,6 +714,19 @@ function TaskDetail() {
   setToast_show={setToast_show}
   setColor={setColor}/>
 }
+
+{
+        update_status_modal &&
+     <UpdateStatus
+      show={update_status_modal}
+      onHide={()=>setUpdate_status_modal(false)}
+      task_id={taskId}
+      update_status={update_status}
+      setApi_del_msg={setApi_del_msg}
+      setToast_show={setToast_show}
+      setColor={setColor}/>
+        
+    }
 
 {
   addSubTask &&

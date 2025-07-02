@@ -53,8 +53,13 @@ function ListQuotation() {
        //console.log('res_data_quotation:',res_data)
        if(res_data.status === '1')
        {
-        setQuotation(res_data.data)
-        setOriginalQuotation(res_data.data)
+        const data = res_data.data.map((val)=>({
+                                ...val,
+            quotation_date_format: val.quotation_date ? format(new Date(val.quotation_date),'dd-MM-yyyy') : '',
+            validity_date_format: val.validity_date ? format(new Date(val.validity_date),'dd-MM-yyyy') : '',
+        }))
+        setQuotation(data)
+        setOriginalQuotation(data)
         setLoading(true)
        }
        else
@@ -102,9 +107,9 @@ function ListQuotation() {
                 const filtered_data = originalQuotation.filter((val)=>
                   val.quotation_number?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                  val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.quotation_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.quotation_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.total?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.validity_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                val.validity_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                 val.payment_status?.toLowerCase().includes(e.target.value.toLowerCase())
                 )
                 setQuotation(filtered_data)
@@ -321,8 +326,8 @@ function ListQuotation() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Quotation Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('quotation_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('quotation_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('quotation_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('quotation_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -338,8 +343,8 @@ function ListQuotation() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                     Validity Date <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('validity_date_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('validity_date_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -373,12 +378,12 @@ function ListQuotation() {
                       </td>
 
                         <td>
-                        {val.quotation_date ? 
+                        {val.quotation_date_format ? 
                           <div
                           className={styles.list_status_div}
                           style={{ backgroundColor: '#EDF1F5' }}
                       >
-                           {format(new Date(val.quotation_date),'dd-MM-yyyy')}
+                           {val.quotation_date_format}
                       </div> 
                           : '-'}
                             
@@ -389,12 +394,12 @@ function ListQuotation() {
                         </td>
                         <td>
                         {
-                        val.validity_date ? 
+                        val.validity_date_format ? 
                         <div
                         className={styles.list_status_div}
                         style={GetDate7or15DaysDiff(val.validity_date)}
                     >
-                         {format(new Date(val.validity_date),'dd-MM-yyyy')}
+                         {val.validity_date_format}
                     </div> 
                     : '-'}
                             
