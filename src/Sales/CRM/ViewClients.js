@@ -191,8 +191,13 @@ function ViewClients() {
             //console.log('res_data_filter:',res_data)
             if(res_data.status === '1')
             {
-                setClients(res_data.clients)
-                setOriginalClientData(res_data.clients)
+               const data = res_data.clients.filter((val)=>val.status === 1).map((val)=>({
+                ...val,
+                status_name: val.status === 1 ? 'Active' : 'In Active',
+                created_date_format: val.created_date ? format(new Date(val.created_date),'dd-MM-yyyy') : '-'
+            }))
+                setClients(data)
+                setOriginalClientData(data)
                 //setTotal_pages(res_data.total_pages)
 
             }

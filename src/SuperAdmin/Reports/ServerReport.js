@@ -24,7 +24,7 @@ import { useReactToPrint } from 'react-to-print';
 import DateRangePicker from 'react-bootstrap-daterangepicker';
 import 'bootstrap/dist/css/bootstrap.css';
 import 'bootstrap-daterangepicker/daterangepicker.css';
-import { format } from 'date-fns';
+import { endOfMonth, format, startOfMonth } from 'date-fns';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import ServerLayout from './ExportLayout/ServerLayout';
 import { ServerCSV } from './CSV/ServerCSV';
@@ -44,22 +44,31 @@ function ServerReport() {
   //Pagination hook
   const [page_id,setPage_id] = useState(1)
   //const [total_leads,setTotal_leads] = useState(0)
+   const [dateRange, setDateRange] = useState({ 
+           start: startOfMonth(new Date()),
+          end: endOfMonth(new Date()),
+        });
  
   //Token
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
   useEffect(()=>{
       get_leads()
-  },[page_id])
+  },[page_id,dateRange.start,dateRange.end])
 
 
   const get_leads = async () =>
       {
-          //console.log('page_id:',page_id)
-          //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
           try
           {
-          const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
+            let apiUrl = `${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`;
+            
+            if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
+            {
+              apiUrl += `&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}`;
+            }
+            //console.log('list_apiUrl:',apiUrl)
+          const response = await fetch(apiUrl,{
               method: 'GET',
               headers: {
                   'Content-Type': 'application/json',
@@ -68,13 +77,15 @@ function ServerReport() {
           })
 
           const res_data = await response.json()
-          console.log('res_data_list:',res_data)
+          //console.log('res_data_list:',res_data)
           if(res_data.status === '1')
           {
               const data = res_data.leads.map((val)=>({
                               ...val,
                               created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
-                              closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                              closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
+                              total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
+                                  get_total_revenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
                             }))
                             //console.log('res_data_list_data:',data)
                               setLeadsData(data)
@@ -92,6 +103,16 @@ function ServerReport() {
                 console.error('API error:',error)
               }
       }
+
+       //Total revenue
+        const get_total_revenue = (revenue,annually_revenue,monthly_revenue) =>
+        {
+          const revenue_amt = revenue ? parseFloat(revenue) : 0
+          const annually_revenue_amt = annually_revenue ? parseFloat(annually_revenue) : 0
+          const monthly_revenue_amt = monthly_revenue ? parseFloat(monthly_revenue) : 0
+          const total = (revenue_amt + annually_revenue_amt + monthly_revenue_amt).toFixed(2)
+          return total
+        }
  
 
   //Sorting
@@ -142,9 +163,16 @@ function ServerReport() {
    //API should be called if there is there data in queryString
    if(queryString)
    {
-      const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
-      //console.log(url); // This will update dynamically based on checkboxes
-     
+     let url = `${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`;
+      if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
+      {
+        url += `&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}&${queryString}`;
+      }
+      else
+      {
+        url += `&${queryString}`;
+      }
+     //console.log(url);
       const response = await fetch(url,{
           method: 'GET',
           headers: {
@@ -159,7 +187,9 @@ function ServerReport() {
            const data = res_data.leads.map((val)=>({
                           ...val,
                           created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
-                          closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                          closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
+                          total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
+                                  get_total_revenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
                         }))
                       setLeadsData(data)
                       setOriginalDataLeads(data) //For search bar
@@ -209,7 +239,7 @@ function ServerReport() {
              val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
              val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.closure_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-             val.estimated_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
+             val.total_est_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
           )
            
           //console.log('filtered_data:',filtered_data)
@@ -250,15 +280,12 @@ const handle_pagination_change = (e) =>
         { label: 'Handled By', key: 'sales_representative' },
         { label: 'Status', key: 'status' },
         { label: 'Estimated Closure Date', key: 'closure_date' },
-         { label: 'Estimated Revenue', key: 'estimated_revenue' }
+         { label: 'Estimated Revenue', key: 'total_est_revenue' }
     ];
 
    //Date Range
          //const [dateRange, setDateRange] = useState({ start: '', end: '' });
-         const [dateRange, setDateRange] = useState({ 
-          start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
-         end: new Date(),
-        });
+        
 
           // Function to handle date selection
           const handleEvent = (event, picker) => {
@@ -564,10 +591,10 @@ return (
                             Est. Revenue <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  
-                                           onClick={() => handleSort('estimated_revenue')}
+                                           onClick={() => handleSort('total_est_revenue')}
                                   />
                                 <FaAngleDown className={styles.list_angle} 
-                                             onClick={() => handleSort('estimated_revenue')}
+                                             onClick={() => handleSort('total_est_revenue')}
                                   />
                                 </div>
                         </div>
@@ -631,8 +658,8 @@ return (
                         </td>
 
                                                  <td>
-                        {lead.estimated_revenue ? 
-                        `₹${lead.estimated_revenue}`
+                        {lead.total_est_revenue !== '-' ? 
+                        `₹${lead.total_est_revenue}`
                         : '-'}  
                         </td>
 

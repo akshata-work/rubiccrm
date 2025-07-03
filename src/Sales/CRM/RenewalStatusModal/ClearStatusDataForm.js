@@ -15,6 +15,8 @@ function ClearStatusDataForm(props) {
         renewal_status: '',
         renewal_date: '',
         renewal_remarks: '',
+        next_renewal_date: ''
+
      })
      props.setErrors({
         renewal_status: '',

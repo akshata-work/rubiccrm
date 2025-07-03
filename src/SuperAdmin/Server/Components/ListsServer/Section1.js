@@ -19,13 +19,13 @@ import 'bootstrap-daterangepicker/daterangepicker.css';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, plugins } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
 import ProgressBarComp from '../../../CommonComponent/ProgressBarComp';
-import { format } from 'date-fns';
+import { endOfMonth, format, startOfMonth } from 'date-fns';
 import NoDataFound from '../../../CommonComponent/NoDataFound';
 import { ServerListContext } from '../../ListServer';
 import { useNavigate } from 'react-router-dom';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-function Section1({getDoughnutData,getProgressBar}) {
+function Section1({getDoughnutData,getProgressBar,dateRange,setDateRange}) {
 
    const {add_modal,edit_modal,delete_modal} = useContext(ServerListContext)
    
@@ -238,10 +238,7 @@ function Section1({getDoughnutData,getProgressBar}) {
    };
 
 //Date Range
-const [dateRange, setDateRange] = useState({ 
-  start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
- end: new Date(),
-});
+
 
 // Function to handle date selection
 const handleEvent = (event, picker) => {
@@ -302,7 +299,7 @@ const navigate = useNavigate()
                            initialSettings={{ startDate: new Date(), endDate: new Date() }}>
           <div className='dash_date_range_main_div'>
            <Form.Control type="text" className='dash_date'
-                          value={`${format(dateRange.start,'MM/dd/yyyy')} - ${format(dateRange.end,'MM/dd/yyyy')}`}
+                          value={`${format(dateRange.start,'dd MMMM yyyy')} - ${format(dateRange.end,'dd MMMM yyyy')}`}
                          />
           <FaCalendarAlt className='dash_cal_icon'/>
 
@@ -347,6 +344,8 @@ const navigate = useNavigate()
 
     </div>
     {/* End of Donghnut & Progress Bar */}
+
+    {/* {console.log('graph_date_range_section:',dateRange)} */}
     </>
   )
 }

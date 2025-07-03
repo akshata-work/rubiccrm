@@ -26,7 +26,7 @@ const AddModal = lazy(()=>import('./AddModal')) ;
 const EditModal = lazy(()=>import('./EditModal')) ;
 const DeleteModal = lazy(()=>import('../../DeleteModal')) ;
 
-function Section2({getListServer}) {
+function Section2({getListServer,dateRange,setDateRange}) {
     const {add_modal,setAdd_modal,edit_modal,setEdit_modal,delete_modal,setDelete_modal} = useContext(ServerListContext)
 
     const [server,setServer] = useState([])
@@ -364,7 +364,8 @@ function Section2({getListServer}) {
         api_msg={api_del_msg}
       color={color}/>
       }
-
+      
+      {/* {console.log('list_date_range_section:',dateRange)} */}
       </>
    
   )

@@ -78,7 +78,7 @@ function ExportLayout({data}) {
                                      </td>
 
                                      <td>
-                                     {val.estimated_revenue ? `₹${val.estimated_revenue}` : '-'}
+                                     {val.total_est_revenue !== '-' ? `₹${val.total_est_revenue}` : '-'}
                                      </td>
              
                                  </tr>

@@ -26,7 +26,7 @@ import YearPerformance from './Graphs/YearPerformance';
 
 
 //Date
-import {format} from 'date-fns'
+import {endOfMonth, format, startOfMonth} from 'date-fns'
 import NoDataFound from '../CommonComponent/NoDataFound';
 import YearComparisonLineGraph from './Graphs/YearComparisonLineGraph';
 import DoughnutGraph from './Graphs/DoughnutGraph';
@@ -48,8 +48,8 @@ function SADashboard() {
   // const [dateRange, setDateRange] = useState({ start: new Date(), end: new Date() });
  // const [dateRange, setDateRange] = useState({ start: '', end: '' });
  const [dateRange, setDateRange] = useState({ 
-  start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
- end: new Date(),
+   start: startOfMonth(new Date()),
+  end: endOfMonth(new Date()),
 });
 
   // Function to handle date selection
@@ -101,7 +101,7 @@ function SADashboard() {
 
   useEffect(()=>{
     getCardData()
-  },[])
+  },[dateRange.start,dateRange.end])
 
   const auth_token = useSelector((state)=>state.crm_authData.token)
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -109,7 +109,14 @@ function SADashboard() {
   {
     try
     {
-      const response = await fetch(`${process.env.REACT_APP_BASE_URL}dashboard/stats/${reg_id}`,{
+       let apiUrl = `${process.env.REACT_APP_BASE_URL}dashboard/stats/${reg_id}`;
+
+      if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
+      {
+        apiUrl += `?from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}`;
+      }
+      //console.log('stats_apiUrl:',apiUrl)
+      const response = await fetch(apiUrl,{
         method: 'GET',
         headers: {
             'x-auth-token' : auth_token
@@ -233,9 +240,9 @@ function SADashboard() {
             </p>
 
             <p className={styles.dash_revenue_amt}>
-            {card_data.total_revenue !== 'undefined' &&
-             card_data.total_revenue !== null ? 
-             `₹${card_data.total_revenue}` : '-'}
+            {card_data.service_revenue !== 'undefined' &&
+             card_data.service_revenue !== null ? 
+             `₹${card_data.service_revenue}` : '-'}
             </p>
            </div>
 

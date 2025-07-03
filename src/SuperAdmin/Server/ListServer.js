@@ -4,6 +4,7 @@ import Section2 from './Components/ListsServer/Section2';
 import { useSelector } from 'react-redux';
 import Loader from '../../CommonComponents/Loader';
 import { GetServerList } from './GetServerList';
+import { endOfMonth, startOfMonth } from 'date-fns';
 
 //Context API
 export const ServerListContext = createContext()
@@ -102,6 +103,12 @@ function ListServer() {
   const [add_modal,setAdd_modal] = useState(false)
   const [edit_modal,setEdit_modal] = useState(false)
   const [delete_modal,setDelete_modal] = useState(false)
+  
+  // Date Range
+  const [dateRange, setDateRange] = useState({ 
+  start: startOfMonth(new Date()),
+  end: endOfMonth(new Date()),
+});
   return (
     <>
     {
@@ -112,10 +119,12 @@ function ListServer() {
       <ServerListContext.Provider 
         value={{add_modal,setAdd_modal,edit_modal,setEdit_modal,delete_modal,setDelete_modal}}>
     {/* Chart & Progress Bar */}
-    <Section1 getDoughnutData={getDoughnutData} getProgressBar={getProgressBar}/>
+    <Section1 getDoughnutData={getDoughnutData} 
+              getProgressBar={getProgressBar} 
+              dateRange={dateRange} setDateRange={setDateRange}/>
 
     {/* Table */}
-    <Section2 getListServer={getListServer}/>
+    <Section2 getListServer={getListServer} dateRange={dateRange} setDateRange={setDateRange}/>
     </ServerListContext.Provider>
       </>
       :

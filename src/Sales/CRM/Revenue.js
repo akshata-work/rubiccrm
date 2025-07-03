@@ -123,7 +123,9 @@ function Revenue() {
                         val.end_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                         val.cost?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
                         val.pay_cycle?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                        val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                        val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                        val.sub_service_name?.toLowerCase().includes(e.target.value.toLowerCase()) 
                     )
 
                     setData(filteredData)
@@ -220,8 +222,7 @@ function Revenue() {
        {
          const {name,value} = e.target
          let updatedFilters = { ...filters };
-    
-         updatedFilters[name] = value;
+         
          if(name === 'service_name')
         {
           getSubService(value)
@@ -231,55 +232,72 @@ function Revenue() {
               [name]: value,
               sub_service_id: '' //Since on change of the service the sub service shouldn't show first value selected
             })
+
+            //Updating filters
+            updatedFilters[name] = value;
+            updatedFilters.sub_service_id = '';
+           // console.log('updatedFilters:',updatedFilters)
         }
-        else
+        else //for sub_service_id
         {
             setFormData({
           ...formData,
           [name]: value
          })
+         
+         //Updating filters
+         updatedFilters[name] = value;
+         //console.log('updatedFilters:',updatedFilters)
         }
     
         //console.log("updatedFilters:", updatedFilters);
         setFilters(updatedFilters);
     
-        // // Convert object to query string, ensuring multiple values for the same key
-        // const queryString = new URLSearchParams(updatedFilters).toString();
-        //  //console.log('queryString:',queryString)
-        //  //API should be called if there is there data in queryString
-        //  if(queryString)
-        //  {
-        //     const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
-        //     console.log(url); // This will update dynamically based on checkboxes
+        // Convert object to query string, ensuring multiple values for the same key
+        const queryString = new URLSearchParams(updatedFilters).toString();
+         //console.log('queryString:',queryString)
+         //API should be called if there is there data in queryString
+         if(queryString)
+         {
+            let url = `${process.env.REACT_APP_BASE_URL}clientService/revenuelist?reg_id=${reg_id}`;
+             if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
+            {
+              url += `&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}&${queryString}`;
+            }
+            else
+            {
+              url += `&${queryString}`;
+            }
+            //console.log(url); // This will update dynamically based on checkboxes
            
-        //     const response = await fetch(url,{
-        //         method: 'GET',
-        //         headers: {
-        //             'Content-Type': 'application/json',
-        //             'x-auth-token': auth_token
-        //         }
-        //     })
-        //     const res_data = await response.json()
-        //     console.log('res_data_filter:',res_data)
-        //     if(res_data.status === '1')
-        //     {
-        //       const data = res_data.leads.map((val)=>({
-        //             ...val,
-        //             created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
-        //             closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
-        //           }))
-        //         setData(data)
-        //         setOrignalData(data) //For search bar
-        //         //setTotal_pages(res_data.total_pages) //Set the total pages
+            const response = await fetch(url,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token': auth_token
+                }
+            })
+            const res_data = await response.json()
+            //console.log('res_data_filter:',res_data)
+            if(res_data.status === '1')
+            {
+              const new_data = res_data.data.revenueList.map((val)=>({
+                                ...val,
+                                starting_date_format: val.starting_date ? format(new Date(val.starting_date),'dd-MM-yyyy') : '-',
+                                end_date_format: val.end_date ? format(new Date(val.end_date),'dd-MM-yyyy') : '-'
+              }))
+              setData(new_data)
+              setTotal_revenue(res_data.data.totalRevenue)
+              setOrignalData(new_data)
     
-        //     }
-        //     else
-        //     {
-        //         setData([])
-        //         setOrignalData([])
-        //     }
+            }
+            else
+            {
+                setData([])
+                setOrignalData([])
+            }
     
-        //  }
+         }
         
        }
     
@@ -343,6 +361,8 @@ function Revenue() {
           </Form.Group>
 
            {/* Sub Services */}
+           {
+            formData.service_name !== "" &&
            <Form.Group>
             <Form.Select name='sub_service_id'
                          className={`${styles.add_form_input} ${styles.lead_filter_input}`}
@@ -363,6 +383,7 @@ function Revenue() {
                         
             </Form.Select>
           </Form.Group>
+           }
 
 
 
@@ -422,6 +443,24 @@ function Revenue() {
                                 </div>
                         </div>
                     </th>
+                     <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Service <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('service_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('service_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                     <th>
+                        <div className='d-flex gap-2 align-items-center'>
+                            Sub Service <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('sub_service_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('sub_service_name')}/>
+                                </div>
+                        </div>
+                    </th>
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Start Date <div className='d-flex gap-0 flex-column'>
@@ -468,6 +507,15 @@ function Revenue() {
                         </div>
                                                    
                         </td>
+
+                        <td>
+                        {val.service_name ? val.service_name : '-'}  
+                        </td>
+
+                        <td>
+                        {val.sub_service_name ? val.sub_service_name : '-'}  
+                        </td>
+
                         <td>
                         {val.starting_date_format}  
                         </td>
@@ -494,7 +542,7 @@ function Revenue() {
                 ))}
 
                 <tr>
-                    <td colSpan={5} className='text-end'>
+                    <td colSpan={7} className='text-end'>
                             Total Revenue:
                     </td>
                     <td colSpan={1}>

@@ -36,7 +36,7 @@ import MessageToast from '../CommonComponent/MessageToast';
 import ReallocationModal from './ReallocationModal/ReallocationModal';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
-import { format } from 'date-fns';
+import { endOfMonth, format, startOfMonth } from 'date-fns';
 
 //Date Range
 import DateRangePicker from 'react-bootstrap-daterangepicker';
@@ -57,6 +57,10 @@ function ViewLeads() {
    const [status_update_check,setStatus_update_check] = useState(false)
    const [loading,setLoading] = useState(false)
    const [reallocateLead_modal,setReallocateLead_modal] = useState(false)
+    const [dateRange, setDateRange] = useState({ 
+          start: startOfMonth(new Date()),
+          end: endOfMonth(new Date()),
+         });
 
 
     //Pagination hook
@@ -69,7 +73,7 @@ function ViewLeads() {
     useEffect(()=>{
        setStatus_update_check(false) //Change so that it could hit api again
         get_leads()
-    },[status_update_check,page_id,reallocateLead_modal])
+    },[status_update_check,page_id,reallocateLead_modal,dateRange.start,dateRange.end])
 
 
     const get_leads = async () =>
@@ -78,7 +82,14 @@ function ViewLeads() {
             //console.log(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`)
             try
             {
-            const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`,{
+               let apiUrl = `${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`;
+
+            if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
+              {
+              apiUrl += `&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}`;
+            }
+            //console.log('list_apiUrl:',apiUrl)
+            const response = await fetch(apiUrl,{
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -93,7 +104,9 @@ function ViewLeads() {
               const data = res_data.leads.map((val)=>({
                 ...val,
                 created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
-                closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
+                total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
+                                  get_total_revenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
               }))
               //console.log('res_data_list_data:',data)
                 setLeadsData(data)
@@ -110,6 +123,16 @@ function ViewLeads() {
                 {
                   console.error('API error:',error)
                 }
+        }
+
+        //Total revenue
+        const get_total_revenue = (revenue,annually_revenue,monthly_revenue) =>
+        {
+          const revenue_amt = revenue ? parseFloat(revenue) : 0
+          const annually_revenue_amt = annually_revenue ? parseFloat(annually_revenue) : 0
+          const monthly_revenue_amt = monthly_revenue ? parseFloat(monthly_revenue) : 0
+          const total = (revenue_amt + annually_revenue_amt + monthly_revenue_amt).toFixed(2)
+          return total
         }
    
 
@@ -477,9 +500,9 @@ if (!segment) return;
       industry: false
     })
     //Industry
-     const industry_doughnut_arr = useGetDoughnutIndustry()
+     const industry_doughnut_arr = useGetDoughnutIndustry(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
     const [industry_doughnut,setIndustry_doughnut] = useState([])
-    //console.log('industry_doughnut:',industry_doughnut)
+    //console.log('industry_doughnut:',industry_doughnut_arr)
     useEffect(()=>{
       if(industry_doughnut_arr.status === '1')
         {
@@ -540,9 +563,9 @@ if (!segment) return;
 
    //Service
     //API data
-    const service_doughnut_arr = useGetDoughnutService()
+    const service_doughnut_arr = useGetDoughnutService(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
     const [service_doughnut,setService_doughnut] = useState([])
-    //console.log('service_doughnut:',service_doughnut)
+    //console.log('service_doughnut:',service_doughnut_arr)
     useEffect(()=>{
       if(service_doughnut_arr.status === '1')
         {
@@ -603,8 +626,8 @@ if (!segment) return;
 
   //Status
   //API data
-  const status_doughnut_arr = useGetDoughnutStatus()
-  //console.log('status_doughnut:',status_doughnut)
+  const status_doughnut_arr = useGetDoughnutStatus(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
+  //console.log('status_doughnut:',status_doughnut_arr)
   const [status_doughnut,setStatus_doughnut] = useState([])
   useEffect(()=>{
     if(status_doughnut_arr.status === '1')
@@ -653,8 +676,8 @@ if (!segment) return;
 });
 
 //Source
-const source_doughnut_arr = useGetDoughnutSource()
-//console.log('source_doughnut:',source_doughnut)
+const source_doughnut_arr = useGetDoughnutSource(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
+//console.log('source_doughnut:',source_doughnut_arr)
 const [source_doughnut,setSource_doughnut] = useState([])
   useEffect(()=>{
     if(source_doughnut_arr.status === '1')
@@ -731,8 +754,17 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
      //API should be called if there is there data in queryString
      if(queryString)
      {
-        const url = `${process.env.REACT_APP_BASE_URL}leads/list?id=${reg_id}&${queryString}`;
-        console.log(url); // This will update dynamically based on checkboxes
+      let url = `${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`;
+      if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
+      {
+        url += `&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}&${queryString}`;
+      }
+      else
+      {
+        url += `&${queryString}`;
+      }
+        
+      //console.log(url); // This will update dynamically based on checkboxes
        
         const response = await fetch(url,{
             method: 'GET',
@@ -742,13 +774,15 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             }
         })
         const res_data = await response.json()
-        console.log('res_data_filter:',res_data)
+        //console.log('res_data_filter:',res_data)
         if(res_data.status === '1')
         {
           const data = res_data.leads.map((val)=>({
                 ...val,
                 created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
-                closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-'
+                closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
+                total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
+                                  get_total_revenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
               }))
             setLeadsData(data)
             setOriginalDataLeads(data) //For search bar
@@ -798,7 +832,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
              val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
              val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.closure_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-             val.estimated_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
+             val.total_est_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
 
             )
              
@@ -859,7 +893,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         { label: 'Handled By', key: 'sales_representative' },
         { label: 'Status', key: 'status' },
         { label: 'Estimated Closure Date', key: 'closure_date' },
-         { label: 'Estimated Revenue', key: 'estimated_revenue' }
+         { label: 'Estimated Revenue', key: 'total_est_revenue' }
       ];
       const downloadCSV = () => {
         if(leadsData.length !== 0)
@@ -941,11 +975,6 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
 
    //Date Range
          //const [dateRange, setDateRange] = useState({ start: '', end: '' });
-         const [dateRange, setDateRange] = useState({ 
-           start: new Date(new Date().setMonth(new Date().getMonth() - 1)),
-          end: new Date(),
-         });
-        
           // Function to handle date selection
           const handleEvent = (event, picker) => {
             setDateRange({
@@ -1316,10 +1345,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                             Est. Revenue <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  
-                                           onClick={() => handleSort('estimated_revenue')}
+                                           onClick={() => handleSort('total_est_revenue')}
                                   />
                                 <FaAngleDown className={styles.list_angle} 
-                                             onClick={() => handleSort('estimated_revenue')}
+                                             onClick={() => handleSort('total_est_revenue')}
                                   />
                                 </div>
                         </div>
@@ -1383,8 +1412,8 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                         </td>
 
                                                  <td>
-                        {lead.estimated_revenue ? 
-                        `₹${lead.estimated_revenue}`
+                        {lead.total_est_revenue !== '-' ? 
+                        `₹${lead.total_est_revenue}`
                         : '-'}  
                         </td>
 
