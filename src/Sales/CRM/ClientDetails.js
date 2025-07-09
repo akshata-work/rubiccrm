@@ -869,7 +869,6 @@ function ClientDetails() {
           <th>Sub Service</th>
           <th>Pay Cycle </th>
           <th>Starting Date</th>
-          <th>Timelines</th>
           {/* <th>Assigned</th> */}
           <th>Cost</th>
           <th></th>
@@ -908,12 +907,6 @@ function ClientDetails() {
                 {
               val.starting_date ?
               format(new Date(val.starting_date),'dd MMM, yyyy') : '-'
-            }
-                </td>
-                <td>
-                {
-              val.timelines !== 'undefined' && val.timelines !== null ?
-              val.timelines : '-'
             }
                 </td>
                 {/* <td>{get_two_names(val.assigned)}</td> */}
