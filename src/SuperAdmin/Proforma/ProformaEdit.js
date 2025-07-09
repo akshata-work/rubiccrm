@@ -57,7 +57,6 @@ function ProformaEdit() {
                   {
                      service: '',
                       quantity: '',
-                      unit: '',
                       rate: '',
                       amount:''
                   }
@@ -155,13 +154,11 @@ const gst_arr = AddGST
               data_items.map((val)=>({
                 service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
               })) : [{
                 service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
               }]
@@ -233,7 +230,6 @@ const add_form_fun = () =>
             {
               service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
             }
@@ -414,7 +410,7 @@ const save_fun = async () =>
        service_id: val.service,
        item_name: get_item_name(val.service),
        quantity: val.quantity,
-       unit: val.unit,
+       unit: val.unit !== '' ? val.unit : '0',
        rate: val.rate,
        amount: val.amount
      }))
@@ -462,7 +458,6 @@ const validateForm = () =>
         item:formData.item.map((val)=>({
             service: val.service ? '' : 'Select the service',
             quantity: val.quantity ? '' : 'Enter the quantity',
-            unit: val.unit ? '' : 'Enter the unit',
             rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : '',
             amount: val.amount === '' || val.amount === '.' ? 'Enter the amount' : '',
 
@@ -736,12 +731,7 @@ else
                                 placeholder='Enter unit'
                                 className={styles.add_form_input}
                                 value={val.unit}
-                                onChange={(e)=> handleChange_multiForms(e,index)}
-                                 isInvalid={!!errors.item[index].unit}
-                                 />
-                  <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].unit}
-                  </Form.Control.Feedback>
+                                onChange={(e)=> handleChange_multiForms(e,index)}/>
                 </Form.Group>
                 </td>
 

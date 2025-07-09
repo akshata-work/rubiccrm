@@ -154,6 +154,10 @@ function LeadDetails() {
     setUpdate_status_id(statusId)
     setUpdate_status_modal(true)
   }
+
+  //First Name,Last Name
+    const fname = useSelector((state)=>state.crm_authData.fname)
+    const lname = useSelector((state)=>state.crm_authData.lname)
   return (
     <>
     {
@@ -445,7 +449,9 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
-             {lead_data.full_name !== 'undefined' && lead_data.full_name !== null ? lead_data.full_name : '-'}
+             {
+              `${fname} ${lname}`
+             }
              </p>
              <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>
              {
@@ -457,7 +463,7 @@ function LeadDetails() {
              </Col>
             </Row>
 
-            <Row>
+            {/* <Row>
             <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
              Modified By
@@ -476,7 +482,7 @@ function LeadDetails() {
              }
              </p>
              </Col>
-            </Row>
+            </Row> */}
 
             </Col>
             </Row>

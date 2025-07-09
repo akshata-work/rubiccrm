@@ -57,7 +57,6 @@ function CreateProforma() {
             {
                service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
             }
@@ -127,7 +126,6 @@ function CreateProforma() {
                 {
                   service: '',
                     quantity: '',
-                    unit: '',
                     rate: '',
                     amount:''
                 }
@@ -316,7 +314,7 @@ function CreateProforma() {
            service_id: val.service,
            item_name: get_item_name(val.service),
            quantity: val.quantity,
-           unit: val.unit,
+           unit: val.unit !== '' ? val.unit : '0',
            rate: val.rate,
            amount: val.amount
          }))
@@ -331,7 +329,7 @@ function CreateProforma() {
          body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           //navigate('/view-proforma')
@@ -366,7 +364,6 @@ function CreateProforma() {
             item:formData.item.map((val)=>({
                 service: val.service ? '' : 'Select the service',
                 quantity: val.quantity ? '' : 'Enter the quantity',
-                unit: val.unit ? '' : 'Enter the unit',
                 rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : '',
 
             })),
@@ -649,11 +646,7 @@ function CreateProforma() {
                               placeholder='Enter unit'
                               className={styles.add_form_input}
                               value={val.unit}
-                              onChange={(e)=> handleChange_multiForms(e,index)}
-                               isInvalid={!!errors.item[index].unit}/>
-                <Form.Control.Feedback type='invalid' className='text-start'>
-                    {errors.item[index].unit}
-                </Form.Control.Feedback>
+                              onChange={(e)=> handleChange_multiForms(e,index)}/>
               </Form.Group>
               </td>
 

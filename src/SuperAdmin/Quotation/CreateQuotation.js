@@ -56,7 +56,6 @@ function CreateQuotation() {
             {
                service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
             }
@@ -126,7 +125,6 @@ function CreateQuotation() {
                 {
                   service: '',
                     quantity: '',
-                    unit: '',
                     rate: '',
                     amount:''
                 }
@@ -316,7 +314,7 @@ function CreateQuotation() {
            service_id: val.service,
            item_name: get_item_name(val.service),
            quantity: val.quantity,
-           unit: val.unit,
+           unit: val.unit !== '' ? val.unit : '0' ,
            rate: val.rate,
            amount: val.amount
          }))
@@ -366,7 +364,6 @@ function CreateQuotation() {
             item:formData.item.map((val)=>({
                 service: val.service ? '' : 'Select the service',
                 quantity: val.quantity === '' || val.quantity === '.' ? 'Enter the quantity' : '',
-                unit: val.unit ? '' : 'Enter the unit',
                 rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : ''
 
             })),
@@ -629,7 +626,7 @@ function CreateQuotation() {
                           <option value='' disabled>0 Data</option>
                         }
             </Form.Select>
-            <Form.Control.Feedback type='invalid'>
+            <Form.Control.Feedback type='invalid' className='text-start'>
             {errors.item[index].service}
             </Form.Control.Feedback>
                 </Form.Group>
@@ -657,11 +654,7 @@ function CreateQuotation() {
                                 placeholder='Enter unit'
                                 className={styles.add_form_input}
                                 value={val.unit}
-                                onChange={(e)=> handleChange_multiForms(e,index)}
-                                 isInvalid={!!errors.item[index].unit}/>
-                  <Form.Control.Feedback type='invalid' className='text-start'>
-                      {errors.item[index].unit}
-                  </Form.Control.Feedback>
+                                onChange={(e)=> handleChange_multiForms(e,index)}/>
                 </Form.Group>
                 </td>
 

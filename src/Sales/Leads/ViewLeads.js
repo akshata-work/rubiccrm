@@ -477,7 +477,7 @@ if (!segment) return;
             
            // Correct way to access custom text
         const mainText = chart.config.options.customText?.main || 'Default Main';
-        const subText = chart.config.options.customText?.sub || 'Default Sub';
+        const subText = chart.config.options.customText?.sub || '0';
 
             ctx.save();
             ctx.font = '500 18px "Inter", sans-serif';
@@ -503,11 +503,20 @@ if (!segment) return;
     //Industry
      const industry_doughnut_arr = useGetDoughnutIndustry(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
     const [industry_doughnut,setIndustry_doughnut] = useState([])
-    //console.log('industry_doughnut:',industry_doughnut_arr)
+    const [industry_total,setIndustry_total] = useState()
+   // console.log('industry_doughnut_arr:',industry_doughnut_arr)
     useEffect(()=>{
       if(industry_doughnut_arr.status === '1')
         {
           setIndustry_doughnut(industry_doughnut_arr.breakdown)
+          if(industry_doughnut_arr.length !== 0)
+          {
+            setIndustry_total(industry_doughnut_arr.total)
+          }
+          else
+          {
+            setIndustry_total(0)
+          }
           setGraph_loading({
             ...graph_loading,
             industry: true
@@ -533,6 +542,7 @@ if (!segment) return;
     //Industry
     const isAllZero_industry = (data) => data.every(item => item.value === 0);//If all values are 0.If there is empty array than it will return true
     const DoughnutSafeData_industry = isAllZero_industry(industry_doughnut) ? industry_noDataFallback : industry_doughnut;
+    //console.log(DoughnutSafeData_industry)
     const baseDataConfigService_industry = {
       labels: DoughnutSafeData_industry.map((val)=>val.label),
       datasets: [
@@ -547,7 +557,7 @@ if (!segment) return;
                          datasets: [{ ...baseDataConfigService_industry.datasets[0], 
                                         data:  DoughnutSafeData_industry.map((val)=>val.value) 
                                       }],
-                         customText: { main: 'Industry',sub: 10 }
+                         customText: { main: 'Industry',sub: industry_total }
                         };
     
   //   const options1_industry = {
@@ -559,18 +569,27 @@ if (!segment) return;
   //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
   const options1_industry = generateOptions('chart-tooltip-doughnut-1', {
   main: 'Industry',
-  sub: 10
+  sub: industry_total
 });
 
    //Service
     //API data
     const service_doughnut_arr = useGetDoughnutService(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
     const [service_doughnut,setService_doughnut] = useState([])
+    const [service_total,setService_total] = useState()
     //console.log('service_doughnut:',service_doughnut_arr)
     useEffect(()=>{
       if(service_doughnut_arr.status === '1')
         {
           setService_doughnut(service_doughnut_arr.breakdown)
+          if(service_doughnut_arr.length !== 0)
+          {
+            setService_total(service_doughnut_arr.total)
+          }
+          else
+          {
+            setService_total(0)
+          }
           setGraph_loading({
             ...graph_loading,
             service: true
@@ -610,7 +629,7 @@ if (!segment) return;
                          datasets: [{ ...baseDataConfigService.datasets[0], 
                                         data:  serviceDoughnutSafeData_service.map((val)=>val.value) 
                                       }],
-                         customText: { main: 'Service',sub: 10 }
+                         customText: { main: 'Service',sub: service_total }
                         };
     
   //   const options1 = {
@@ -622,7 +641,7 @@ if (!segment) return;
   //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
   const options1 = generateOptions('chart-tooltip-doughnut-2', {
   main: 'Service',
-  sub: 10
+  sub: service_total
 });
 
   //Status
@@ -630,10 +649,19 @@ if (!segment) return;
   const status_doughnut_arr = useGetDoughnutStatus(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
   //console.log('status_doughnut:',status_doughnut_arr)
   const [status_doughnut,setStatus_doughnut] = useState([])
+   const [status_total,setStatus_total] = useState()
   useEffect(()=>{
     if(status_doughnut_arr.status === '1')
       {
         setStatus_doughnut(status_doughnut_arr.breakdown)
+        if(status_doughnut_arr.length !== 0)
+          {
+            setStatus_total(status_doughnut_arr.total)
+          }
+          else
+          {
+            setStatus_total(0)
+          }
         setGraph_loading({
           ...graph_loading,
           status: true
@@ -662,7 +690,7 @@ if (!segment) return;
 };
     const chart2Data = { ...baseDataConfigStatus, 
                          datasets: [{ ...baseDataConfigStatus.datasets[0], data: serviceDoughnutSafeData_status.map((val)=>val.value) }],
-                         customText: { main: 'Status',sub: 10}
+                         customText: { main: 'Status',sub: status_total}
                         };
   // const options2 = {
   //   ...options,
@@ -673,17 +701,26 @@ if (!segment) return;
   //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
   const options2 = generateOptions('chart-tooltip-doughnut-3', {
   main: 'Status',
-  sub: 10
+  sub: status_total
 });
 
 //Source
 const source_doughnut_arr = useGetDoughnutSource(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
 //console.log('source_doughnut:',source_doughnut_arr)
 const [source_doughnut,setSource_doughnut] = useState([])
+const [source_total,setSource_total] = useState()
   useEffect(()=>{
     if(source_doughnut_arr.status === '1')
       {
         setSource_doughnut(source_doughnut_arr.breakdown)
+        if(source_doughnut_arr.length !== 0)
+          {
+            setSource_total(source_doughnut_arr.total)
+          }
+          else
+          {
+            setSource_total(0)
+          }
         setGraph_loading({
           ...graph_loading,
           source: true
@@ -712,7 +749,7 @@ const baseDataConfigSource = {
 };
     const chart3Data = { ...baseDataConfigSource, 
                          datasets: [{ ...baseDataConfigSource.datasets[0], data: serviceDoughnutSafeData_source.map((val)=>val.value) }],
-                         customText: { main: 'Source',sub: 10 }
+                         customText: { main: 'Source',sub: source_total }
                         };
 
 // const options3 = {
@@ -725,7 +762,7 @@ const baseDataConfigSource = {
   //Add this id in the useEffect below handleMouseEnter function so that the tooltip is removed from the DOM
 const options3 = generateOptions('chart-tooltip-doughnut-4', {
   main: 'Source',
-  sub: 10
+  sub: source_total
 });
 
     const [formData,setFormData] = useState({
@@ -765,7 +802,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         url += `&${queryString}`;
       }
         
-      //console.log(url); // This will update dynamically based on checkboxes
+      console.log(url); // This will update dynamically based on checkboxes
        
         const response = await fetch(url,{
             method: 'GET',
@@ -775,7 +812,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             }
         })
         const res_data = await response.json()
-        //console.log('res_data_filter:',res_data)
+        console.log('res_data_filter:',res_data)
         if(res_data.status === '1')
         {
           const data = res_data.leads.map((val)=>({
