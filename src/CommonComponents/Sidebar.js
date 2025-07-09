@@ -281,7 +281,7 @@ useEffect(() => {
             <li key={idx}>
               <NavLink to={sub_val.menu_path}
                            className={({ isActive }) => {
-                            return isActive ? `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` 
+                            return isActive ? `${styles.sidebar_active_drp_link_a_tag} ${styles.sidebar_drp_link}` 
                             // : sub_val.extra_paths && sub_val.extra_paths.some(extra => location.pathname.startsWith(extra)) ?
                             // `${styles.sidebar_active_drp_link} ${styles.sidebar_drp_link}` //To show the sub menu active
                             : styles.sidebar_drp_link;

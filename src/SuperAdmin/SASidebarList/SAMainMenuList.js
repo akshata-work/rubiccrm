@@ -10,6 +10,7 @@ import { LuUsers } from "react-icons/lu";
 import { HiOutlineDocumentReport } from "react-icons/hi";
 import { RiSettings5Line } from "react-icons/ri";
 import { FaRegUser } from "react-icons/fa";
+import { MdOutlinePlaylistAddCheck } from "react-icons/md";
 
 export const SAMainMenuList = [
     {
@@ -104,8 +105,29 @@ export const SAMainMenuList = [
         // }
         ]
     },
-    {
+     {
         id: 4,
+        name: 'Onboarding',
+        path: '',
+        submenu: true,
+        icon_val: MdOutlinePlaylistAddCheck,
+        sub_menu_arr: [
+        {
+            id: 1,
+            menu_name: 'New Client Onboardings',
+            menu_path: '/new-client-onboardings',
+            extra_paths: [] // Add related paths here
+        },
+        {
+            id: 2,
+            menu_name: 'Onboarded Clients',
+            menu_path: '/onboarded-clients',
+            extra_paths: [] // Add related paths here
+        },
+        ]
+    },
+    {
+        id: 5,
         name: 'Quotations',
         path: '/quotations',
         submenu: true,
@@ -126,7 +148,7 @@ export const SAMainMenuList = [
         ]
     },
     {
-        id: 5,
+        id: 6,
         name: 'Proforma',
         path: '/view-proforma',
         submenu: true,
@@ -147,7 +169,7 @@ export const SAMainMenuList = [
         ]
     },
     {
-        id: 6,
+        id: 7,
         name: 'PMS',
         path: '',
         submenu: true,
@@ -174,7 +196,7 @@ export const SAMainMenuList = [
             ]
     },
     {
-        id: 7,
+        id: 8,
         name: 'Internal Tasks',
         path: '/internal-tasks',
         extra_paths_main: ['/internal-task-details'],
@@ -182,7 +204,7 @@ export const SAMainMenuList = [
         icon_val: CgNotes,
     },
     {
-        id: 8,
+        id: 9,
         name: 'Servers',
         path: '',
         submenu: true,
@@ -203,7 +225,7 @@ export const SAMainMenuList = [
         ]
     },
     {
-        id: 9,
+        id: 10,
         name: 'Users',
         path: '/users',
         submenu: false,
@@ -211,7 +233,7 @@ export const SAMainMenuList = [
         icon_val: FaRegUser,
     },
     {
-        id: 10,
+        id: 11,
         name: 'General',
         path: '',
         submenu: true,
@@ -244,7 +266,7 @@ export const SAMainMenuList = [
         ]
     },
     {
-        id: 11,
+        id: 12,
         name: 'Reports',
         path: '',
         submenu: true,

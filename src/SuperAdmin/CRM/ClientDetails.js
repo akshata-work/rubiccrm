@@ -383,8 +383,8 @@ function ClientDetails() {
         }
 
         //First Name,Last Name
-          const fname = useSelector((state)=>state.crm_authData.fname)
-          const lname = useSelector((state)=>state.crm_authData.lname)
+          // const fname = useSelector((state)=>state.crm_authData.fname)
+          // const lname = useSelector((state)=>state.crm_authData.lname)
       return (
     <>
     {
@@ -685,7 +685,7 @@ function ClientDetails() {
            </Col>
           </Row>
 
-          <Row>
+          {/* <Row>
           <Col md={5} xs={6}>
            <p className={styles.detail_content_title}>
            Created By
@@ -705,7 +705,7 @@ function ClientDetails() {
             }
            </p>
            </Col>
-          </Row>
+          </Row> */}
 
 
           </Col>

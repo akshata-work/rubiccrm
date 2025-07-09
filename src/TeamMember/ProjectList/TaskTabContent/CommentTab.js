@@ -8,6 +8,7 @@ import { GetFirstLetters } from '../../../CommonFunctions/GetFirstLetters';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
 import ClearCommentTabModal from './ClearCommentTabModal';
+import button_loader from '../../../assets/button_loader.gif'
 
 function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
  //User
@@ -193,11 +194,14 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
   }, []);
   
   const [comment_check,setComment_check] = useState(false)
+  const [save_check,setSave_check] = useState(false)
   const handleSubmit = async(e) => {
     e.preventDefault();
+    setSave_check(true)
     const formErrors = validate();
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
+      setSave_check(false)
     } else {
       try
       {
@@ -224,17 +228,20 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
        })
        setMentions([])
 
-      
+       setSave_check(false)
        setToast_show(true)
        setToast_msg(res_data.message)
        setColor('green')
        setComment_check(true)
+       setClear_check(true)
     }
     else
     {
+      setSave_check(false)
       setToast_show(true)
       setToast_msg(res_data.error)
       setColor('red')
+      setClear_check(true)
     }
     }
     catch(error)
@@ -347,8 +354,16 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
    
 
 <div className={`${styles.add_btn_main_div} justify-content-start mt-3`}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Submit
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+               onClick={(e)=>handleSubmit(e)}
+               style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Submit'
+               }
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}

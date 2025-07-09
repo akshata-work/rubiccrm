@@ -8,6 +8,7 @@ import { FiUpload } from 'react-icons/fi';
 import { useSelector } from 'react-redux';
 import NoDataFound from '../../CommonComponent/NoDataFound';
 import ClearAttachmentTabModal from './ClearAttachmentTabModal';
+import button_loader from '../../../assets/button_loader.gif'
 
 function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
     //FormData
@@ -70,14 +71,17 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
   const role_id = useSelector((state)=>state.crm_authData.role_id)
   const [file_check,setFile_check] = useState(false)
+   const [save_check,setSave_check] = useState(false)
  const handleSubmit = async(e) =>
  {
     e.preventDefault()
+    setSave_check(true)
     const formerrors = validate()
 
     if(Object.keys(formerrors).length > 0)
     {
      setErrors(formerrors)
+     setSave_check(false)
     }
     else
     {
@@ -97,9 +101,9 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
            
               
                // Logging the FormData contents
-            for (let [key, value] of formdata.entries()) {
-                console.log(`${key}:`, value);
-             }
+            // for (let [key, value] of formdata.entries()) {
+            //     console.log(`${key}:`, value);
+            //  }
 
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/attachments/${task_id}`,{
           method: 'POST',
@@ -109,7 +113,7 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
           body: formdata
       })
       const res_data = await response.json()
-      console.log('res_data:',res_data)
+      //console.log('res_data:',res_data)
       if(res_data.status === '1')
       {
         setFormData({
@@ -117,17 +121,20 @@ function AttachmentTab({setToast_show,setToast_msg,setColor,task_id}) {
           link: '',
           note: ''
          })
-        
+        setSave_check(false)
          setToast_show(true)
          setToast_msg(res_data.message)
          setColor('green')
          setFile_check(true)
+         setClear_check(true)
       }
       else
       {
+        setSave_check(false)
         setToast_show(true)
         setToast_msg(res_data.error)
         setColor('red')
+        setClear_check(true)
       }
       }
       catch(error)
@@ -329,8 +336,16 @@ Note <span>*</span>
 </>
 
      <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-        Save
+     <button className={`${styles.save_btn} tbl_add_btn`} 
+             onClick={(e)=>handleSubmit(e)}
+             style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
      </button>
 
      <button className={styles.close_btn} onClick={()=>close_fun()}

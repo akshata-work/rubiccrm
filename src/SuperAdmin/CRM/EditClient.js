@@ -11,6 +11,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries'
 import useGetSources from '../../CustomHooks/useGetSources'
 import { useSelector } from 'react-redux'
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM'
+import button_loader from '../../assets/button_loader.gif'
 
 
 
@@ -101,7 +102,6 @@ function EditClient() {
       state: '',
       assigned_to: '',
       status: '',
-      meeting_of_minutes: '',
       remarks: '',
   })
   
@@ -134,7 +134,7 @@ function EditClient() {
        if(res_data.status === '1')
        {
            const data = res_data.data
-           console.log('data:',data)
+           //console.log('data:',data)
            setFormData({
             company_name: data.company_name !== 'undefined' && data.company_name !== null ? data.company_name : '',
             industry_type: data.industry_type !== 'undefined' && data.industry_type !== null ? data.industry_type : '',
@@ -258,8 +258,10 @@ function EditClient() {
   const [api_err,setApi_err] = useState('')
   //Toast
   const [toast_show,setToast_show] = useState(false)
+  const [save_check,setSave_check] = useState(false)
   const save_fun = async () =>
   {
+    setSave_check(true)
       if (validateForm()) //If returning true than submits
       {
         const res_body = {
@@ -300,6 +302,7 @@ function EditClient() {
             //console.log('res_data:',res_data)
             if(res_data.status === '1')
               {
+                setSave_check(false)
                 setToast_show(true);
                 setApi_err(res_data.message)
                 navigate('/cilent-details',{
@@ -310,6 +313,7 @@ function EditClient() {
               }
               else
               {
+                setSave_check(false)
                 setToast_show(true);
                 setApi_err(res_data.message)
               }
@@ -320,6 +324,10 @@ function EditClient() {
           }
               
       } 
+      else
+      {
+        setSave_check(false)
+      }
   }
 
   const validateForm = () => {
@@ -353,7 +361,6 @@ function EditClient() {
           state: formData.state ? '' : 'State is required',
           assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
           status: formData.status ? '' : 'Status is required',
-          meeting_of_minutes: formData.meeting_of_minutes ? '' : 'Meeting of Minutes is required',
           remarks: formData.remarks ? '' : 'Remarks are required',
       };
   
@@ -421,8 +428,14 @@ function EditClient() {
             {/* Save */}
             <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
                     //className={styles.add_save_btn} 
+                    style={{pointerEvents : save_check ? 'none' : 'auto'}}
                     onClick={()=>save_fun()}>
-                Save
+               {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
             </button>
         </div>
         </div>
@@ -842,7 +855,7 @@ function EditClient() {
           <Col lg={12}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Meeting of Minutes <span>*</span>
+            Meeting of Minutes
             </Form.Label>
             <Form.Control as='textarea'
                           rows={3}
@@ -850,11 +863,7 @@ function EditClient() {
                           placeholder='Enter Meeting of Minutes'
                           className={`${styles.add_form_input} h-auto`}
                           value={formData.meeting_of_minutes}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.meeting_of_minutes}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.meeting_of_minutes}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
           </Col>
 

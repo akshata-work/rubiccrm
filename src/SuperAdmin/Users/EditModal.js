@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { GetUserDetails } from './GetUserDetails';
 import {format} from 'date-fns'
 import ClearEditDataModal from './ClearEditDataModal';
+import button_loader from '../../assets/button_loader.gif'
 
 function EditModal(props) {
     //FormData
@@ -92,13 +93,16 @@ function EditModal(props) {
    //On Submit
     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
     const auth_token = useSelector((state)=>state.crm_authData.token)
+     const [save_check,setSave_check] = useState(false)
    const handleSubmit = async (e) =>
    {
       e.preventDefault()
+      setSave_check(true)
       const formerrors = validate()
       if(Object.keys(formerrors).length > 0)
       {
        setErrors(formerrors)
+       setSave_check(false)
       }
       else
       {
@@ -143,6 +147,7 @@ function EditModal(props) {
             joining_date: '',
             addr: '',
          })
+         setSave_check(false)
          props.setToast_show(true)
          props.setApi_del_msg(res_data.message)
          props.setColor('green')
@@ -150,6 +155,7 @@ function EditModal(props) {
         }
         else
         {
+          setSave_check(false)
           props.setToast_show(true)
               props.setApi_del_msg(res_data.error)
               props.setColor('red')
@@ -443,8 +449,16 @@ const user_role_arr = AddUserRole
 
 
      <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-        Save
+     <button className={`${styles.save_btn} tbl_add_btn`} 
+             onClick={(e)=>handleSubmit(e)}
+             style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
      </button>
 
      <button className={styles.close_btn} onClick={()=>close_fun()}>

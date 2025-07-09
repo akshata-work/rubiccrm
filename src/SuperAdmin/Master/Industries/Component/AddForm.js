@@ -6,6 +6,7 @@ import { Form } from 'react-bootstrap'
 import { AddStatusCRM } from '../../../../CommonData/AddStatusCRM'
 import { useSelector } from 'react-redux'
 import ClearAddFormDataModal from './ClearAddFormDataModal'
+import button_loader from '../../../../assets/button_loader.gif'
 
 function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -45,13 +46,16 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
            //On Submit
            const reg_id = useSelector((state)=>state.crm_authData.reg_id)
             const auth_token = useSelector((state)=>state.crm_authData.token)
+            const [save_check,setSave_check] = useState(false)
            const handleSubmit = async (e) =>
            {
               e.preventDefault()
+              setSave_check(true)
               const formerrors = validate()
               if(Object.keys(formerrors).length > 0)
               {
                setErrors(formerrors)
+               setSave_check(false)
               }
               else
               {
@@ -83,6 +87,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                     industry_code: '',
                     status: ''
                    })
+                   setSave_check(false)
                    setToast_show(true)
                    setApi_del_ter_msg(res_data.message)
                    setColor('green')
@@ -91,6 +96,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                 }
                 else
                 {
+                  setSave_check(false)
                   setToast_show(true)
                   setApi_del_ter_msg(res_data.error)
                   setColor('red')
@@ -204,8 +210,16 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
         
         
           <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           + Add
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+               onClick={(e)=>handleSubmit(e)}
+               style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               '+ Add'
+               } 
         </button>
 
         <button className={styles.close_btn} 

@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { GetServerList } from '../GetServerList';
 import ClearAddDataModal from './ClearAddDataModal';
+import button_loader from '../../../assets/button_loader.gif'
 
 function AddModal(props) {
     //FormData
@@ -85,15 +86,17 @@ function AddModal(props) {
          //On Submit
          const reg_id = useSelector((state)=>state.crm_authData.reg_id)
          const auth_token = useSelector((state)=>state.crm_authData.token)
-
+         const [save_check,setSave_check] = useState(false)
          const handleSubmit = async (e) =>
          {
             e.preventDefault()
+             setSave_check(true)
             props.setApi_del_msg('')
             const formerrors = validate()
             if(Object.keys(formerrors).length > 0)
             {
              setErrors(formerrors)
+              setSave_check(false)
             }
             else
             {
@@ -129,6 +132,7 @@ function AddModal(props) {
               bandwidth_gb: '',
               cost: '',
              })
+             setSave_check(false)
              props.setToast_show(true)
              props.setApi_del_msg('Added Successfully')
              props.setColor('green')
@@ -136,6 +140,7 @@ function AddModal(props) {
               }
               else
               {
+                setSave_check(false)
                 props.setToast_show(true)
              props.setApi_del_msg(res_data.error)
              props.setColor('red')
@@ -324,8 +329,16 @@ function AddModal(props) {
 
         
         <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Save
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+               onClick={(e)=>handleSubmit(e)}
+                style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}>

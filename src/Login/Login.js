@@ -219,7 +219,7 @@ function Login() {
         </p>
        }
         {/* Social media */}
-        <>
+        {/* <>
          <p className={styles.login_social_name}>
          Login With
          </p>
@@ -229,7 +229,7 @@ function Login() {
 
           <img src={linkedin_icon} alt='crm' className={styles.login_social_icon}/>
          </div>
-        </>
+        </> */}
        
        
         {/* Button */}

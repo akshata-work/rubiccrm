@@ -11,6 +11,7 @@ import useGetServerList from '../../../../CustomHooks/useGetServerList'
 import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI'
 import { GetUserList } from '../../../../CommonFunctions/GetUserList'
 import ClearData from './ClearData'
+import button_loader from '../../../../assets/button_loader.gif'
 
 function AddForm({setAdd_check,client_Id,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
@@ -158,6 +159,30 @@ const server_arr = useGetServerList()
           }
            
         }
+        else if(name === 'starting_date')
+        {
+          if(errors.end_date !== '')
+          {
+            setErrors({
+               ...errors,
+               end_date: ''
+            })
+          }
+          newData[name] = value;
+            setFormData(newData) 
+        }
+        else if(name === 'end_date')
+        {
+          if(errors.starting_date !== '')
+          {
+            setErrors({
+               ...errors,
+               starting_date: ''
+            })
+          }
+          newData[name] = value;
+            setFormData(newData) 
+        }
         else
         {
             newData[name] = value;
@@ -178,14 +203,16 @@ const server_arr = useGetServerList()
  //On Submit
  const auth_token = useSelector((state)=>state.crm_authData.token)
 
- 
+ const [save_check,setSave_check] = useState(false)
  const handleSubmit = async (e) =>
  {
     e.preventDefault()
+    setSave_check(true)
     const formerrors = validate()
     if(Object.keys(formerrors).length > 0)
     {
      setErrors(formerrors)
+     setSave_check(false)
     }
     else
     {
@@ -204,7 +231,7 @@ const server_arr = useGetServerList()
         pay_cycle: formData.pay_cycle,
         starting_date: formData.starting_date,
         end_date: formData.end_date, 
-        timelines: formData.timelines,
+        timelines: formData.timelines !== '' ? formData.timelines : '-',
         cost: formData.cost.replace('₹',''),
         assigned_to: formData.assigned_to
       }
@@ -235,6 +262,7 @@ const server_arr = useGetServerList()
             cost: "",
             assigned_to: "",
          })
+         setSave_check(false)
          setToast_show(true)
          setApi_del_ter_msg(res_data.message)
          setColor('green')
@@ -242,6 +270,7 @@ const server_arr = useGetServerList()
       }
       else
       {
+        setSave_check(false)
         setToast_show(true)
          setApi_del_ter_msg(res_data.error)
          setColor('red')
@@ -268,7 +297,6 @@ const server_arr = useGetServerList()
         pay_cycle,
         starting_date,
         end_date,
-        timelines,
         cost,
         assigned_to
      } = {...formData}
@@ -287,22 +315,18 @@ const server_arr = useGetServerList()
      if(sub_service_id === '') {newErrors.sub_service_id = 'Please select the sub service'}
 
      if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
-     
-     if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
 
-      if((starting_date !== '') && (starting_date > end_date))
+      if((starting_date !== '') && (end_date !== '') && (starting_date > end_date))
       {
         newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
       }
      
-      if(end_date === '') {newErrors.end_date = 'Please select the end date'}
 
-     if((end_date !== '') && (starting_date === end_date))
+     if((end_date !== '') && (starting_date !== '') && (starting_date === end_date))
       {
         newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
       }
 
-     if(timelines === '') {newErrors.timelines = 'Please enter timelines'}
 
      if(cost === '' || cost === '.' || 
         cost === '₹.' || cost === '₹')
@@ -574,7 +598,7 @@ const pay_cycle_arr = AddPayScale
         {/* Starting Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Starting Date <span>*</span>
+            Starting Date
             </Form.Label>
             <Form.Control type='date'
                           name='starting_date'
@@ -596,7 +620,7 @@ const pay_cycle_arr = AddPayScale
         {/* End Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            End Date <span>*</span>
+            End Date
             </Form.Label>
             <Form.Control type='date'
                           name='end_date'
@@ -620,18 +644,14 @@ const pay_cycle_arr = AddPayScale
          {/* Timelines */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Timelines <span>*</span>
+            Timelines
             </Form.Label>
             <Form.Control type='text'
                           name='timelines'
                           placeholder='Enter Timelines'
                           className={styles.add_form_input}
                           value={formData.timelines}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.timelines}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.timelines}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
         </Col>
 
@@ -687,8 +707,17 @@ const pay_cycle_arr = AddPayScale
        </Row>
         
           <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           + Add
+        <button className={`${styles.save_btn} tbl_add_btn`}
+                style={{pointerEvents : save_check ? 'none' : 'auto'}} 
+                onClick={(e)=>handleSubmit(e)}
+                >
+           {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               '+ Add'
+               } 
+           
         </button>
 
         <button className={styles.close_btn} 

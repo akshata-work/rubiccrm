@@ -155,9 +155,6 @@ function LeadDetails() {
     setUpdate_status_modal(true)
   }
 
-  //First Name,Last Name
-    const fname = useSelector((state)=>state.crm_authData.fname)
-    const lname = useSelector((state)=>state.crm_authData.lname)
   return (
     <>
     {
@@ -450,7 +447,7 @@ function LeadDetails() {
              <Col md={7} xs={6}>
              <p className={`${styles.detail_content_info} mb-1`}>
              {
-              `${fname} ${lname}`
+               lead_data.lead_added_by_name ? lead_data.lead_added_by_name : '-'
              }
              </p>
              <p className={`${styles.detail_content_info} ${styles.detail_content_info_date}`}>

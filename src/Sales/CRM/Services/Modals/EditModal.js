@@ -19,6 +19,7 @@ import GetPackageAPI from '../../../../CommonFunctions/GetPackageAPI';
 import { GetUserList } from '../../../../CommonFunctions/GetUserList';
 import { format } from 'date-fns';
 import ClearEditData from './ClearEditData';
+import button_loader from '../../../../assets/button_loader.gif'
 
 function EditModal(props) {
     //FormData
@@ -123,8 +124,8 @@ function EditModal(props) {
                                   data.package_name !== 'undefined' && data.package_name !== null ? data.package_name : '' : '',
                     sub_service_id: data.sub_service_id !== 'undefined' && data.sub_service_id !== null ? data.sub_service_id : '',
                     pay_cycle: data.pay_cycle !== 'undefined' && data.pay_cycle !== null ? data.pay_cycle : '',
-                    starting_date: data.starting_date ? format(new Date(data.starting_date), 'yyyy-MM-dd') : '',
-                    end_date: data.end_date ? format(new Date(data.end_date), 'yyyy-MM-dd') : '',
+                    starting_date: data.starting_date && data.starting_date !== "Invalid date" ? format(new Date(data.starting_date), 'yyyy-MM-dd') : '',
+                    end_date: data.end_date && data.end_date !== "Invalid date" ? format(new Date(data.end_date), 'yyyy-MM-dd') : '',
                     timelines: data.timelines !== 'undefined' && data.timelines !== null ? data.timelines : '',
                     cost: data.cost !== 'undefined' && data.cost !== null ? `₹${data.cost}` : '',
                     assigned_to: data.assigned_to ? data.assigned_to : ''
@@ -216,13 +217,16 @@ function EditModal(props) {
              // End of OnChange
          
              //On Submit
+              const [save_check,setSave_check] = useState(false)
              const handleSubmit = async (e) =>
              {
                 e.preventDefault()
+                setSave_check(true)
                 const formerrors = validate()
                 if(Object.keys(formerrors).length > 0)
                 {
                  setErrors(formerrors)
+                 setSave_check(false)
                 }
                 else
                 {
@@ -241,7 +245,7 @@ function EditModal(props) {
                     pay_cycle: formData.pay_cycle,
                     starting_date: formData.starting_date,
                     end_date: formData.end_date,
-                    timelines: formData.timelines,
+                    timelines: formData.timelines !== '' ? formData.timelines : '-',
                     cost: formData.cost.replace('₹',''),
                     assigned_to: formData.assigned_to
                   }
@@ -275,6 +279,7 @@ function EditModal(props) {
                      props.setApi_del_ter_msg(res_data.message)
                      props.setToast_show(true)
                      props.setColor('green')
+                     setSave_check(false)
                   props.onHide()
                   }
                   else
@@ -282,6 +287,7 @@ function EditModal(props) {
                     props.setApi_del_ter_msg(res_data.error)
                     props.setToast_show(true)
                     props.setColor('red')
+                     setSave_check(false)
                     props.onHide()
                   }
                 }
@@ -294,66 +300,58 @@ function EditModal(props) {
                 }
              }
          
-             //Validate
-             const validate = () =>
-              {
-                  const {
-                     client_id,
-                     service_name,
-                     server_name,
-                     package_name,
-                     sub_service_id,
-                     pay_cycle,
-                     starting_date,
-                     end_date,
-                     timelines,
-                     cost,
-                     assigned_to
-                  } = {...formData}
-             
-                  const newErrors = {}
-             
-             
-                  if(client_id === '') {newErrors.client_id = 'Please select the client name'}
-             
-                  if(service_name === '') {newErrors.service_name = 'Please select the service name'}
-             
-                  if(service_name === '4' && server_name === '') {newErrors.server_name = 'Please select the server name'}
-                  
-                  if(service_name === '4' && package_name === '') {newErrors.package_name = 'Please select the package name'}
-             
-                  if(sub_service_id === '') {newErrors.sub_service_id = 'Please select the sub service'}
-             
-                  if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
-                  
-                  if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
+              //Validate
+ const validate = () =>
+ {
+     const {
+        client_id,
+        service_name,
+        server_name,
+        package_name,
+        sub_service_id,
+        pay_cycle,
+        starting_date,
+        end_date,
+        cost,
+        assigned_to
+     } = {...formData}
 
-                   if((starting_date !== '') && (starting_date > end_date))
-                {
-                  newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
-                }
-                
-                if(end_date === '') {newErrors.end_date = 'Please select the end date'}
+     const newErrors = {}
 
-                   if((end_date !== '') && (starting_date === end_date))
-                  {
-                     newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
-                  }
-             
-                  if(timelines === '') {newErrors.timelines = 'Please enter timelines'}
-             
-                  if(cost === '' || cost === '.' || 
-                     cost === '₹.' || cost === '₹')
-                 {newErrors.cost = 'Please enter the cost'}
 
-                 if(assigned_to === '')
-                 {
-                  newErrors.assigned_to = 'Please select assigned to'
-                 }
-             
-                  return newErrors
-             
-              }
+     if(client_id === '') {newErrors.client_id = 'Please select the client name'}
+
+     if(service_name === '') {newErrors.service_name = 'Please select the service name'}
+
+     if(service_name === '4' && server_name === '') {newErrors.server_name = 'Please select the server name'}
+     
+     if(service_name === '4' && package_name === '') {newErrors.package_name = 'Please select the package name'}
+
+     if(sub_service_id === '') {newErrors.sub_service_id = 'Please select the sub service'}
+
+     if(pay_cycle === '') {newErrors.pay_cycle = 'Please select the pay cycle'}
+
+      if((starting_date !== '') && (end_date !== '') && (starting_date > end_date))
+      {
+        newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
+      }
+     
+
+     if((end_date !== '') && (starting_date !== '') && (starting_date === end_date))
+      {
+        newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
+      }
+
+
+     if(cost === '' || cost === '.' || 
+        cost === '₹.' || cost === '₹')
+    {newErrors.cost = 'Please enter the cost'}
+
+    if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
+
+     return newErrors
+
+ }
          
              //Close
               const [clear_modal,setClear_modal] = useState(false)
@@ -616,7 +614,7 @@ function EditModal(props) {
             {/* Starting Date */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Starting Date <span>*</span>
+            Starting Date
             </Form.Label>
             <Form.Control type='date'
                           name='starting_date'
@@ -636,7 +634,7 @@ function EditModal(props) {
                   {/* End Date */}
           <Form.Group className={styles.add_form_grp}>
                       <Form.Label className={styles.add_form_label}>
-                      End Date <span>*</span>
+                      End Date
                       </Form.Label>
                       <Form.Control type='date'
                                     name='end_date'
@@ -660,18 +658,14 @@ function EditModal(props) {
           {/* Timelines */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Timelines <span>*</span>
+            Timelines
             </Form.Label>
             <Form.Control type='text'
                           name='timelines'
                           placeholder='Enter Timelines'
                           className={styles.add_form_input}
                           value={formData.timelines}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.timelines}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.timelines}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
 
           {/* Cost */}
@@ -723,8 +717,15 @@ function EditModal(props) {
          
 
         <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Save
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+                onClick={(e)=>handleSubmit(e)}
+                style={{pointerEvents : save_check ? 'none' : 'auto'}}>
+            {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
         </button>
 
         <button className={styles.close_btn} 

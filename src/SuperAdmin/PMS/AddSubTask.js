@@ -19,6 +19,7 @@ import { useSelector } from 'react-redux';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import ClearSubTaskDataModal from './ClearSubTaskDataModal';
+import button_loader from '../../assets/button_loader.gif'
 
 function AddSubTask(props) {
      //FormData
@@ -70,14 +71,17 @@ function AddSubTask(props) {
  
      //On Submit
       const auth_token = useSelector((state)=>state.crm_authData.token)
+      const [save_check,setSave_check] = useState(false)
      const handleSubmit = async(e) =>
      {
         e.preventDefault()
+        setSave_check(true)
         const formerrors = validate()
 
         if(Object.keys(formerrors).length > 0)
         {
          setErrors(formerrors)
+         setSave_check(false)
         }
         else
         {
@@ -116,7 +120,7 @@ function AddSubTask(props) {
                     estimated_hours: '',
                     description: ''
                    })
-                    
+                    setSave_check(false)
                    props.setToast_show(true)
                    props.setToast_msg(res_data.message)
                    props.setColor('green')
@@ -124,6 +128,7 @@ function AddSubTask(props) {
                 }
                 else
                 {
+                  setSave_check(false)
                   props.setToast_show(true)
                   props.setToast_msg(res_data.message)
                   props.setColor('red')
@@ -520,8 +525,16 @@ const handleOnclickOutsideParent = (event) =>
    
 
      <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-        Save
+     <button className={`${styles.save_btn} tbl_add_btn`} 
+             onClick={(e)=>handleSubmit(e)}
+             style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
      </button>
 
      <button className={styles.close_btn} onClick={()=>close_fun()}>

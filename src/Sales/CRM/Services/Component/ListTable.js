@@ -57,6 +57,8 @@ function ListTable({add_check,setAdd_check}) {
               {
                 const data = res_data.data.map((val)=>({
                   ...val,
+                  starting_date_format: val.starting_date && val.starting_date !== "Invalid date" ? 
+                                        format(new Date(val.starting_date),'dd-MM-yyyy') : '-',
                   terminated_val: val.is_terminated !== 'undefined' && val.is_terminated !== null ? 
                                   val.is_terminated === 1 ? 'Yes' : 'No' : '-'
                 }))
@@ -96,7 +98,7 @@ function ListTable({add_check,setAdd_check}) {
                       val.client_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.service_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.cost?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.starting_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.starting_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.pay_cycle?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                       val.terminated_val?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
@@ -234,8 +236,8 @@ function ListTable({add_check,setAdd_check}) {
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                   Starting Date <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('starting_date')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('starting_date')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('starting_date_format')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('starting_date_format')}/>
                               </div>
                       </div>
                   </th>
@@ -281,9 +283,7 @@ function ListTable({add_check,setAdd_check}) {
                       </td>
 
                       <td>
-                      {val.starting_date ? 
-                      format(new Date(val.starting_date),'dd-MM-yyyy')
-                      : '-'}
+                      {val.starting_date_format}
                       </td>
 
                       <td>

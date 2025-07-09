@@ -236,22 +236,13 @@ function HostingEditService({props}) {
              newErrors.pay_cycle = 'Please select pay cycle'
             }
      
-            if(starting_date === '')
-            {
-             newErrors.starting_date = 'Please select starting date'
-            }
-
-            if((starting_date !== '') && (starting_date > end_date))
+            if((starting_date !== '') && (end_date !== '') && (starting_date > end_date))
                 {
                   newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
                 }
+                
 
-                if(end_date === '')
-                {
-                 newErrors.end_date = 'Please select end date'
-                }
-
-            if((end_date !== '') && (starting_date === end_date))
+                if((end_date !== '') && (starting_date !== '') && (starting_date === end_date))
                 {
                  newErrors.end_date = 'Start and End date cannot be same.Choose different end date'
                 }
@@ -432,7 +423,7 @@ function HostingEditService({props}) {
                         <div>
                         <Form.Group className={styles.add_form_grp}>
                           <Form.Label className={styles.add_form_label}>
-                          Starting Date <span>*</span>
+                          Starting Date
                           </Form.Label>
                           <Form.Control type='date'
                                         min={new Date().toISOString().split("T")[0]}
@@ -453,7 +444,7 @@ function HostingEditService({props}) {
                         <div>
                         <Form.Group className={styles.add_form_grp}>
                         <Form.Label className={styles.add_form_label}>
-                          End Date <span>*</span>
+                          End Date
                         </Form.Label>
                         <Form.Control type='date'
                           min={localData.starting_date !== '' ? 

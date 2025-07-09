@@ -325,14 +325,10 @@ function OtherServices({props}) {
                     sub_service_id: service.sub_service_id ? '' : 'Sub Service is required',
                     timelines: service.timelines ? '' : 'Timelines is required',
                     pay_cycle: service.pay_cycle ? '' : 'Pay cycle is required',
-                    starting_date: (service.starting_date === '') ? 
-                                  'Starting date is required' :
-                                  ((service.starting_date !== '') && (service.starting_date > service.end_date)) ?
+                    starting_date: ((service.starting_date !== '') && (service.end_date !== '') && (service.starting_date > service.end_date)) ?
                                   "Start date cannot be a date after end date.Choose valid start date"
                                   : '',
-                    end_date: (service.end_date === '') ?
-                              'End Date is required' :
-                                ((service.end_date !== '') && (service.starting_date === service.end_date)) ?
+                    end_date: ((service.end_date !== '') && (service.starting_date !== '') && (service.starting_date === service.end_date)) ?
                                 'Start and End date cannot be same.Choose different end date' : '',
                     cost: service.cost === '' || service.cost === '.' || service.cost === '₹.' || service.cost === '₹'
                           ? 'Cost is required' : '',
@@ -522,7 +518,7 @@ function OtherServices({props}) {
                               <div>
                               <Form.Group className={styles.add_form_grp}>
                                 <Form.Label className={styles.add_form_label}>
-                                Starting Date <span>*</span>
+                                Starting Date
                                 </Form.Label>
                                 <Form.Control type='date'
                                               min={new Date().toISOString().split("T")[0]}
@@ -543,7 +539,7 @@ function OtherServices({props}) {
                               <div>
                               <Form.Group className={styles.add_form_grp}>
                                 <Form.Label className={styles.add_form_label}>
-                                End Date <span>*</span>
+                                End Date
                                 </Form.Label>
                                 <Form.Control type='date'
                                                min={val_ser.starting_date !== '' ? 

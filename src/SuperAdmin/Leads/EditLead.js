@@ -13,6 +13,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import useGetSources from '../../CustomHooks/useGetSources';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import MessageToast from '../CommonComponent/MessageToast';
+import button_loader from '../../assets/button_loader.gif'
 
 
 
@@ -421,10 +422,12 @@ function EditLead() {
         //Toast
         const [toast_show,setToast_show] = useState(false)
         const [color,setColor] = useState('')
+        const [save_check,setSave_check] = useState(false)
 
         const handleSubmit = async (e) =>
         {
            e.preventDefault()
+           setSave_check(true)
            if(validate())
             {
             const res_body = {
@@ -471,10 +474,12 @@ function EditLead() {
              //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
+              setSave_check(false)
               navigate('/view-leads')
             }
             else //No changes are done
             {
+              setSave_check(false)
               setToast_show(true);
               setApi_msg(res_data.message)
               setColor('red')
@@ -484,6 +489,10 @@ function EditLead() {
             {
               console.error('API error:',error)
             }
+            }
+            else
+            {
+              setSave_check(false)
             }
            
         }
@@ -634,9 +643,16 @@ function EditLead() {
           </button>
 
           {/* Save */}
-          <button className={styles.add_save_btn} onClick={(e) => handleSubmit(e)}>
-              Save
-          </button>
+           <button className={styles.add_save_btn} 
+                    style={{pointerEvents : save_check ? 'none' : 'auto'}}
+                    onClick={(e) => handleSubmit(e)}>
+                {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
+            </button>
       </div>
       </div>
       {/* End of Top Bar */}

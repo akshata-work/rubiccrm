@@ -23,6 +23,7 @@ import { PMSPriority } from '../../CommonData/PMSPriority';
 import { useSelector } from 'react-redux';
 import ClearPMSDataModal from './ClearPMSDataModal';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import button_loader from '../../assets/button_loader.gif'
 
 function AddPMS() {
   //FormData
@@ -93,9 +94,11 @@ function AddPMS() {
             const [toast_show,setToast_show] = useState(false)
             const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
             const [color,setColor] = useState('')
+            const [save_check,setSave_check] = useState(false)
            const handleSubmit = async(e) =>
            {
               e.preventDefault()
+              setSave_check(true)
               const formerrors = validate()
               //Contents
               // const contents = modal_editor.current?.value;
@@ -103,6 +106,7 @@ function AddPMS() {
               if(Object.keys(formerrors).length > 0)
               {
                setErrors(formerrors)
+               setSave_check(false)
               }
               else
               {
@@ -157,7 +161,7 @@ function AddPMS() {
     
                    //Editor
                   //  setContent('<p><br></p>')
-                  
+                  setSave_check(false)
                   navigate('/pms')
                 }
                 // else if(res_data.status === '2')
@@ -166,6 +170,7 @@ function AddPMS() {
                 // }
                 else
                 {
+                  setSave_check(false)
                   setToast_show(true)
                   setApi_del_ter_msg(res_data.error)
                   setColor('red')
@@ -604,8 +609,16 @@ function AddPMS() {
    
 
      <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-        Save
+     <button className={`${styles.save_btn} tbl_add_btn`} 
+             onClick={(e)=>handleSubmit(e)}
+             style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
      </button>
 
      <button className={styles.close_btn} 

@@ -11,6 +11,7 @@ import useGetSources from '../../CustomHooks/useGetSources';
 import useGetServices from '../../CustomHooks/useGetServices';
 import { AddLeadTag } from '../../CommonData/AddLeadTag';
 import { useSelector } from 'react-redux';
+import button_loader from '../../assets/button_loader.gif'
 
 
 
@@ -449,10 +450,13 @@ function AddLead() {
     //Toast
     const [toast_show,setToast_show] = useState(false)
     const [color,setColor] = useState('')
+
+    const [save_check,setSave_check] = useState(false)
     
     const handleSubmit = async (e) =>
     {
        e.preventDefault()
+       setSave_check(true)
        if(validate())
        {
         const res_body = {
@@ -499,13 +503,14 @@ function AddLead() {
         //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
-
+          setSave_check(false)
           //Clearing the local storage data
           sessionStorage.removeItem('add_lead');
          navigate('/view-leads')
         }
         else
         {
+          setSave_check(false)
           setToast_show(true);
           setApi_err(res_data.error)
           setColor('red')
@@ -515,6 +520,10 @@ function AddLead() {
        {
         console.error('Application Error:',error)
        }
+       }
+       else
+       {
+        setSave_check(false)
        }
        
     }
@@ -660,8 +669,15 @@ function AddLead() {
             </button>
 
             {/* Save */}
-            <button className={styles.add_save_btn} onClick={(e) => handleSubmit(e)}>
-                Save
+            <button className={styles.add_save_btn} 
+                    style={{pointerEvents : save_check ? 'none' : 'auto'}}
+                    onClick={(e) => handleSubmit(e)}>
+                {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
             </button>
         </div>
         </div>

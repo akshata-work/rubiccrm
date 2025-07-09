@@ -28,6 +28,7 @@ import Loader from '../../CommonComponents/Loader'
 import { FaCheck } from "react-icons/fa6";
 import { GetLeadsAPIData } from '../Leads/GetLeadsAPIData'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
+import button_loader from '../../assets/button_loader.gif'
 
 
 
@@ -489,8 +490,10 @@ function AddClient() {
     //Toast
     const [toast_show,setToast_show] = useState(false)
     const [service_check,setService_check] = useState(false)
+    const [save_check,setSave_check] = useState(false)
     const save_fun = async () =>
     {
+      setSave_check(true) //Check the save
       setService_check(false)
         if (validateForm()) //If returning true than submits
         {
@@ -560,12 +563,14 @@ function AddClient() {
             //console.log('res_data:',res_data)
             if(res_data.status === '1')
             {
+              setSave_check(false) //enabling save
               //Clearing local Storage of form
               sessionStorage.removeItem('add_client');
              navigate(lead_id !== '' ? '/view-leads' : '/view-clients')
             }
             else
             {
+              setSave_check(false) //enabling save
               setToast_show(true);
               setApi_err(res_data.error)
               setColor('red')
@@ -581,6 +586,10 @@ function AddClient() {
           setService_check(true) //Service are not added
         }
         } 
+        else
+        {
+          setSave_check(false) //enabling save
+        }
     }
 
     const validateForm = () => {
@@ -892,8 +901,14 @@ function AddClient() {
             {/* Save */}
             <button className={`${styles.crm_add_new_btn} tbl_add_btn`}
                     //className={styles.add_save_btn} 
+                    style={{pointerEvents : save_check ? 'none' : 'auto'}}
                     onClick={()=>save_fun()}>
-                Save
+               {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
             </button>
         </div>
         </div>
@@ -1862,11 +1877,12 @@ function AddClient() {
       {/* {console.log('clear_check:',clear_check)} */}
 
 
-
       </>
       :
       <Loader/>
     }
+
+   
     </>
   )
 }

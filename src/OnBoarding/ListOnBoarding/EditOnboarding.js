@@ -15,6 +15,7 @@ import { PaymentStatus } from '../../CommonData/OnBoarding/PaymentStatus';
 import { GetOnBoardingList } from './GetOnBoardingList';
 import { useSelector } from 'react-redux';
 import ClearEditFormDataModal from './ClearEditFormDataModal';
+import button_loader from '../../assets/button_loader.gif'
 
 
 function EditOnboarding(props) {
@@ -116,13 +117,16 @@ function EditOnboarding(props) {
          // End of OnChange
      
          //On Submit
+         const [save_check,setSave_check] = useState(false)
          const handleSubmit = async(e) =>
          {
             e.preventDefault()
+            setSave_check(true)
             const formerrors = validate()
             if(Object.keys(formerrors).length > 0)
             {
              setErrors(formerrors)
+             setSave_check(false)
             }
             else
             {
@@ -152,6 +156,7 @@ function EditOnboarding(props) {
                     payment_utr: '',
                     note: '',
                  })
+                 setSave_check(false)
                  props.setApi_del_msg(res_data.message)
                  props.setToast_show(true)
                  props.setColor('green')
@@ -159,6 +164,7 @@ function EditOnboarding(props) {
               }
               else
               {
+                setSave_check(false)
                 props.setApi_del_msg(res_data.error)
                  props.setToast_show(true)
                  props.setColor('red')
@@ -297,8 +303,16 @@ function EditOnboarding(props) {
 
           
         <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Save
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+               onClick={(e)=>handleSubmit(e)}
+               style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}>

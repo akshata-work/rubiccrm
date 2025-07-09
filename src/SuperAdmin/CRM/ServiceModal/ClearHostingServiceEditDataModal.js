@@ -15,6 +15,7 @@ function ClearHostingServiceEditDataModal(props) {
                 package_id: '',
                 pay_cycle: '',
                 starting_date: '',
+                end_date: '',
                 timelines: '',
                 cost: '',
                 assigned_to: ''

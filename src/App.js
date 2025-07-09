@@ -63,6 +63,8 @@ import ServerReport from './SuperAdmin/Reports/ServerReport';
 import RenewalReport from './SuperAdmin/Reports/RenewalReport';
 import AddPMS from './SuperAdmin/PMS/AddPMS';
 import Revenue from './SuperAdmin/CRM/Revenue';
+import SAListNotOnBoarded from './SuperAdmin/OnBoarding/ListNotOnBoarded/ListNotOnBoarded';
+import SAListOnBoarding from './SuperAdmin/OnBoarding/ListOnBoarding/ListOnBoarding';
 
 
 //Sales
@@ -238,6 +240,13 @@ function App() {
           <Route path='terminations-report' element={<TerminationsReport/>}/>
           <Route path='server-report' element={<ServerReport/>}/>
           <Route path='renewal-report' element={<RenewalReport/>}/>
+          
+          {/* Onboarding */}
+          {/* Not Onboarded */}
+          <Route path='new-client-onboardings' element={<SAListNotOnBoarded/>}/>
+
+          {/* OnBoarded */}
+          <Route path='onboarded-clients' element={<SAListOnBoarding/>}/>
 
 
           {/* Dummy Proforma */}

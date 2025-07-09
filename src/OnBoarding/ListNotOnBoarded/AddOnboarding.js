@@ -15,6 +15,7 @@ import { PaymentStatus } from '../../CommonData/OnBoarding/PaymentStatus';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import ClearAddFormDataModal from './ClearAddFormDataModal';
+import button_loader from '../../assets/button_loader.gif'
 
 
 function AddOnboarding(props) {
@@ -90,13 +91,16 @@ function AddOnboarding(props) {
          //On Submit
          const auth_token = useSelector((state)=>state.crm_authData.token)
          const navigate = useNavigate()
+         const [save_check,setSave_check] = useState(false)
          const handleSubmit = async (e) =>
          {
             e.preventDefault()
+            setSave_check(true)
             const formerrors = validate()
             if(Object.keys(formerrors).length > 0)
             {
              setErrors(formerrors)
+             setSave_check(false)
             }
             else
             {
@@ -136,12 +140,13 @@ function AddOnboarding(props) {
                     payment_utr: '',
                     note: '',
                  })
-              
+              setSave_check(false)
               navigate('/onboarded-clients')
               props.onHide()
               }
               else
               {
+                setSave_check(false)
                 props.setToast_show(true)
                 props.setApi_del_msg(res_data.error)
                 props.setColor('red')
@@ -375,8 +380,16 @@ function AddOnboarding(props) {
 
 
         <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Save
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+                onClick={(e)=>handleSubmit(e)}
+                 style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}>

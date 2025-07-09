@@ -766,8 +766,8 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
 });
 
     const [formData,setFormData] = useState({
-        source_id: '',
-        industry_id: '',
+        source: '',
+        industry: '',
         sales: '',
         status: ''
     })
@@ -795,14 +795,14 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
       let url = `${process.env.REACT_APP_BASE_URL}leads/list/?id=${reg_id}&page_id=${page_id}`;
       if (dateRange.start && dateRange.end) //This handles empty,undefined aand null
       {
-        url += `&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}&${queryString}`;
+        url += `&${queryString}&from_date=${format(new Date(dateRange.start),'yyyy-MM-dd')}&to_date=${format(new Date(dateRange.end),'yyyy-MM-dd')}`;
       }
       else
       {
         url += `&${queryString}`;
       }
         
-      console.log(url); // This will update dynamically based on checkboxes
+      //console.log(url); // This will update dynamically based on checkboxes
        
         const response = await fetch(url,{
             method: 'GET',
@@ -812,7 +812,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             }
         })
         const res_data = await response.json()
-        console.log('res_data_filter:',res_data)
+        //console.log('res_data_filter:',res_data)
         if(res_data.status === '1')
         {
           const data = res_data.leads.map((val)=>({
@@ -845,8 +845,8 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
     get_leads()
     //Clearing the filters
     setFormData({
-        source_id: '',
-        industry_id: '',
+        source: '',
+        industry: '',
         sales: '',
         status: ''
     })
@@ -1168,12 +1168,12 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             {/* <Form.Label className={styles.add_form_label}>
             Source
             </Form.Label> */}
-            <Form.Select name='source_id'
+            <Form.Select name='source'
                          className={`${styles.add_form_input} ${styles.lead_filter_input}`}
-                         value={formData.source_id}
-                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.source_id === "" ? "13px" : "16px",
-                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
+                         value={formData.source}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.source === "" ? "13px" : "16px",
+                            fontWeight: formData.source === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select Source</option>
                         {
@@ -1193,12 +1193,12 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
             {/* <Form.Label className={styles.add_form_label}>
             Industry
             </Form.Label> */}
-            <Form.Select name='industry_id'
+            <Form.Select name='industry'
                          className={`${styles.add_form_input} ${styles.lead_filter_input}`}
-                         value={formData.industry_id}
-                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.industry_id === "" ? "13px" : "16px",
-                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
+                         value={formData.industry}
+                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.industry === "" ? "13px" : "16px",
+                            fontWeight: formData.industry === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select Industry</option>
                         {

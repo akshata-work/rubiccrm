@@ -21,6 +21,7 @@ import Scrolltop from '../../CommonComponents/Scrolltop';
 import Loader from '../../CommonComponents/Loader';
 import { AddGST } from '../../CommonData/AddGST';
 import GetProformaDetailAPI from './GetProformaDetailAPI';
+import button_loader from '../../assets/button_loader.gif'
 
 function ProformaEdit() {
     //FormData
@@ -34,7 +35,6 @@ function ProformaEdit() {
           {
               service: '',
               quantity: '',
-              unit: '',
               rate: '',
               amount:''
           }
@@ -129,14 +129,12 @@ const gst_arr = AddGST
                 data_items.map((val)=>({
                   service: val.service_id !== 'undefined' && val.service_id !== null ? val.service_id : '',
                   quantity: val.quantity !== 'undefined' && val.quantity !== null ? val.quantity : '',
-                  unit: val.unit !== 'undefined' && val.unit !== null ? val.unit : '',
                   rate: val.rate !== 'undefined' && val.rate !== null ? val.rate : '',
                   amount: val.amount !== 'undefined' && val.amount !== null ? val.amount : '',
                })) 
                : {
                 service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
                },
@@ -215,7 +213,6 @@ const add_form_fun = () =>
             {
                 service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
             }
@@ -387,8 +384,10 @@ const [api_err,setApi_err] = useState('')
 const [toast_show,setToast_show] = useState(false)
 const [color,setColor] = useState('')
 const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+const [save_check,setSave_check] = useState(false)
 const save_fun = async () =>
 {
+  setSave_check(true)
   if(validateForm())
   {
     const res_body = {  
@@ -410,7 +409,7 @@ const save_fun = async () =>
        service_id: val.service,
        item_name: get_item_name(val.service),
        quantity: val.quantity,
-       unit: val.unit !== '' ? val.unit : '0',
+       unit: 'nos',//Told to hardcode
        rate: val.rate,
        amount: val.amount
      }))
@@ -428,14 +427,20 @@ const save_fun = async () =>
     //console.log('res_data_proforma:',res_data)
     if(res_data.status === '1')
     {
+      setSave_check(false)
       navigate('/view-proforma')
     }
     else
     {
+      setSave_check(false)
       setToast_show(true);
       setApi_err(res_data.error)
       setColor('red')
     }
+  }
+  else
+  {
+    setSave_check(false)
   }
 }
 
@@ -524,8 +529,14 @@ else
 
             
             <button className={`${styles.add_save_btn} tbl_add_btn`}
+                     style={{pointerEvents : save_check ? 'none' : 'auto'}}
                     onClick={()=>save_fun()}>
-                Save
+               {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
             </button>
         </div>
         </div>
@@ -660,7 +671,6 @@ else
           <th>S.N</th>
           <th>Item</th>
           <th>Quantity</th>
-          <th>Unit</th>
           <th>Rate</th>
           <th>Amount</th>
         </tr>
@@ -721,17 +731,6 @@ else
                   <Form.Control.Feedback type='invalid' className='text-start'>
                       {errors.item[index].quantity}
                   </Form.Control.Feedback>
-                </Form.Group>
-                </td>
-
-                <td>
-                <Form.Group>
-                  <Form.Control type='text'
-                                name='unit'
-                                placeholder='Enter unit'
-                                className={styles.add_form_input}
-                                value={val.unit}
-                                onChange={(e)=> handleChange_multiForms(e,index)}/>
                 </Form.Group>
                 </td>
 

@@ -11,6 +11,7 @@ import Modal from 'react-bootstrap/Modal';
 import { IoClose } from "react-icons/io5";
 import GetIndustryList from '../GetIndustryList'
 import ClearEditFormDataModal from './ClearEditFormDataModal'
+import button_loader from '../../../../assets/button_loader.gif'
 
 function Edit(props) {
     //FormData
@@ -81,13 +82,16 @@ function Edit(props) {
            
                //On Submit
                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+               const [save_check,setSave_check] = useState(false)
                const handleSubmit = async (e) =>
                {
                   e.preventDefault()
+                  setSave_check(true)
                   const formerrors = validate()
                   if(Object.keys(formerrors).length > 0)
                   {
                    setErrors(formerrors)
+                   setSave_check(false)
                   }
                   else
                   {
@@ -119,6 +123,7 @@ function Edit(props) {
                           industry_code: '',
                           status: ''
                          })
+                         setSave_check(false)
                          props.setToast_show(true)
                          props.setApi_del_msg(res_data.message)
                          props.setColor('green')
@@ -126,6 +131,7 @@ function Edit(props) {
                       }
                       else
                       {
+                        setSave_check(false)
                         props.setToast_show(true)
                          props.setApi_del_msg(res_data.error)
                          props.setColor('red')
@@ -260,8 +266,16 @@ function Edit(props) {
       
      
      <div className={styles.add_btn_main_div}>
-        <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-           Save
+        <button className={`${styles.save_btn} tbl_add_btn`} 
+                onClick={(e)=>handleSubmit(e)}
+                 style={{pointerEvents : save_check ? 'none' : 'auto'}}
+             >
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
         </button>
 
         <button className={styles.close_btn} onClick={()=>close_fun()}>

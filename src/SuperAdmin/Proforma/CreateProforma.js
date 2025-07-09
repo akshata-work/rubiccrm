@@ -22,6 +22,7 @@ import Scrolltop from '../../CommonComponents/Scrolltop';
 import { AddGST } from '../../CommonData/AddGST';
 import EmailConfirmationModal from './EmailModal/EmailConfirmationModal';
 import EmailFormModal from './EmailModal/EmailFormModal';
+import button_loader from '../../assets/button_loader.gif'
 
 function CreateProforma() {
      //FormData
@@ -35,7 +36,6 @@ function CreateProforma() {
             {
                 service: '',
                 quantity: '',
-                unit: '',
                 rate: '',
                 amount:''
             }
@@ -111,7 +111,6 @@ function CreateProforma() {
                 {
                     service: '',
                     quantity: '',
-                    unit: '',
                     rate: '',
                     amount:''
                 }
@@ -291,8 +290,10 @@ function CreateProforma() {
         const [emailFormModal,setEmailFormModal] = useState(false)
        const [email_file,setEmail_file] = useState()
         const [quotationId,setQuotationId] = useState()
+         const [save_check,setSave_check] = useState(false)
     const save_fun = async () =>
     {
+      setSave_check(true)
       if(validateForm())
       {
         const res_body = {  
@@ -314,7 +315,7 @@ function CreateProforma() {
            service_id: val.service,
            item_name: get_item_name(val.service),
            quantity: val.quantity,
-           unit: val.unit !== '' ? val.unit : '0',
+           unit: 'nos',//Told to hardcode
            rate: val.rate,
            amount: val.amount
          }))
@@ -332,16 +333,22 @@ function CreateProforma() {
         //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
+          setSave_check(false)
           //navigate('/view-proforma')
            setQuotationId(res_data.data.id)
           setConf_emailModal(true)
         }
         else
         {
+          setSave_check(false)
           setToast_show(true);
           setApi_err(res_data.error)
           setColor('red')
         }
+      }
+      else
+      {
+        setSave_check(false)
       }
     }
     
@@ -445,8 +452,14 @@ function CreateProforma() {
 
           {/* Save */}
           <button className={`${styles.add_save_btn} tbl_add_btn`}
-                  onClick={()=>save_fun()}>
-              Save
+                    style={{pointerEvents : save_check ? 'none' : 'auto'}}
+                    onClick={()=>save_fun()}>
+               {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               } 
           </button>
       </div>
       </div>
@@ -577,7 +590,6 @@ function CreateProforma() {
         <th>S.N</th>
         <th>Item</th>
         <th>Quantity</th>
-        <th>Unit</th>
         <th>Rate</th>
         <th>Amount</th>
       </tr>
@@ -636,17 +648,6 @@ function CreateProforma() {
                 <Form.Control.Feedback type='invalid' className='text-start'>
                     {errors.item[index].quantity}
                 </Form.Control.Feedback>
-              </Form.Group>
-              </td>
-
-              <td>
-              <Form.Group>
-                <Form.Control type='text'
-                              name='unit'
-                              placeholder='Enter unit'
-                              className={styles.add_form_input}
-                              value={val.unit}
-                              onChange={(e)=> handleChange_multiForms(e,index)}/>
               </Form.Group>
               </td>
 
