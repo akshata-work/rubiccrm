@@ -92,6 +92,16 @@
     font-weight: 500;
 }
 
+.sidebar_active_link:hover
+{
+    /* background: #EDF1F5;
+    border: 1px solid #DCE0E4; */
+    background: #1992BC!important;
+    border: 1px solid #1992BC!important;
+    color: #FFFFFF!important;
+    font-weight: 500;
+}
+
 .sidebar_icon
 {
     /* color: #858789; */

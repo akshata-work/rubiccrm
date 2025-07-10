@@ -344,9 +344,9 @@ useEffect(() => {
            </p>
 
            <div>
-            <p className={styles.sidebar_mark_subtitle}>
+            {/* <p className={styles.sidebar_mark_subtitle}>
             On Teams
-            </p>
+            </p> */}
 
             <p className={styles.sidebar_mark_title}>
             {CapitalizeFirstLetter(user_role)}

@@ -142,6 +142,36 @@ function HostingEditService({props}) {
                           [name]: numericValue
                          })
                       }
+                      else if(name === 'starting_date')
+        {
+          if(errors.end_date !== '')
+          {
+            setErrors({
+               ...errors,
+               end_date: ''
+            })
+          }
+            setLocaldata({
+              ...localData,
+              service_id: props.edit_service_id,
+                                [name]: value
+            })
+        }
+        else if(name === 'end_date')
+        {
+          if(errors.starting_date !== '')
+          {
+            setErrors({
+               ...errors,
+               starting_date: ''
+            })
+          }
+            setLocaldata({
+              ...localData,
+              service_id: props.edit_service_id,
+                                [name]: value
+            })
+        }
                      else
                      {
                         setLocaldata({

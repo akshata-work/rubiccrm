@@ -234,8 +234,51 @@ function OtherServices({props}) {
 
                     
                 }
-                    else
-                    {
+                else if(name === 'starting_date')
+        {
+          if(errors.service_info[id].end_date !== '')
+          {
+            setErrors((prevData) => ({
+                        ...prevData,
+                        service_info: prevData.service_info.map((form_val, index) =>
+                            id === index ? { ...form_val, end_date: '' } : form_val
+                        )
+                    }));
+          }
+            setLocalServiceInfo((prevData)=>({
+                       ...prevData,
+                       service_info: prevData.service_info.map((form_val,index)=>
+                           id === index ? 
+                           {...form_val,
+                            service_id: props.formData.services,
+                            [name]: value} : form_val
+                       )
+                       }))
+        }
+        else if(name === 'end_date')
+        {
+          
+          if(errors.service_info[id].starting_date !== '')
+          {
+             setErrors((prevData) => ({
+                        ...prevData,
+                        service_info: prevData.service_info.map((form_val, index) =>
+                            id === index ? { ...form_val, starting_date: '' } : form_val
+                        )
+                    }));
+          }
+          setLocalServiceInfo((prevData)=>({
+                       ...prevData,
+                       service_info: prevData.service_info.map((form_val,index)=>
+                           id === index ? 
+                           {...form_val,
+                            service_id: props.formData.services,
+                            [name]: value} : form_val
+                       )
+                       }))
+        }
+                else
+                {
                         setLocalServiceInfo((prevData)=>({
                        ...prevData,
                        service_info: prevData.service_info.map((form_val,index)=>
@@ -245,7 +288,7 @@ function OtherServices({props}) {
                             [name]: value} : form_val
                        )
                        }))
-                    }
+                }
                   }
         
                      //Clearing the errors

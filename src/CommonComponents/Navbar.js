@@ -10,6 +10,7 @@ import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { RiNotification2Fill } from "react-icons/ri";
 import { FaUser } from "react-icons/fa";
 import { HiOutlineMenuAlt2 } from "react-icons/hi";
+import MessageToast from '../SuperAdmin/CommonComponent/MessageToast';
 
 const ChangePassword =lazy(()=>import('./ChangePassword')) ;
 
@@ -59,6 +60,9 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
   }
  //Change Password
   const [changePassword,setChangePassword] = useState(false)
+  const [toast_show,setToast_show] = useState(false)
+  const [api_del_msg,setApi_del_msg] = useState('')
+  const [color,setColor] = useState('')
   return (
     <>
       <div className={styles.nav_main_div}>
@@ -118,8 +122,19 @@ function Navbar({main_content_div_ref,sidebar_ref,drp_ref,openDropdown,setOpenDr
         <ChangePassword
         show={changePassword}
         onHide={()=>setChangePassword(false)}
-        />
+        setApi_del_msg={setApi_del_msg}
+        setToast_show={setToast_show}
+        setColor={setColor}/>
      }
+
+     {
+              toast_show &&
+              <MessageToast
+              show={toast_show}
+              setShow={setToast_show}
+              api_msg={api_del_msg}
+            color={color}/>
+            }
     </>
   )
 }

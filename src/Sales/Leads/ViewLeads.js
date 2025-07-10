@@ -280,7 +280,7 @@ function ViewLeads() {
             tooltipEl.style.pointerEvents = 'none'; // don't capture mouse
             tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
             tooltipEl.style.transition = 'all 0.2s ease-out';
-            tooltipEl.style.zIndex = '10';
+            // tooltipEl.style.zIndex = '10';
             document.body.appendChild(tooltipEl);
           }
           
@@ -504,7 +504,7 @@ if (!segment) return;
      const industry_doughnut_arr = useGetDoughnutIndustry(format(new Date(dateRange.start),'yyyy-MM-dd'),format(new Date(dateRange.end),'yyyy-MM-dd'))
     const [industry_doughnut,setIndustry_doughnut] = useState([])
     const [industry_total,setIndustry_total] = useState()
-   // console.log('industry_doughnut_arr:',industry_doughnut_arr)
+   //console.log('industry_doughnut_arr:',industry_doughnut_arr)
     useEffect(()=>{
       if(industry_doughnut_arr.status === '1')
         {
@@ -850,6 +850,8 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         sales: '',
         status: ''
     })
+
+     setFilters({})
     
    }
 
@@ -1254,7 +1256,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                         <option value='' disabled>Select Status</option>
                         {
                             lead_status.length !== 0 ?
-                            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+                            lead_status.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.status_name}</option>
                             })
                             :
@@ -1579,6 +1581,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         :
         <Loader/>
      }
+     {/* {console.log('loading:',loading)}
+     {console.log('graph_loading:',graph_loading)} */}
+
+      {/* {console.log('filters:',filters)} */}
     </>
   )
 }

@@ -192,6 +192,49 @@ function HostingService({props}) {
                       )
                       }))
                   }
+                   else if(name === 'starting_date')
+        {
+          if(errors.hosting_info[id].end_date !== '')
+          {
+            setErrors((prevData) => ({
+                        ...prevData,
+                        hosting_info: prevData.hosting_info.map((form_val, index) =>
+                            id === index ? { ...form_val, end_date: '' } : form_val
+                        )
+                    }));
+          }
+            setLocalServiceInfo((prevData)=>({
+                       ...prevData,
+                       hosting_info: prevData.hosting_info.map((form_val,index)=>
+                           id === index ? 
+                           {...form_val,
+                            service_id: props.formData.services,
+                            [name]: value} : form_val
+                       )
+                       }))
+        }
+        else if(name === 'end_date')
+        {
+          
+          if(errors.hosting_info[id].starting_date !== '')
+          {
+             setErrors((prevData) => ({
+                        ...prevData,
+                        hosting_info: prevData.hosting_info.map((form_val, index) =>
+                            id === index ? { ...form_val, starting_date: '' } : form_val
+                        )
+                    }));
+          }
+          setLocalServiceInfo((prevData)=>({
+                       ...prevData,
+                       hosting_info: prevData.hosting_info.map((form_val,index)=>
+                           id === index ? 
+                           {...form_val,
+                            service_id: props.formData.services,
+                            [name]: value} : form_val
+                       )
+                       }))
+        }
                 else
                 {
                     setLocalServiceInfo((prevData)=>({

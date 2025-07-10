@@ -221,6 +221,8 @@ function ViewClients() {
         status: ''
       })
 
+      setFilters({})
+
     }
 
     //Delete Lead
@@ -738,6 +740,8 @@ function ViewClients() {
       :
       <Loader/>
     }
+
+     {/* {console.log('filters:',filters)} */}
     </>
   )
 }

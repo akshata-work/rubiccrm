@@ -139,8 +139,35 @@ function EditPMS(props) {
                  setClear_check(value !== '' ? false : true)
                  const newData = {...formData}
 
-                newData[name] = value;
-                     setFormData(newData) 
+                if(name === 'starting_date')
+        {
+          if(errors.due_date !== '')
+          {
+            setErrors({
+               ...errors,
+               due_date: ''
+            })
+          }
+          newData[name] = value;
+            setFormData(newData) 
+        }
+        else if(name === 'due_date')
+        {
+          if(errors.starting_date !== '')
+          {
+            setErrors({
+               ...errors,
+               starting_date: ''
+            })
+          }
+          newData[name] = value;
+            setFormData(newData) 
+        }
+        else
+        {
+          newData[name] = value;
+          setFormData(newData) 
+        }
           
                   //Clearing errors
                   if(!!errors[name])
@@ -196,7 +223,7 @@ function EditPMS(props) {
                        created_by: role_id,
                        //force_create: false //Uncomment later
                      }
-                     //console.log('res_body:',res_body)
+                     console.log('res_body:',res_body)
    
                      const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/edit/${props.project_id}`,{
                        method: 'PUT',
@@ -281,13 +308,18 @@ function EditPMS(props) {
            
                     if(starting_date === '') {newErrors.starting_date = 'Please select the starting date'}
 
-                    if((starting_date !== '') && (starting_date > due_date))
+                     if((starting_date !== '') && (due_date !== '') && (starting_date > due_date))
       {
-        newErrors.starting_date = 'Start date cannot be a date after end date.Choose valid start date'
+        newErrors.starting_date = 'Start date cannot be a date after due date.Choose valid start date'
       }
            
                     if(due_date === '') {newErrors.due_date = 'Please select the due date'}
                     
+                    if((due_date !== '') && (starting_date !== '') && (starting_date === due_date))
+      {
+        newErrors.due_date = 'Start and Due date cannot be same.Choose different due date'
+      }
+      
                     if(project_description === '') {newErrors.project_description = 'Please enter the project description'}
      
                     if(tag === '') {newErrors.tag = 'Please enter the tag'}

@@ -137,8 +137,8 @@ function RenewalReport() {
 
 
   const [formData,setFormData] = useState({
-      source_id: '',
-      industry_id: '',
+      source: '',
+      industry: '',
       sales: '',
       status: ''
   })
@@ -214,11 +214,13 @@ function RenewalReport() {
   get_leads()
   //Clearing the filters
   setFormData({
-      source_id: '',
-      industry_id: '',
+      source: '',
+      industry: '',
       sales: '',
       status: ''
   })
+
+  setFilters({})
   
  }
 
@@ -390,12 +392,12 @@ return (
             {/* <Form.Label className={styles.add_form_label}>
             Source
             </Form.Label> */}
-            <Form.Select name='source_id'
+            <Form.Select name='source'
                          className={`${styles.add_form_input} ${styles.lead_filter_input}`}
-                         value={formData.source_id}
-                         style={{ color: formData.source_id === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.source_id === "" ? "13px" : "16px",
-                            fontWeight: formData.source_id === "" ? "300px" : "400", }} 
+                         value={formData.source}
+                         style={{ color: formData.source === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.source === "" ? "13px" : "16px",
+                            fontWeight: formData.source === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select Source</option>
                         {
@@ -415,12 +417,12 @@ return (
             {/* <Form.Label className={styles.add_form_label}>
             Industry
             </Form.Label> */}
-            <Form.Select name='industry_id'
+            <Form.Select name='industry'
                          className={`${styles.add_form_input} ${styles.lead_filter_input}`}
-                         value={formData.industry_id}
-                         style={{ color: formData.industry_id === "" ? "#CBCBCB" : "#000000",
-                            fontSize: formData.industry_id === "" ? "13px" : "16px",
-                            fontWeight: formData.industry_id === "" ? "300px" : "400", }} 
+                         value={formData.industry}
+                         style={{ color: formData.industry === "" ? "#CBCBCB" : "#000000",
+                            fontSize: formData.industry === "" ? "13px" : "16px",
+                            fontWeight: formData.industry === "" ? "300px" : "400", }} 
                           onChange={(e)=> handle_change(e)}>
                         <option value='' disabled>Select Industry</option>
                         {
@@ -476,7 +478,7 @@ return (
                         <option value='' disabled>Select Status</option>
                         {
                             lead_status.length !== 0 ?
-                            lead_status.filter((val)=>val.id !== 1).map((val,index)=>{
+                            lead_status.map((val,index)=>{
                                 return <option value={val.id} key={index}>{val.status_name}</option>
                             })
                             :

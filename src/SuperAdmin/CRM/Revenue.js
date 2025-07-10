@@ -310,6 +310,8 @@ function Revenue() {
             service_name: '',
            sub_service_id: '',
         })
+
+        setFilters({})
         
        }
   return (
@@ -564,6 +566,7 @@ function Revenue() {
 
     
     {/* {console.log(toast_show)} */}
+    {/* {console.log('filters:',filters)} */}
   </>
   )
 }

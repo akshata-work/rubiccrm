@@ -84,10 +84,66 @@ function CreateProforma() {
           }
           else
           {
-            setFormData({
+            if(name === 'client_id')
+            {
+              if(client_details_arr.length !== 0)
+              {
+                  const data = client_details_arr.find((val)=>val.id === parseInt(value))
+                  //console.log('data:',data)
+                  if(data)
+                  {
+                      setFormData({
+                    ...formData,
+                    [name]: value,
+                    addr: `${data.street ? data.street : ''},${data.city ? data.city : ''},${data.state ? data.state === '1' ? 'Goa' : '' : ''}`
+                  })
+                  }
+                  else
+                  {
+                    setFormData({
+                    ...formData,
+                    [name]: value
+                  })
+                  }
+                   
+              }
+            }
+             else if(name === 'date')
+        {
+          if(errors.validity_date !== '')
+          {
+            setErrors({
+               ...errors,
+               validity_date: ''
+            })
+          }
+          setFormData({
               ...formData,
               [name]: value
           })
+        }
+        else if(name === 'validity_date')
+        {
+          if(errors.date !== '')
+          {
+            setErrors({
+               ...errors,
+               date: ''
+            })
+          }
+         setFormData({
+              ...formData,
+              [name]: value
+          })
+        }
+            else
+            {
+               setFormData({
+              ...formData,
+              [name]: value
+          })
+            }
+           
           }
       
         //Checking errors
@@ -360,12 +416,12 @@ function CreateProforma() {
             client_name: formData.client_name ? '' : 'Enter the client name',
             date: (formData.date === '') ? 
               'Date is required' :
-              ((formData.date !== '') && (formData.date > formData.validity_date)) ?
+              ((formData.date !== '') &&(formData.validity_date !== '') && (formData.date > formData.validity_date)) ?
               "Date cannot be a date after end date.Choose valid date"
               : '',
             addr: formData.addr ? '' : 'Enter the address',
             validity_date: formData.validity_date ? '' : 'Select the validity date',
-            ...((formData.validity_date !== '') && (formData.date === formData.validity_date) && {
+            ...((formData.validity_date !== '') && (formData.date !== '') && (formData.date === formData.validity_date) && {
               validity_date : 'Quotation Date and Validity Date cannot be same.Please choose different date'
             }),
             item:formData.item.map((val)=>({
@@ -423,7 +479,7 @@ function CreateProforma() {
           if(service_arr_val.length !== 0)
           {
             const filter_data = service_arr_val.filter((val)=>val.is_parent === 1)
-            console.log('filter_data:',filter_data)
+            //console.log('filter_data:',filter_data)
             setService_arr(filter_data)
           }
         },[service_arr_val])
