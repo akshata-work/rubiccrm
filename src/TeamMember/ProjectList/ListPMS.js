@@ -20,12 +20,15 @@ import AssignTeamModal from './AssignTeamModal';
 import { format } from 'date-fns';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import UploadAttachmentModal from './UploadAttachmentModal';
+import UpdateProjectStatus from './UpdateProjectStatus';
+import { PMSProjectStatus } from '../../CommonData/PMSProjectStatus';
 
 function ListPMS() {
     
         const [pms,setPms] = useState([])
         const [orignalPms,setOrignalPms] = useState([]) 
         const [loading,setLoading] = useState(false) 
+        const [update_status,setUpdate_status] = useState(false)
         //Add project
         // const [add_modal,setAdd_modal] = useState(false)
     
@@ -33,7 +36,7 @@ function ListPMS() {
 
             getProjectData()
             
-        },[])
+        },[update_status])
         
         const auth_token = useSelector((state)=>state.crm_authData.token)
         const getProjectData = async() =>
@@ -52,6 +55,7 @@ function ListPMS() {
                 {
                     const data = res_data.data.map((val)=>({
                         ...val,
+                        status_format : val.status ? getStatus_fun(val.status) : '-',
                         reporter_name: val.project_manager ? val.project_manager.first_name ? val.project_manager.first_name : '-' : '-',
                         duration: (val.start_date  && val.due_date) ? 
                                   `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
@@ -108,7 +112,7 @@ function ListPMS() {
                {
                 const filteredData = orignalPms.filter((val)=>
                     val.project_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.status_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.totalTasks?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.reporter_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
@@ -148,6 +152,27 @@ function ListPMS() {
     if(e.key === 'Enter')
     {
       onHandle_fun(e)
+    }
+  }
+
+  //Update Status
+  const update_status_fun = (id) =>
+  {
+     setProj_id(id);
+     setUpdate_status(true)
+  }
+
+  //Get Status
+  const status_arr = PMSProjectStatus
+  const getStatus_fun = (id) =>
+  {
+    if(status_arr.length !== 0)
+    {
+      const result = status_arr.filter((val)=>val.value === id)
+      if(result.length !== 0)
+      {
+        return result[0].name
+      }
     }
   }
   return (
@@ -214,8 +239,8 @@ function ListPMS() {
                     <th>
                     <div className='d-flex gap-2 align-items-center'>
                             Status <div className='d-flex gap-0 flex-column'>
-                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_format')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_format')}/>
                                 </div>
                         </div>
                     </th>
@@ -268,13 +293,13 @@ function ListPMS() {
                         </td>
 
                         <td>
-                        {
-                        val.status !== 'undefined' && val.status !== null ? 
+                         {
+                        val.status_format !== '-' ? 
                         <div
                         className={styles.list_status_div}
                         style={{ backgroundColor: '#AEE5AE54' }}
                         >
-                        {CapitalizeFirstLetter(val.status)}
+                        {val.status_format}
                         </div> 
                         : '-'}
                         </td>
@@ -300,6 +325,7 @@ function ListPMS() {
                     <Dropdown.Menu className={styles.list_drp_menu}>
                       <Dropdown.Item onClick={()=>assign_fun(val.id)}>Assign Team</Dropdown.Item>
                       <Dropdown.Item onClick={()=>upload_attach(val.id)}>Upload Attachment</Dropdown.Item>
+                       <Dropdown.Item onClick={()=>update_status_fun(val.id)}>Update Status</Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                         </td>
@@ -332,6 +358,17 @@ function ListPMS() {
         <AssignTeamModal
         show={assign_modal}
         onHide={()=>setAssign_modal(false)}
+        proj_id={proj_id}
+        setToast_show={setToast_show}
+        setApi_del_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
+      }
+
+      {
+        update_status &&
+        <UpdateProjectStatus
+        show={update_status}
+        onHide={()=>setUpdate_status(false)}
         proj_id={proj_id}
         setToast_show={setToast_show}
         setApi_del_msg={setApi_del_ter_msg}

@@ -193,7 +193,7 @@ function TerminationsReport() {
                         }))
                       setLeadsData(data)
                       setOriginalDataLeads(data) //For search bar
-          //setTotal_pages(res_data.total_pages) //Set the total pages
+          setTotal_pages(res_data.total_pages) //Set the total pages
 
       }
       else

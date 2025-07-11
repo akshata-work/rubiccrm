@@ -109,6 +109,11 @@
     color: #FFFFFF;
 }
 
+.top_bar_status_btn
+{
+    width: 133px;
+}
+
 .pms_task_detail_name_edit
 {
     background-color: #FFFFFF;
@@ -425,6 +430,13 @@
     .pms_task_detail_name
     {
         width: 100%;
+    }
+
+    .pms_task_top_bar_main_div
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
     /* End of Task Title */
 

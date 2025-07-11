@@ -19,7 +19,7 @@ function UpdateStatusForm({props}) {
                  const [formData,setFormData] = useState({
                   lead_status: props.status_id,
                    notes: '',
-                   expected_closure_date: props.est_closure_date
+                   expected_closure_date: props.est_closure_date ? props.est_closure_date : ''
                  })
 
                  const [errors,setErrors] = useState({})
@@ -160,7 +160,7 @@ function UpdateStatusForm({props}) {
                         <option value='' disabled>Select</option>
                         {
                            lead_status_arr.length !== 0 ?
-                           lead_status_arr.filter((val)=>val.id !== 1).map((val,index)=>{
+                           lead_status_arr.filter((val)=>((val.id !== 1) && (val.id !== 4))).map((val,index)=>{
                               return <option value={val.id}>{val.status_name}</option>
                            })
                            :
@@ -232,6 +232,8 @@ function UpdateStatusForm({props}) {
          add_editOnHide={()=>props.onHide()}
          setClear_check={setClear_check}/>
       }
+
+      {/* {console.log('formData:',formData)} */}
  </>
   )
 }

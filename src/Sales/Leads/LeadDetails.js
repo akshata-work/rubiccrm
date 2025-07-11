@@ -151,7 +151,7 @@ function LeadDetails() {
   //Time line update
   const edit_timeline_fun = (statusId) =>
   {
-    setUpdate_status_id(statusId)
+    setUpdate_status_id(parseInt(statusId))
     setUpdate_status_modal(true)
   }
 
@@ -359,7 +359,7 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-            {lead_data.estimated_revenue !== 'undefined' && lead_data.estimated_revenue !== null ? `₹${lead_data.estimated_revenue}` : '-'}
+            {lead_data.estimated_revenue ? `₹${lead_data.estimated_revenue}` : '-'}
              </p>
              </Col>
             </Row>

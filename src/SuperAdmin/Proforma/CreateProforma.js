@@ -23,6 +23,7 @@ import { AddGST } from '../../CommonData/AddGST';
 import EmailConfirmationModal from './EmailModal/EmailConfirmationModal';
 import EmailFormModal from './EmailModal/EmailFormModal';
 import button_loader from '../../assets/button_loader.gif'
+import { GetClientDetailAPI } from '../CRM/GetClientDetailAPI';
 
 function CreateProforma() {
      //FormData
@@ -69,7 +70,7 @@ function CreateProforma() {
 
     //OnChange
     const [clear_check,setClear_check] = useState(true)
-    const handleChange = (e) =>
+    const handleChange = async(e) =>
     {
       setApi_err('')
         const {name,value} = e.target
@@ -88,22 +89,31 @@ function CreateProforma() {
             {
               if(client_details_arr.length !== 0)
               {
-                  const data = client_details_arr.find((val)=>val.id === parseInt(value))
-                  //console.log('data:',data)
-                  if(data)
-                  {
-                      setFormData({
-                    ...formData,
-                    [name]: value,
-                    addr: `${data.street ? data.street : ''},${data.city ? data.city : ''},${data.state ? data.state === '1' ? 'Goa' : '' : ''}`
-                  })
-                  }
-                  else
+                  const res_data = await GetClientDetailAPI(parseInt(value),auth_token);
+                  //console.log('data:',res_data)
+                  if (res_data.status === "1") 
+                    {
+                    const data = res_data.data;
+                    setFormData({
+                      ...formData,
+                      [name]: value,
+                      client_name:
+                        data.contacts && data.contacts.length !== 0
+                          ? data.contacts[0].full_name
+                          : data.company_name
+                          ? data.company_name
+                          : "",
+                      addr: `${data.street ? data.street : ""},${
+                        data.city ? data.city : ""
+                      },${data.state ? (data.state === "1" ? "Goa" : "") : ""}`,
+                    });
+                  } 
+                  else 
                   {
                     setFormData({
-                    ...formData,
-                    [name]: value
-                  })
+                      ...formData,
+                      [name]: value,
+                    });
                   }
                    
               }

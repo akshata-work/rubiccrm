@@ -34,6 +34,9 @@ import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
 import { VscDebugStart } from "react-icons/vsc";
 import { IoMdPause } from "react-icons/io";
 import { RxResume } from "react-icons/rx";
+import EditTask from './EditTask';
+import { PMSProjectStatus } from '../../CommonData/PMSProjectStatus';
+import UpdateProjectStatus from './UpdateProjectStatus';
 
 
 
@@ -43,6 +46,11 @@ function ProjectDetails() {
     const navigate = useNavigate()
     const location = useLocation()
     const [project_id,setProject_id] = useState()
+    const [status_modal,setStatus_modal] = useState(false)
+    const [addModal,setAddModal] = useState(false)
+     const [auto_task,setAuto_task] = useState(false)
+     const [update_proj_status,setUpdate_proj_status] = useState(false)
+      const [edit_modal,setEdit_modal] = useState(false)
     useEffect(()=>{
       if(location.state !== null)
       {
@@ -57,7 +65,7 @@ function ProjectDetails() {
       {
         navigate('/pms')
       }
-    },[location])
+    },[location,status_modal,addModal,auto_task,update_proj_status,edit_modal])
     
     const auth_token = useSelector((state)=>state.crm_authData.token)
     const [detail_data,setDetail_data] = useState({})
@@ -80,15 +88,14 @@ function ProjectDetails() {
     //Task Table
     const [data,setData] = useState([])
     //Add Modal
-    const [addModal,setAddModal] = useState(false)
     const [archive_modal,setArchive_modal] = useState(false)
-     const [status_modal,setStatus_modal] = useState(false)
+     
      //Create auto task
-     const [auto_task,setAuto_task] = useState(false)
+     const [editModal,setEditModal] = useState(false)
     useEffect(()=>{
       getTaskData()
         
-    },[addModal,project_id,archive_modal,auto_task,status_modal])
+    },[addModal,project_id,archive_modal,auto_task,status_modal,editModal])
 
     const getTaskData = async() =>
     {
@@ -143,8 +150,7 @@ function ProjectDetails() {
          })
       }
 
-      //Edit
-      const [edit_modal,setEdit_modal] = useState(false)
+      
 
     //Add Task
     const [toast_show,setToast_show] = useState(false)
@@ -228,6 +234,10 @@ function ProjectDetails() {
          if(res_data.status === '1')
          {
           getTaskData()
+          if(name === 'complete')
+          {
+             getDeatils(project_id) //to update the card.If i call the details for pause,resume than the page comes blank
+          }
          }
       }
       catch(error)
@@ -236,6 +246,27 @@ function ProjectDetails() {
       }
    
   }
+
+  //Edit Task
+  const edit_fun = (id) =>
+  {
+    setDelete_id(id);
+    setEditModal(true)
+  }
+
+  //Get Status
+    const status_proj_arr = PMSProjectStatus
+    const getStatus_fun = (id) =>
+    {
+      if(status_proj_arr.length !== 0)
+      {
+        const result = status_proj_arr.filter((val)=>val.value === id)
+        if(result.length !== 0)
+        {
+          return result[0].name
+        }
+      }
+    }
   return (
     <>
     {
@@ -271,7 +302,13 @@ function ProjectDetails() {
         </div>
 
         {/* Edit Action button */}
-        <div className='d-flex gap-2'>
+        <div className={`${styles.detail_top_bar} d-flex gap-2`}>
+          {/* Update Status */}
+           <button className={`${styles.top_bar_edit_btn} ${styles.top_bar_status_btn}`}
+                    onClick={()=>setUpdate_proj_status(true)}>
+              Update Status
+            </button>
+
            {/* Edit */}
            <button className={styles.top_bar_edit_btn}
                     onClick={()=>setEdit_modal(true)}>
@@ -482,7 +519,7 @@ function ProjectDetails() {
                    <Col md={9} xs={6}>
                    <p className={styles.detail_content_info}>
                    {detail_data.status ? 
-                      CapitalizeFirstLetter(detail_data.status)
+                      getStatus_fun(detail_data.status)
                       : '-'}
                    </p>
                    </Col>
@@ -704,6 +741,7 @@ function ProjectDetails() {
                     </Dropdown.Toggle>
               
                     <Dropdown.Menu className={styles.list_drp_menu}>
+                      <Dropdown.Item onClick={()=>edit_fun(val.id)}>Edit</Dropdown.Item>
                       <Dropdown.Item onClick={()=>status_fun(val.id)}>Update Status</Dropdown.Item>
                       <Dropdown.Item onClick={()=>archive_fun(val.id)}>Archive</Dropdown.Item>
                     </Dropdown.Menu>
@@ -742,6 +780,17 @@ function ProjectDetails() {
         setColor={setColor}/>
     }
 
+    {
+            update_proj_status &&
+            <UpdateProjectStatus
+            show={update_proj_status}
+            onHide={()=>setUpdate_proj_status(false)}
+            proj_id={project_id}
+            setToast_show={setToast_show}
+            setApi_del_msg={setToast_msg}
+            setColor={setColor}/>
+          }
+
      {
         addModal &&
         <AddTask
@@ -775,6 +824,17 @@ function ProjectDetails() {
           setColor={setColor}/>
         }
 
+      {
+      editModal &&
+       <EditTask
+     show={editModal}
+     onHide={()=>setEditModal(false)}
+     task_id={delete_id}
+     setToast_show={setToast_show}
+        setToast_msg={setToast_msg}
+        setColor={setColor}/>
+    }
+    
     {
       toast_show &&
       <MessageToast

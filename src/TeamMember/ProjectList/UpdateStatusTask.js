@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { GetProjTaskDetails } from './APIDetails/GetProjTaskDetails';
 import ClearTaskDataModal from './ClearTaskDataModal';
 import { PMSTaskStatus } from '../../CommonData/PMSTaskStatus';
+import ClearUpdateStatusTask from './ClearUpdateStatusTask';
 
 
 function UpdateStatusTask(props) {
@@ -123,7 +124,8 @@ function UpdateStatusTask(props) {
                       estimated_hours: formData.estimated_hours,
                       status: formData.status === 'pending' ? 1 :
                               formData.status === 'in_progress' ? 2 : 
-                              formData.status === 'completed'  ? 3 : ''
+                              formData.status === 'completed'  ? 3 : 
+                              formData.status === 'on_hold' ? 4 :''
 
                   }
                   //console.log('res_body:',res_body)
@@ -137,7 +139,7 @@ function UpdateStatusTask(props) {
                     body: JSON.stringify(res_body)
                 })
                 const res_data = await response.json()
-                console.log('res_data:',res_data)
+                //console.log('res_data:',res_data)
                 if(res_data.status === '1')
                 {
     
@@ -158,10 +160,21 @@ function UpdateStatusTask(props) {
                 }
                 else
                 {
-                  props.setToast_show(true)
-                  props.setApi_del_msg(res_data.error)
-                  props.setColor('red')
-                  props.onHide()
+                  if(res_data.error === "Incorrect date value: 'Invalid date' for column 'due_date' at row 1")
+                  {
+                      props.setToast_show(true)
+                      props.setApi_del_msg('Please set a due date for the task')
+                      props.setColor('red')
+                      props.onHide()
+                  }
+                  else
+                  {
+                    props.setToast_show(true)
+                    props.setApi_del_msg(res_data.error)
+                    props.setColor('red')
+                    props.onHide()
+                  }
+                 
                 }
                 }
                 catch(error)
@@ -275,7 +288,7 @@ function UpdateStatusTask(props) {
       
       {
            close_modal &&
-           <ClearTaskDataModal
+           <ClearUpdateStatusTask
            show={close_modal}
            onHide={()=>setClose_modal(false)}
            setFormData={setFormData}

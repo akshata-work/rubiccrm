@@ -114,6 +114,11 @@
     border-color: #2A2A3C;
     color: #FFFFFF;
 }
+
+.top_bar_status_btn
+{
+    width: 133px;
+}
 /* End of Top Bar */
 
 /* Content */
@@ -449,6 +454,27 @@
     .card_div
     {
         width: 100%;
+    }
+
+    .top_bar_task_btn
+    {
+        width: 100%;
+    }
+
+    .top_bar_edit_btn
+    {
+        width: 100%;
+    }
+
+    .top_bar_status_btn
+    {
+        width: 100%;
+    }
+
+    .detail_top_bar
+    {
+        flex-direction: column;
+        width:100%;
     }
     /* End of Content */
 

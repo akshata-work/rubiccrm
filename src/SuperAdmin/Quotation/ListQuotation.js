@@ -21,17 +21,21 @@ import PrintQuotation from './PrintQuotation/PrintQuotation';
 import { format } from 'date-fns';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 import ExportLayout from './ExportLayout/ExportLayout';
+import UpdatePaymetStatus from './UpdatePaymetStatus';
+import MessageToast from '../CommonComponent/MessageToast';
+import { QuotationPaymentStatus } from '../../CommonData/QuotationPaymentStatus';
 
 function ListQuotation() {
 
     const [quotation,setQuotation] = useState([])
     const [originalQuotation,setOriginalQuotation] = useState([])
+    const [update_pay_status,setUpdate_pay_status] = useState(false)
 
     useEffect(()=>{
         //API
         getQuotation_list()
        
-    },[])
+    },[update_pay_status])
     
     //Token
     const auth_token = useSelector((state)=>state.crm_authData.token) 
@@ -239,6 +243,32 @@ function ListQuotation() {
             }
           })
     }
+
+    //Update Payment Status
+    const [quotation_id,setQuotation_id] = useState()
+     //Toast
+          const [toast_show,setToast_show] = useState(false)
+          const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+          const [color,setColor] = useState('')
+    const update_pay_status_fun = (id) =>
+    {
+        setUpdate_pay_status(true)
+        setQuotation_id(id)
+    }
+
+     //Status
+                const status_arr = QuotationPaymentStatus
+                const get_status_fun = (id) =>
+                {
+                  if(status_arr.length !== 0)
+                  {
+                    const result = status_arr.filter((val)=>val.value === id)
+                    if(result.length !== 0)
+                    {
+                      return result[0].name
+                    }
+                  }
+                }
   return (
     <>
     {
@@ -405,7 +435,7 @@ function ListQuotation() {
                             
                         </td>
                         <td>
-                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : '-'}
+                        {val.payment_status !== 'undefined' && val.payment_status !== null ? get_status_fun(val.payment_status) : '-'}
                             
                         </td>
                        
@@ -417,7 +447,7 @@ function ListQuotation() {
 
       <Dropdown.Menu className={styles.list_drp_menu}>
         <Dropdown.Item onClick={()=> edit_fun(val.id)}>Edit Quotation</Dropdown.Item>
-        <Dropdown.Item>Update Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=>update_pay_status_fun(val.id)}>Update Payment Status</Dropdown.Item>
         <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
         <Dropdown.Item>Archive</Dropdown.Item>
       </Dropdown.Menu>
@@ -453,6 +483,27 @@ function ListQuotation() {
        <div className={styles.print_content} ref={contentRef_export}>
                <ExportLayout data={quotation}/>
               </div>
+
+        {/* Moadal */}
+        {
+        update_pay_status &&
+        <UpdatePaymetStatus
+        show={update_pay_status}
+        onHide={()=>setUpdate_pay_status(false)}
+        quotation_id={quotation_id}
+        setToast_show={setToast_show}
+        setApi_del_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
+      }
+
+       {
+            toast_show &&
+          <MessageToast
+            show={toast_show}
+            setShow={setToast_show}
+            api_msg={api_del_ter_msg}
+          color={color}/>
+          }
         </>
         :
         <Loader/>

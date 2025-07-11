@@ -122,6 +122,7 @@ function AddForm({setTask_check,setToast_show,setApi_del_ter_msg,setColor}) {
            const handleSubmit = async (e) =>
            {
               e.preventDefault()
+              setSave_check(true)
               if(validate())
               {
               

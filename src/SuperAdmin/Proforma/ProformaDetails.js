@@ -11,11 +11,15 @@ import { GetFirstLetters } from '../../CommonFunctions/GetFirstLetters';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import useGetServices from '../../CustomHooks/useGetServices';
 import GetProformaDetailAPI from './GetProformaDetailAPI';
+import { QuotationPaymentStatus } from '../../CommonData/QuotationPaymentStatus';
+import MessageToast from '../CommonComponent/MessageToast';
+import UpdatePaymetStatus from './UpdatePaymetStatus';
 function ProformaDetails() {
       //Calling the details api
         const location = useLocation()
         const navigate = useNavigate()
         const [proformaId,setProformaId] = useState()
+         const [update_pay_status,setUpdate_pay_status] = useState(false)
         useEffect(()=>{
                     if(location.state !== null)
                     {
@@ -30,7 +34,7 @@ function ProformaDetails() {
                     {
                       navigate('/view-proforma')
                     }
-                   },[location])
+                   },[location,update_pay_status])
          //Token
                    const auth_token = useSelector((state) => state.crm_authData.token)
                    const [quotationData,setQuotationData] = useState([])
@@ -83,6 +87,29 @@ function ProformaDetails() {
                 }
               })
         }
+
+         //Status
+            const status_arr = QuotationPaymentStatus
+            const get_status_fun = (id) =>
+            {
+              if(status_arr.length !== 0)
+              {
+                const result = status_arr.filter((val)=>val.value === id)
+                if(result.length !== 0)
+                {
+                  return result[0].name
+                }
+              }
+            }
+
+             //Toast
+                          const [toast_show,setToast_show] = useState(false)
+                          const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+                          const [color,setColor] = useState('')
+                    const update_pay_status_fun = () =>
+                    {
+                        setUpdate_pay_status(true)
+                    }
   return (
     <>
     {
@@ -117,7 +144,12 @@ function ProformaDetails() {
 
       {/* Edit Action button */}
       <div className='d-flex gap-2'>
-       
+          {/* Update Payment Status */}
+         <button className={styles.top_bar_edit_btn}
+                 onClick={()=>update_pay_status_fun()}>
+          Update Payment Status
+         </button>
+
           {/* Edit */}
          <button className={styles.top_bar_edit_btn}
                  onClick={()=>edit_fun()}>
@@ -199,7 +231,7 @@ function ProformaDetails() {
            <p className={styles.detail_content_info}>
            {
               quotationData.payment_status !== 'undefined' && quotationData.payment_status !== null ?
-              CapitalizeFirstLetter(quotationData.payment_status) : '-'
+              get_status_fun(quotationData.payment_status) : '-'
             }
            </p>
            </Col>
@@ -348,6 +380,27 @@ function ProformaDetails() {
 
 
       {/* {console.log('clientid:',clientId)} */}
+
+      {/* Moadal */}
+                    {
+                    update_pay_status &&
+                    <UpdatePaymetStatus
+                    show={update_pay_status}
+                    onHide={()=>setUpdate_pay_status(false)}
+                    proformaId={proformaId}
+                    setToast_show={setToast_show}
+                    setApi_del_msg={setApi_del_ter_msg}
+                    setColor={setColor}/>
+                  }
+            
+                   {
+                        toast_show &&
+                      <MessageToast
+                        show={toast_show}
+                        setShow={setToast_show}
+                        api_msg={api_del_ter_msg}
+                      color={color}/>
+                      }
       </>
       :
       <Loader/>

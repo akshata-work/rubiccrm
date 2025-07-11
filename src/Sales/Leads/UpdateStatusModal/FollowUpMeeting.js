@@ -22,7 +22,7 @@ function FollowUpMeeting({props}) {
                 meeting_title:"", 
                 notes: '',
                 meeting_type: '',
-                expected_closure_date: props.est_closure_date
+                expected_closure_date: props.est_closure_date ? props.est_closure_date : ''
              })
          
              const [errors,setErrors] = useState({})

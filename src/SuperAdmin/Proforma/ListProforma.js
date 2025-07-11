@@ -20,16 +20,20 @@ import { useReactToPrint } from 'react-to-print';
 import PrintProforma from './PrintProforma/PrintProforma';
 import { format } from 'date-fns';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
+import UpdatePaymetStatus from './UpdatePaymetStatus';
+import MessageToast from '../CommonComponent/MessageToast';
+import { QuotationPaymentStatus } from '../../CommonData/QuotationPaymentStatus';
 
 function ListProforma() {
      const [data,setData] = useState([])
+     const [update_pay_status,setUpdate_pay_status] = useState(false)
         const [originalData,setOriginalData] = useState([])
     
         useEffect(()=>{
             //API
             getQuotation_list()
            
-        },[])
+        },[update_pay_status])
         
         //Token
          //Token
@@ -162,6 +166,31 @@ function ListProforma() {
                 }
               })
         }
+
+        //Update Payment Status
+            const [proforma_id,setProforma_id] = useState()
+             //Toast
+                  const [toast_show,setToast_show] = useState(false)
+                  const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+                  const [color,setColor] = useState('')
+            const update_pay_status_fun = (id) =>
+            {
+                setUpdate_pay_status(true)
+                setProforma_id(id)
+            }
+   //Status
+              const status_arr = QuotationPaymentStatus
+              const get_status_fun = (id) =>
+              {
+                if(status_arr.length !== 0)
+                {
+                  const result = status_arr.filter((val)=>val.value === id)
+                  if(result.length !== 0)
+                  {
+                    return result[0].name
+                  }
+                }
+              }
   return (
     <>
     {
@@ -296,7 +325,7 @@ function ListProforma() {
                         </td>
                         
                         <td>
-                        {val.payment_status !== 'undefined' && val.payment_status !== null ? CapitalizeFirstLetter(val.payment_status) : '-'}
+                        {val.payment_status !== 'undefined' && val.payment_status !== null ? get_status_fun(val.payment_status) : '-'}
                             
                         </td>
                        
@@ -307,9 +336,9 @@ function ListProforma() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        {/* <Dropdown.Item>Update Payment Status</Dropdown.Item> */}
         <Dropdown.Item onClick={()=> edit_fun(val.id)}>Edit Proforma</Dropdown.Item>
         <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
+        <Dropdown.Item onClick={()=>update_pay_status_fun(val.id)}>Update Payment Status</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -338,6 +367,27 @@ function ListProforma() {
                           />
         </div>
       }
+
+      {/* Moadal */}
+        {
+        update_pay_status &&
+        <UpdatePaymetStatus
+        show={update_pay_status}
+        onHide={()=>setUpdate_pay_status(false)}
+        proformaId={proforma_id}
+        setToast_show={setToast_show}
+        setApi_del_msg={setApi_del_ter_msg}
+        setColor={setColor}/>
+      }
+
+       {
+            toast_show &&
+          <MessageToast
+            show={toast_show}
+            setShow={setToast_show}
+            api_msg={api_del_ter_msg}
+          color={color}/>
+          }
         </>
         :
         <Loader/>

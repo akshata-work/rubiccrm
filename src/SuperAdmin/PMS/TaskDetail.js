@@ -455,12 +455,20 @@ const handleOnclickOutsideParent = (event) =>
     <p className={`${styles.pms_task_detail_name} mb-0`}>
     {detail_data.title ? detail_data.title : '-'}
     </p>
+     
+      <div className={`${styles.detail_top_bar} d-flex gap-2`}>
+        {/* Update Status */}
+           <button className={`${styles.top_bar_edit_btn} ${styles.top_bar_status_btn}`}
+                    onClick={()=>setStatus_modal(true)}>
+              Update Status
+            </button>
 
       {/* Edit */}
       <button className={styles.top_bar_edit_btn}
                     onClick={()=> setEditModal(true)}>
       Edit Task
     </button>
+    </div>
     </div>
     
     {/* Info Status,assigned,start,due,prority */}

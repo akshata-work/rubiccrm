@@ -454,7 +454,13 @@ const handleOnclickOutsideParent = (event) =>
     {detail_data.title ? detail_data.title : '-'}
     </p>
 
-     
+     <div className={`${styles.detail_top_bar} d-flex gap-2`}>
+        {/* Update Status */}
+           <button className={`${styles.top_bar_edit_btn} ${styles.top_bar_status_btn}`}
+                    onClick={()=>setStatus_modal(true)}>
+              Update Status
+            </button>
+    </div>
     </div>
     
     {/* Info Status,assigned,start,due,prority */}

@@ -9,6 +9,7 @@ import { useSelector } from 'react-redux'
 import NoDataFound from '../CommonComponent/NoDataFound'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
 import ClearAutoTaskDataModal from './ClearAutoTaskDataModal'
+import button_loader from '../../assets/button_loader.gif'
 
 function CreateAutoTaskModal(props) {
 
@@ -37,6 +38,7 @@ function CreateAutoTaskModal(props) {
     const newData = {...formData}
     if(name === 'services')
     {
+      console.log('test')
       //Clearing task Template error
       setErrors({
         ...errors,
@@ -160,13 +162,16 @@ function CreateAutoTaskModal(props) {
 
   //Submitt
   const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const [save_check,setSave_check] = useState(false)
   const handleSubmit = async(e) =>
   {
     e.preventDefault()
+    setSave_check(true)
     const formerrors = validate()
     if(Object.keys(formerrors).length > 0)
     {
         setErrors(formerrors)
+        setSave_check(false)
     }
     else
     {
@@ -180,7 +185,7 @@ function CreateAutoTaskModal(props) {
             assigned_to: formData.assigned_to
            }
   
-           console.log('res_body:',res_body)
+          // console.log('res_body:',res_body)
 
            const response = await fetch(`${process.env.REACT_APP_BASE_URL}autoTasks/${props.project_id}/auto-create-from-template`,{
             method: 'POST',
@@ -200,7 +205,7 @@ function CreateAutoTaskModal(props) {
             template_id: '',
             assigned_to: ''
            })
-          
+           setSave_check(false)
            props.setToast_show(true)
            props.setToast_msg(res_data.message)
            props.setColor('green')
@@ -208,6 +213,7 @@ function CreateAutoTaskModal(props) {
         }
         else
         {
+          setSave_check(false)
           props.setToast_show(true)
           props.setToast_msg(res_data.error)
           props.setColor('red')
@@ -417,11 +423,19 @@ function CreateAutoTaskModal(props) {
     
     {/* End of Check box design */}
      <div className={styles.add_btn_main_div}>
-     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}>
-        Create
+     <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>handleSubmit(e)}
+             style={{pointerEvents: ((formData.services !== '' && templates_arr.length === 0) || save_check) ? 'none' : 'auto'}}>
+        {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Create'
+               } 
+        
      </button>
 
-     <button className={styles.close_btn} onClick={()=>close_fun()}>
+     <button className={styles.close_btn} 
+             onClick={()=>close_fun()}>
         Cancel
      </button>
      </div>
