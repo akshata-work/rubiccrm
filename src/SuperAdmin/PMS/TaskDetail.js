@@ -353,6 +353,9 @@ const handleOnclickOutsideParent = (event) =>
           }
          }
       }
+
+      //Tabs
+       const [activeKey, setActiveKey] = useState('sub_task');
   return (
     <>
 
@@ -559,23 +562,33 @@ const handleOnclickOutsideParent = (event) =>
 
       {/* Tabs */}
       <Tabs
-      defaultActiveKey="sub_task"
+      defaultActiveKey={activeKey}
+       onSelect={(k) => setActiveKey(k)}
       className={`${styles.dash_tab} mt-4`}
     >
       <Tab eventKey="sub_task" title="Subtasks">
+        {
+          activeKey === 'sub_task' && 
       <div className={styles.tab_content_main_div}>
         <SubTaskTab setToast_show={setToast_show} setToast_msg={setToast_msg} setColor={setColor} task_id={task_id}/>
         </div>
+        }
       </Tab>
       <Tab eventKey="attachments" title="Attachments">
+         {
+          activeKey === 'attachments' && 
         <div className={styles.tab_content_main_div}>
        <AttachmentTab setToast_show={setToast_show} setToast_msg={setToast_msg} setColor={setColor} task_id={task_id}/>
        </div>
+       }
       </Tab>
       <Tab eventKey="comments" title="Comments">
+         {
+          activeKey === 'comments' && 
       <div className={styles.tab_content_main_div}>
       <CommentTab setToast_show={setToast_show} setToast_msg={setToast_msg} setColor={setColor} task_id={task_id}/>
       </div>
+      }
       </Tab>
     </Tabs>
       

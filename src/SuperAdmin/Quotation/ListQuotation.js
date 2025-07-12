@@ -449,7 +449,7 @@ function ListQuotation() {
         <Dropdown.Item onClick={()=> edit_fun(val.id)}>Edit Quotation</Dropdown.Item>
         <Dropdown.Item onClick={()=>update_pay_status_fun(val.id)}>Update Payment Status</Dropdown.Item>
         <Dropdown.Item onClick={()=> download_pdf(val.id)}>Download</Dropdown.Item>
-        <Dropdown.Item>Archive</Dropdown.Item>
+        {/* <Dropdown.Item>Archive</Dropdown.Item> */}
       </Dropdown.Menu>
     </Dropdown>
                         </td>

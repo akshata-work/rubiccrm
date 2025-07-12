@@ -400,9 +400,11 @@ function CreateProforma() {
         if(res_data.status === '1')
         {
           setSave_check(false)
-          //navigate('/view-proforma')
-           setQuotationId(res_data.data.id)
-          setConf_emailModal(true)
+          navigate('/view-proforma')
+
+          //Mail quotation
+          //  setQuotationId(res_data.data.id)
+          // setConf_emailModal(true)
         }
         else
         {

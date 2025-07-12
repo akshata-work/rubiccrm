@@ -58,14 +58,16 @@ function ListNotOnBoarded() {
                 const data = res_data.data.map((val)=>({
                   ...val,
                   service_code_str: val.services !== 'undefined' && val.services !== null && val.services.length !== 0 ?
-                                     val.services.map((val)=>val.serviceDetail ? val.serviceDetail.service_code : '').toString() : '-',
+                                     val.services.map((val)=>val.serviceDetail ? val.serviceDetail.service_code : '-').toString() : '',
+                  service_code_name: val.services !== 'undefined' && val.services !== null && val.services.length !== 0 ?
+                                     val.services.map((val)=>val.serviceDetail ? val.serviceDetail.service_name : '-').toString() : '',
                   status_name: val.status !== 'undefined' && val.status !== null ?
                                val.status === 1 ? 'Active' : 'In Active' : '-',
                   assigned_to_name: val.assigned_to !== 'undefined' && val.assigned_to !== null ?
                                      getUserName(val.assigned_to,res_data_user) : ''
                 }))
 
-                console.log('data:',data)
+                //console.log('data_formated:',data)
                 setLeads(data)
                 setOrignalLeads(data) //For search bar
                 setLoading(true)
@@ -253,7 +255,17 @@ function ListNotOnBoarded() {
                           
                       </td>
                       <td>
-                      {lead.service_code_str ? lead.service_code_str : '-'}
+                      {lead.service_code_str ? 
+                         <div className='label_main_div'>
+                          {lead.service_code_str}
+                          {
+                            lead.service_code_name &&
+                          <div className='label_text_div'>
+                            {lead.service_code_name}
+                           </div>
+                          }
+                          </div>
+                        : '-'}
                           
                       </td>
 

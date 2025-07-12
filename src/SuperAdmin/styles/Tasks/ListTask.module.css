@@ -68,6 +68,13 @@
     border-color: #EFF3F5;
 }
 
+.list_main_table thead
+{
+    position: sticky;
+    top: 73px;
+    z-index: 1;
+}
+
 .list_main_table thead th
 {
     font-weight: 400;

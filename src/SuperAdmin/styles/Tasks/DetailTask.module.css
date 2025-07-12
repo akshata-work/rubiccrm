@@ -11,6 +11,8 @@
     border-radius: 8px;
     background-color: #FFFFFF;
     padding: 10px 20px;
+    position: sticky;
+    top: 73px;
 }
 
 .top_bar_arrow

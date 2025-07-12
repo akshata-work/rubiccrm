@@ -384,7 +384,7 @@ function CreateQuotation() {
            amount: val.amount
          }))
         }
-        console.log('res_body:',res_body)
+        //console.log('res_body:',res_body)
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/add`,{
          method: 'POST',
          headers: {
@@ -398,9 +398,11 @@ function CreateQuotation() {
         if(res_data.status === '1')
         {
           setSave_check(false)
-          // navigate('/view-quotations')
-          setQuotationId(res_data.data.id)
-          setConf_emailModal(true)
+          navigate('/view-quotations')
+
+          //Mail popup
+          // setQuotationId(res_data.data.id)
+          // setConf_emailModal(true)
         }
         else
         {

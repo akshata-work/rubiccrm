@@ -10,6 +10,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 73px;
+    background-color: #FFF;
+    padding: 5px 0px;
 }
 
 .pms_add_parent_task_main_div

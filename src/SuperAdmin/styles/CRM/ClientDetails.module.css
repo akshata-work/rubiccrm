@@ -7,6 +7,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 73px;
 }
 
 .top_bar_arrow
@@ -229,7 +231,7 @@
     background-color: #FFFFFF;
     padding: 30px 20px;
     margin-top: 15px;
-    height: 480px;
+    height: 300px;
     overflow-y: auto;
 }
 

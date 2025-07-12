@@ -118,6 +118,13 @@
     /* overflow-x: clip; */
 }
 
+.list_main_table thead
+{
+    position: sticky;
+    top: 73px;
+    z-index: 1;
+}
+
 .list_main_div :global(.table-responsive)
 {
     overflow: visible !important;

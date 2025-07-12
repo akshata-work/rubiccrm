@@ -136,7 +136,8 @@ function EditTask(props) {
                       estimated_hours: formData.estimated_hours,
                       status: formData.status === 'pending' ? 1 :
                               formData.status === 'in_progress' ? 2 : 
-                              formData.status === 'completed'  ? 3 : ''  //Without integer it is not going
+                              formData.status === 'completed'  ? 3 : 
+                              formData.status === 'on_hold' ? 4 :''  //Without integer it is not going
                   }
                   //console.log('res_body:',res_body)
 

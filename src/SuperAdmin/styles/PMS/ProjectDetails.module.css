@@ -8,6 +8,9 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
+    z-index: 1;
+    position: sticky;
+    top: 73px;
 }
 
 .top_bar_arrow
@@ -210,6 +213,13 @@
 {
     border-color: #EFF3F5;
     /* overflow-x: clip; */
+}
+
+.list_main_table thead
+{
+    position: sticky;
+    top: 73px;
+    z-index: 1;
 }
 
 
