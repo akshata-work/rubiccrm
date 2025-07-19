@@ -29,6 +29,7 @@ import { FaCheck } from "react-icons/fa6";
 import { GetLeadsAPIData } from '../Leads/GetLeadsAPIData'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
 import button_loader from '../../assets/button_loader.gif'
+import { StateList } from '../../CommonData/StateList'
 
 
 
@@ -175,7 +176,6 @@ function AddClient() {
         assigned_to: '',
         status: '',
         meeting_of_minutes: '',
-        remarks: '',
     })
    
      //Get Local STorage
@@ -598,8 +598,7 @@ function AddClient() {
         const newErrors = {
             company_name: formData.company_name ? '' : 'Company name is required',
             industry_type: formData.industry_type ? '' : 'Industry type is required',
-            website_url: formData.website_url === '' ? 'Website URL is required' : 
-                          formData.website_url !== '' &&  !urlPattern.test(formData.website_url) ?
+            website_url: formData.website_url !== '' &&  !urlPattern.test(formData.website_url) ?
                           'Valid website url is needed' : '',
             mobile_no: formData.mobile_no === '' ? 'Mobile No is required' : 
                        formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
@@ -623,7 +622,6 @@ function AddClient() {
             state: formData.state ? '' : 'State is required',
             assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
             status: formData.status ? '' : 'Status is required',
-            remarks: formData.remarks ? '' : 'Remarks are required',
         };
     
         setErrors(newErrors);
@@ -877,7 +875,8 @@ function AddClient() {
       }
     }
 
-   
+   //States
+   const state_arr = StateList
   return (
     <>
     {
@@ -974,7 +973,7 @@ function AddClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Website URL <span>*</span>
+            Website URL
             </Form.Label>
             <Form.Control type='text'
                           name='website_url'
@@ -1680,7 +1679,15 @@ function AddClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
-                        <option value='1'>Goa</option>
+                        {
+                          state_arr.length !== 0 ?
+                          state_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
@@ -1802,7 +1809,7 @@ function AddClient() {
           <Col lg={12}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Remarks <span>*</span>
+            Remarks
             </Form.Label>
             <Form.Control as='textarea'
                           rows={5}
@@ -1810,11 +1817,7 @@ function AddClient() {
                           placeholder='Enter Remarks'
                           className={`${styles.add_form_input} h-auto`}
                           value={formData.remarks}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.remarks}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.remarks}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
           </Col>
 

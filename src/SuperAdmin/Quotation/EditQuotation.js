@@ -23,6 +23,7 @@ import Loader from '../../CommonComponents/Loader';
 import { AddGST } from '../../CommonData/AddGST';
 import button_loader from '../../assets/button_loader.gif'
 import { GetClientDetailAPI } from '../CRM/GetClientDetailAPI';
+import { StateList } from '../../CommonData/StateList';
 
 function EditQuotation() {
     //FormData
@@ -172,6 +173,18 @@ function EditQuotation() {
 
      //OnChange
       const [clear_check,setClear_check] = useState(true)
+       const state_arr = StateList
+          const getState = (id) =>
+          {
+            if(state_arr.length !== 0)
+            {
+              const result = state_arr.find((val)=>val.value === id)
+              if(result)
+              {
+                return result.name
+              }
+            }
+          }
      const handleChange = async(e) =>
       {
         setApi_err('')
@@ -207,7 +220,7 @@ function EditQuotation() {
                          : "",
                      addr: `${data.street ? data.street : ""},${
                        data.city ? data.city : ""
-                     },${data.state ? (data.state === "1" ? "Goa" : "") : ""}`,
+                     },${data.state ? getState(data.state) : ""}`,
                    });
                  }
                   else {

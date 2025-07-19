@@ -19,6 +19,7 @@ import { useReactToPrint } from 'react-to-print';
 import Loader from '../../CommonComponents/Loader';
 import useGetSources from '../../CustomHooks/useGetSources';
 import TeamReportLayout from './ExportLayout/TeamReportLayout';
+import { StateList } from '../../CommonData/StateList';
 
 function TeamReport() {
    const [clients,setClients] = useState([])
@@ -154,9 +155,17 @@ function TeamReport() {
      }
    
      //State
+     const state_arr = StateList
      const getState = (id) =>
      {
-       return 'Goa'
+        if(state_arr.length !== 0)
+            {
+              const result = state_arr.find((val)=>val.value === id)
+              if(result)
+              {
+                return result.name
+              }
+            }
      }
      const headers = [
        { label: 'Company Name', key: 'company_name' },

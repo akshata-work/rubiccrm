@@ -21,6 +21,7 @@ import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Loader from '../../CommonComponents/Loader';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import MessageToast from '../CommonComponent/MessageToast';
+import { StateList } from '../../CommonData/StateList';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -143,9 +144,17 @@ function LeadDetails() {
 
   //State
   //API integration
-  const get_state = (id_val) =>
+  const state_arr = StateList
+  const get_state = (id) =>
   {
-    return 'Goa'
+     if(state_arr.length !== 0)
+            {
+              const result = state_arr.find((val)=>val.value === id)
+              if(result)
+              {
+                return result.name
+              }
+            }
   }
 
   //Time line update

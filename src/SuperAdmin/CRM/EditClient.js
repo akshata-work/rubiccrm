@@ -20,6 +20,7 @@ import { GetClientDetailAPI } from './GetClientDetailAPI'
 import MessageToast from '../CommonComponent/MessageToast'
 import Loader from '../../CommonComponents/Loader'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
+import { StateList } from '../../CommonData/StateList'
 
 
 
@@ -102,7 +103,6 @@ function EditClient() {
       state: '',
       assigned_to: '',
       status: '',
-      remarks: '',
   })
   
   //Preffilling the data
@@ -336,8 +336,7 @@ function EditClient() {
       const newErrors = {
           company_name: formData.company_name ? '' : 'Company name is required',
           industry_type: formData.industry_type ? '' : 'Industry type is required',
-          website_url: formData.website_url === '' ? 'Website URL is required' : 
-                        formData.website_url !== '' &&  !urlPattern.test(formData.website_url) ?
+          website_url: formData.website_url !== '' &&  !urlPattern.test(formData.website_url) ?
                         'Valid website url is needed' : '',
           mobile_no: formData.mobile_no === '' ? 'Mobile No is required' : 
                      formData.mobile_no !== '' && formData.mobile_no.length < 10 ? 'Valid Mobile No is required' : '',
@@ -361,7 +360,6 @@ function EditClient() {
           state: formData.state ? '' : 'State is required',
           assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
           status: formData.status ? '' : 'Status is required',
-          remarks: formData.remarks ? '' : 'Remarks are required',
       };
   
       setErrors(newErrors);
@@ -403,7 +401,8 @@ function EditClient() {
    //Status
    const status_arr = AddStatusCRM
 
-
+   //States
+   const state_arr = StateList
 
   return (
     <>
@@ -501,7 +500,7 @@ function EditClient() {
           <Col lg={4} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Website URL <span>*</span>
+            Website URL
             </Form.Label>
             <Form.Control type='text'
                           name='website_url'
@@ -752,7 +751,14 @@ function EditClient() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
-                        <option value='1'>Goa</option>
+                        {
+                          state_arr.length !== 0 ?
+                          state_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
@@ -873,7 +879,7 @@ function EditClient() {
           <Col lg={12}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Remarks <span>*</span>
+             Remarks
             </Form.Label>
             <Form.Control as='textarea'
                           rows={5}
@@ -881,11 +887,7 @@ function EditClient() {
                           placeholder='Enter Remarks'
                           className={`${styles.add_form_input} h-auto`}
                           value={formData.remarks}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.remarks}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.remarks}
-            </Form.Control.Feedback>
+                          onChange={(e)=> handleChange(e)}/>
           </Form.Group>
           </Col>
 

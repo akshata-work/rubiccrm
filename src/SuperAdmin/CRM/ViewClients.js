@@ -27,6 +27,7 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import AssignToModal from './ListActionModal/AssignToModal';
 import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
 import { format } from 'date-fns';
+import { StateList } from '../../CommonData/StateList';
 const Archieve = lazy(() => import('./Archieve'));
 
 function ViewClients() {
@@ -273,9 +274,17 @@ function ViewClients() {
   }
 
   //State
+  const state_arr = StateList
   const getState = (id) =>
   {
-    return 'Goa'
+     if(state_arr.length !== 0)
+            {
+              const result = state_arr.find((val)=>val.value === id)
+              if(result)
+              {
+                return result.name
+              }
+            }
   }
   const headers = [
     { label: 'Company Name', key: 'company_name' },

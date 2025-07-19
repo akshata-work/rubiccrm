@@ -30,6 +30,7 @@ import { RiDeleteBin5Line } from "react-icons/ri";
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
+import { StateList } from '../../CommonData/StateList';
 
 
 
@@ -60,6 +61,14 @@ function ClientDetails() {
 
     const [updateStatusModal,setUpdateStatusModal] = useState(false)
 
+     //Get Services
+    const my_service_arr = useGetMyServices(clientId,service_modal)
+    //console.log('my_service_arr:',my_service_arr)
+
+    //Get Hosting
+    const my_hosting_arr = useGetHosting(clientId)
+    //console.log('my_hosting_arr:',my_hosting_arr)
+
     useEffect(()=>{
       if(location.state !== null)
       {
@@ -74,7 +83,10 @@ function ClientDetails() {
       {
         navigate('/view-clients')
       }
-    },[location,termination_modal,service_modal,contact_modal,contact_add_modal,contact_del_modal,updateStatusModal])
+    },[location,termination_modal,
+       service_modal,contact_modal,
+       contact_add_modal,contact_del_modal,
+       updateStatusModal,my_service_arr,my_hosting_arr])
    
     //Token
     const auth_token = useSelector((state) => state.crm_authData.token)
@@ -204,18 +216,20 @@ function ClientDetails() {
 
     //State
   //API integration
-  const get_state = (id_val) =>
+  const state_arr = StateList
+  const get_state = (id) =>
     {
-      return 'Goa'
+       if(state_arr.length !== 0)
+            {
+              const result = state_arr.find((val)=>val.value === id)
+              if(result)
+              {
+                return result.name
+              }
+            }
     }
 
-    //Get Services
-    const my_service_arr = useGetMyServices(clientId,service_modal)
-    //console.log('my_service_arr:',my_service_arr)
-
-    //Get Hosting
-    const my_hosting_arr = useGetHosting(clientId)
-    //console.log('my_hosting_arr:',my_hosting_arr)
+   
 
 
     //Edit service,coordination,hosting

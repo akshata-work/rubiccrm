@@ -564,7 +564,7 @@ function OtherServices({props}) {
                                 Starting Date
                                 </Form.Label>
                                 <Form.Control type='date'
-                                              min={new Date().toISOString().split("T")[0]}
+                                              //min={new Date().toISOString().split("T")[0]}
                                               name='starting_date'
                                               className={styles.add_form_input}
                                               value={val_ser.starting_date}

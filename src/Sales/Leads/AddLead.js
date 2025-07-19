@@ -19,6 +19,7 @@ import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { EstimatedRevenueLeads } from '../../CommonData/EstimatedRevenueLeads';
+import { StateList } from '../../CommonData/StateList';
 
 function AddLead() {
    
@@ -652,6 +653,9 @@ function AddLead() {
                           }
               }
 
+  //States
+  const state_arr = StateList
+
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -959,7 +963,14 @@ function AddLead() {
                           onChange={(e)=> handleChange(e)}
                           isInvalid={!!errors.state}>
                         <option value='' disabled>Select</option>
-                        <option value='1'>Goa</option>
+                        {
+                          state_arr.length !== 0 ?
+                          state_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
