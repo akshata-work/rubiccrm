@@ -481,10 +481,18 @@ function AddPMS() {
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.project_manager_id}>
                      <option value='' disabled>Select</option>
-                     {
+                     {/* {
                       ((user.length !== 0) &&
                           (user.filter((val)=>val.user_role === 'manager').length !== 0))?
                       user.filter((val)=>val.user_role === 'manager').map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
+                      })
+                      :
+                      <option value='' disabled>0 Data</option>
+                     } */}
+                     {
+                      (user.length !== 0)?
+                      user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
                       :

@@ -17,10 +17,25 @@ import { IoEyeOutline } from "react-icons/io5";
 import { FaRegEyeSlash } from "react-icons/fa";
 import button_loader from '../../assets/button_loader.gif'
 
+import Select from 'react-select';
+
 function AddModal(props) {
     //FormData
          const [formData,setFormData] = useState({
             fname: '',
+            lname: '',
+            email: '',
+            mobile: '',
+            role: '',
+           // dept: '',
+            dob: '',
+            joining_date: '',
+            addr: '',
+            password: ''
+         })
+     
+         const [errors,setErrors] = useState({
+          fname: '',
             lname: '',
             email: '',
             mobile: '',
@@ -31,9 +46,8 @@ function AddModal(props) {
             addr: '',
             password: ''
          })
-     
-         const [errors,setErrors] = useState({})
-     
+         
+         const [selectedOptions, setSelectedOptions] = useState([]);
      
          // OnChange
          const [clear_check,setClear_check] = useState(true)
@@ -94,13 +108,16 @@ function AddModal(props) {
                  email: formData.email,
                  mobile_number: formData.mobile,
                  user_role: formData.role,
-                 department: formData.dept,
+                 //department: formData.dept, //Remove this once added multiselect in api
+                 department: selectedOptions.map((val)=>(
+                  val.value
+                 )).toString(),//Check once changes done in api
                  dob: formData.dob,
                  joining_date: formData.joining_date,
                  address: formData.addr,
                  password_hash: formData.password
               }
-              //console.log('res_body:',res_body)
+              console.log('res_body:',res_body)
               const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/add`,{
                 method: 'POST',
                 headers: {
@@ -122,12 +139,12 @@ function AddModal(props) {
                     email: '',
                     mobile: '',
                     role: '',
-                    dept: '',
                     dob: '',
                     joining_date: '',
                     addr: '',
                     password: ''
                  })
+                 setSelectedOptions([])
                  setSave_check(false)
               props.setToast_show(true)
               props.setApi_del_msg(res_data.data.message)
@@ -170,7 +187,6 @@ function AddModal(props) {
                 email,
                 mobile,
                 role,
-                dept,
                 dob,
                 joining_date,
                 addr,
@@ -196,7 +212,7 @@ function AddModal(props) {
              
              if(role === '') {newErrors.role = 'Please select the role'}
 
-             if(dept === '') {newErrors.dept = 'Please select department'}
+             if(selectedOptions.length === 0) {newErrors.dept = 'Please select department'}
 
              if(dob === '') {newErrors.dob = 'Please enter the dob'}
 
@@ -214,7 +230,7 @@ function AddModal(props) {
          const [close_modal,setClose_modal] = useState(false)
          const close_fun = () =>
           {
-            if(!clear_check)
+            if((!clear_check) || (selectedOptions.length !== 0))
             {
               setClose_modal(true)
             }
@@ -226,8 +242,11 @@ function AddModal(props) {
           }
 
     //Departments
-    const dept_arr = useGetDepartments()
-
+    const dept_arr_api = useGetDepartments()
+    const dept_arr = dept_arr_api.filter((val)=>val.status !== 0).map((val)=>({
+                value: val.id,
+                label: val.department_name
+            }))
     //User Role
     const user_role_arr = AddUserRole
 
@@ -355,7 +374,7 @@ function AddModal(props) {
           </Form.Group>
 
           {/* Department */}
-          <Form.Group className={styles.add_form_grp}>
+          {/* <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Department <span>*</span>
             </Form.Label>
@@ -382,7 +401,30 @@ function AddModal(props) {
             <Form.Control.Feedback type='invalid'>
                 {errors.dept}
             </Form.Control.Feedback>
-          </Form.Group>
+          </Form.Group> */}
+          <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Department <span>*</span>
+         </Form.Label>
+         <Select
+                isMulti
+                options={dept_arr}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Select options..."
+                className={errors.dept !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }/>
+
+          {
+            errors.dept !== '' && selectedOptions.length === 0 &&
+            <p className='error_form_msg'>
+                 {errors.dept}
+            </p>
+          }
+       </Form.Group>
 
            {/* DOB */}
        <Form.Group className={styles.add_form_grp}>
@@ -501,6 +543,7 @@ function AddModal(props) {
                           onHide={()=>setClose_modal(false)}
                           setFormData={setFormData}
                           setErrors={setErrors}
+                          setSelectedOptions={setSelectedOptions}
                           add_editOnHide={()=>props.onHide()}
                           setClear_check={setClear_check}/>
                         }

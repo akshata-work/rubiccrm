@@ -29,8 +29,6 @@ function AddOnboarding(props) {
          })
      
          const [errors,setErrors] = useState({
-            upload_agreement: '',
-            other_document: '',
             payment_status: '',
             payment_utr: '',
             note: '',
@@ -164,18 +162,12 @@ function AddOnboarding(props) {
          const validate = () =>
          {
              const {
-                upload_agreement,
-                other_document,
                 payment_status,
                 payment_utr,
                 note,
              } = {...formData}
      
              const newErrors = {}
-    
-             if(upload_agreement === '') {newErrors.upload_agreement = 'Please upload the document'}
-    
-             if(other_document === '') {newErrors.other_document = 'Please upload other document'}
     
              if(payment_status === '') {newErrors.payment_status = 'Please select the payment status'}
 
@@ -297,12 +289,9 @@ function AddOnboarding(props) {
         {/* Uplaod file */}
        <Form.Group className={styles.add_form_grp}>
        <Form.Label className={styles.add_form_label}>
-       Upload Agreement <span>*</span>
+       Upload Agreement
         </Form.Label>
            <div className={styles.upload_doc_div}
-                 style={{borderColor: errors.upload_agreement !== '' ? '#dc3545' : '#DCE0E4',
-                    color: errors.upload_agreement !== '' ? '#dc3545' : '#2D2E2E'
-            }}
             onClick={()=>handleButtonClick('upload_agreement')}>
                {
                     formData.upload_agreement === '' ?
@@ -318,23 +307,18 @@ function AddOnboarding(props) {
                 style={{ display: 'none' }}
                 onChange={(e)=>handleChange(e)}
         />
-        {
-            errors.upload_agreement !== '' &&
-            <p className='error_form_msg'>
-                {errors.upload_agreement}
-            </p>
-        }
+        
         </Form.Group>
 
                 {/* Other Document */}
        <Form.Group className={styles.add_form_grp}>
        <Form.Label className={styles.add_form_label}>
-       Other Document <span>*</span>
+       Other Document
         </Form.Label>
            <div className={styles.upload_doc_div}
-                style={{borderColor: errors.other_document !== '' ? '#dc3545' : '#DCE0E4',
-                        color: errors.other_document !== '' ? '#dc3545' : '#2D2E2E'
-                }}
+                // style={{borderColor: errors.other_document !== '' ? '#dc3545' : '#DCE0E4',
+                //         color: errors.other_document !== '' ? '#dc3545' : '#2D2E2E'
+                // }}
                 onClick={()=>handleButtonClick('other_document')}>
                 {
                     formData.other_document === '' ?
@@ -351,12 +335,7 @@ function AddOnboarding(props) {
                 style={{ display: 'none' }}
                 onChange={(e)=>handleChange(e)}
         />
-        {
-            errors.other_document !== '' &&
-            <p className='error_form_msg'>
-                {errors.other_document}
-            </p>
-        }
+        
         </Form.Group>
 
 

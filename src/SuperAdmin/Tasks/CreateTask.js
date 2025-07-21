@@ -159,8 +159,6 @@ function CreateTask(props) {
                  if(priority === '') {newErrors.priority = 'Please select the priority'}
     
                  if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
-    
-                 if(attachment_url === '') {newErrors.attachment_url = 'Please enter the attachment url'}
 
                   if((attachment_url !== '') && (!urlPattern.test(attachment_url)))
                  {
@@ -344,7 +342,7 @@ function CreateTask(props) {
 
          <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
-         Attachment URL <span>*</span>
+         Attachment URL
          </Form.Label>
          <Form.Control type='text'
                        name='attachment_url'

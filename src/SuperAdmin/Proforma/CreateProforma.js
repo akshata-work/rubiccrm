@@ -65,7 +65,6 @@ function CreateProforma() {
         ],
         estimate: '',
         gst_percentage: '',
-        note: '',
         term_condition: '',
     })
 
@@ -456,7 +455,6 @@ function CreateProforma() {
 
             })),
             estimate: formData.estimate ? '' : 'Select above options',
-            note: formData.note ? '' : 'Enter the note',
             term_condition: formData.term_condition ? '' : 'Enter the terms & condition',
         }
 
@@ -882,7 +880,7 @@ function CreateProforma() {
        <div className='mt-3'>
        <Form.Group className={styles.add_form_grp}>
           <Form.Label className={styles.add_form_label}>
-          Note <span>*</span>
+          Note
           </Form.Label>
           <Form.Control type='text'
                         name='note'
@@ -890,20 +888,18 @@ function CreateProforma() {
                         className={styles.add_form_input}
                         value={formData.note}
                         onChange={(e)=> handleChange(e)}
-                         isInvalid={!!errors.note}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.note}
-          </Form.Control.Feedback>
+                        />
         </Form.Group>
 
         <Form.Group className={styles.add_form_grp}>
           <Form.Label className={styles.add_form_label}>
           Term & Condition <span>*</span>
           </Form.Label>
-          <Form.Control type='text'
+          <Form.Control as='textarea'
+                        rows={5}
                         name='term_condition'
                         placeholder='Enter Term & Condition'
-                        className={styles.add_form_input}
+                        className={`${styles.add_form_input} h-auto`}
                         value={formData.term_condition}
                         onChange={(e)=> handleChange(e)}
                          isInvalid={!!errors.term_condition}/>

@@ -22,6 +22,7 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import { FaRegEdit } from 'react-icons/fa';
 import { StateList } from '../../CommonData/StateList';
+import { GetTotalRevenue } from './GetTotalRevenue';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -368,7 +369,8 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-            {lead_data.estimated_revenue ? `₹${lead_data.estimated_revenue}` : '-'}
+            {(lead_data.estimated_revenue || lead_data.estimated_revenue_annually || lead_data.estimated_revenue_monthly) ? 
+                                  `₹${GetTotalRevenue(lead_data.estimated_revenue,lead_data.estimated_revenue_annually,lead_data.estimated_revenue_monthly)}` : '-'}
              </p>
              </Col>
             </Row>

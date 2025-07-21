@@ -43,6 +43,7 @@ import DateRangePicker from 'react-bootstrap-daterangepicker';
 import 'bootstrap/dist/css/bootstrap.css';
 import 'bootstrap-daterangepicker/daterangepicker.css';
 import useGetDoughnutIndustry from './useGetDoughnutIndustry';
+import { GetTotalRevenue } from './GetTotalRevenue';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 function ViewLeads() {
@@ -106,7 +107,7 @@ function ViewLeads() {
                 created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
                 closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
                 total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
-                                  get_total_revenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
+                                  GetTotalRevenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
               }))
               //console.log('res_data_list_data:',data)
                 setLeadsData(data)
@@ -124,17 +125,6 @@ function ViewLeads() {
                   console.error('API error:',error)
                 }
         }
-
-        //Total revenue
-        const get_total_revenue = (revenue,annually_revenue,monthly_revenue) =>
-        {
-          const revenue_amt = revenue ? parseFloat(revenue) : 0
-          const annually_revenue_amt = annually_revenue ? parseFloat(annually_revenue) : 0
-          const monthly_revenue_amt = monthly_revenue ? parseFloat(monthly_revenue) : 0
-          const total = (revenue_amt + annually_revenue_amt + monthly_revenue_amt).toFixed(2)
-          return total
-        }
-   
 
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -446,23 +436,29 @@ if (!segment) return;
 
   //To clear the tooltip from the DOM which comes on load so that it is not shown in other places
   useEffect(() => {
-  return () => {
-    const tooltipIds = [
-      'chart-tooltip-doughnut-1',
-      'chart-tooltip-doughnut-2',
-      'chart-tooltip-doughnut-3',
-      'chart-tooltip-doughnut-4',
-    ];
+  // return () => {
+  //   const tooltipIds = [
+  //     'chart-tooltip-doughnut-1',
+  //     'chart-tooltip-doughnut-2',
+  //     'chart-tooltip-doughnut-3',
+  //     'chart-tooltip-doughnut-4',
+  //   ];
 
-    // tooltipIds.forEach((id) => {
-    //   const el = document.getElementById(id);
-    //   if (el) el.remove();
-    // });
-     tooltipIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el && el.parentNode) {
-        el.parentNode.removeChild(el);
-      }
+  //   // tooltipIds.forEach((id) => {
+  //   //   const el = document.getElementById(id);
+  //   //   if (el) el.remove();
+  //   // });
+  //    tooltipIds.forEach((id) => {
+  //     const el = document.getElementById(id);
+  //     if (el && el.parentNode) {
+  //       el.parentNode.removeChild(el);
+  //     }
+  //   });
+  // };
+
+  return () => {
+    document.querySelectorAll('[id^="chart-tooltip-doughnut"]').forEach(el => {
+      if (el?.parentNode) el.parentNode.removeChild(el);
     });
   };
 }, []);
@@ -819,7 +815,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                 created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
                 closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
                 total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
-                                  get_total_revenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
+                                  GetTotalRevenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
               }))
             setLeadsData(data)
             setOriginalDataLeads(data) //For search bar

@@ -17,10 +17,11 @@ function ClearEditDataModal(props) {
           email: '',
           mobile: '',
           role: '',
-          dept: '',
+          //dept: '',
           dob: '',
           joining_date: '',
           addr: '',
+          password: ''
        })
 
      props.setErrors({
@@ -33,7 +34,10 @@ function ClearEditDataModal(props) {
           dob: '',
           joining_date: '',
           addr: '',
+          password: ''
        })
+
+       props.setSelectedOptions([])
 
      props.onHide()
 

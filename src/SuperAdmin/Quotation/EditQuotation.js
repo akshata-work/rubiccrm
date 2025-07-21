@@ -24,6 +24,7 @@ import { AddGST } from '../../CommonData/AddGST';
 import button_loader from '../../assets/button_loader.gif'
 import { GetClientDetailAPI } from '../CRM/GetClientDetailAPI';
 import { StateList } from '../../CommonData/StateList';
+import { QuotationDiscount } from '../../CommonData/QuotationDiscount';
 
 function EditQuotation() {
     //FormData
@@ -42,6 +43,8 @@ function EditQuotation() {
                 }
             ],
             estimate: '',
+            discount: '',
+            discount_amt: 5,
             gst_percentage: 18,
             note: '',
             term_condition: '',
@@ -64,8 +67,9 @@ function EditQuotation() {
                         }
                     ],
                     estimate: '',
+                    discount: '',
+                    discount_amt: '',
                     gst_percentage: '',
-                    note: '',
                     term_condition: '',
                 })
             
@@ -89,6 +93,7 @@ function EditQuotation() {
   
       //GST
       const gst_arr = AddGST
+      const discount_arr = QuotationDiscount
         //Calling the details api
         const location = useLocation()
         const navigate = useNavigate()
@@ -120,9 +125,9 @@ function EditQuotation() {
            {
             const data_quotation = res_data.data.quotation
             const data_items = res_data.data.items
-            console.log('data_items:',data_items)
+            //console.log('data_items:',data_items)
             setFormData({
-                client_id: data_quotation.client_id !== 'undefined' && data_quotation.client_id !== null ? data_quotation.client_id : '',
+                client_id: data_quotation.client_id !== 'undefined' && data_quotation.client_id !== null ? data_quotation.client_id.toString() : '',
                 client_name: data_quotation.client_name !== 'undefined' && data_quotation.client_name !== null ? data_quotation.client_name : '',
                 date: data_quotation.quotation_date !== 'undefined' && data_quotation.quotation_date !== null ? data_quotation.quotation_date : '',
                 addr: data_quotation.address !== 'undefined' && data_quotation.address !== null ? data_quotation.address : '',
@@ -143,6 +148,10 @@ function EditQuotation() {
                 estimate: data_quotation.includes_gst !== 'undefined' && data_quotation.includes_gst !== null ? 
                           data_quotation.includes_gst ? 'yes' : 'no' 
                           : '',
+                discount: data_quotation.discount ? 
+                          data_quotation.discount ? 'yes' : 'no' 
+                          : '', //Check once added in api
+                discount_amt : data_quotation.discount_amt ? data_quotation.discount_amt : 5, //Check once added in api
                 gst_percentage: data_quotation.includes_gst === 'yes' ? data_quotation.gst_percentage : 18,
                 note: data_quotation.note !== 'undefined' && data_quotation.note !== null ? data_quotation.note : '',
                 term_condition: data_quotation.terms !== 'undefined' && data_quotation.terms !== null ? data_quotation.terms : '',
@@ -420,8 +429,19 @@ function EditQuotation() {
       //Get Total  Amount
       const get_sub_total_amt = () =>
       {
+        if(formData.discount === 'yes')
+      {
+        const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
+        const discount = (parseInt(formData.discount_amt) / 100) * total; // 10% of total
+        const finalAmount = total - discount;
+        return finalAmount
+      }
+      else
+      {
+        
         const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
         return total
+      }
       }
   
       const get_total_amt = () =>
@@ -478,6 +498,10 @@ function EditQuotation() {
            quotation_date: formData.date,
            validity_date: formData.validity_date,
            includes_gst: formData.estimate === 'yes' ? true : false,
+            //discount: formData.discount, //Uncomment once added in api
+        //  ...(formData.discount === 'yes' && {
+        //  discount_amt: formData.discount_amt
+        //  }), //Uncomment once added in api
            ...(formData.estimate === 'yes' && {
             gst_percentage: formData.gst_percentage
            }),  
@@ -547,7 +571,7 @@ function EditQuotation() {
   
               })),
               estimate: formData.estimate ? '' : 'Select above options',
-              note: formData.note ? '' : 'Enter the note',
+              discount: formData.discount ? '' : 'Select above options',
               term_condition: formData.term_condition ? '' : 'Enter the terms & condition',
           }
   
@@ -865,8 +889,77 @@ function EditQuotation() {
          </button>
 
          {/* End of MultiForm */}
-
-         {/* Rdaio Button */}
+         
+          {/* Discount */}
+                  <>
+                  <p className={styles.create_radio_text}>
+                  Does your Estimate include Discount?
+                  </p>
+                  
+                  <div className={styles.create_radio_gst_main_div}>
+                  <div className={styles.create_radio_div}>
+                  <Form.Check 
+                     type='radio'
+                     name='discount'
+                     value='yes'
+                     label='Yes'
+                     checked={formData.discount === 'yes'}
+                     onChange={(e)=>handleChange(e)}
+                     />
+         
+                   <Form.Check 
+                     type='radio'
+                     name='discount'
+                     value='no'
+                     label='No'
+                     checked={formData.discount === 'no'}
+                     onChange={(e)=>handleChange(e)}
+                   />
+                  </div>
+                  
+                  {
+                   formData.discount === 'yes' &&
+                   <>
+                  {/* Gst percentage */}
+                  <Form.Group className={styles.add_form_grp}>
+                     <Form.Label className={styles.add_form_label}>
+                     Discount <span>*</span>
+                     </Form.Label>
+                     <Form.Select name='discount_amt'
+                                  className={styles.create_gst_div}
+                                  style={{ color: formData.discount_amt === "" ? "#CBCBCB" : "#000000",
+                                   fontSize: formData.discount_amt === "" ? "13px" : "16px",
+                                   fontWeight: formData.discount_amt === "" ? "300px" : "400", }} 
+                                  value={formData.discount_amt}
+                                  onChange={(e)=> handleChange(e)}
+                                  isInvalid={!!errors.discount_amt}>
+                                 <option value='' disabled>Select</option>
+                                 {
+                                   discount_arr.length !== 0 ?
+                                   discount_arr.map((val,index)=>{
+                                     return <option value={val.value} key={index}>{val.name}</option>
+                                   })
+                                   :
+                                   <option value='' disabled>0 Data</option>
+                                 }
+                     </Form.Select>
+                     <Form.Control.Feedback type='invalid'>
+                         {errors.discount_amt}
+                     </Form.Control.Feedback>
+                   </Form.Group>
+                   </>
+                  }
+                  </div>
+                  
+                  {
+                     errors.discount !== '' &&
+                     <p className='error_form_msg'>
+                       {errors.discount}
+                     </p>
+                  }
+                  </>
+                  
+         {/* GST */}
          <>
          <p className={styles.create_radio_text}>
          Does your Estimate include GST?
@@ -969,7 +1062,7 @@ function EditQuotation() {
          <div className='mt-3'>
          <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Note <span>*</span>
+            Note
             </Form.Label>
             <Form.Control type='text'
                           name='note'
@@ -977,21 +1070,18 @@ function EditQuotation() {
                           className={styles.add_form_input}
                           value={formData.note}
                           onChange={(e)=> handleChange(e)}
-                           isInvalid={!!errors.note}
-                           />
-            <Form.Control.Feedback type='invalid'>
-                {errors.note}
-            </Form.Control.Feedback>
+                          />
           </Form.Group>
 
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Term & Condition <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
+            <Form.Control as='textarea'
+                          rows={5}
                           name='term_condition'
                           placeholder='Enter Term & Condition'
-                          className={styles.add_form_input}
+                          className={`${styles.add_form_input} h-auto`}
                           value={formData.term_condition}
                           onChange={(e)=> handleChange(e)}
                            isInvalid={!!errors.term_condition}

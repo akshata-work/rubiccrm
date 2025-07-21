@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 
 //Css
 import styles from '../styles/CommonCSS/AddModal.module.css'
@@ -17,6 +17,11 @@ import {format} from 'date-fns'
 import ClearEditDataModal from './ClearEditDataModal';
 import button_loader from '../../assets/button_loader.gif'
 
+import Select from 'react-select';
+
+import { IoEyeOutline } from "react-icons/io5";
+import { FaRegEyeSlash } from "react-icons/fa";
+
 function EditModal(props) {
     //FormData
     const [formData,setFormData] = useState({
@@ -25,17 +30,40 @@ function EditModal(props) {
       email: '',
       mobile: '',
       role: '',
+      //dept: '',
+      dob: '',
+      joining_date: '',
+      addr: '',
+      password: ''
+   })
+
+   const [errors,setErrors] = useState({
+    fname: '',
+      lname: '',
+      email: '',
+      mobile: '',
+      role: '',
       dept: '',
       dob: '',
       joining_date: '',
       addr: '',
+      password: ''
    })
 
-   const [errors,setErrors] = useState({})
+
+//Departments
+const dept_arr_api = useGetDepartments()
+const dept_arr = dept_arr_api.filter((val)=>val.status !== 0).map((val)=>({
+                value: val.id,
+                label: val.department_name
+            }))
+// console.log('dept_arr:',dept_arr)
+const [selectedOptions, setSelectedOptions] = useState([]);
+ const selected_arr_length = useRef(null)
 
    useEffect(()=>{
     getEditDetail()
-   },[props.edit_id])
+   },[props.edit_id,dept_arr_api])
    
    const getEditDetail = async() =>
    {
@@ -50,11 +78,28 @@ function EditModal(props) {
         email: data.email  ? data.email : '',
         mobile: data.mobile_number ? data.mobile_number : '',
         role: data.user_role  ? data.user_role : '',
-        dept: data.department  ? data.department : '',
+        //dept: data.department  ? data.department : '',
         dob: data.dob ? format(new Date(data.dob),'yyyy-MM-dd'): '',
         joining_date: data.joining_date ? data.joining_date : '',
         addr: data.address ? data.address : '',
+        password: data.password ? data.password : ''
        })
+
+       //Department multiselect
+       if(data.department)
+       {
+        //String(data.department) since multiselect is not implemented in backend
+       const dept_arr_local = String(data.department).split(',').map(Number);//This makes string to number
+       const dept_arr_final = dept_arr.length !== 0 ?
+       dept_arr.filter(item => dept_arr_local.includes(item.value)).map((val)=>({
+        value: val.value,
+      label: val.label
+      }))
+      :
+      []
+      setSelectedOptions(dept_arr_final)
+      selected_arr_length.current = dept_arr_final.length //To keep track the array length
+       }
     }
    }
 
@@ -117,12 +162,16 @@ function EditModal(props) {
            email: formData.email,
            mobile_number: formData.mobile,
            user_role: formData.role,
-           department: formData.dept,
+          //  department: formData.dept,
+          department: selectedOptions.map((val)=>(
+                  val.value
+                 )).toString(),//Check once changes done in api
            dob: formData.dob,
            joining_date: formData.joining_date,
            address: formData.addr,
+           //password_hash: formData.password, //Uncomment once added in api
         }
-       // console.log('res_body:',res_body)
+       console.log('res_body:',res_body)
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/edit/${props.edit_id}`,{
           method: 'PUT',
           headers: {
@@ -142,11 +191,13 @@ function EditModal(props) {
             email: '',
             mobile: '',
             role: '',
-            dept: '',
+            // dept: '',
             dob: '',
             joining_date: '',
             addr: '',
+            password: ''
          })
+         setSelectedOptions([])
          setSave_check(false)
          props.setToast_show(true)
          props.setApi_del_msg(res_data.message)
@@ -180,10 +231,10 @@ function EditModal(props) {
           email,
           mobile,
           role,
-          dept,
           dob,
           joining_date,
           addr,
+          password
        } = {...formData}
 
        const newErrors = {}
@@ -205,13 +256,15 @@ function EditModal(props) {
        
        if(role === '') {newErrors.role = 'Please select the role'}
 
-       if(dept === '') {newErrors.dept = 'Please select department'}
+       if(selectedOptions.length === 0) {newErrors.dept = 'Please select department'}
 
        if(dob === '') {newErrors.dob = 'Please enter the dob'}
 
        if(joining_date === '') {newErrors.joining_date = 'Please enter the joining date'}
 
        if(addr === '') {newErrors.addr = 'Please enter the address'}
+
+       if(password === '') {newErrors.password = 'Please enter the password'}
 
 
        return newErrors
@@ -222,7 +275,7 @@ function EditModal(props) {
    const [close_modal,setClose_modal] = useState(false)
    const close_fun = () =>
    {
-    if(!clear_check)
+    if((!clear_check) || (selectedOptions.length !== selected_arr_length.current))
      {
       setClose_modal(true)
      }
@@ -233,11 +286,12 @@ function EditModal(props) {
                                                                                       
     }
 
-//Departments
-const dept_arr = useGetDepartments()
 
 //User Role
 const user_role_arr = AddUserRole
+
+ //Password show hide
+    const [show_hide,setShow_hide] = useState(false)
   return (
     <>
     <Modal
@@ -360,7 +414,7 @@ const user_role_arr = AddUserRole
        </Form.Group>
 
        {/* Department */}
-       <Form.Group className={styles.add_form_grp}>
+       {/* <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Department <span>*</span>
          </Form.Label>
@@ -387,6 +441,29 @@ const user_role_arr = AddUserRole
          <Form.Control.Feedback type='invalid'>
              {errors.dept}
          </Form.Control.Feedback>
+       </Form.Group> */}
+        <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Department <span>*</span>
+         </Form.Label>
+         <Select
+                isMulti
+                options={dept_arr}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Select options..."
+                className={errors.dept !== '' && selectedOptions.length === 0 ? 
+                  styles.add_form_multiselect_err
+                  :
+                  styles.add_form_multiselect
+                }/>
+
+          {
+            errors.dept !== '' && selectedOptions.length === 0 &&
+            <p className='error_form_msg'>
+                 {errors.dept}
+            </p>
+          }
        </Form.Group>
 
         {/* DOB */}
@@ -447,6 +524,36 @@ const user_role_arr = AddUserRole
          </Form.Control.Feedback>
        </Form.Group>
 
+    {/* password */}
+           <Form.Group className={styles.add_form_grp}>
+                <Form.Label className={styles.add_form_label}>
+                Password <span>*</span>
+                </Form.Label>
+                <div className={styles.password_input_div}>
+                <Form.Control type={show_hide ? 'text' : 'password'}
+                              name='password'
+                              placeholder='Enter password'
+                              className={styles.add_form_input}
+                              value={formData.password}
+                              onChange={(e)=> handleChange(e)}
+                              isInvalid={!!errors.password}/>
+                {
+                  !show_hide &&
+                  <FaRegEyeSlash className={styles.password_icon}
+                               onClick={()=>setShow_hide(true)}/>
+                }
+                {
+                  show_hide &&
+                  <IoEyeOutline className={styles.password_icon} 
+                              onClick={()=>setShow_hide(false)}/>
+                }
+                
+                </div>
+                <Form.Control.Feedback type='invalid'>
+                    {errors.password}
+                </Form.Control.Feedback>
+              </Form.Group>
+
 
      <div className={styles.add_btn_main_div}>
      <button className={`${styles.save_btn} tbl_add_btn`} 
@@ -466,7 +573,6 @@ const user_role_arr = AddUserRole
      </button>
      </div>
    </Modal.Body>
-   
  </Modal>
 
  {
@@ -476,9 +582,12 @@ const user_role_arr = AddUserRole
                            onHide={()=>setClose_modal(false)}
                            setFormData={setFormData}
                            setErrors={setErrors}
+                           setSelectedOptions={setSelectedOptions}
                            add_editOnHide={()=>props.onHide()}
                            setClear_check={setClear_check}/>
                          }
+
+                     
  </>
   )
 }

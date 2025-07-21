@@ -31,7 +31,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
         const getDetails = async() =>
         {
            const res_data = await GetProformaDetailAPI(download_id,auth_token)
-           //console.log('res_data_proforma_print:',res_data)
+           console.log('res_data_proforma_print:',res_data)
            if(res_data.status === '1')
            {
              setDetail(res_data.data)
@@ -56,17 +56,16 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             }
           }, [detail]);
   
-  // const get_gst_amt = (subtotal,gst_percentage) =>
-  // {
-  //   if(detail.quotation && detail.quotation.sub_total)
-  //   {
-  //     const amount = parseFloat(subtotal)
-  //     const gst = (amount * parseInt(gst_percentage)) / 100;
-  //     const total = parseFloat(amount) + parseFloat(gst);
-  //     return total.toFixed(2);
-  //   }
+  const get_gst_amt = (subtotal,gst_percentage) =>
+  {
+    if(detail.gst_percentage && detail.quotation.sub_total)
+    {
+      const amount = parseFloat(subtotal)
+      const gst = (amount * parseInt(gst_percentage)) / 100;
+      return gst.toFixed(2);
+    }
    
-  // }
+  }
 
   //Converting amount to words
    const toWords = new ToWords({
@@ -310,7 +309,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                     </div>
                     <div className={styles.invoice_total_amt_title_div}>
                       <p className={styles.invoice_total_amt_title}>
-                        IGST18{" "}
+                        CGST
                         {detail.quotation
                           ? detail.quotation.gst_percentage !== "undefined" &&
                             detail.quotation.gst_percentage !== null
@@ -323,10 +322,30 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                         {detail.quotation
                           ? detail.quotation.gst_percentage !== "undefined" &&
                             detail.quotation.gst_percentage !== null
-                            ? detail.quotation.total !== "undefined" &&
-                              detail.quotation.total !== null
-                              ? detail.quotation.total
-                              : "-" 
+                            ? get_gst_amt(detail.quotation.sub_total,
+                                      detail.quotation.gst_percentage)
+                              : '-'
+                          : "-"}
+                      </p>
+                    </div>
+
+                    <div className={styles.invoice_total_amt_title_div}>
+                      <p className={styles.invoice_total_amt_title}>
+                        SGST
+                        {detail.quotation
+                          ? detail.quotation.gst_percentage !== "undefined" &&
+                            detail.quotation.gst_percentage !== null
+                            ? `(${detail.quotation.gst_percentage}%)`
+                            : ""
+                          : ""}
+                      </p>
+
+                      <p className={styles.invoice_total_amt}>
+                        {detail.quotation
+                          ? detail.quotation.gst_percentage !== "undefined" &&
+                            detail.quotation.gst_percentage !== null
+                            ? get_gst_amt(detail.quotation.sub_total,
+                                      detail.quotation.gst_percentage)
                               : '-'
                           : "-"}
                       </p>

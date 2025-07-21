@@ -17,7 +17,6 @@ function ClearAddDataModal(props) {
                 email: '',
                 mobile: '',
                 role: '',
-                dept: '',
                 dob: '',
                 joining_date: '',
                 addr: '',
@@ -35,6 +34,7 @@ function ClearAddDataModal(props) {
                 addr: '',
                 password: ''
              })
+      props.setSelectedOptions([])
 
      props.onHide()
 

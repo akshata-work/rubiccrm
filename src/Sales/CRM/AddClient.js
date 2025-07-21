@@ -30,6 +30,7 @@ import { GetLeadsAPIData } from '../Leads/GetLeadsAPIData'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
 import button_loader from '../../assets/button_loader.gif'
 import { StateList } from '../../CommonData/StateList'
+import { CountryList } from '../../CommonData/CountryList'
 
 
 
@@ -69,6 +70,7 @@ function AddClient() {
         street: '',
         zip: '',
         city: '',
+        country: '',
         state: '',
         status: '',
         meeting_of_minutes: '',
@@ -173,6 +175,7 @@ function AddClient() {
         zip: '',
         city: '',
         state: '',
+        country: '',
         assigned_to: '',
         status: '',
         meeting_of_minutes: '',
@@ -518,6 +521,7 @@ function AddClient() {
               street: formData.street,
               city: formData.city,
               state: formData.state,
+              //country: formData.country, //Uncomment oce added in api
               pincode: formData.zip,
               assigned_to: selectedOptions.map((val)=>val.value).toString(),
               lead_id: lead_id !== '' ? lead_id : 0,
@@ -620,6 +624,7 @@ function AddClient() {
                  formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
             city: formData.city ? '' : 'City is required',
             state: formData.state ? '' : 'State is required',
+            country: formData.country ? '' : 'Country is required',
             assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
             status: formData.status ? '' : 'Status is required',
         };
@@ -877,6 +882,9 @@ function AddClient() {
 
    //States
    const state_arr = StateList
+
+   //Country
+   const country_arr = CountryList
   return (
     <>
     {
@@ -1647,7 +1655,7 @@ function AddClient() {
           </Row>
 
           <Row className='mb-3'>
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
@@ -1665,7 +1673,7 @@ function AddClient() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             State <span>*</span>
@@ -1687,6 +1695,7 @@ function AddClient() {
                           :
                           <option value='' disabled>0 Data</option>
                         }
+                        
             </Form.Select>
             <Form.Control.Feedback type='invalid'>
                 {errors.state}
@@ -1694,7 +1703,37 @@ function AddClient() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Country <span>*</span>
+            </Form.Label>
+            <Form.Select name='country'
+                         className={styles.add_form_input}
+                         value={formData.country}
+                         style={{ color: formData.country === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.country === "" ? "13px" : "16px",
+                          fontWeight: formData.country === "" ? "300px" : "400", }}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.country}>
+                        <option value='' disabled>Select</option>
+                        {
+                          country_arr.length !== 0 ?
+                          country_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.country}
+            </Form.Control.Feedback>
+          </Form.Group>
+          </Col>
+
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Pincode <span>*</span>

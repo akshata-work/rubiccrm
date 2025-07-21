@@ -21,6 +21,7 @@ import Loader from '../../CommonComponents/Loader'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
 import button_loader from '../../assets/button_loader.gif'
 import { StateList } from '../../CommonData/StateList'
+import { CountryList } from '../../CommonData/CountryList'
 
 
 
@@ -47,6 +48,7 @@ function EditClient() {
       zip: '',
       city: '',
       state: '',
+      country: '',
       status: '',
       meeting_of_minutes: '',
       remarks: '',
@@ -101,6 +103,7 @@ function EditClient() {
       zip: '',
       city: '',
       state: '',
+      country: '',
       assigned_to: '',
       status: '',
   })
@@ -152,12 +155,16 @@ function EditClient() {
             city: data.city !== 'undefined' && data.city !== null ? data.city : '',
             state: data.state !== 'undefined' && data.state !== null ? data.state : '',
             status: data.status !== 'undefined' && data.status !== null ? data.status.toString() : '',
+            country: data.country ? data.country : '', //Check this once fixed from api
             meeting_of_minutes: data.minutes_of_meeting !== 'undefined' && data.minutes_of_meeting !== null ? data.minutes_of_meeting : '',
             remarks: data.remarks !== 'undefined' && data.remarks !== null ? data.remarks : '',
            })
           
            //Assign this once assigned to is fxed from backend
            //Setting multiselect
+           if(data.assigned_to)
+           {
+            
       const service_arr = data.assigned_to.split(',').map(Number);//After converting the string to array if the values inside the array should be number than use .map(Number)
       //console.log('service_arr:',service_arr)
       const serv_final_arr = user.length !== 0 ?
@@ -169,6 +176,7 @@ function EditClient() {
       : []
       setSelectedOptions(serv_final_arr)
       selected_arr_length.current = serv_final_arr.length //To keep track the array length
+           }
 
       setLoading(true)
        }
@@ -281,6 +289,7 @@ function EditClient() {
             street: formData.street,
             city: formData.city,
             state: formData.state,
+            //country: formData.country, //Uncomment this once added in api
             pincode: formData.zip,
             assigned_to: selectedOptions.map((val)=>val.value).toString(),
             minutes_of_meeting: formData.meeting_of_minutes,
@@ -358,6 +367,7 @@ function EditClient() {
                formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
           city: formData.city ? '' : 'City is required',
           state: formData.state ? '' : 'State is required',
+          country: formData.country ? '' : 'Country is required',
           assigned_to: selectedOptions.length !== 0 ? '' : 'Assigned to is required',
           status: formData.status ? '' : 'Status is required',
       };
@@ -401,9 +411,12 @@ function EditClient() {
    //Status
    const status_arr = AddStatusCRM
 
-
    //States
    const state_arr = StateList
+
+   //Country
+   const country_arr = CountryList
+
   return (
     <>
     {
@@ -719,7 +732,7 @@ function EditClient() {
           </Row>
 
           <Row className='mb-3'>
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
@@ -737,7 +750,7 @@ function EditClient() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             State <span>*</span>
@@ -766,7 +779,37 @@ function EditClient() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
+                    <Form.Group className={styles.add_form_grp}>
+                      <Form.Label className={styles.add_form_label}>
+                      Country <span>*</span>
+                      </Form.Label>
+                      <Form.Select name='country'
+                                   className={styles.add_form_input}
+                                   value={formData.country}
+                                   style={{ color: formData.country === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: formData.country === "" ? "13px" : "16px",
+                                    fontWeight: formData.country === "" ? "300px" : "400", }}
+                                    onChange={(e)=> handleChange(e)}
+                                    isInvalid={!!errors.country}>
+                                  <option value='' disabled>Select</option>
+                                  {
+                                    country_arr.length !== 0 ?
+                                    country_arr.map((val,index)=>{
+                                      return <option value={val.value} key={index}>{val.name}</option>
+                                    })
+                                    :
+                                    <option value='' disabled>0 Data</option>
+                                  }
+                                  
+                      </Form.Select>
+                      <Form.Control.Feedback type='invalid'>
+                          {errors.country}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                    </Col>
+
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Pincode <span>*</span>
