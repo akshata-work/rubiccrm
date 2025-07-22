@@ -23,6 +23,7 @@ import UploadAttachmentModal from './UploadAttachmentModal';
 import UpdateProjectStatus from './UpdateProjectStatus';
 import { PMSProjectStatus } from '../../CommonData/PMSProjectStatus';
 import EditPMS from './EditPMS';
+import GetProjectListAPI from '../../CommonFunctions/GetProjectListAPI';
 
 function ListPMS() {
     
@@ -45,13 +46,7 @@ function ListPMS() {
         {
             try
             {
-                const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/list`,{
-                    method: 'GET',
-                    headers: {
-                        'x-auth-token': auth_token
-                    }
-                })
-                const res_data = await response.json()
+                const res_data = await GetProjectListAPI(auth_token)
                 //console.log('data:',res_data)
                 if(res_data.status === '1')
                 {

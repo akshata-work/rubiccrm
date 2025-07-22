@@ -28,6 +28,7 @@ import { VscDebugStart } from "react-icons/vsc";
 import { IoMdPause } from "react-icons/io";
 import { RxResume } from "react-icons/rx";
 import { TbPlayerStop } from "react-icons/tb";
+import AddTask from '../ProjectList/AddTask';
 
 function TaskList() {
 
@@ -198,37 +199,36 @@ function TaskList() {
   }
 
    //Task Status
-  //Task Status
-    const task_status_fun = async(id,name) =>
-    {
-        try
-      {
-        const res_body = {
-          date: format(new Date(),'yyyy-MM-dd'),
-          time: format(new Date(),'kk:mm')
-        }
-        //console.log('res_body_track:',res_body)
-        const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/track_tasks/${id}/${name}`,{
-            method: 'POST',
-            headers: {
-              'Content-Type' : 'application/json',
-              'x-auth-token': auth_token
-            },
-            body: JSON.stringify(res_body)
-           })
-           const res_data = await response.json()
-           //console.log('res_data_task:',res_data)
-           if(res_data.status === '1')
-           {
-            getTaskData()
-           }
-        }
-        catch(error)
-        {
-          console.log('API error:',error)
-        }
-     
-    }
+   const task_status_fun = async(id,name) =>
+   {
+       try
+     {
+       const res_body = {
+         date: format(new Date(),'yyyy-MM-dd'),
+         time: format(new Date(),'kk:mm')
+       }
+       //console.log('res_body_track:',res_body)
+       const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/track_tasks/${id}/${name}`,{
+           method: 'POST',
+           headers: {
+             'Content-Type' : 'application/json',
+             'x-auth-token': auth_token
+           },
+           body: JSON.stringify(res_body)
+          })
+          const res_data = await response.json()
+          //console.log('res_data_task:',res_data)
+          if(res_data.status === '1')
+          {
+           getTaskData()
+          }
+       }
+       catch(error)
+       {
+         console.log('API error:',error)
+       }
+    
+   }
 return (
   <>
     {loading ? (
@@ -255,13 +255,8 @@ return (
           </div>
 
           {/* Filter,Add,Action */}
-          {/* <div className={styles.topbar_filt_add_action_div}>
+          <div className={styles.topbar_filt_add_action_div}>
         <div className={styles.topbar_filt_add_div}>
-        <div>
-            <button className='tbl_filter_btn'>
-                     <PiSlidersHorizontal/> Filter
-            </button>
-        </div>
 
 
         <div>
@@ -271,7 +266,7 @@ return (
         </div>
         </div>
 
-     </div> */}
+     </div>
         </div>
         {/* End of Top Bar */}
 
@@ -586,6 +581,16 @@ return (
             setColor={setColor}
           />
         )}
+
+         {
+                add_modal &&
+                <AddTask
+                show={add_modal}
+                onHide={()=>setAdd_modal(false)}
+                setToast_show={setToast_show}
+                setToast_msg={setApi_del_ter_msg}
+                setColor={setColor}/>
+            }
 
         {toast_show && (
           <MessageToast

@@ -171,7 +171,7 @@ const [selectedOptions, setSelectedOptions] = useState([]);
            address: formData.addr,
            //password_hash: formData.password, //Uncomment once added in api
         }
-       console.log('res_body:',res_body)
+       //console.log('res_body:',res_body)
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/edit/${props.edit_id}`,{
           method: 'PUT',
           headers: {

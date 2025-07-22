@@ -14,7 +14,7 @@ import { useState } from 'react';
 
 //Editor
 import JoditEditor from 'jodit-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { FiUpload } from 'react-icons/fi';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import useGetDepartments from '../../CustomHooks/useGetDepartments';
@@ -24,6 +24,11 @@ import { useSelector } from 'react-redux';
 import ClearPMSDataModal from './ClearPMSDataModal';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import button_loader from '../../assets/button_loader.gif'
+
+//Note Important
+//Here there is extra code which check if there is clientId pass in the state 
+// while navigating from clientDeatilspage in PM user Role
+//If clientId is there than on save it goes to client details page else it goes to list PMS page
 
 function AddPMS() {
   //FormData
@@ -38,7 +43,25 @@ function AddPMS() {
               tag: '',
               prority: '',
            })
-
+          
+           //Prefilling functionality
+           const location = useLocation()
+           const [client_Id,setClient_Id] = useState()
+           useEffect(()=>{
+             if(location.state !== null)
+      {
+        const {clientId} = location.state;
+        //console.log(clientId)
+        if(clientId !== '')
+        {
+          setClient_Id(clientId)
+          setFormData({
+            ...formData,
+            client_id: clientId.toString() 
+          })
+        }
+      }
+           },[location])
             //Editor
            const [content, setContent] = useState(); // State to store editor content
        
@@ -189,7 +212,20 @@ function AddPMS() {
                    //Editor
                   //  setContent('<p><br></p>')
                   setSave_check(false)
-                  navigate('/pms')
+                  if(client_Id) //Checks if client id is there
+                  {
+                    
+                    navigate('/cilent-details',{
+                  state:{
+                      client_id: client_Id
+                  }
+               })
+                  }
+                  else
+                  {
+                    navigate('/pms')
+                  }
+                  
                 }
                 // else if(res_data.status === '2')
                 // {
@@ -688,8 +724,8 @@ function AddPMS() {
     name='add' //only in pms
     />
   }
- {/* {console.log('formData:',formData)}
- {console.log('content:', content)} */}
+ {console.log('formData:',formData)}
+ 
  </>
   )
 }

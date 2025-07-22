@@ -74,19 +74,6 @@ function EditQuotation() {
                 })
             
         
-        
-      //Services
-      const service_arr_val = useGetServices()
-      const [service_arr,setService_arr] = useState([])
-          useEffect(()=>{
-            if(service_arr_val.length !== 0)
-            {
-              const filter_data = service_arr_val.filter((val)=>val.is_parent === 1)
-              //console.log('filter_data:',filter_data)
-              setService_arr(filter_data)
-            }
-          },[service_arr_val])
-  
       //Get Client
       const client_details_arr = useGetClients()
       //console.log('client_details:',client_details)
@@ -460,23 +447,7 @@ function EditQuotation() {
           }
         }
      
-           //Get item name
-  const get_item_name = (id) =>
-    {
-      
-      if(service_arr.length !== 0)
-      {
-        const result = service_arr.filter((val)=>val.id === parseInt(id))
-        if(result.length !== 0)
-          {
-              return result[0].service_name
-          }
-          else
-          {
-              return ''
-          } 
-      }
-    }
+           
 
       //Save Form
       const [api_err,setApi_err] = useState('')
@@ -510,8 +481,8 @@ function EditQuotation() {
           subtotal: get_sub_total_amt(),
            total: get_total_amt(),
            items: formData.item.map((val,index)=>({
-             service_id: val.service,
-             item_name: get_item_name(val.service),
+             service_id: 0,//By default since we are making the Item as text feild
+             item_name: val.service,
              quantity: val.quantity,
              unit: 'nos', //Told to hardcode
              rate: val.rate,
@@ -565,7 +536,7 @@ function EditQuotation() {
                 validity_date : 'Quotation Date and Validity Date cannot be same.Please choose different date'
               }),
               item:formData.item.map((val)=>({
-                  service: val.service ? '' : 'Select the service',
+                  service: val.service ? '' : 'Enter item name',
                   quantity: val.quantity === '' || val.quantity === '.' ? 'Enter the quantity' : '',
                   rate:  val.rate === '' || val.rate === '.' ? 'Enter the rate' : '',
   
@@ -789,38 +760,17 @@ function EditQuotation() {
                   {index + 1}
                 </td>
                 <td>
-                <Form.Group className={styles.item_tbl_form_grp}>
-            <Form.Select name='service'
-                         className={styles.add_form_input}
-                         style={{ color: val.service === "" ? "#CBCBCB" : "#000000",
-                          fontSize: val.service === "" ? "13px" : "16px",
-                          fontWeight: val.service === "" ? "300px" : "400",}} 
-                         value={val.service}
-                         onChange={(e)=> handleChange_multiForms(e,index)}
-                          isInvalid={!!errors.item[index].service}
-                          >
-                        <option value='' disabled>Select</option>
-                        {
-                          ((service_arr.length !== 0)&&
-                        (service_arr.filter((val)=>val.status !== 0).length !== 0)) ?
-                          service_arr.filter((val)=>val.status !== 0).map((val,index_arr)=>{
-                            const selectedIds = formData.item.filter((_, idx) => idx !== index) //excluding the current row
-                                                            .map(item => parseInt(item.service));//getting service name
-                                                  
-                                                          const isDisabled = selectedIds.includes(val.id);
-                            return <option value={val.id} key={index_arr}
-                             disabled={isDisabled}
-                            style={{color: isDisabled ? '#CBCBCB' : '#000000'}}>
-                                      {val.service_name}
-                                    </option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                        }
-            </Form.Select>
-            <Form.Control.Feedback type='invalid' className='text-start'>
-            {errors.item[index].service}
-            </Form.Control.Feedback>
+                <Form.Group>
+                  <Form.Control type='text'
+                                name='service'
+                                placeholder='Enter Item Name'
+                                className={styles.add_form_input}
+                                value={val.service}
+                                onChange={(e)=> handleChange_multiForms(e,index)}
+                                 isInvalid={!!errors.item[index].service}/>
+                  <Form.Control.Feedback type='invalid' className='text-start'>
+                      {errors.item[index].service}
+                  </Form.Control.Feedback>
                 </Form.Group>
                 </td>
 

@@ -22,6 +22,7 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import UploadAttachmentModal from './UploadAttachmentModal';
 import UpdateProjectStatus from './UpdateProjectStatus';
 import { PMSProjectStatus } from '../../CommonData/PMSProjectStatus';
+import GetProjectListAPI from '../../CommonFunctions/GetProjectListAPI';
 
 function ListPMS() {
     
@@ -43,13 +44,7 @@ function ListPMS() {
         {
             try
             {
-                const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/list`,{
-                    method: 'GET',
-                    headers: {
-                        'x-auth-token': auth_token
-                    }
-                })
-                const res_data = await response.json()
+                const res_data = await GetProjectListAPI(auth_token)
                 //console.log('data:',res_data)
                 if(res_data.status === '1')
                 {
@@ -201,19 +196,6 @@ function ListPMS() {
 
          </div>
 
-         {/* Filter,Add,Action */}
-         <div className={styles.topbar_filt_add_action_div}>
-            <div className={styles.topbar_filt_add_div}>
-            
-            {/* Add New Project */}
-            <div>
-                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-pms')}>
-                 + Add
-                </button>
-            </div>
-            </div>
-
-         </div>
 
       </div>
       {/* End of Top Bar */}

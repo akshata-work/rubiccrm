@@ -29,6 +29,8 @@ function AddOnboarding(props) {
          })
      
          const [errors,setErrors] = useState({
+            upload_agreement: '',
+            other_document: '',
             payment_status: '',
             payment_utr: '',
             note: '',
@@ -43,17 +45,7 @@ function AddOnboarding(props) {
             const {name,value} = e.target
             setClear_check(value !== '' ? false : true)
             const newData = {...formData}
-           if((name === 'upload_agreement') || (name === 'other_document'))
-           {
-            const selectedFile = e.target.files[0];
-            if (selectedFile) {
-               setFormData({
-                ...formData,
-                [name]: selectedFile
-               })
-            }
-           }
-           else if(name === 'payment_status')
+            if(name === 'payment_status')
             {
                 if(value === 'unpaid')
                 {
@@ -162,12 +154,18 @@ function AddOnboarding(props) {
          const validate = () =>
          {
              const {
-                payment_status,
-                payment_utr,
-                note,
+              upload_agreement,
+              other_document,
+              payment_status,
+              payment_utr,
+              note,
              } = {...formData}
      
              const newErrors = {}
+
+             const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
+
+              const urlPattern_doc = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
     
              if(payment_status === '') {newErrors.payment_status = 'Please select the payment status'}
 
@@ -175,6 +173,16 @@ function AddOnboarding(props) {
                 {newErrors.payment_utr = 'Please enter payment utr'}
 
              if(note === '') {newErrors.note = 'Please enter note'}
+
+              if((upload_agreement !== '') && (!urlPattern.test(upload_agreement)))
+                 {
+                   newErrors.upload_agreement = 'Please enter valid the agreement url'
+                  }
+
+               if((other_document !== '') && (!urlPattern_doc.test(other_document)))
+                 {
+                   newErrors.other_document = 'Please enter valid the document url'
+                  }
 
              return newErrors
      
@@ -195,24 +203,6 @@ function AddOnboarding(props) {
                                                                                                           
                                  }
 
-    //Upload Agreement
-    const upload_agreeRef = useRef()
-    
-    //Other Document
-    const other_documentRef = useRef()
-   
-
-    const handleButtonClick = (name) => 
-    {
-        if(name === 'upload_agreement')
-        {
-            upload_agreeRef.current.click(); // Triggers the file input click   
-        }
-        else if(name === 'other_document')
-        {
-            other_documentRef.current.click(); // Triggers the file input click   
-        }
-    };
   
 
     //Payment Status
@@ -287,7 +277,7 @@ function AddOnboarding(props) {
 
 
         {/* Uplaod file */}
-       <Form.Group className={styles.add_form_grp}>
+       {/* <Form.Group className={styles.add_form_grp}>
        <Form.Label className={styles.add_form_label}>
        Upload Agreement
         </Form.Label>
@@ -308,10 +298,25 @@ function AddOnboarding(props) {
                 onChange={(e)=>handleChange(e)}
         />
         
-        </Form.Group>
+        </Form.Group> */}
+         <Form.Group className={styles.add_form_grp}>
+                 <Form.Label className={styles.add_form_label}>
+                 Upload Agreement
+                 </Form.Label>
+                 <Form.Control type='text'
+                               name='upload_agreement'
+                               placeholder='Enter Agreement URL'
+                               className={styles.add_form_input}
+                               value={formData.upload_agreement}
+                               onChange={(e)=> handleChange(e)}
+                               isInvalid={!!errors.upload_agreement}/>
+                 <Form.Control.Feedback type='invalid'>
+                     {errors.upload_agreement}
+                 </Form.Control.Feedback>
+               </Form.Group>
 
                 {/* Other Document */}
-       <Form.Group className={styles.add_form_grp}>
+       {/* <Form.Group className={styles.add_form_grp}>
        <Form.Label className={styles.add_form_label}>
        Other Document
         </Form.Label>
@@ -336,7 +341,22 @@ function AddOnboarding(props) {
                 onChange={(e)=>handleChange(e)}
         />
         
-        </Form.Group>
+        </Form.Group> */}
+          <Form.Group className={styles.add_form_grp}>
+                 <Form.Label className={styles.add_form_label}>
+                 Other Document
+                 </Form.Label>
+                 <Form.Control type='text'
+                               name='other_document'
+                               placeholder='Enter Document URL'
+                               className={styles.add_form_input}
+                               value={formData.other_document}
+                               onChange={(e)=> handleChange(e)}
+                               isInvalid={!!errors.other_document}/>
+                 <Form.Control.Feedback type='invalid'>
+                     {errors.other_document}
+                 </Form.Control.Feedback>
+               </Form.Group>
 
 
        {/* Note */}
@@ -388,7 +408,8 @@ function AddOnboarding(props) {
                                   add_editOnHide={()=>props.onHide()}
                                   setClear_check={setClear_check}/>
                                 }
-    {/* {console.log('formData:',formData)} */}
+    {console.log('formData:',formData)}
+    {console.log('errors:',errors)}
 
     </>
   )

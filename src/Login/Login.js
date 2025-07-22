@@ -121,6 +121,10 @@ function Login() {
           {
             navigate('/pms')
            }
+           else if(res_data.user_role === 'sales')
+           {
+            navigate('/view-leads')
+           }
            else
            {
             navigate('/dashboard')

@@ -90,12 +90,20 @@ import SalesEditLead from './Sales/Leads/EditLead';
 //Task
 import SalesListTasks from './Sales/Tasks/ListTasks';
 import SalesTaskDetail from './Sales/Tasks/TaskDetail';
+//Proforma
+import SalesListProforma from './Sales/Proforma/ListProforma';
+import SalesCreateProforma from './Sales/Proforma/CreateProforma';
+import SalesProformaDetails from './Sales/Proforma/ProformaDetails';
+import SalesProformaEdit from './Sales/Proforma/ProformaEdit';
 
 
 //OnBoarding
 import { OnBoardingSidebar } from './OnBoarding/SideBarList/OnBoardingSidebar';
 import ListNotOnBoarded from './OnBoarding/ListNotOnBoarded/ListNotOnBoarded';
 import ListOnBoarding from './OnBoarding/ListOnBoarding/ListOnBoarding';
+//Internal Task
+import OBListTasks from './OnBoarding/Tasks/ListTasks';
+import OBTaskDetail from './OnBoarding/Tasks/TaskDetail';
 
 
 //Project Manager
@@ -106,6 +114,11 @@ import PMPMSTaskDetail from './ProjectManager/ProjectList/TaskDetail';
 import PMProjectDetails from './ProjectManager/ProjectList/ProjectDetails';
 import PMTaskList from './ProjectManager/TaskList/TaskList';
 import PMAddPMS from './ProjectManager/ProjectList/AddPMS';
+import PMListOnBoarding from './ProjectManager/OnBoarding/ListOnBoarding/ListOnBoarding';
+import PMClientDetails from './ProjectManager/OnBoarding/ListOnBoarding/ClientDetails';
+//Internal Task
+import PMListTasks from './ProjectManager/Tasks/ListTasks';
+import PMTaskDetail from './ProjectManager/Tasks/TaskDetail';
 
 //Team Leader
 import { TLSidebarList } from './TeamLeader/SidebarList/TLSidebarList';
@@ -115,6 +128,9 @@ import TLPMSTaskDetail from './TeamLeader/ProjectList/TaskDetail';
 import TLProjectDetails from './TeamLeader/ProjectList/ProjectDetails';
 import TLTaskList from './TeamLeader/TaskList/TaskList';
 import TLAddPMS from './TeamLeader/ProjectList/AddPMS';
+//Internal Task
+import TLListTasks from './TeamLeader/Tasks/ListTasks';
+import TLTaskDetail from './TeamLeader/Tasks/TaskDetail';
 
 //Team Members
 import { TMSidebarList } from './TeamMember/SidebarList/TMSidebarList';
@@ -123,7 +139,10 @@ import TMListPMS from './TeamMember/ProjectList/ListPMS';
 import TMPMSTaskDetail from './TeamMember/ProjectList/TaskDetail';
 import TMProjectDetails from './TeamMember/ProjectList/ProjectDetails';
 import TMTaskList from './TeamMember/TaskList/TaskList';
-import TMAddPMS from './TeamMember/ProjectList/AddPMS';
+//Internal Task
+import TMListTasks from './TeamMember/Tasks/ListTasks';
+import TMTaskDetail from './TeamMember/Tasks/TaskDetail';
+
 import DummyProformaPage from './SuperAdmin/Proforma/PrintProforma/DummyProformaPage';
 
 
@@ -307,6 +326,12 @@ function App() {
            <Route path='internal-tasks' element={<SalesListTasks/>}/>
           <Route path='internal-task-details' element={<SalesTaskDetail/>}/>
 
+          {/* Proforma */}
+          <Route path='view-proforma' element={<SalesListProforma/>}/>
+          <Route path='create-proforma' element={<SalesCreateProforma/>}/>
+          <Route path='proforma-details' element={<SalesProformaDetails/>}/>
+          <Route path='edit-proforma' element={<SalesProformaEdit/>}/>
+
           </Route>
         }
 
@@ -341,6 +366,10 @@ function App() {
 
           {/* OnBoarded */}
           <Route path='onboarded-clients' element={<ListOnBoarding/>}/>
+
+          {/* Internal Tasks */}
+           <Route path='internal-tasks' element={<OBListTasks/>}/>
+          <Route path='internal-task-details' element={<OBTaskDetail/>}/>
 
           </Route>
         }
@@ -379,6 +408,16 @@ function App() {
           <Route path='project-details' element={<PMProjectDetails/>}/>
           <Route path='task-list' element={<PMTaskList/>}/>
 
+           {/* Onboarding */}
+
+          {/* OnBoarded */}
+          <Route path='onboarded-clients' element={<PMListOnBoarding/>}/>
+          <Route path='cilent-details' element={<PMClientDetails/>}/>
+
+           {/* Internal Tasks */}
+           <Route path='internal-tasks' element={<PMListTasks/>}/>
+          <Route path='internal-task-details' element={<PMTaskDetail/>}/>
+
           </Route>
         }
 
@@ -416,6 +455,10 @@ function App() {
           <Route path='project-details' element={<TLProjectDetails/>}/>
           <Route path='task-list' element={<TLTaskList/>}/>
 
+           {/* Internal Tasks */}
+           <Route path='internal-tasks' element={<TLListTasks/>}/>
+          <Route path='internal-task-details' element={<TLTaskDetail/>}/>
+
           </Route>
         }
 
@@ -448,10 +491,13 @@ function App() {
 
           {/* PMS */}
           <Route path='pms' element={<TMListPMS/>}/>
-          <Route path='add-pms' element={<TMAddPMS/>}/>
           <Route path='pms-task-details' element={<TMPMSTaskDetail/>}/>
           <Route path='project-details' element={<TMProjectDetails/>}/>
           <Route path='task-list' element={<TMTaskList/>}/>
+
+          {/* Internal Tasks */}
+           <Route path='internal-tasks' element={<TMListTasks/>}/>
+          <Route path='internal-task-details' element={<TMTaskDetail/>}/>
 
           </Route>
         }

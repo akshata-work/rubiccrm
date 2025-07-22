@@ -22,7 +22,6 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import { FaRegEdit } from 'react-icons/fa';
 import { StateList } from '../../CommonData/StateList';
-import { GetTotalRevenue } from './GetTotalRevenue';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -363,18 +362,56 @@ function LeadDetails() {
             <Row>
             <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
-             Estimated Revenue
+            One-time Revenue
              </p>
              </Col>
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-            {(lead_data.estimated_revenue || lead_data.estimated_revenue_annually || lead_data.estimated_revenue_monthly) ? 
-                                  `₹${GetTotalRevenue(lead_data.estimated_revenue,lead_data.estimated_revenue_annually,lead_data.estimated_revenue_monthly)}` : '-'}
+            {lead_data.estimated_revenue ? 
+              `₹${lead_data.estimated_revenue}` 
+              : '-'}
              </p>
              </Col>
             </Row>
 
+             <Row>
+            <Col md={5} xs={6}>
+             <p className={styles.detail_content_title}>
+            Monthly Revenue
+             </p>
+             </Col>
+             
+             <Col md={7} xs={6}>
+             <p className={styles.detail_content_info}>
+            {lead_data.estimated_revenue_monthly ? 
+              `₹${lead_data.estimated_revenue_monthly}` 
+              : '-'}
+             </p>
+             </Col>
+            </Row>
+
+             <Row>
+            <Col md={5} xs={6}>
+             <p className={styles.detail_content_title}>
+           Annual Revenue
+             </p>
+             </Col>
+             
+             <Col md={7} xs={6}>
+             <p className={styles.detail_content_info}>
+            {lead_data.estimated_revenue_annually ? 
+              `₹${lead_data.estimated_revenue_annually}` 
+              : '-'}
+             </p>
+             </Col>
+            </Row>
+
+            
+                </Col>
+           
+           {/* Second Col */}
+            <Col md={6}>
             <Row>
             <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>
@@ -384,14 +421,10 @@ function LeadDetails() {
              
              <Col md={7} xs={6}>
              <p className={styles.detail_content_info}>
-             {lead_data.website_url !== 'undefined' && lead_data.website_url !== null ? lead_data.website_url : '-'}
+             {lead_data.website_url ? lead_data.website_url : '-'}
              </p>
              </Col>
             </Row>
-                </Col>
-           
-           {/* Second Col */}
-            <Col md={6}>
             <Row>
                 <Col md={5} xs={6}>
              <p className={styles.detail_content_title}>

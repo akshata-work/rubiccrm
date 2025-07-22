@@ -15,7 +15,8 @@ function ClearTaskDataModal(props) {
             priority: '',
             due_date: '',
             estimated_hours: '',
-            description: ''
+            description: '',
+            project_id: ''//When adding project from task page
          })
 
      props.setErrors({
@@ -24,7 +25,8 @@ function ClearTaskDataModal(props) {
           priority: '',
           due_date: '',
           estimated_hours: '',
-          description: ''
+          description: '',
+          project_id: ''//When adding project from task page
          })
 
      props.onHide()

@@ -303,6 +303,14 @@
     cursor: pointer;
 }
 
+
+.sidebar_logged_user_name
+{
+    margin-bottom: 0px;
+    color: #1992BC;
+    font-size: 13px;
+}
+
 .close_icon
 {
    font-size: 25px;

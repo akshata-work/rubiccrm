@@ -338,7 +338,7 @@ useEffect(() => {
       {/* Marketing Teams */}
       <div className={styles.sidebar_marketing_main_div}>
        <div className={styles.sidebar_mark_info_div}>
-        <div className='d-flex gap-3'>
+        <div className='d-flex gap-3 align-items-center'>
            <p className={styles.sidebar_mark_info}>
             {GetFirstLetters(`${fname} ${lname}`)}
            </p>
@@ -351,6 +351,10 @@ useEffect(() => {
             <p className={styles.sidebar_mark_title}>
             {CapitalizeFirstLetter(user_role)}
             </p>
+
+             <p className={styles.sidebar_logged_user_name}>
+                        {`${fname} ${lname}`}
+                       </p>
            </div>
         </div>
          

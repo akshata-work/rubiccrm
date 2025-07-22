@@ -7,7 +7,7 @@ import styles from "../styles/CommonCSS/TableTopBar.module.css"
 
 //Icons
 import { IoSearch } from "react-icons/io5";
-import { Table } from 'react-bootstrap';
+import { Dropdown, Table } from 'react-bootstrap';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 
@@ -21,6 +21,8 @@ import { useReactToPrint } from 'react-to-print';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import ExportLayout from './ExportLayout/ExportLayout';
 import MessageToast from '../CommonComponent/MessageToast';
+import DeleteModal from './DeleteModal';
+import UpdateStatusModal from './UpdateStatusModal';
 
 
 const AddModal =lazy(()=>import('./AddModal')) ;
@@ -40,10 +42,13 @@ function Users() {
       //Edit Modal
       const [edit_modal,setEditModal] = useState(false)
 
+      const [status_modal,setStatus_modal] = useState(false)
+      const [del_modal,setDel_modal] = useState(false)
+
       useEffect(()=>{
         getUserData()
           
-      },[add_modal,edit_modal])
+      },[add_modal,edit_modal,status_modal,del_modal])
 
       const getUserData = async () =>
       {
@@ -167,6 +172,20 @@ function Users() {
       onHandle_fun(e)
     }
   }
+
+  //Update Status
+  const update_status = (id) =>
+  {
+     setEdit_id(id)
+     setStatus_modal(true)
+  }
+
+  //Delete
+  const  delete_user = (id) =>
+  {
+    setEdit_id(id)
+    setDel_modal(true)
+  }
   return (
     <>
     {
@@ -278,7 +297,8 @@ function Users() {
                                 </div>
                         </div>
                     </th>
-
+                  
+                  <th></th>
                     
                 </tr>
             </thead>
@@ -321,7 +341,18 @@ function Users() {
                             
                         </td>
                         
-                        
+                         <td>
+                             <Dropdown align="end">
+      <Dropdown.Toggle className={styles.list_drp}>
+      Action
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu className={styles.list_drp_menu}>
+        <Dropdown.Item onClick={()=>update_status(val.id)}>Update Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=>delete_user(val.id)}>Delete</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+                        </td>
                     </tr>
                 ))}
             </tbody>
@@ -353,6 +384,28 @@ function Users() {
         setToast_show={setToast_show}
         setColor={setColor}/>
      }
+     
+     {
+      status_modal &&
+      <UpdateStatusModal
+      show={status_modal}
+      onHide={() => setStatus_modal(false)}
+      user_id={edit_id}
+      setApi_del_ter_msg={setApi_del_msg}
+      setToast_show={setToast_show}
+      setColor={setColor}/>
+    }
+
+     {
+      del_modal &&
+      <DeleteModal
+      show={del_modal}
+      onHide={() => setDel_modal(false)}
+      user_id={edit_id}
+      setApi_del_ter_msg={setApi_del_msg}
+      setToast_show={setToast_show}
+      setColor={setColor}/>
+    }
 
      {
               toast_show &&

@@ -78,6 +78,7 @@ function ReallocationModal(props) {
                const response = await fetch(`${process.env.REACT_APP_BASE_URL}leads/allocate/${props.lead_id}`,{
                 method: 'POST',
                 headers: {
+                  'Content-Type' : 'application/json',
                     'x-auth-token': auth_token
                 },
                 body: JSON.stringify(res_body)
@@ -153,7 +154,7 @@ const getUserRole = async() =>
                 
                 if(res_data.status === '1')
                {
-                const data = res_data.data.filter((val)=>val.user_role === 'sales')
+                const data = res_data.data.filter((val)=>val.user_role === 'sales' || val.user_role === 'admin')
                 //console.log('res_data_user:',data)
                    setUser_role(data)
                }

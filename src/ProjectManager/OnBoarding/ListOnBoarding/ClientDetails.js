@@ -1,0 +1,555 @@
+import React, { lazy, useEffect, useState } from 'react'
+
+//Css
+import styles from '../../../SuperAdmin/styles/CRM/ClientDetails.module.css'
+
+//Icons
+import { FaArrowLeftLong } from "react-icons/fa6";
+import { useLocation, useNavigate } from 'react-router-dom';
+
+//Image
+import { Col, Row, Table } from 'react-bootstrap';
+
+import { GetFirstLetters } from '../../../CommonFunctions/GetFirstLetters';
+import { useSelector } from 'react-redux';
+import { GetClientDetailAPI } from './GetClientDetailAPI';
+
+import { format } from 'date-fns';
+import Loader from '../../../CommonComponents/Loader';
+import useGetMyServices from './useGetMyServices';
+import useGetHosting from './useGetHosting';
+
+//Icons
+import useGetIndustries from '../../../CustomHooks/useGetIndustries';
+import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import { StateList } from '../../../CommonData/StateList';
+
+const MessageToast = lazy(() => import('../../../SuperAdmin/CommonComponent/MessageToast')) ;
+
+function ClientDetails() {
+    const navigate = useNavigate()
+    const location = useLocation()
+    const [clientId,setClientId] = useState()
+
+
+
+     //Get Services
+    const my_service_arr = useGetMyServices(clientId)
+    //console.log('my_service_arr:',my_service_arr)
+
+    //Get Hosting
+    const my_hosting_arr = useGetHosting(clientId)
+    //console.log('my_hosting_arr:',my_hosting_arr)
+
+    useEffect(()=>{
+      if(location.state !== null)
+      {
+        const {client_id} = location.state;
+        if(client_id !== '')
+        {
+          setClientId(client_id)
+          get_client_details(client_id)
+        }
+      }
+      else
+      {
+        navigate('/view-clients')
+      }
+    },[location,my_service_arr,my_hosting_arr])
+   
+    //Token
+    const auth_token = useSelector((state) => state.crm_authData.token)
+    const [loading,setLoading] = useState(false)
+    const [clientData,setClientData] = useState({})
+    const get_client_details = async (id) =>
+    {
+        const res_data = await GetClientDetailAPI(id,auth_token)
+        //console.log('res_data_detail:',res_data)
+        if(res_data.status === '1')
+        {
+          setLoading(true)
+          setClientData(res_data.data)
+        }
+        else
+        {
+          setClientData({})
+        }
+    }
+
+
+
+     
+
+    //State
+  //API integration
+  const state_arr = StateList
+  const get_state = (id) =>
+    {
+       if(state_arr.length !== 0)
+            {
+              const result = state_arr.find((val)=>val.value === id)
+              if(result)
+              {
+                return result.name
+              }
+            }
+    }
+
+   
+
+
+
+      //Termination
+         //Toast
+         const [toast_show,setToast_show] = useState(false)
+         const [api_del_ter_msg,setApi_del_ter_msg] = useState('')
+         const [color,setColor] = useState('')
+        
+  
+  
+
+   
+
+    //Industry type
+    const industry_type = useGetIndustries()
+
+    const get_industry_type = (id_val) =>
+    {
+      if(industry_type.length !== 0)
+      {
+        const result = industry_type.filter((val) => val.id === parseInt(id_val))
+        if(result.length !== 0)
+          {
+              return result[0].industry_name
+          }
+          else
+          {
+              return ''
+          } 
+      }
+    }
+
+    
+
+      const [reffer_user,setReffer_user] = useState([])
+      useEffect(()=>{
+        getUser()
+      },[])
+                            
+      const getUser = async() =>
+      {
+        try
+        {
+          const res_data = await GetUserList(auth_token);
+          //console.log('user list:',res_data)
+          if(res_data.status === '1')
+          {
+            setReffer_user(res_data.data)
+          }
+          else 
+          {
+            setReffer_user([])
+          }
+          }
+          catch(error)
+          {
+            console.error('API error:',error)
+          }
+      }
+
+      
+     
+      const getReferName = (id) =>
+      {
+        if(id !== '0')
+        {
+          const referredUser = reffer_user.find(val => val.id === parseInt(id)); //if reffer_user is empty array or match is not found than it will return undefined
+          if(referredUser)
+          {
+            return `${referredUser.first_name} ${referredUser.last_name}`
+          }
+          else
+          {
+            return '-'
+          }
+        }
+        else
+        {
+          return 'Other'
+        }
+      }
+    
+     
+
+  //Project Details page
+        const proj_detail_fun = (id) =>
+        {
+           navigate('/project-details',{
+            state: {
+                projId: id
+            }
+           })
+        }
+
+    //Add Project
+    const add_project_fun = (id) =>
+    {
+       navigate('/add-pms',{
+            state: {
+                clientId: id
+            }
+           })
+    }
+      return (
+    <>
+    {
+      loading ?
+      <>
+    {/* Top Bar */}
+    <div className={styles.top_bar_main_div}>
+      {/* User Info */}
+      <div className='d-flex gap-3 align-items-center'>
+        <FaArrowLeftLong className={styles.top_bar_arrow} onClick={()=> navigate(-1)}/>
+
+        <div className='d-flex gap-2 align-items-center'>
+          <div className={styles.dummy_name_div}>
+          {
+            clientData.company_name !== 'undefined' && clientData.company_name !== null ?
+          GetFirstLetters(clientData.company_name) :'-'
+          }
+          </div>
+
+          <div>
+              <p className={styles.top_bar_lead_name}>
+              <span>
+                {
+                  clientData.company_name !== 'undefined' && clientData.company_name !== null ?
+                  clientData.company_name : '-'
+                }
+              </span>
+              </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    {/* End of Top Bar */}
+
+    {/* Content */}
+    <Row className='m-0'>
+      <Col lg={8} className={`${styles.content_info_col} ps-0 pe-0`}>
+        
+
+      {/* Client Information */}
+      <div className={styles.detail_content_main_div}>
+          <p className={styles.detail_content_main_title}>
+          Client Information
+          </p>
+          <Row>
+              <Col md={6}>
+          <Row>
+              <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Company
+           </p>
+           </Col>
+           
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              clientData.company_name ?
+              clientData.company_name : '-'
+            }
+           </p>
+           </Col>
+          </Row>
+
+          <Row>
+          <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Industry
+           </p>
+           </Col>
+            
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              clientData.industry_type ?
+              get_industry_type(clientData.industry_type) : '-'
+            }
+           </p>
+           </Col>
+          </Row>
+
+          <Row>
+          <Col md={5} xs={6}>
+           <p className={styles.detail_content_title}>
+           Website
+           </p>
+           </Col>
+           
+           <Col md={7} xs={6}>
+           <p className={styles.detail_content_info}>
+           {
+              clientData.website_url ?
+              clientData.website_url : '-'
+            }
+           </p>
+           </Col>
+          </Row>
+
+
+              </Col>
+
+          </Row>
+        
+      </div>
+
+      {/* Address Information*/}
+      <div className={styles.detail_content_main_div}>
+      <p className={styles.detail_content_main_title}>
+      Address Information
+          </p>
+              <div>
+          <Row>
+              <Col md={2} xs={2}>
+           <p className={styles.detail_content_title}>
+           Address
+           </p>
+           </Col>
+           
+           <Col md={10} xs={10} className={styles.details_addr_col_right}>
+           <p className={styles.detail_content_info}>
+           {
+              clientData.street ?
+              clientData.street : '-'
+            }, {
+              clientData.city ?
+              clientData.city : '-'
+            }, {
+              clientData.state ?
+              get_state(clientData.state) : '-'
+            }, {
+              clientData.pincode ?
+              clientData.pincode : '-'
+            }
+           </p>
+           </Col>
+          </Row>
+          
+              </div>
+
+        
+      </div>
+
+       
+
+        {/* Service Information */}
+        {
+        my_service_arr.length !== 0 &&
+       <div className={styles.detail_content_main_div}>
+       <div className={styles.client_detail_title_add_btn_main_div}>
+        <p className={`${styles.detail_content_main_title} mb-0`}>
+        Service Information
+        </p>
+
+        
+        </div>
+          
+          <div className={styles.detail_table_main_div}>
+        <Table className={styles.detail_table} responsive>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Service</th>
+          <th>Sub Service</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+            my_service_arr.map((val,index)=>{
+                return  <tr key={index}>
+                <td>{index+1}</td>
+                <td>
+                {val.mainService ?
+              val.mainService.service_name !== 'undefined' && val.mainService.service_name !== null ?
+              val.mainService.service_name : '-' : '-'
+            }
+                </td>
+                <td>
+                {val.subService ? 
+              val.subService.service_name !== 'undefined' && val.subService.service_name !== null ?
+              val.subService.service_name : '-' :'-'
+            }
+                </td>
+              
+              </tr>
+            })
+        }
+       
+      </tbody>
+        </Table>
+       </div>
+        
+        
+      </div>
+       }
+       {/* End of Service Information */}
+
+       {/* Service Information */}
+       {
+        my_hosting_arr.length !== 0 &&
+       <div className={styles.detail_content_main_div}>
+        <p className={styles.detail_content_main_title}>
+         Hosting Information 
+        </p>
+          
+          <div className={styles.detail_table_main_div}>
+        <Table className={styles.detail_table} responsive>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Service</th>
+          <th>Server</th>
+          <th>Server Type</th>
+          <th>Purchase Date</th>
+          <th>Expiry Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+            my_hosting_arr.map((val,index)=>{
+                return  <tr key={index}>
+                <td>{index+1}</td>
+                <td>
+                Hosting
+                </td>
+                <td>
+                {
+              val.server.name ?
+              val.server.name : '-'
+            }
+                </td>
+
+                <td>
+                {
+              val.server.type ?
+              val.server.type : '-'
+            }
+                </td>
+
+                <td>
+                {
+              val.purchase_date ?
+              format(new Date(val.purchase_date),'dd MMM, yyyy') : '-'
+            }
+                </td>
+                <td>
+                {
+              val.expiry_date ?
+              format(new Date(val.expiry_date),'dd MMM, yyyy') : '-'
+            }
+                </td>
+              </tr>
+            })
+        }
+
+       
+      </tbody>
+        </Table>
+       </div>
+        
+        {/* <p className={styles.detail_service_total}>
+        Total Business Worth : ₹ {get_total_hosting_fun()}
+        </p> */}
+      </div>
+       }
+       {/* End of Service Information */}
+      </Col>
+
+      <Col lg={4} className='pe-0'>
+     
+
+      {/* Project */}
+      <div className={styles.detail_timeline_meeting_main_div}>
+         <div className={styles.client_detail_title_add_btn_main_div}>
+                <p className={`${styles.detail_content_main_title} mb-0`}>
+                Projects
+                </p>
+        
+                <button className={styles.client_detail_add_btn}
+                        onClick={()=>add_project_fun(clientId)}>
+                  + Add
+                </button>
+                </div>
+
+        {/* TimeLine */}
+        {
+          clientData.projects.length !== 0 ?
+          clientData.projects.map((val,index) => {
+              return <div className={styles.detail_timeline_data_div} key={index}>
+                <div className={styles.timeline_dot_main_div}>
+                  <div className={styles.timeline_dots_div}></div>
+                  {/* {
+                     index !== clientData.projects.length - 1 &&
+                     <div className={styles.timeline_dot_divider}></div>
+                  } */}
+                </div>
+    
+                {/* Data */}
+                <div>
+                    <p className={styles.timeline_title}>
+                      {
+                        val.project_name ? <span style={{cursor: 'pointer'}}
+                            onClick={() => proj_detail_fun(val.id)}>{val.project_name}</span> : '-'
+                      } : <span>
+                      {val.due_date ? format(new Date(val.due_date),'dd-MM-yyyy') : '-'}
+                      </span>
+                    </p>
+    
+                   
+                </div>
+              </div>
+          })
+          :
+          <div className={styles.no_data_found_main_div}>
+                  No Projects found for this client
+          </div>
+        }
+        {/* End of TimeLine */}
+
+        
+
+      </div>
+
+     
+
+      </Col>
+    </Row>
+
+    {/* End of Content */}
+
+      {/* Modal */}
+     
+
+     {/* Toast */}
+     {
+      toast_show &&
+    <MessageToast
+      show={toast_show}
+      setShow={setToast_show}
+      api_msg={api_del_ter_msg}
+    color={color}/>
+    }
+      {/* End of Modal */}
+
+      {/* {console.log('clientid:',clientId)} */}
+      </>
+      :
+      <Loader/>
+    }
+  </>
+  )
+}
+
+export default ClientDetails

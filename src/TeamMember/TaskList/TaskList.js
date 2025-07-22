@@ -26,6 +26,7 @@ import { VscDebugStart } from "react-icons/vsc";
 import { IoMdPause } from "react-icons/io";
 import { RxResume } from "react-icons/rx";
 import { TbPlayerStop } from "react-icons/tb";
+import AddTask from '../ProjectList/AddTask';
 
 function TaskList() {
 
@@ -245,23 +246,18 @@ return (
           </div>
 
           {/* Filter,Add,Action */}
-          {/* <div className={styles.topbar_filt_add_action_div}>
-      <div className={styles.topbar_filt_add_div}>
-      <div>
-          <button className='tbl_filter_btn'>
-                   <PiSlidersHorizontal/> Filter
-          </button>
-      </div>
+          <div className={styles.topbar_filt_add_action_div}>
+        <div className={styles.topbar_filt_add_div}>
 
 
-      <div>
-          <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
-           + Add
-          </button>
-      </div>
-      </div>
+        <div>
+            <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>setAdd_modal(true)}>
+             + Add
+            </button>
+        </div>
+        </div>
 
-   </div> */}
+     </div>
         </div>
         {/* End of Top Bar */}
 
@@ -562,6 +558,16 @@ return (
             setColor={setColor}
           />
         )}
+
+        {
+                        add_modal &&
+                        <AddTask
+                        show={add_modal}
+                        onHide={()=>setAdd_modal(false)}
+                        setToast_show={setToast_show}
+                        setToast_msg={setApi_del_ter_msg}
+                        setColor={setColor}/>
+                    }
 
         {toast_show && (
           <MessageToast

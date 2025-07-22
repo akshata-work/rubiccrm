@@ -67,7 +67,7 @@ function ExportLayout({data}) {
                                      </td>
              
                                      <td>
-                                     {val.sales_representative ? val.sales_representative : '-'}
+                                     {val.assigned_to_format ? val.assigned_to_format : '-'}
                                      </td>
 
                                      <td>

@@ -313,7 +313,7 @@ function CommentTab({setToast_show,setToast_msg,setColor,task_id}) {
      
     <Form.Group className={styles.add_form_grp}>
         <Form.Label className={styles.add_form_label}>
-            Comments
+            Comments <span>*</span>
         </Form.Label>
         <div className={styles.comment_textarea}>
     <Form.Control as='textarea'

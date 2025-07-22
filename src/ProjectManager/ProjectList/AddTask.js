@@ -17,10 +17,12 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import ClearTaskDataModal from './ClearTaskDataModal';
 import button_loader from '../../assets/button_loader.gif'
+import GetProjectListAPI from '../../CommonFunctions/GetProjectListAPI';
 
 function AddTask(props) {
      //FormData
      const [formData,setFormData] = useState({
+      project_id: '', //Only for add task is called from
       task_title: '',
       assigned_to: '',
       priority: '',
@@ -96,7 +98,7 @@ function AddTask(props) {
                   }
                   //console.log('res_body:',res_body)
 
-                  const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/${props.project_id}/tasks/add`,{
+                  const response = await fetch(`${process.env.REACT_APP_BASE_URL}projects/${props.project_id ? props.project_id : parseInt(formData.project_id)}/tasks/add`,{
                     method: 'POST',
                     headers: {
                       'Content-Type' : 'application/json',
@@ -149,6 +151,7 @@ function AddTask(props) {
      const validate = () =>
      {
          const {
+          project_id,
           task_title,
           assigned_to,
           priority,
@@ -173,7 +176,10 @@ function AddTask(props) {
 
          if(description === '') {newErrors.description = 'Please enter the description'}
          
-
+         if((!props.project_id) && (formData.project_id === ''))
+         {
+          newErrors.project_id = 'Please select the project'
+         }
 
          return newErrors
  
@@ -266,6 +272,36 @@ const handleOnclickOutsideParent = (event) =>
 
     //Priority
     const priority = PMSPriority
+
+    //Project List
+    const [project_arr,setProject_arr] = useState([])
+    useEffect(()=>{
+    
+                getProjectData()
+                
+    },[])
+            const getProjectData = async() =>
+            {
+                try
+                {
+                    const res_data = await GetProjectListAPI(auth_token)
+                    console.log('data:',res_data)
+                    if(res_data.status === '1')
+                    {
+                       
+                        //console.log('data:',data)
+                        setProject_arr(res_data.data)
+                    }
+                    else
+                    {
+                        setProject_arr([])
+                    }
+                }
+                catch(error)
+                {
+                    console.error('Api error:',error)
+                }
+            }
   return (
     <>
     <Modal
@@ -311,6 +347,40 @@ const handleOnclickOutsideParent = (event) =>
       </div>
     </div> */}
     {/* End of Add Parent */}
+
+    {
+      (!props.project_id) &&
+      <>
+       {/*Project*/}
+   <Form.Group className={styles.add_form_grp}>
+         <Form.Label className={styles.add_form_label}>
+         Project <span>*</span>
+         </Form.Label>
+         <Form.Select name='project_id'
+                      className={styles.add_form_input}
+                      value={formData.project_id}
+                      style={{ color: formData.project_id === "" ? "#CBCBCB" : "#000000",
+                        fontSize: formData.project_id === "" ? "13px" : "16px",
+                        fontWeight: formData.project_id === "" ? "300px" : "400", }} 
+                       onChange={(e)=> handleChange(e)}
+                       isInvalid={!!errors.project_id}>
+                     <option value='' disabled>Select</option>
+                     {
+                      project_arr.length !== 0 ?
+                      project_arr.map((val,index)=>{
+                        return <option value={val.id} key={index}>{val.project_name}</option>
+                      })
+                      :
+                      <option value='' disabled>0 Data</option>
+                     }
+         </Form.Select>
+         <Form.Control.Feedback type='invalid'>
+             {errors.project_id}
+         </Form.Control.Feedback>
+       </Form.Group>
+      </>
+    }
+
     {/* Task Title */}
     <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>

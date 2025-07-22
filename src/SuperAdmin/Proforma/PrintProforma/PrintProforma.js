@@ -31,7 +31,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
         const getDetails = async() =>
         {
            const res_data = await GetProformaDetailAPI(download_id,auth_token)
-           console.log('res_data_proforma_print:',res_data)
+           //console.log('res_data_proforma_print:',res_data)
            if(res_data.status === '1')
            {
              setDetail(res_data.data)
@@ -58,7 +58,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
   
   const get_gst_amt = (subtotal,gst_percentage) =>
   {
-    if(detail.gst_percentage && detail.quotation.sub_total)
+    if(gst_percentage && subtotal)
     {
       const amount = parseFloat(subtotal)
       const gst = (amount * parseInt(gst_percentage)) / 100;

@@ -64,6 +64,32 @@ function ViewLeads() {
           end: endOfMonth(new Date()),
          });
 
+     //List of users
+    const [user,setUser] = useState([])
+    useEffect(()=>{
+      getUser()
+    },[])
+
+    const getUser = async() =>
+    {
+         try
+                {
+                  const res_data = await GetUserList(auth_token);
+                  //console.log('user list:',res_data)
+                  if(res_data.status === '1')
+                  {
+                    setUser(res_data.data)
+                  }
+                  else 
+                  {
+                    setUser([])
+                  }
+                }
+                catch(error)
+                {
+                   console.error('API error:',error)
+                }
+    }
 
     //Pagination hook
     const [page_id,setPage_id] = useState(1)
@@ -75,7 +101,7 @@ function ViewLeads() {
     useEffect(()=>{
        setStatus_update_check(false) //Change so that it could hit api again
         get_leads()
-    },[status_update_check,page_id,reallocateLead_modal,dateRange.start,dateRange.end])
+    },[status_update_check,page_id,reallocateLead_modal,dateRange.start,dateRange.end,user])
 
 
     const get_leads = async () =>
@@ -107,6 +133,7 @@ function ViewLeads() {
                 ...val,
                 created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
                 closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
+                assigned_to_format: val.assigned_to ? get_assigned_to_name(val.assigned_to) : '-',
                 total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
                                   GetTotalRevenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
               }))
@@ -126,10 +153,19 @@ function ViewLeads() {
                   console.error('API error:',error)
                 }
         }
-
-
-   
-
+  
+    //Assigned to name
+    const get_assigned_to_name = (user_id) =>
+    {
+      if(user.length !== 0)
+      {
+        const result = user.find((val) => val.id === parseInt(user_id))
+        if(result)
+        {
+          return `${result.first_name} ${result.last_name}`
+        }
+      }
+    }
     //Sorting
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
@@ -818,6 +854,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                 ...val,
                 created_date: val.created ? format(new Date(val.created),'dd-MM-yyyy') : '-',
                 closure_date: val.estimated_closure_date ? format(new Date(val.estimated_closure_date),'dd-MM-yyyy') : '-',
+                 assigned_to_format: val.assigned_to ? get_assigned_to_name(val.assigned_to) : '-',
                 total_est_revenue: (val.estimated_revenue || val.estimated_revenue_annually || val.estimated_revenue_monthly) ? 
                                   GetTotalRevenue(val.estimated_revenue,val.estimated_revenue_annually,val.estimated_revenue_monthly) : '-'
               }))
@@ -869,7 +906,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
              val.full_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.status?.toLowerCase().includes(e.target.value.toLowerCase())  ||
-             val.sales_representative?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+             val.assigned_to_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.closure_date?.toLowerCase().includes(e.target.value.toLowerCase()) ||
              val.total_est_revenue?.toLowerCase().includes(e.target.value.toLowerCase())
 
@@ -929,7 +966,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         { label: 'Created Date', key: 'created_date' },
         { label: 'Lead Name', key: 'full_name' },
         { label: 'Company Name', key: 'company_name' },
-        { label: 'Handled By', key: 'sales_representative' },
+        { label: 'Handled By', key: 'assigned_to_format' },
         { label: 'Status', key: 'status' },
         { label: 'Estimated Closure Date', key: 'closure_date' },
          { label: 'Estimated Revenue', key: 'total_est_revenue' }
@@ -977,32 +1014,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
         setReallocateLead_modal(true)
       }
 
-       //List of users
-    const [user,setUser] = useState([])
-    useEffect(()=>{
-      getUser()
-    },[])
-
-    const getUser = async() =>
-    {
-         try
-                {
-                  const res_data = await GetUserList(auth_token);
-                  //console.log('user list:',res_data)
-                  if(res_data.status === '1')
-                  {
-                    setUser(res_data.data)
-                  }
-                  else 
-                  {
-                    setUser([])
-                  }
-                }
-                catch(error)
-                {
-                   console.error('API error:',error)
-                }
-    }
+      
 
     const onkey_down = (e) =>
   {
@@ -1356,10 +1368,10 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                     <div className='d-flex gap-2 align-items-center'>
                             Handled By <div className='d-flex gap-0 flex-column'>
                                 <FaAngleUp className={styles.list_angle} 
-                                onClick={() => handleSort('sales_representative')}
+                                onClick={() => handleSort('assigned_to_format')}
                                 />
                                 <FaAngleDown className={styles.list_angle} 
-                                onClick={() => handleSort('sales_representative')}
+                                onClick={() => handleSort('assigned_to_format')}
                                 />
                                 </div>
                         </div>
@@ -1436,7 +1448,7 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                         </td>
 
                         <td>
-                        {lead.sales_representative !== 'undefined' && lead.sales_representative !== null ? lead.sales_representative : '-'}
+                        {lead.assigned_to_format}
                             
                         </td>
                         
