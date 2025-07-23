@@ -47,7 +47,6 @@ function EditModal(props) {
       dob: '',
       joining_date: '',
       addr: '',
-      password: ''
    })
 
 
@@ -82,7 +81,7 @@ const [selectedOptions, setSelectedOptions] = useState([]);
         dob: data.dob ? format(new Date(data.dob),'yyyy-MM-dd'): '',
         joining_date: data.joining_date ? data.joining_date : '',
         addr: data.address ? data.address : '',
-        password: data.password ? data.password : ''
+        password: '', //Since cannot convert hash password
        })
 
        //Department multiselect
@@ -169,7 +168,10 @@ const [selectedOptions, setSelectedOptions] = useState([]);
            dob: formData.dob,
            joining_date: formData.joining_date,
            address: formData.addr,
-           //password_hash: formData.password, //Uncomment once added in api
+           ...(formData.password !== '' && {
+             password_hash: formData.password,
+           })
+           
         }
        //console.log('res_body:',res_body)
         const response = await fetch(`${process.env.REACT_APP_BASE_URL}users/edit/${props.edit_id}`,{
@@ -234,7 +236,6 @@ const [selectedOptions, setSelectedOptions] = useState([]);
           dob,
           joining_date,
           addr,
-          password
        } = {...formData}
 
        const newErrors = {}
@@ -264,7 +265,6 @@ const [selectedOptions, setSelectedOptions] = useState([]);
 
        if(addr === '') {newErrors.addr = 'Please enter the address'}
 
-       if(password === '') {newErrors.password = 'Please enter the password'}
 
 
        return newErrors
@@ -414,34 +414,6 @@ const user_role_arr = AddUserRole
        </Form.Group>
 
        {/* Department */}
-       {/* <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Department <span>*</span>
-         </Form.Label>
-         <Form.Select name='dept'
-                      className={styles.add_form_input}
-                      value={formData.dept}
-                      style={{ color: formData.dept === "" ? "#CBCBCB" : "#000000",
-                        fontSize: formData.dept === "" ? "13px" : "16px",
-                        fontWeight: formData.dept === "" ? "300px" : "400", }} 
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.dept}>
-                     <option value='' disabled>Select</option>
-                     {
-                       ((dept_arr.length !== 0) &&
-                    (dept_arr.filter((val)=>val.status !== 0).length !==0 )) ?
-                       dept_arr.filter((val)=>val.status !== 0).map((val,index)=>{
-                         return <option value={val.id} key={index}>{val.department_name}</option>
-                       })
-                       :
-                       <option value='' disabled>0 Data</option>
-                     }
-                     
-         </Form.Select>
-         <Form.Control.Feedback type='invalid'>
-             {errors.dept}
-         </Form.Control.Feedback>
-       </Form.Group> */}
         <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
          Department <span>*</span>
@@ -527,7 +499,7 @@ const user_role_arr = AddUserRole
     {/* password */}
            <Form.Group className={styles.add_form_grp}>
                 <Form.Label className={styles.add_form_label}>
-                Password <span>*</span>
+                Password
                 </Form.Label>
                 <div className={styles.password_input_div}>
                 <Form.Control type={show_hide ? 'text' : 'password'}
@@ -536,7 +508,7 @@ const user_role_arr = AddUserRole
                               className={styles.add_form_input}
                               value={formData.password}
                               onChange={(e)=> handleChange(e)}
-                              isInvalid={!!errors.password}/>
+                              />
                 {
                   !show_hide &&
                   <FaRegEyeSlash className={styles.password_icon}
@@ -549,9 +521,6 @@ const user_role_arr = AddUserRole
                 }
                 
                 </div>
-                <Form.Control.Feedback type='invalid'>
-                    {errors.password}
-                </Form.Control.Feedback>
               </Form.Group>
 
 

@@ -43,10 +43,9 @@ function EditTask(props) {
    
      //Details
       const auth_token = useSelector((state)=>state.crm_authData.token)
-     const reg_id = useSelector((state)=>state.crm_authData.reg_id)
      const getDetails = async(id) =>
      {
-       const res_data = await GetTaskDetails(props.taskId,auth_token,reg_id)
+       const res_data = await GetTaskDetails(role_id,auth_token,props.taskId)
        //console.log('res_data_edit:',res_data)
        if(res_data.success)
        {

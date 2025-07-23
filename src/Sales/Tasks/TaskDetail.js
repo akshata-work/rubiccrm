@@ -63,12 +63,12 @@ function TaskDetail() {
 
   //Details
    const auth_token = useSelector((state)=>state.crm_authData.token)
-  const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+  const role_id = useSelector((state)=>state.crm_authData.role_id)
   const [data_detail,setData_detail] = useState({})
   const [loading,setLoading] = useState(false)
   const getDetails = async(id) =>
   {
-    const res_data = await GetTaskDetails(id,auth_token,reg_id)
+    const res_data = await GetTaskDetails(role_id,auth_token,id)
     //console.log('res_data:',res_data)
     if(res_data.success)
     {
@@ -249,7 +249,7 @@ function TaskDetail() {
     </div>
     <div className={styles.task_content_div}>
       <Row className='m-0'>
-          <Col lg={7} className={styles.task_detail_info_col}>
+          <Col lg={12}>
              <div className={styles.task_detail_info_main_div}>
                <p className={styles.task_detail_title}>
                {data_detail.title ? data_detail.title : '-'}
@@ -673,30 +673,7 @@ function TaskDetail() {
   </Tabs> */}
           </Col>
 
-          <Col lg={5} className='p-0'>
-          {/* Progress Bar */}
-           <div className={styles.task_detail_progress_main_div}>
-             <p className={styles.task_detail_progress_title}>
-             Project Stats
-             </p>
-
-             <ProgressBarComp name='Progress' percentage='60'/>
-           </div>
-          {/* End of Progress Bar */}
-
-          {/* Created Div */}
-          <div className={styles.tast_detail_created_main_div}>
-            <p>
-            Created 19 December 2024 at 14:02
-            </p>
-
-            <p>
-            Updated 19 December 2024 at 14:02
-            </p>
-
-          </div>
-          {/* End of Created div */}
-          </Col>
+         
       </Row>
       
     </div>

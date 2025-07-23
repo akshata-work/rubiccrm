@@ -34,7 +34,6 @@ function ClearEditDataModal(props) {
           dob: '',
           joining_date: '',
           addr: '',
-          password: ''
        })
 
        props.setSelectedOptions([])

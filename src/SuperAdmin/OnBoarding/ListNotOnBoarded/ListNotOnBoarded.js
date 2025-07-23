@@ -15,10 +15,14 @@ import NoDataFound from '../../CommonComponent/NoDataFound';
 import { useSelector } from 'react-redux';
 import Loader from '../../../CommonComponents/Loader';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
+import { useNavigate } from 'react-router-dom';
 
 
 const AddOnboarding =lazy(()=> import('./AddOnboarding')) ;
 const MessageToast =lazy(()=> import('../../CommonComponent/MessageToast')) ;
+
+//Note 
+//In this page on click on the client Name redirecting to client details page this is not there in Onboarding user role
 
 function ListNotOnBoarded() {
     const [leads,setLeads] = useState([])
@@ -170,7 +174,17 @@ function ListNotOnBoarded() {
     }
   }
 
-   
+   //Navigate
+         const navigate = useNavigate()
+    // Detail page
+          const client_detail_fun = (id) =>
+          {
+             navigate('/cilent-details',{
+                state:{
+                    client_id: id
+                }
+             })
+          }
   return (
     <>
     {
@@ -255,8 +269,11 @@ function ListNotOnBoarded() {
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                      {lead.company_name !== 'undefined' && lead.company_name !== null ? lead.company_name : '-'}
-                          
+                      
+                         <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                         onClick={() => client_detail_fun(lead.id)}>
+                        {lead.company_name ? lead.company_name : '-'}
+                            </div>  
                       </td>
                       <td>
                       {lead.service_code_str ? 

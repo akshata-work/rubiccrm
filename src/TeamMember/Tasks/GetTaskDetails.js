@@ -1,6 +1,6 @@
-export const GetTaskDetails = async(id,auth_token,reg_id) =>
+export const GetTaskDetails = async(role_id,auth_token,id) =>
     {
-        const response = await fetch(`${process.env.REACT_APP_BASE_URL}internal_tasks/view/${id}/${reg_id}`,{
+        const response = await fetch(`${process.env.REACT_APP_BASE_URL}internal_tasks/view/${id}/${role_id}`,{
             method: 'GET',
             headers: {
               'Content-Type': 'application/json',

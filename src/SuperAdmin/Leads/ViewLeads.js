@@ -1447,8 +1447,8 @@ const options3 = generateOptions('chart-tooltip-doughnut-4', {
                         </td>
 
                         <td>
-                        {lead.assigned_to_format}
-                            
+                        {lead.assigned_to_format} 
+                            {/* Told to print assigned_to over here first it was sales_representatives */}
                         </td>
                         
                          <td>
