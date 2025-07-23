@@ -21,8 +21,6 @@ import { format } from 'date-fns';
 import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation';
 import { AddPayScale } from '../../CommonData/AddPayScale';
 import Loader from '../../CommonComponents/Loader';
-import useGetMyServices from './CommonFunction/useGetMyServices';
-import useGetHosting from './CommonFunction/useGetHosting';
 
 //Icons
 import { RiIndeterminateCircleLine } from "react-icons/ri";
@@ -71,6 +69,8 @@ function ClientDetails() {
         {
           setClientId(client_id)
           get_client_details(client_id)
+          get_service_fun(client_id)
+          get_hosting_fun(client_id)
         }
       }
       else
@@ -86,6 +86,8 @@ function ClientDetails() {
     const auth_token = useSelector((state) => state.crm_authData.token)
     const [loading,setLoading] = useState(false)
     const [clientData,setClientData] = useState({})
+    const [my_service_arr,setMy_service_arr] = useState([])
+    const [my_hosting_arr,setMy_hosting_arr] = useState([])
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
@@ -100,32 +102,65 @@ function ClientDetails() {
           setClientData({})
         }
     }
-
-   //Timeline arr
-  //  const timeline_dummy_data = [
-  //   {
-  //       id:  1,
-  //       name: "Digital Marketing",
-  //       date: "13-Feb-23",
-  //       by: "Project description",
-  //       info:[
-  //           {
-  //               id: 1,
-  //               name: 'Vikash Kumar',
-  //               meeting_name: "Meeting with Design Team",
-  //               desg: "Complete",
-  //               date_by: " 12 November 2025, by Vikash Kumar"
-  //           },
-  //       ]
-  //   },
-  //   {
-  //       id:  2,
-  //       name: "Digital Marketing",
-  //       date: "14-Feb-23",
-  //       by: "Project description",
-  //       info:[]
-  //   }
-  // ]
+   
+    //Service Array
+      const get_service_fun = async (id) =>
+           {
+               try
+               {
+                 const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/services/${id}`,{
+                   method: 'GET',
+                   headers: {
+                       'x-auth-token': auth_token
+                   }
+                 })
+   
+                 const res_data = await response.json()
+                //  console.log(`${process.env.REACT_APP_BASE_URL}client/services/${id}`)
+                //  console.log('res_data_my_ser:',res_data)
+                 if(res_data.status === '1')
+                 {
+                    setMy_service_arr(res_data.data)
+                 }
+                 else
+                 {
+                    setMy_service_arr([])
+                 }
+               }
+               catch(error)
+               {
+                   console.error('Application errors:',error)
+               }
+   
+           }
+      //Hosting Array
+      const get_hosting_fun = async (id) =>
+           {
+               try
+               {
+                 const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/hostings/${id}`,{
+                   method: 'GET',
+                   headers: {
+                       'x-auth-token': auth_token
+                   }
+                 })
+   
+                 const res_data = await response.json()
+                 if(res_data.status === '1')
+                 {
+                    setMy_hosting_arr(res_data.data)
+                 }
+                 else
+                 {
+                    setMy_hosting_arr([])
+                 }
+               }
+               catch(error)
+               {
+                   console.error('Application errors:',error)
+               }
+   
+           }
 
    //Edit Page
    const edit_fun = () =>
@@ -191,13 +226,7 @@ function ClientDetails() {
       }
     }
 
-    //Get Services
-    const my_service_arr = useGetMyServices(clientId,service_modal)
-    //console.log('my_service_arr:',my_service_arr)
 
-    //Get Hosting
-    const my_hosting_arr = useGetHosting(clientId)
-    //console.log('my_hosting_arr:',my_hosting_arr)
 
      //Get total Service
    const get_total_fun = () =>

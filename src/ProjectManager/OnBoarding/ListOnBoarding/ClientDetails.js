@@ -16,8 +16,6 @@ import { GetClientDetailAPI } from './GetClientDetailAPI';
 
 import { format } from 'date-fns';
 import Loader from '../../../CommonComponents/Loader';
-import useGetMyServices from './useGetMyServices';
-import useGetHosting from './useGetHosting';
 
 //Icons
 import useGetIndustries from '../../../CustomHooks/useGetIndustries';
@@ -29,7 +27,7 @@ function ClientDetails() {
     const navigate = useNavigate()
     const location = useLocation()
     const [clientId,setClientId] = useState()
-
+   
 
 
 
@@ -41,6 +39,8 @@ function ClientDetails() {
         {
           setClientId(client_id)
           get_client_details(client_id)
+          get_service_fun(client_id)
+          get_hosting_fun(client_id)
         }
       }
       else
@@ -53,6 +53,8 @@ function ClientDetails() {
     const auth_token = useSelector((state) => state.crm_authData.token)
     const [loading,setLoading] = useState(false)
     const [clientData,setClientData] = useState({})
+     const [my_service_arr,setMy_service_arr] = useState([])
+     const [my_hosting_arr,setMy_hosting_arr] = useState([])
     const get_client_details = async (id) =>
     {
         const res_data = await GetClientDetailAPI(id,auth_token)
@@ -67,6 +69,66 @@ function ClientDetails() {
           setClientData({})
         }
     }
+
+    //Services
+     const get_service_fun = async (id) =>
+           {
+               try
+               {
+                 const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/services/${id}`,{
+                   method: 'GET',
+                   headers: {
+                       'x-auth-token': auth_token
+                   }
+                 })
+   
+                 const res_data = await response.json()
+                //  console.log(`${process.env.REACT_APP_BASE_URL}client/services/${id}`)
+                //console.log('res_data_my_ser:',res_data)
+                 if(res_data.status === '1')
+                 {
+                    setMy_service_arr(res_data.data)
+                 }
+                 else
+                 {
+                    setMy_service_arr([])
+                 }
+               }
+               catch(error)
+               {
+                   console.error('Application errors:',error)
+               }
+   
+           }
+
+    //Hosting
+     const get_hosting_fun = async (id) =>
+           {
+               try
+               {
+                 const response = await fetch(`${process.env.REACT_APP_BASE_URL}client/hostings/${id}`,{
+                   method: 'GET',
+                   headers: {
+                       'x-auth-token': auth_token
+                   }
+                 })
+   
+                 const res_data = await response.json()
+                 if(res_data.status === '1')
+                 {
+                    setMy_hosting_arr(res_data.data)
+                 }
+                 else
+                 {
+                    setMy_hosting_arr([])
+                 }
+               }
+               catch(error)
+               {
+                   console.error('Application errors:',error)
+               }
+   
+           }
 
 
 
@@ -121,18 +183,6 @@ function ClientDetails() {
       }
     }
 
-    
-
-     
-
-      
-     //Get Services
-    const my_service_arr = useGetMyServices(clientId)
-    //console.log('my_service_arr:',my_service_arr)
-
-    //Get Hosting
-    const my_hosting_arr = useGetHosting(clientId)
-    //console.log('my_hosting_arr:',my_hosting_arr)
      
      
   //Project Details page

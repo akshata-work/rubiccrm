@@ -20,6 +20,8 @@ import { format } from 'date-fns';
 import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import { GetOnBoardingList } from './GetOnBoardingList';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
+import AttachmentModal from './AttachmentModal';
+import { GrAttachment } from "react-icons/gr";
 
 
 const EditOnboarding =lazy(()=> import('./EditOnboarding')) ;
@@ -56,6 +58,8 @@ function ListOnBoarding() {
                                               format(new Date(val.onboarding_date),'dd-MM-yyyy'): '-', 
                       status_str: val.status !== 'undefined' && val.status !== null ?
                                   val.status === 1 ? 'Active' : 'In Active': '-', 
+                     upload_sort_format: (val.agreement_file || val.document_file) ?
+                                      `${val.agreement_file ? `${val.agreement_file},` : ''}${val.document_file ? val.document_file : ''}` : '-' 
                    }))
    
                    //console.log('data:',data)
@@ -97,7 +101,9 @@ function ListOnBoarding() {
                          val.onboarding_date_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                          val.payment_status?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                          val.payment_utr?.toLowerCase().includes(e.target.value.toLowerCase())  ||
-                         val.status_str?.toLowerCase().includes(e.target.value.toLowerCase())  
+                         val.status_str?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                         val.agreement_file?.toLowerCase().includes(e.target.value.toLowerCase())  ||
+                         val.document_file?.toLowerCase().includes(e.target.value.toLowerCase())   
                         )
                          
                         //console.log('filtered_data:',filtered_data)
@@ -129,6 +135,17 @@ function ListOnBoarding() {
       onHandle_fun(e)
     }
   }
+
+  //Attachment
+      const [attachment_modal,setAttachment_modal] = useState(false)
+      const [attachment_agree,setAttachment_agree] = useState('')
+      const [attachment_doc,setAttachment_doc] = useState('')
+      const open_attachment = (agree,doc) =>
+      {
+          setAttachment_modal(true)
+          setAttachment_agree(agree)
+          setAttachment_doc(doc)
+      }
      return (
        <>
        {
@@ -204,6 +221,15 @@ function ListOnBoarding() {
                            </div>
                        </th>
 
+                        <th>
+                       <div className='d-flex gap-2 align-items-center'>
+                               Attachment <div className='d-flex gap-0 flex-column'>
+                                   <FaAngleUp className={styles.list_angle} onClick={() => handleSort('upload_sort_format')}/>
+                                   <FaAngleDown className={styles.list_angle} onClick={() => handleSort('upload_sort_format')}/>
+                                   </div>
+                           </div>
+                       </th>
+
                        <th>
                        <div className='d-flex gap-2 align-items-center'>
                                Status <div className='d-flex gap-0 flex-column'>
@@ -238,6 +264,20 @@ function ListOnBoarding() {
                          {lead.payment_utr ? lead.payment_utr : '-'}
                              
                          </td>
+                         
+                         <td>
+                        {
+                          (lead.agreement_file || lead.document_file) ? 
+                          <div className={styles.task_tbl_date_attahment_main_div} 
+                               style={{cursor: 'pointer'}} 
+                               onClick={()=>open_attachment(lead.agreement_file,lead.document_file)}
+                               >
+                            <GrAttachment/>  View Attachment
+                          </div>
+                         : 
+                         '-'}
+                            
+                        </td>
 
                          <td>
                            {lead.status_str}
@@ -279,6 +319,14 @@ function ListOnBoarding() {
          setColor={setColor}/>
        }
 
+{
+           attachment_modal &&
+       <AttachmentModal
+        show={attachment_modal}
+        onHide={()=>setAttachment_modal(false)}
+        attachment_agree={attachment_agree}
+        attachment_doc={attachment_doc}/>
+       }
        {/* Toast */}
     {
       toast_show &&

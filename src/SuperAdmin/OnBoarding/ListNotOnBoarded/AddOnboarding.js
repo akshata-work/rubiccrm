@@ -408,8 +408,8 @@ function AddOnboarding(props) {
                                   add_editOnHide={()=>props.onHide()}
                                   setClear_check={setClear_check}/>
                                 }
-    {console.log('formData:',formData)}
-    {console.log('errors:',errors)}
+    {/* {console.log('formData:',formData)}
+    {console.log('errors:',errors)} */}
 
     </>
   )

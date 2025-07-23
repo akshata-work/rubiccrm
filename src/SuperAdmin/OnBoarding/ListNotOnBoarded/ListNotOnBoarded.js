@@ -16,6 +16,7 @@ import { useSelector } from 'react-redux';
 import Loader from '../../../CommonComponents/Loader';
 import { GetUserList } from '../../../CommonFunctions/GetUserList';
 
+
 const AddOnboarding =lazy(()=> import('./AddOnboarding')) ;
 const MessageToast =lazy(()=> import('../../CommonComponent/MessageToast')) ;
 
@@ -64,8 +65,9 @@ function ListNotOnBoarded() {
                   status_name: val.status !== 'undefined' && val.status !== null ?
                                val.status === 1 ? 'Active' : 'In Active' : '-',
                   assigned_to_name: val.assigned_to !== 'undefined' && val.assigned_to !== null ?
-                                     getUserName(val.assigned_to,res_data_user) : ''
-                }))
+                                     getUserName(val.assigned_to,res_data_user) : '-',
+                  
+                })) 
 
                 //console.log('data_formated:',data)
                 setLeads(data)
@@ -167,6 +169,8 @@ function ListNotOnBoarded() {
       onHandle_fun(e)
     }
   }
+
+   
   return (
     <>
     {
@@ -273,7 +277,6 @@ function ListNotOnBoarded() {
                       {lead.assigned_to_name}
                           
                       </td>
-
                       <td>
                         {lead.status_name}
                         </td>
@@ -309,7 +312,9 @@ function ListNotOnBoarded() {
       setToast_show={setToast_show}
       setColor={setColor}/>
    }
- 
+   
+   
+
  
      {/* Toast */}
      {
