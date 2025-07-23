@@ -21,7 +21,6 @@ import useGetHosting from './useGetHosting';
 
 //Icons
 import useGetIndustries from '../../../CustomHooks/useGetIndustries';
-import { GetUserList } from '../../../CommonFunctions/GetUserList';
 import { StateList } from '../../../CommonData/StateList';
 
 const MessageToast = lazy(() => import('../../../SuperAdmin/CommonComponent/MessageToast')) ;
@@ -33,13 +32,6 @@ function ClientDetails() {
 
 
 
-     //Get Services
-    const my_service_arr = useGetMyServices(clientId)
-    //console.log('my_service_arr:',my_service_arr)
-
-    //Get Hosting
-    const my_hosting_arr = useGetHosting(clientId)
-    //console.log('my_hosting_arr:',my_hosting_arr)
 
     useEffect(()=>{
       if(location.state !== null)
@@ -55,7 +47,7 @@ function ClientDetails() {
       {
         navigate('/view-clients')
       }
-    },[location,my_service_arr,my_hosting_arr])
+    },[location])
    
     //Token
     const auth_token = useSelector((state) => state.crm_authData.token)
@@ -131,56 +123,18 @@ function ClientDetails() {
 
     
 
-      const [reffer_user,setReffer_user] = useState([])
-      useEffect(()=>{
-        getUser()
-      },[])
-                            
-      const getUser = async() =>
-      {
-        try
-        {
-          const res_data = await GetUserList(auth_token);
-          //console.log('user list:',res_data)
-          if(res_data.status === '1')
-          {
-            setReffer_user(res_data.data)
-          }
-          else 
-          {
-            setReffer_user([])
-          }
-          }
-          catch(error)
-          {
-            console.error('API error:',error)
-          }
-      }
+     
 
       
-     
-      const getReferName = (id) =>
-      {
-        if(id !== '0')
-        {
-          const referredUser = reffer_user.find(val => val.id === parseInt(id)); //if reffer_user is empty array or match is not found than it will return undefined
-          if(referredUser)
-          {
-            return `${referredUser.first_name} ${referredUser.last_name}`
-          }
-          else
-          {
-            return '-'
-          }
-        }
-        else
-        {
-          return 'Other'
-        }
-      }
-    
-     
+     //Get Services
+    const my_service_arr = useGetMyServices(clientId)
+    //console.log('my_service_arr:',my_service_arr)
 
+    //Get Hosting
+    const my_hosting_arr = useGetHosting(clientId)
+    //console.log('my_hosting_arr:',my_hosting_arr)
+     
+     
   //Project Details page
         const proj_detail_fun = (id) =>
         {
@@ -200,6 +154,7 @@ function ClientDetails() {
             }
            })
     }
+    
       return (
     <>
     {

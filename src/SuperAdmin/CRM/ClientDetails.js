@@ -61,13 +61,7 @@ function ClientDetails() {
 
     const [updateStatusModal,setUpdateStatusModal] = useState(false)
 
-     //Get Services
-    const my_service_arr = useGetMyServices(clientId,service_modal)
-    //console.log('my_service_arr:',my_service_arr)
-
-    //Get Hosting
-    const my_hosting_arr = useGetHosting(clientId)
-    //console.log('my_hosting_arr:',my_hosting_arr)
+     
 
     useEffect(()=>{
       if(location.state !== null)
@@ -86,7 +80,7 @@ function ClientDetails() {
     },[location,termination_modal,
        service_modal,contact_modal,
        contact_add_modal,contact_del_modal,
-       updateStatusModal,my_service_arr,my_hosting_arr])
+       updateStatusModal])
    
     //Token
     const auth_token = useSelector((state) => state.crm_authData.token)
@@ -196,6 +190,14 @@ function ClientDetails() {
           } 
       }
     }
+
+    //Get Services
+    const my_service_arr = useGetMyServices(clientId,service_modal)
+    //console.log('my_service_arr:',my_service_arr)
+
+    //Get Hosting
+    const my_hosting_arr = useGetHosting(clientId)
+    //console.log('my_hosting_arr:',my_hosting_arr)
 
      //Get total Service
    const get_total_fun = () =>

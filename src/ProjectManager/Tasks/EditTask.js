@@ -98,6 +98,7 @@ function EditTask(props) {
 
    //On Submit
    const [save_check,setSave_check] = useState(false)
+   const role_id = useSelector((state)=>state.crm_authData.role_id)
    const handleSubmit = async(e) =>
    {
       e.preventDefault()
@@ -115,7 +116,7 @@ function EditTask(props) {
           const formdata = new FormData()
           formdata.append('title',formData.subject)
           formdata.append('description',formData.desc)
-          formdata.append('assigned_by',reg_id)
+          formdata.append('assigned_by',role_id)
           formdata.append('assigned_to',formData.assigned_to)
           formdata.append('priority',formData.priority)
           formdata.append('due_date',formData.due_date)
@@ -193,7 +194,6 @@ function EditTask(props) {
 
        if(assigned_to === '') {newErrors.assigned_to = 'Please select assigned to'}
 
-       if(attachment_url === '') {newErrors.attachment_url = 'Please enter the attachment url'}
        
        if (attachment_url !== "" && !urlPattern.test(attachment_url)) {
          newErrors.attachment_url = "Please enter valid the attachment url";
@@ -375,7 +375,7 @@ Assigned to <span>*</span>
 {/* Attachment URL  */}
 <Form.Group className={styles.add_form_grp}>
          <Form.Label className={styles.add_form_label}>
-         Attachment URL <span>*</span>
+         Attachment URL
          </Form.Label>
          <Form.Control type='text'
                        name='attachment_url'

@@ -63,7 +63,7 @@ function CreateTask(props) {
          
              //On Submit
              const auth_token = useSelector((state)=>state.crm_authData.token)
-             const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+             const role_id = useSelector((state)=>state.crm_authData.role_id)
              const [save_check,setSave_check] = useState(false)
              const handleSubmit = async(e) =>
              {
@@ -82,7 +82,7 @@ function CreateTask(props) {
                     const formdata = new FormData()
                     formdata.append('title',formData.subject)
                     formdata.append('description',formData.desc)
-                    formdata.append('assigned_by',reg_id)
+                    formdata.append('assigned_by',role_id)
                     formdata.append('assigned_to',formData.assigned_to)
                     formdata.append('priority',formData.priority)
                     formdata.append('due_date',formData.due_date)

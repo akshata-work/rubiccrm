@@ -20,6 +20,7 @@ import DeleteModal from './DeleteModal';
 import UpdateStatus from './UpdateStatus';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../CommonComponent/NoDataFound';
+import { InternalTaskStatus } from '../../CommonData/InternalTaskStatus';
 
 function ListTasks() {
    
@@ -28,19 +29,20 @@ function ListTasks() {
     const [addTask,setAddTask] = useState(false)
      const [delete_modal,setDelete_modal] = useState(false)
      const [update_status_modal,setUpdate_status_modal] = useState(false)
+    const [user,setUser] = useState([])
     
         useEffect(()=>{
             getTask()
-        },[addTask,delete_modal,update_status_modal])
+        },[addTask,delete_modal,update_status_modal,user])
         
          const auth_token = useSelector((state)=>state.crm_authData.token)
-        const reg_id = useSelector((state)=>state.crm_authData.reg_id)
+        const role_id = useSelector((state)=>state.crm_authData.role_id)
         const [loading,setLoading] = useState(false)
         const getTask = async() =>
         {
             try
             {
-              const response = await fetch(`${process.env.REACT_APP_BASE_URL}internal_tasks/list/${reg_id}`,{
+              const response = await fetch(`${process.env.REACT_APP_BASE_URL}internal_tasks/list/${role_id}`,{
                 method: 'GET',
                 headers: {
                     'x-secret-key': process.env.REACT_APP_SECRET_KEY
@@ -48,10 +50,16 @@ function ListTasks() {
               })
 
               const res_data = await response.json()
-              //console.log('res_data_task_list:',res_data)
+              console.log('res_data_task_list:',res_data)
               if(res_data.success)
               {
-                setTask(res_data.tasks)
+                const data = res_data.tasks.map((val)=>({
+                  ...val,
+                  assigned_by_format: val.assigned_by ? getassigned_by_to(val.assigned_by) : '-',
+                  assigned_to_format: val.assigned_to ? getassigned_by_to(val.assigned_to) : '-',
+                  status_format: val.status ? get_status(val.status) : '-'
+                }))
+                setTask(data)
                 setLoading(true)
               }
               else
@@ -86,7 +94,6 @@ function ListTasks() {
 
     //Get User
 
-    const [user,setUser] = useState([])
     useEffect(()=>{
 
         getUser()
@@ -111,7 +118,7 @@ function ListTasks() {
        console.error('API error:',error)
     }
    }
-    const getassigned_by = (id) =>
+    const getassigned_by_to = (id) =>
     {
        if(user.length !== 0)
        {
@@ -178,6 +185,21 @@ function ListTasks() {
         const sortedData = GetTableSortColumn(task,column,sortConfig, setSortConfig)
                   setTask(sortedData);
               };
+
+    //Status
+    const status_arr = InternalTaskStatus
+
+    const get_status = (id) =>
+    {
+      if(status_arr.length !== 0)
+      {
+        const result = status_arr.find((val)=>val.value === id)
+        if(result)
+        {
+          return result.name
+        }
+      }
+    }
   return (
     <>
     {
@@ -195,7 +217,7 @@ function ListTasks() {
             </p>
          </div> */}
          <p className={styles.task_tbl_name}>
-        All Task
+        All Tasks
         </p>
 
          <button className={`${styles.task_add_btn} tbl_add_btn`} onClick={()=>setAddTask(true)}>
@@ -230,8 +252,17 @@ function ListTasks() {
                     <th>
                       <div className='d-flex gap-2 align-items-center'>
                                 Assigned By <div className='d-flex gap-0 flex-column'>
-                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('assigned_by')}/>
-                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('assigned_by')}/>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('assigned_by_format')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('assigned_by_format')}/>
+                       </div>
+                      </div>
+                    </th>
+
+                     <th>
+                      <div className='d-flex gap-2 align-items-center'>
+                                Assigned To <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('assigned_to_format')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('assigned_to_format')}/>
                        </div>
                       </div>
                     </th>
@@ -264,6 +295,16 @@ function ListTasks() {
                       
                     </th>
 
+                     <th>
+                       <div className='d-flex gap-2 align-items-center'>
+                                Status  <div className='d-flex gap-0 flex-column'>
+                                    <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_format')}/>
+                                    <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_format')}/>
+                       </div>
+                      </div>
+                      
+                    </th>
+
                     <th></th>
                 </tr>
             </thead>
@@ -276,8 +317,11 @@ function ListTasks() {
                         </td>
 
                         <td>
-                        {val.assigned_by !== 'undefined' && val.assigned_by !== null ? getassigned_by(val.assigned_by ): '-'}
-                            
+                        {val.assigned_by_format}
+                        </td>
+
+                        <td>
+                        {val.assigned_to_format}
                         </td>
 
                         <td>
@@ -299,7 +343,7 @@ function ListTasks() {
                             <GrAttachment/>  View Attachment
                           </div>
                          : 
-                         ''}
+                         '-'}
                             
                         </td>
                         <td>
@@ -313,6 +357,10 @@ function ListTasks() {
                     </div> 
                     : '-'}
                             
+                        </td>
+
+                         <td>
+                        {val.status_format}
                         </td>
 
                         <td>

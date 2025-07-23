@@ -1655,20 +1655,33 @@ function AddClient() {
           </Row>
 
           <Row className='mb-3'>
+          
           <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            City <span>*</span>
+            Country <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
-                          name='city'
-                          placeholder='Enter City'
-                          className={styles.add_form_input}
-                          value={formData.city}
+            <Form.Select name='country'
+                         className={styles.add_form_input}
+                         value={formData.country}
+                         style={{ color: formData.country === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.country === "" ? "13px" : "16px",
+                          fontWeight: formData.country === "" ? "300px" : "400", }}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.city}/>
+                          isInvalid={!!errors.country}>
+                        <option value='' disabled>Select</option>
+                        {
+                          country_arr.length !== 0 ?
+                          country_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
+                        
+            </Form.Select>
             <Form.Control.Feedback type='invalid'>
-                {errors.city}
+                {errors.country}
             </Form.Control.Feedback>
           </Form.Group>
           </Col>
@@ -1706,32 +1719,21 @@ function AddClient() {
           <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Country <span>*</span>
+            City <span>*</span>
             </Form.Label>
-            <Form.Select name='country'
-                         className={styles.add_form_input}
-                         value={formData.country}
-                         style={{ color: formData.country === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.country === "" ? "13px" : "16px",
-                          fontWeight: formData.country === "" ? "300px" : "400", }}
+            <Form.Control type='text'
+                          name='city'
+                          placeholder='Enter City'
+                          className={styles.add_form_input}
+                          value={formData.city}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.country}>
-                        <option value='' disabled>Select</option>
-                        {
-                          country_arr.length !== 0 ?
-                          country_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.name}</option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                        }
-                        
-            </Form.Select>
+                          isInvalid={!!errors.city}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.country}
+                {errors.city}
             </Form.Control.Feedback>
           </Form.Group>
           </Col>
+
 
           <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
