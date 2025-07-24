@@ -15,7 +15,6 @@ import { Col, Dropdown, Row, Table } from 'react-bootstrap';
 import { GetTableSortColumn } from '../../CommonFunctions/GetTableSortColumn';
 import NoDataFound from '../../SuperAdmin/CommonComponent/NoDataFound';
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
-import EditPMS from './EditPMS';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import AddTask from './AddTask';
 import Loader from '../../CommonComponents/Loader';
@@ -49,7 +48,6 @@ function ProjectDetails() {
      const [addModal,setAddModal] = useState(false)
       const [auto_task,setAuto_task] = useState(false)
        const [update_proj_status,setUpdate_proj_status] = useState(false)
-            const [edit_modal,setEdit_modal] = useState(false)
     useEffect(()=>{
       if(location.state !== null)
       {
@@ -64,7 +62,7 @@ function ProjectDetails() {
       {
         navigate('/pms')
       }
-    },[location,status_modal,addModal,auto_task,update_proj_status,edit_modal])
+    },[location,status_modal,addModal,auto_task,update_proj_status])
     
     const auth_token = useSelector((state)=>state.crm_authData.token)
     const [detail_data,setDetail_data] = useState({})
@@ -305,11 +303,7 @@ function ProjectDetails() {
                         Update Status
                       </button>
 
-           {/* Edit */}
-           <button className={styles.top_bar_edit_btn}
-                    onClick={()=>setEdit_modal(true)}>
-              Edit Project
-            </button>
+          
             {/* Create Auto Task */}
            <button className={styles.top_bar_task_btn} 
            onClick={()=>setAuto_task(true)}
@@ -765,16 +759,6 @@ function ProjectDetails() {
         setColor={setColor}/>
     }
     
-    {
-        edit_modal &&
-        <EditPMS
-        show={edit_modal}
-        onHide={()=>setEdit_modal(false)}
-        project_id={project_id}
-        setToast_show={setToast_show}
-        setToast_msg={setToast_msg}
-        setColor={setColor}/>
-    }
 
     {
                 update_proj_status &&

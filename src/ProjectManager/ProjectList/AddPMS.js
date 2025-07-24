@@ -29,14 +29,17 @@ import button_loader from '../../assets/button_loader.gif'
 //Here there is extra code which check if there is clientId pass in the state 
 // while navigating from clientDeatilspage in PM user Role
 //If clientId is there than on save it goes to client details page else it goes to list PMS page
+//The User Drp will be The loged in user selected by default and the drp option will be list of user with role 'manager'
 
 function AddPMS() {
+  //Getting the logged in user name
+   const role_id = useSelector((state)=>state.crm_authData.role_id)
   //FormData
            const [formData,setFormData] = useState({
               project_title: '',
               client_id: '',
               department_id: '',
-              project_manager_id: '',
+              project_manager_id: role_id.toString(), //By default logged in user should be selected
               starting_date: '',
               due_date: '',
               project_description: '',
@@ -138,7 +141,6 @@ function AddPMS() {
            //On Submit
            const auth_token = useSelector((state)=>state.crm_authData.token)
             const reg_id = useSelector((state)=>state.crm_authData.reg_id)
-            const role_id = useSelector((state)=>state.crm_authData.role_id)
             const [force_create,setForce_create] = useState(false)
             const navigate = useNavigate()
             const [toast_show,setToast_show] = useState(false)
@@ -517,18 +519,10 @@ function AddPMS() {
                        onChange={(e)=> handleChange(e)}
                        isInvalid={!!errors.project_manager_id}>
                      <option value='' disabled>Select</option>
-                     {/* {
+                     {
                       ((user.length !== 0) &&
                           (user.filter((val)=>val.user_role === 'manager').length !== 0))?
                       user.filter((val)=>val.user_role === 'manager').map((val,index)=>{
-                        return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
-                      })
-                      :
-                      <option value='' disabled>0 Data</option>
-                     } */}
-                     {
-                      (user.length !== 0)?
-                      user.map((val,index)=>{
                         return <option value={val.id} key={index}>{val.first_name} {val.last_name}</option>
                       })
                       :

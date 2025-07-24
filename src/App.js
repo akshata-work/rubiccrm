@@ -127,7 +127,6 @@ import TLListPMS from './TeamLeader/ProjectList/ListPMS';
 import TLPMSTaskDetail from './TeamLeader/ProjectList/TaskDetail';
 import TLProjectDetails from './TeamLeader/ProjectList/ProjectDetails';
 import TLTaskList from './TeamLeader/TaskList/TaskList';
-import TLAddPMS from './TeamLeader/ProjectList/AddPMS';
 //Internal Task
 import TLListTasks from './TeamLeader/Tasks/ListTasks';
 import TLTaskDetail from './TeamLeader/Tasks/TaskDetail';
@@ -450,7 +449,6 @@ function App() {
 
           {/* PMS */}
           <Route path='pms' element={<TLListPMS/>}/>
-          <Route path='add-pms' element={<TLAddPMS/>}/>
           <Route path='pms-task-details' element={<TLPMSTaskDetail/>}/>
           <Route path='project-details' element={<TLProjectDetails/>}/>
           <Route path='task-list' element={<TLTaskList/>}/>

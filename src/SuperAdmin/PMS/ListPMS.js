@@ -24,6 +24,7 @@ import UpdateProjectStatus from './UpdateProjectStatus';
 import { PMSProjectStatus } from '../../CommonData/PMSProjectStatus';
 import EditPMS from './EditPMS';
 import GetProjectListAPI from '../../CommonFunctions/GetProjectListAPI';
+import { GetUserList } from '../../CommonFunctions/GetUserList';
 
 function ListPMS() {
     
@@ -34,13 +35,40 @@ function ListPMS() {
         const [edit_modal,setEdit_modal] = useState(false)
         //Add project
         // const [add_modal,setAdd_modal] = useState(false)
-    
+
+        const [user,setUser] = useState([])
+       
         useEffect(()=>{
 
             getProjectData()
             
-        },[update_status,edit_modal])
+        },[update_status,edit_modal,user])
         
+        //User
+              useEffect(()=>{
+                getUserData()
+              },[])
+              const getUserData = async() =>
+              {
+                try
+                {
+                  const res_data = await GetUserList(auth_token);
+                  //console.log('user list:',res_data)
+                  if(res_data.status === '1')
+                  {
+                    setUser(res_data.data)
+                  }
+                  else 
+                  {
+                    setUser([])
+                  }
+                }
+                catch(error)
+                {
+                   console.error('API error:',error)
+                }
+              }
+
         const auth_token = useSelector((state)=>state.crm_authData.token)
         const getProjectData = async() =>
         {
@@ -57,6 +85,7 @@ function ListPMS() {
                         duration: (val.start_date  && val.due_date) ? 
                                   `${format(new Date(val.start_date),'dd-MM-yyyy')} to ${format(new Date(val.due_date),'dd-MM-yyyy')}` 
                                   : '-',
+                        created_by_name: val.created_by ? getCreatedBy(val.created_by) : '-',
                     }))
                     //console.log('data:',data)
                     setPms(data)
@@ -75,7 +104,18 @@ function ListPMS() {
             }
         }
        
-    
+      //Get Created By
+      const getCreatedBy = (id) =>
+      {
+        if(user.length !== 0)
+        {
+          const result = user.find((val)=>val.id === id)
+          if(result)
+          {
+            return `${result.first_name} ${result.last_name}`
+          }
+        }
+      }
         //Sorting
         const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
     
@@ -112,7 +152,8 @@ function ListPMS() {
                     val.status_format?.toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.totalTasks?.toString().toLowerCase().includes(e.target.value.toLowerCase()) ||
                     val.reporter_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                    val.duration?.toLowerCase().includes(e.target.value.toLowerCase())
+                    val.duration?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                    val.created_by_name?.toLowerCase().includes(e.target.value.toLowerCase())
                 )
                 setPms(filteredData)
                }
@@ -276,6 +317,15 @@ function ListPMS() {
                         </div>
                     </th>
 
+                     <th>
+                    <div className='d-flex gap-2 align-items-center'>
+                    Created By <div className='d-flex gap-0 flex-column'>
+                                <FaAngleUp className={styles.list_angle} onClick={() => handleSort('created_by_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('created_by_name')}/>
+                                </div>
+                        </div>
+                    </th>
+
                     <th></th>
                     
                 </tr>
@@ -318,6 +368,10 @@ function ListPMS() {
 
                         <td>
                         {val.duration !== 'undefined' && val.duration !== null ? val.duration : '-'}
+                        </td>
+
+                        <td>
+                          {val.created_by_name}
                         </td>
                        
                         <td>
@@ -399,6 +453,7 @@ function ListPMS() {
       api_msg={api_del_ter_msg}
     color={color}/>
     }
+
     </>
     :
     <Loader/>

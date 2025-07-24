@@ -1,7 +1,6 @@
 
 import { CgNotes } from "react-icons/cg";
 import { FiPieChart } from "react-icons/fi";
-import { MdAddChart } from "react-icons/md";
 import { GrNotes } from "react-icons/gr";
 
 export const TLSidebarList = [
@@ -11,27 +10,19 @@ export const TLSidebarList = [
         name: 'Projects',
         path: '/pms',
         submenu: false,
-        extra_paths_main: ['/project-details','/pms-task-details'],
+        extra_paths_main: ['/project-details'],
         icon_val: FiPieChart,
     },
     {
         id: 2,
-        name: 'Add Projects',
-        path: '/add-pms',
-        submenu: false,
-        extra_paths_main: [],
-        icon_val: MdAddChart,
-    },
-    {
-        id: 3,
         name: 'Task',
         path: '/task-list',
         submenu: false,
-        extra_paths_main: [],
+        extra_paths_main: ['/pms-task-details'],
         icon_val: CgNotes,
     },
     {
-        id: 4,
+        id: 3,
         name: 'Internal Tasks',
         path: '/internal-tasks',
         extra_paths_main: ['/internal-task-details'],

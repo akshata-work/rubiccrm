@@ -12,7 +12,7 @@ export const PMSidebarList = [
         name: 'Projects',
         path: '/pms',
         submenu: false,
-        extra_paths_main: ['/project-details','/pms-task-details'],
+        extra_paths_main: ['/project-details'],
         icon_val: FiPieChart,
     },
     {
@@ -28,7 +28,7 @@ export const PMSidebarList = [
         name: 'Task',
         path: '/task-list',
         submenu: false,
-        extra_paths_main: [],
+        extra_paths_main: ['/pms-task-details'],
         icon_val: CgNotes,
     },
     {

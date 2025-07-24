@@ -46,6 +46,7 @@ function TaskDetail() {
   const navigate = useNavigate()
   const [taskId,setTaskId] = useState()
    const [update_status_modal,setUpdate_status_modal] = useState(false)
+   const [edit_modal,setEdit_modal] = useState(false)
   useEffect(()=>{
    if(location.state !== null)
    {
@@ -60,7 +61,7 @@ function TaskDetail() {
    {
     navigate('/internal-tasks')
    }
-  },[location,update_status_modal])
+  },[location,update_status_modal,edit_modal])
 
   //Details
    const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -109,7 +110,6 @@ function TaskDetail() {
    }
 
    //OnClick
-   const [edit_modal,setEdit_modal] = useState(false)
    const [toast_show,setToast_show] = useState(false)
            const [api_del_msg,setApi_del_msg] = useState('')
             const [color,setColor] = useState('')

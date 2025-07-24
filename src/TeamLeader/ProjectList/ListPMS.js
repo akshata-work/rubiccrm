@@ -22,7 +22,6 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import UploadAttachmentModal from './UploadAttachmentModal';
 import UpdateProjectStatus from './UpdateProjectStatus';
 import { PMSProjectStatus } from '../../CommonData/PMSProjectStatus';
-import EditPMS from './EditPMS';
 import GetProjectListAPI from '../../CommonFunctions/GetProjectListAPI';
 
 function ListPMS() {
@@ -31,7 +30,6 @@ function ListPMS() {
         const [orignalPms,setOrignalPms] = useState([]) 
         const [loading,setLoading] = useState(false) 
         const [update_status,setUpdate_status] = useState(false)
-        const [edit_modal,setEdit_modal] = useState(false)
         //Add project
         // const [add_modal,setAdd_modal] = useState(false)
     
@@ -39,7 +37,7 @@ function ListPMS() {
 
             getProjectData()
             
-        },[update_status,edit_modal])
+        },[update_status])
         
         const auth_token = useSelector((state)=>state.crm_authData.token)
         const getProjectData = async() =>
@@ -173,12 +171,6 @@ function ListPMS() {
     }
   }
 
-  //Edit
-  const edit_fun = (id) =>
-  {
-    setEdit_modal(true);
-    setProj_id(id)
-  }
   return (
     <>
     {
@@ -209,12 +201,7 @@ function ListPMS() {
          <div className={styles.topbar_filt_add_action_div}>
             <div className={styles.topbar_filt_add_div}>
             
-            {/* Add New Project */}
-            <div>
-                <button className={`${styles.crm_add_new_btn} tbl_add_btn`} onClick={()=>navigate('/add-pms')}>
-                 + Add
-                </button>
-            </div>
+            
             </div>
 
          </div>
@@ -327,7 +314,6 @@ function ListPMS() {
                     </Dropdown.Toggle>
               
                     <Dropdown.Menu className={styles.list_drp_menu}>
-                      <Dropdown.Item onClick={()=>edit_fun(val.id)}>Edit</Dropdown.Item>
                       <Dropdown.Item onClick={()=>assign_fun(val.id)}>Assign Team</Dropdown.Item>
                       <Dropdown.Item onClick={()=>upload_attach(val.id)}>Upload Attachment</Dropdown.Item>
                        <Dropdown.Item onClick={()=>update_status_fun(val.id)}>Update Status</Dropdown.Item>
@@ -358,16 +344,6 @@ function ListPMS() {
         setColor={setColor}/>
       }
       
-      {
-              edit_modal &&
-              <EditPMS
-              show={edit_modal}
-              onHide={()=>setEdit_modal(false)}
-              project_id={proj_id}
-              setToast_show={setToast_show}
-              setToast_msg={setApi_del_ter_msg}
-              setColor={setColor}/>
-          }
 
       {
         assign_modal &&
