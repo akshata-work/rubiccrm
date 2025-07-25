@@ -128,7 +128,7 @@ const gst_arr = AddGST
           estimate: data_quotation.includes_gst !== 'undefined' && data_quotation.includes_gst !== null ? 
                     data_quotation.includes_gst ? 'yes' : 'no' 
                     : '',
-          gst_percentage: data_quotation.includes_gst === 'yes' ? data_quotation.gst_percentage : 18,
+          gst_percentage: data_quotation.includes_gst === true ? data_quotation.gst_percentage : 18,
           note: data_quotation.note !== 'undefined' && data_quotation.note !== null ? data_quotation.note : '',
           term_condition: data_quotation.terms !== 'undefined' && data_quotation.terms !== null ? data_quotation.terms : '',
       })

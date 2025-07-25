@@ -43,8 +43,8 @@ function CreateQuotation() {
             }
         ],
         estimate: '',
-        discount: '',
-        discount_amt: 5,
+        discount: '', //yes,no
+        discount_amt: 5,//Discount percentage
         gst_percentage: 18,
         note: '',
         term_condition: '',
@@ -326,7 +326,7 @@ function CreateQuotation() {
         const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
         const discount = (parseInt(formData.discount_amt) / 100) * total; // 10% of total
         const finalAmount = total - discount;
-        return finalAmount
+        return finalAmount.toFixed(2)
       }
       else
       {
@@ -395,10 +395,10 @@ function CreateQuotation() {
          quotation_date: formData.date,
          validity_date: formData.validity_date,
          includes_gst: formData.estimate === 'yes' ? true : false,
-         //discount: formData.discount, //Uncomment once added in api
-        //  ...(formData.discount === 'yes' && {
-        //  discount_amt: formData.discount_amt
-        //  }), //Uncomment once added in api
+         ...(formData.discount === 'yes' && {
+          discount: formData.discount_amt.toString(), 
+         discount_amt: get_sub_total_amt()
+         }), 
          ...(formData.estimate === 'yes' && {
           gst_percentage: formData.gst_percentage
          }),  

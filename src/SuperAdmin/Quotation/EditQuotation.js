@@ -43,8 +43,8 @@ function EditQuotation() {
                 }
             ],
             estimate: '',
-            discount: '',
-            discount_amt: 5,
+            discount: '',//yes,no
+            discount_amt: 5,//Discount percentage
             gst_percentage: 18,
             note: '',
             term_condition: '',
@@ -121,7 +121,7 @@ function EditQuotation() {
                 validity_date: data_quotation.validity_date !== 'undefined' && data_quotation.validity_date !== null ? data_quotation.validity_date : '',
                 item: data_items !== 'undefined' && data_items !== null ? 
                       data_items.map((val)=>({
-                        service: val.service_id !== 'undefined' && val.service_id !== null ? val.service_id : '',
+                        service: val.item_name !== 'undefined' && val.item_name !== null ? val.item_name : '',
                         quantity: val.quantity !== 'undefined' && val.quantity !== null ? val.quantity : '',
                         rate: val.rate !== 'undefined' && val.rate !== null ? val.rate : '',
                         amount: val.amount !== 'undefined' && val.amount !== null ? val.amount : '',
@@ -135,11 +135,9 @@ function EditQuotation() {
                 estimate: data_quotation.includes_gst !== 'undefined' && data_quotation.includes_gst !== null ? 
                           data_quotation.includes_gst ? 'yes' : 'no' 
                           : '',
-                discount: data_quotation.discount ? 
-                          data_quotation.discount ? 'yes' : 'no' 
-                          : '', //Check once added in api
-                discount_amt : data_quotation.discount_amt ? data_quotation.discount_amt : 5, //Check once added in api
-                gst_percentage: data_quotation.includes_gst === 'yes' ? data_quotation.gst_percentage : 18,
+                discount: data_quotation.discount ? 'yes' : 'no', //This is the discount percentage is there means yes else no
+                discount_amt : data_quotation.discount ? data_quotation.discount : 5, //This is the discount percentage
+                gst_percentage: data_quotation.includes_gst === true ? data_quotation.gst_percentage : 18,
                 note: data_quotation.note !== 'undefined' && data_quotation.note !== null ? data_quotation.note : '',
                 term_condition: data_quotation.terms !== 'undefined' && data_quotation.terms !== null ? data_quotation.terms : '',
             })
@@ -421,7 +419,7 @@ function EditQuotation() {
         const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
         const discount = (parseInt(formData.discount_amt) / 100) * total; // 10% of total
         const finalAmount = total - discount;
-        return finalAmount
+        return finalAmount.toFixed(2)
       }
       else
       {
@@ -469,10 +467,10 @@ function EditQuotation() {
            quotation_date: formData.date,
            validity_date: formData.validity_date,
            includes_gst: formData.estimate === 'yes' ? true : false,
-            //discount: formData.discount, //Uncomment once added in api
-        //  ...(formData.discount === 'yes' && {
-        //  discount_amt: formData.discount_amt
-        //  }), //Uncomment once added in api
+           ...(formData.discount === 'yes' && {
+          discount: formData.discount_amt.toString(), 
+         discount_amt: get_sub_total_amt()
+         }),
            ...(formData.estimate === 'yes' && {
             gst_percentage: formData.gst_percentage
            }),  
@@ -489,7 +487,7 @@ function EditQuotation() {
              amount: val.amount
            }))
           }
-          //console.log('res_body:',res_body)
+          console.log('res_body:',res_body)
           const response = await fetch(`${process.env.REACT_APP_BASE_URL}quotation/edit/${quotationId}`,{
            method: 'PUT',
            headers: {

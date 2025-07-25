@@ -45,7 +45,7 @@ function QuotationDetails() {
             const get_quotation_fun = async (id) =>
             {
                const res_data = await GetQuotationAPI(id,auth_token)
-               //console.log('res_data_quotation:',res_data)
+               console.log('res_data_quotation:',res_data)
                if(res_data.status === '1')
                {
                 const data_quotation = res_data.data.quotation
@@ -330,6 +330,22 @@ function QuotationDetails() {
               </tr>
             })
         }
+        {
+          quotationData.discount &&
+         <tr>
+        <td colSpan={5}></td>
+          <td className={styles.sub_gst_total_td}>
+          Discount Percentage: 
+          </td>
+          <td>
+           {
+               quotationData.discount ?
+               `${quotationData.discount}%` : '-'
+            }
+          </td>
+        </tr>
+        }
+
         <tr>
         <td colSpan={5}></td>
           <td className={styles.sub_gst_total_td}>
