@@ -14,6 +14,7 @@ import GetProformaDetailAPI from './GetProformaDetailAPI';
 import { QuotationPaymentStatus } from '../../CommonData/QuotationPaymentStatus';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import UpdatePaymetStatus from './UpdatePaymetStatus';
+
 function ProformaDetails() {
       //Calling the details api
         const location = useLocation()
@@ -322,7 +323,21 @@ function ProformaDetails() {
               </tr>
             })
         }
-
+      {
+          quotationData.discount &&
+         <tr>
+        <td colSpan={4}></td>
+          <td className={styles.sub_gst_total_td}>
+          Discount Percentage: 
+          </td>
+          <td>
+           {
+               quotationData.discount ?
+               `${quotationData.discount}%` : '-'
+            }
+          </td>
+        </tr>
+        }
 <tr>
         <td colSpan={4}></td>
           <td className={styles.sub_gst_total_td}>

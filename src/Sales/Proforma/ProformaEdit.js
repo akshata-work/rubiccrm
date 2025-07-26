@@ -24,6 +24,7 @@ import GetProformaDetailAPI from './GetProformaDetailAPI';
 import button_loader from '../../assets/button_loader.gif'
 import { GetClientDetailAPI } from '../CRM/GetClientDetailAPI';
 import { StateList } from '../../CommonData/StateList';
+import { QuotationDiscount } from '../../CommonData/QuotationDiscount';
 
 function ProformaEdit() {
     //FormData
@@ -43,6 +44,8 @@ function ProformaEdit() {
       ],
       estimate: '',
       gst_percentage: 18,
+      discount: '',//yes,no
+      discount_amt: 5,//Discount percentage
       note: '',
       term_condition: '',
   })
@@ -115,7 +118,7 @@ const gst_arr = AddGST
           validity_date: data_quotation.validity_date !== 'undefined' && data_quotation.validity_date !== null ? data_quotation.validity_date : '',
           item: data_items !== 'undefined' && data_items !== null ? 
                 data_items.map((val)=>({
-                  service: val.service_id !== 'undefined' && val.service_id !== null ? val.service_id : '',
+                  service: val.item_name !== 'undefined' && val.item_name !== null ? val.item_name : '',
                   quantity: val.quantity !== 'undefined' && val.quantity !== null ? val.quantity : '',
                   rate: val.rate !== 'undefined' && val.rate !== null ? val.rate : '',
                   amount: val.amount !== 'undefined' && val.amount !== null ? val.amount : '',
@@ -130,6 +133,8 @@ const gst_arr = AddGST
                     data_quotation.includes_gst ? 'yes' : 'no' 
                     : '',
           gst_percentage: data_quotation.includes_gst === true ? data_quotation.gst_percentage : 18,
+          discount: data_quotation.discount ? 'yes' : '', //Else is empty since discount is not compulsary in proforma This is the discount percentage is there means yes else no
+          discount_amt : data_quotation.discount ? data_quotation.discount : 5, //This is the discount percentage
           note: data_quotation.note !== 'undefined' && data_quotation.note !== null ? data_quotation.note : '',
           term_condition: data_quotation.terms !== 'undefined' && data_quotation.terms !== null ? data_quotation.terms : '',
       })
@@ -406,8 +411,18 @@ const handleChange_multiForms = (e,id) =>
 //Get Total  Amount
 const get_sub_total_amt = () =>
 {
+  if(formData.discount === 'yes')
+      {
+        const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
+        const discount = (parseInt(formData.discount_amt) / 100) * total; // 10% of total
+        const finalAmount = total - discount;
+        return finalAmount.toFixed(2)
+      }
+  else
+  {
   const total = formData.item.reduce((sum,val) => val.amount !== '' && val.amount !== '.' ? sum + parseFloat(val.amount) : sum,0).toFixed(2)
   return total
+  }
 }
 
 const get_total_amt = () =>
@@ -446,6 +461,10 @@ const save_fun = async () =>
      address: formData.addr,
      quotation_date: formData.date,
      validity_date: formData.validity_date,
+     ...(formData.discount === 'yes' && {
+          discount: formData.discount_amt.toString(), 
+         discount_amt: get_sub_total_amt()
+         }),
      includes_gst: formData.estimate === 'yes' ? true : false,
      ...(formData.estimate === 'yes' && {
       gst_percentage: formData.gst_percentage
@@ -492,6 +511,9 @@ const save_fun = async () =>
     setSave_check(false)
   }
 }
+
+ //Discount
+        const discount_arr = QuotationDiscount
 
 //Validation
 const validateForm = () =>
@@ -565,7 +587,7 @@ else
          {/* Top Bar */}
          <div className={styles.add_top_bar_main_div}>
         <p className={styles.create_title}>
-        Edit Estimate/Quotation
+        Edit Estimate/Proforma
         </p>
 
         <div className='d-flex gap-2'>
@@ -810,8 +832,73 @@ else
          </button>
 
          {/* End of MultiForm */}
+         
+         {/* Discount */}
+                         <>
+                         <p className={styles.create_radio_text}>
+                         Does your Estimate include Discount?
+                         </p>
+                         
+                         <div className={styles.create_radio_gst_main_div}>
+                         <div className={styles.create_radio_div}>
+                         <Form.Check 
+                            type='radio'
+                            name='discount'
+                            value='yes'
+                            label='Yes'
+                            checked={formData.discount === 'yes'}
+                            onChange={(e)=>handleChange(e)}
+                            />
+                
+                          <Form.Check 
+                            type='radio'
+                            name='discount'
+                            value='no'
+                            label='No'
+                            checked={formData.discount === 'no'}
+                            onChange={(e)=>handleChange(e)}
+                          />
+                         </div>
+                         
+                         {
+                          formData.discount === 'yes' &&
+                          <>
+                         {/* Gst percentage */}
+                         <Form.Group className={styles.add_form_grp}>
+                            <Form.Label className={styles.add_form_label}>
+                            Discount
+                            </Form.Label>
+                            <Form.Select name='discount_amt'
+                                         className={styles.create_gst_div}
+                                         style={{ color: formData.discount_amt === "" ? "#CBCBCB" : "#000000",
+                                          fontSize: formData.discount_amt === "" ? "13px" : "16px",
+                                          fontWeight: formData.discount_amt === "" ? "300px" : "400", }} 
+                                         value={formData.discount_amt}
+                                         onChange={(e)=> handleChange(e)}>
+                                        <option value='' disabled>Select</option>
+                                        {
+                                          discount_arr.length !== 0 ?
+                                          discount_arr.map((val,index)=>{
+                                            return <option value={val.value} key={index}>{val.name}</option>
+                                          })
+                                          :
+                                          <option value='' disabled>0 Data</option>
+                                        }
+                            </Form.Select>
+                          </Form.Group>
+                          </>
+                         }
+                         </div>
+                         
+                         {
+                            errors.discount !== '' &&
+                            <p className='error_form_msg'>
+                              {errors.discount}
+                            </p>
+                         }
+                         </>
 
-         {/* Rdaio Button */}
+         {/* GST */}
          <>
          <p className={styles.create_radio_text}>
          Does your Estimate include GST?

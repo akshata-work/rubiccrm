@@ -178,6 +178,24 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
                       </tr>
                     );
                   })}
+                  
+                  {detail.quotation.discount && (
+                    <tr>
+                      <td colSpan={4} className={styles.sub_gst_total_td}>
+                        Discount {detail.quotation
+                          ? detail.quotation.discount ? `${detail.quotation.discount}%`
+                            : ""
+                          : ""}
+                        :
+                      </td>
+                      <td className="text-end border-0">
+                        {detail.quotation
+                          ? detail.quotation.discount_amt ? detail.quotation.discount_amt
+                            : "-"
+                          : "-"}
+                      </td>
+                    </tr>
+                  )}
 
                   <tr>
                     <td colSpan={4} className={styles.sub_gst_total_td}>

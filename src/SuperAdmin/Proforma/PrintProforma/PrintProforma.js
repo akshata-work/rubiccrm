@@ -293,6 +293,24 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                 {/*Total words in value */}
                 <div className={styles.invoice_total_words_amt_main_div}>
                   <>
+                  {(detail.quotation && detail.quotation.discount) && (
+                    <div className={styles.invoice_total_amt_title_div}>
+                      <p className={styles.invoice_total_amt_title}>
+                        Discount
+                        {detail.quotation
+                          ? detail.quotation.discount ? `(${detail.quotation.discount}%)`
+                            : "-"
+                          : "-"}
+                      </p>
+
+                      <p className={styles.invoice_total_amt}>
+                        {detail.quotation
+                          ? detail.quotation.discount_amt ? detail.quotation.discount_amt
+                            : "-"
+                          : "-"}
+                      </p>
+                    </div>
+                  )}
                     <div className={styles.invoice_total_amt_title_div}>
                       <p className={styles.invoice_total_amt_title}>
                         Sub Total
@@ -307,6 +325,8 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                           : "-"}
                       </p>
                     </div>
+                    {
+                      (detail.quotation && detail.quotation.gst_percentage) &&
                     <div className={styles.invoice_total_amt_title_div}>
                       <p className={styles.invoice_total_amt_title}>
                         CGST
@@ -328,7 +348,10 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                           : "-"}
                       </p>
                     </div>
-
+                    }
+                    
+                    {
+                      (detail.quotation && detail.quotation.gst_percentage) &&
                     <div className={styles.invoice_total_amt_title_div}>
                       <p className={styles.invoice_total_amt_title}>
                         SGST
@@ -350,6 +373,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                           : "-"}
                       </p>
                     </div>
+                    }
 
                     <div className={styles.invoice_total_amt_title_div}>
                       <p className={styles.invoice_total_amt_title}>
