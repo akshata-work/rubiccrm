@@ -14,9 +14,9 @@ import { IoSearch } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
 import { GetDate7or15DaysDiff } from '../../CommonFunctions/GetDate7or15DaysDiff';
 import { format } from 'date-fns';
-import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import { useSelector } from 'react-redux';
+import TerminatedStatusModal from './TerminatedStatusUpdate/TerminatedStatusModal';
 
 function TerminatedServices() {
    //Data
@@ -124,10 +124,12 @@ const onkey_down = (e) =>
         const [toast_show,setToast_show] = useState(false)
                   const [api_del_msg,setApi_del_msg] = useState('')
                   const [color,setColor] = useState('')
-  const [client_id,setClient_id] = useState()
-  const update_status = (id) =>
+  const [terminate_id,setTerminate_id] = useState()
+  const [treminated_status,setTreminated_status] = useState()
+  const update_status = (id,status) =>
   {
-    setClient_id(id)
+    setTerminate_id(id)
+    setTreminated_status(status)
     setUpdateStatusModal(true)
   }
   return (
@@ -255,7 +257,7 @@ const onkey_down = (e) =>
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles.list_drp_menu}>
-        <Dropdown.Item onClick={()=>update_status(val.client_id)}>Update Status</Dropdown.Item>
+        <Dropdown.Item onClick={()=>update_status(val.id,val.status)}>Update Status</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
                         </td>
@@ -278,10 +280,11 @@ const onkey_down = (e) =>
 
      {
             updateStatusModal &&
-            <UpdateStatusModal
+            <TerminatedStatusModal
             show={updateStatusModal}
             onHide={()=> setUpdateStatusModal(false)}
-            client_id={client_id}
+            terminate_id={terminate_id}
+            treminated_status={treminated_status}
             setApi_del_msg={setApi_del_msg}
             setToast_show={setToast_show}
             setColor={setColor}/>

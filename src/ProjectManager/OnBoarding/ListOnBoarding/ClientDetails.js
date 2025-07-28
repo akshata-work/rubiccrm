@@ -451,7 +451,7 @@ function ClientDetails() {
                 </td>
                 <td>
                 {
-              val.expiry_date ?
+              ((val.expiry_date) && (val.expiry_date !== "Invalid date")) ?
               format(new Date(val.expiry_date),'dd MMM, yyyy') : '-'
             }
                 </td>

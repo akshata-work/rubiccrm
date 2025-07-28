@@ -22,6 +22,7 @@ import { GetOnBoardingList } from './GetOnBoardingList';
 import MessageToast from '../../CommonComponent/MessageToast';
 import AttachmentModal from './AttachmentModal';
 import { GrAttachment } from "react-icons/gr";
+import { useNavigate } from 'react-router-dom';
 
 
 const EditOnboarding =lazy(()=> import('./EditOnboarding')) ;
@@ -146,6 +147,18 @@ function ListOnBoarding() {
           setAttachment_agree(agree)
           setAttachment_doc(doc)
       }
+
+       //Navigate
+               const navigate = useNavigate()
+          // Detail page
+                const client_detail_fun = (id) =>
+                {
+                   navigate('/cilent-details',{
+                      state:{
+                          client_id: id
+                      }
+                   })
+                }
      return (
        <>
        {
@@ -247,8 +260,17 @@ function ListOnBoarding() {
                      <tr key={index}>
                           <td>{index+1}</td>
                          <td>
-                         {lead.client_name_str}
-                             
+
+                          {
+                            lead.client_name_str !== '-' ?
+                            <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                                   onClick={() => client_detail_fun(lead.client_id)}>
+                            {lead.client_name_str}
+                          </div> 
+                          :
+                          '-'
+                          }
+                            
                          </td>
                          <td>
                          {lead.onboarding_date_format}

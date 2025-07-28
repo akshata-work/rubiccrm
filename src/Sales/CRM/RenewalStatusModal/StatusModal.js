@@ -98,7 +98,7 @@ function StatusModal(props) {
       {
         
       const res_body = {
-        client_service_id: props.client_id,
+        client_service_id: props.renewal_id,
         renewal_status: formData.renewal_status,
         ...(formData.renewal_status === '1' && {
           renewal_date: formData.renewal_date,
