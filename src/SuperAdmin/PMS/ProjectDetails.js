@@ -267,6 +267,32 @@ function ProjectDetails() {
         }
       }
     }
+
+    //Team members
+    const getTeamMembers = (team_arr) =>
+    {
+       if(team_arr.length !== 0)
+       {
+        const user_info = team_arr.map((val)=>({
+          user_name: ((val.user) && (Object.keys(val.user).length > 0)) ?
+                       val.user.first_name : ''
+        }))
+        //trim check for white space so if there is just space in the quotes
+        const user_info_final = user_info.filter((val)=>val.user_name && val.user_name.trim() !== '')
+                                         .map((val)=>val.user_name)
+                                         .join(',')
+        //console.log('user_info_final:',user_info_final)
+        if(user_info_final)
+        {
+          return user_info_final
+        }
+        else
+        {
+          return '-'
+        }
+        
+       }
+    }
   return (
     <>
     {
@@ -476,7 +502,24 @@ function ProjectDetails() {
                    </p>
                    </Col>
                   </Row>
-
+                  
+                   <Row>
+                  <Col md={3} xs={6}>
+                   <p className={styles.detail_content_title}>
+                   Team Members
+                   </p>
+                   </Col>
+                    
+                   <Col md={9} xs={6}>
+                   <p className={styles.detail_content_info}>
+                   {
+                    ((detail_data.team) && (detail_data.team.length !== 0)) ? 
+                      getTeamMembers(detail_data.team) 
+                      : '-'
+                    }
+                   </p>
+                   </Col>
+                  </Row>
                   <Row>
                   <Col md={3} xs={6}>
                    <p className={styles.detail_content_title}>

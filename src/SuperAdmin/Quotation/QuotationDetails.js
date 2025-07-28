@@ -111,6 +111,17 @@ function QuotationDetails() {
         {
             setUpdate_pay_status(true)
         }
+  
+  
+  //Get Gst amount
+  const gst_amt = (sub_total,gst_per) =>
+  {
+    if(sub_total && gst_per)
+    {
+    const gst_total = (parseFloat(sub_total) * parseInt(gst_per))/100
+    return `₹${gst_total.toFixed(2)}`
+    }
+  }
   return (
      <>
     {
@@ -360,6 +371,7 @@ function QuotationDetails() {
         </tr>
         {
           quotationData.includes_gst === true &&
+          <>
         <tr>
           <td colSpan={5}></td>
           <td className={styles.sub_gst_total_td}>
@@ -372,6 +384,23 @@ function QuotationDetails() {
             }
           </td>
         </tr>
+
+        <tr>
+          <td colSpan={5}></td>
+          <td className={styles.sub_gst_total_td}>
+          GST Amount :
+          </td>
+          <td>
+
+            {quotationData
+                          ? quotationData.gst_percentage ? 
+                            gst_amt(quotationData.sub_total,
+                                    quotationData.gst_percentage)
+                            : "-"
+                          : "-"}
+          </td>
+        </tr>
+        </>
         }
 
         <tr>

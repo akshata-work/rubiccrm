@@ -111,6 +111,18 @@ function ProformaDetails() {
                     {
                         setUpdate_pay_status(true)
                     }
+  
+  //GST Amount
+  const get_gst_amt = (subtotal,gst_percentage) =>
+  {
+    if(gst_percentage && subtotal)
+    {
+      const amount = parseFloat(subtotal)
+      const gst = (amount * parseInt(gst_percentage)) / 100;
+      return `₹${gst.toFixed(2)}`;
+    }
+   
+  }
   return (
     <>
     {
@@ -352,6 +364,7 @@ function ProformaDetails() {
         </tr>
         {
           quotationData.includes_gst === true &&
+          <>
         <tr>
           <td colSpan={4}></td>
           <td className={styles.sub_gst_total_td}>
@@ -364,6 +377,23 @@ function ProformaDetails() {
             }
           </td>
         </tr>
+
+        <tr>
+          <td colSpan={4}></td>
+          <td className={styles.sub_gst_total_td}>
+          GST Amount :
+          </td>
+          <td>
+
+            {quotationData
+                          ? quotationData.gst_percentage ? 
+                          get_gst_amt(quotationData.sub_total,
+                                      quotationData.gst_percentage)
+                              : '-'
+                          : "-"}
+          </td>
+        </tr>
+        </>
         }
 
         <tr>

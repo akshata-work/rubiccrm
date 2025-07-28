@@ -428,7 +428,15 @@ function EditQuotation() {
         return total
       }
       }
-  
+      
+       //Get Gst amount
+  const gst_amt = () =>
+  {
+    const amount = get_sub_total_amt()
+    const gst_total = (parseFloat(amount) * parseInt(formData.gst_percentage))/100
+    return gst_total.toFixed(2)
+  }
+
       const get_total_amt = () =>
         {
           if(formData.estimate === 'yes')
@@ -991,6 +999,23 @@ function EditQuotation() {
                 </p>
             </div>
          </div>
+
+         {/* GST Amount */}
+                   {
+                   formData.estimate === 'yes' &&
+                  <div className={styles.create_total_main_div}>
+                     <div className={styles.create_total_amt_div}>
+                         <p className={styles.create_total_amt_title}>
+                         GST Amount : ₹
+                         </p>
+         
+                         <p className={styles.create_total_amt_title}
+                            style={{ color: get_sub_total_amt() === '0.00' ? "#CBCBCB" : "#000000" }}>
+                          {gst_amt()}
+                         </p>
+                     </div>
+                  </div>
+                 }
 
          {/* Total */}
          <div className={styles.create_total_main_div}>
