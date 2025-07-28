@@ -269,11 +269,15 @@ function ListNotOnBoarded() {
                   <tr key={index}>
                        <td>{index+1}</td>
                       <td>
-                      
+                        {
+                          lead.company_name ?
                          <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                          onClick={() => client_detail_fun(lead.id)}>
-                        {lead.company_name ? lead.company_name : '-'}
+                        {lead.company_name}
                             </div>  
+                            :
+                            '-'
+                        }
                       </td>
                       <td>
                       {lead.service_code_str ? 
