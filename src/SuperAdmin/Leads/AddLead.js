@@ -20,6 +20,7 @@ import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { StateList } from '../../CommonData/StateList';
+import { CountryList } from '../../CommonData/CountryList';
 
 function AddLead() {
    
@@ -43,6 +44,7 @@ function AddLead() {
         zip: '',
         city: '',
         state: '',
+        country: '1',
         lead_status: '',
         lead_tag: '',
         one_time_revenue: '',
@@ -73,6 +75,7 @@ function AddLead() {
       zip: '',
       city: '',
       state: '',
+      country: '',
       lead_status: '',
       lead_tag: '',
       one_time_revenue: '',
@@ -122,6 +125,7 @@ function AddLead() {
          },[])
 
     // OnChange
+    const state_arr_list = StateList
     const [refer_name_check,setRefer_name_check] = useState(false)
     const [clear_check,setClear_check] = useState(true)
     const handleChange = (e) =>
@@ -192,6 +196,24 @@ function AddLead() {
 
             }
         }
+        else if(name === 'country')
+    {
+      if(state_arr_list.length !== 0)
+      {
+         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
+         //console.log('state_arr_filter:',state_arr_filter)
+      if(state_arr_filter)
+      {
+       setState_arr(state_arr_filter.state_list)
+      }
+      else
+      {
+        setState_arr([])
+      }
+      }
+      newData[name] = value;
+            setFormData(newData) 
+    }
         else
         {
             newData[name] = value;
@@ -473,6 +495,7 @@ function AddLead() {
           street: formData.street,
           city: formData.city,
           state: formData.state,
+          country: formData.country,
           zipcode: formData.zip,
           services: formData.services.map((val)=>({
              service_id: val.parent_service,
@@ -552,6 +575,7 @@ function AddLead() {
                  formData.zip !== '' && formData.zip.length < 6 ? 'Valid Zip Code is required' : '',
             city: formData.city ? '' : 'City is required',
             state: formData.state ? '' : 'State is required',
+            country: formData.country ? '' : 'Country is required',
             lead_status: formData.lead_status ? '' : 'Lead status is required',
             lead_tag: formData.lead_tag ? '' : 'Lead Tag are required',
             note: formData.note ? '' : 'Note are required',
@@ -652,8 +676,28 @@ function AddLead() {
                              console.error('API error:',error)
                           }
               }
+
   //States
-  const state_arr = StateList
+     const [state_arr,setState_arr] = useState([])
+     useEffect(()=>{
+      if(formData.country && state_arr_list.length !== 0)
+      {
+        const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
+        if(state_arr_filter)
+        {
+         setState_arr(state_arr_filter.state_list)
+        }
+        else
+        {
+          setState_arr([])
+        }
+        
+      }
+     },[])
+
+     //Country
+        const country_arr = CountryList
+ 
   return (
     <>
       <div className={styles.add_lead_main_div}>
@@ -929,7 +973,67 @@ function AddLead() {
           </Row>
           
           <Row className='mb-4'>
-          <Col lg={4} md={6}>
+             <Col lg={3} md={6}>
+                      <Form.Group className={styles.add_form_grp}>
+                        <Form.Label className={styles.add_form_label}>
+                        Country <span>*</span>
+                        </Form.Label>
+                        <Form.Select name='country'
+                                     className={styles.add_form_input}
+                                     value={formData.country}
+                                     style={{ color: formData.country === "" ? "#CBCBCB" : "#000000",
+                                      fontSize: formData.country === "" ? "13px" : "16px",
+                                      fontWeight: formData.country === "" ? "300px" : "400", }}
+                                      onChange={(e)=> handleChange(e)}
+                                      isInvalid={!!errors.country}>
+                                    <option value='' disabled>Select</option>
+                                    {
+                                      country_arr.length !== 0 ?
+                                      country_arr.map((val,index)=>{
+                                        return <option value={val.value} key={index}>{val.name}</option>
+                                      })
+                                      :
+                                      <option value='' disabled>0 Data</option>
+                                    }
+                                    
+                        </Form.Select>
+                        <Form.Control.Feedback type='invalid'>
+                            {errors.country}
+                        </Form.Control.Feedback>
+                      </Form.Group>
+                      </Col>
+            
+                      <Col lg={3} md={6}>
+                      <Form.Group className={styles.add_form_grp}>
+                        <Form.Label className={styles.add_form_label}>
+                        State <span>*</span>
+                        </Form.Label>
+                        <Form.Select name='state'
+                                     className={styles.add_form_input}
+                                     value={formData.state}
+                                     style={{ color: formData.state === "" ? "#CBCBCB" : "#000000",
+                                      fontSize: formData.state === "" ? "13px" : "16px",
+                                      fontWeight: formData.state === "" ? "300px" : "400", }}
+                                      onChange={(e)=> handleChange(e)}
+                                      isInvalid={!!errors.state}>
+                                    <option value='' disabled>Select</option>
+                                    {
+                                      state_arr.length !== 0 ?
+                                      state_arr.map((val,index)=>{
+                                        return <option value={val.value} key={index}>{val.name}</option>
+                                      })
+                                      :
+                                      <option value='' disabled>0 Data</option>
+                                    }
+                                    
+                        </Form.Select>
+                        <Form.Control.Feedback type='invalid'>
+                            {errors.state}
+                        </Form.Control.Feedback>
+                      </Form.Group>
+                      </Col>
+
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
@@ -947,37 +1051,10 @@ function AddLead() {
           </Form.Group>
           </Col>
 
-          <Col lg={4} md={6}>
-          <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            State <span>*</span>
-            </Form.Label>
-            <Form.Select name='state'
-                         className={styles.add_form_input}
-                         value={formData.state}
-                         style={{ color: formData.state === "" ? "#CBCBCB" : "#000000",
-                          fontSize: formData.state === "" ? "13px" : "16px",
-                          fontWeight: formData.state === "" ? "300px" : "400", }}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.state}>
-                        <option value='' disabled>Select</option>
-                        {
-                          state_arr.length !== 0 ?
-                          state_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.name}</option>
-                          })
-                          :
-                          <option value='' disabled>0 Data</option>
-                        }
-            </Form.Select>
-            <Form.Control.Feedback type='invalid'>
-                {errors.state}
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
+          
 
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Pincode <span>*</span>

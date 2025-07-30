@@ -19,44 +19,49 @@ function DummyProformaPage() {
       <div className={styles.invoice_main_div}>
          <div className={styles.invoice_div}>
             {/* Rubiq Info */}
-            <div className={styles.invoice_company_info_main_div}>
-              <div className={styles.invoice_company_logo_main_div}>
-              <img src={logo} alt='logo' className={styles.print_logo}/>
-              </div>
-
-              <div className={styles.invoice_company_addr_main_div}>
-                <p className={styles.invoice_company_name}>
-                  Rubiq Solutions Pvt. Ltd.
-                </p>
-                <p className={styles.invoice_company_addr}>
-                  604 - 606, 6th Floor, Dempo Tower 
-                  </p>
-                  <p className={styles.invoice_company_addr}>
-                  EDC Complex, Patto Plaza 
-                  </p>
-                  <p className={styles.invoice_company_addr}>
-                  Panjim 403001 Goa India 
-                  </p>
-                  <p className={styles.invoice_company_addr}>
-                  CIN : U72900GA2010PTC006463 
-                  </p>
-                  <p className={styles.invoice_company_addr}>
-                  GSTIN : 30AAECR9843B1ZN 
-                  </p>
-                  <p className={styles.invoice_company_addr}>
-                  PAN : AAECR9843B 
-                  </p>
-                  <p className={styles.invoice_company_addr}>
-                  UPI ID : rubiqsolutions9@hdfcbank <br></br>
-                </p>
-              </div>
-
-              <div className={styles.invoice_company_proforma_title_main_div}>
-                <p className={styles.invoice_company_proforma_title}>
-                  Proforma Invoice
-                </p>
-              </div>
-            </div>
+           <div className={styles.invoice_company_info_main_div}>
+                           <div className='d-flex gap-4'>
+                           <div className={styles.invoice_company_logo_main_div}>
+                             <img src={logo} alt="logo" className={styles.print_logo} />
+                             <p>
+           
+                             </p>
+                           </div>
+           
+                           <div className={styles.invoice_company_addr_main_div}>
+                             <p className={styles.invoice_company_name}>
+                               Rubiq Solutions Pvt. Ltd.
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               604 - 606, 6th Floor, Dempo Tower
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               EDC Complex, Patto Plaza
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               Panjim 403001 Goa India
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               CIN : U72900GA2010PTC006463
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               GSTIN : 30AAECR9843B1ZN
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               PAN : AAECR9843B
+                             </p>
+                             <p className={styles.invoice_company_addr}>
+                               UPI ID : rubiqsolutions9@hdfcbank <br></br>
+                             </p>
+                           </div>
+                           </div>
+           
+                           <div className={styles.invoice_company_proforma_title_main_div}>
+                             <p className={styles.invoice_company_proforma_title}>
+                               Proforma Invoice
+                             </p>
+                           </div>
+                         </div>
             {/* Date and info */}
             <div className={styles.invoice_date_other_info_main_div}>
             <div className={styles.invoice_date_other_info_div}>

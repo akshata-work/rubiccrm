@@ -22,6 +22,7 @@ import CapitalizeFirstLetter from '../../CommonFunctions/CapitalizeFirstLetter';
 import MessageToast from '../../SuperAdmin/CommonComponent/MessageToast';
 import { FaRegEdit } from 'react-icons/fa';
 import { StateList } from '../../CommonData/StateList';
+import { CountryList } from '../../CommonData/CountryList';
 
 function LeadDetails() {
    const navigate = useNavigate()
@@ -145,17 +146,42 @@ function LeadDetails() {
   //State
   //API integration
   const state_arr = StateList
-  const get_state = (id) =>
-  {
-     if(state_arr.length !== 0)
-            {
-              const result = state_arr.find((val)=>val.value === id)
-              if(result)
+   const get_state = (state_id,country_id) =>
+      {
+            if(state_arr.length !== 0)
               {
-                return result.name
+              const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
+        if(state_arr_filter)
+        {
+         const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
+         if(state_id_arr)
+         {
+          return state_id_arr.name
+         }
+        }
+        else
+        {
+          return ''
+        }   
+        }
+        else
+        {
+          return ''
+        }
+      }
+  
+      const country_arr = CountryList
+      const get_country = (id) =>
+      {
+         if(country_arr.length !== 0)
+              {
+                const result = country_arr.find((val)=>val.value === id.toString())
+                if(result)
+                {
+                  return result.name
+                }
               }
-            }
-  }
+      }
 
   //Time line update
   const edit_timeline_fun = (statusId) =>
@@ -546,8 +572,9 @@ function LeadDetails() {
              <Col md={10} xs={10} className={styles.detail_addr_col_right}>
              <p className={styles.detail_content_info}>
              {lead_data.street !== 'undefined' && lead_data.street !== null ? lead_data.street : '-'},
+             {((lead_data.state) && (lead_data.country)) ? get_state(lead_data.state,lead_data.country) : '-'},
+             {lead_data.country ? get_country(lead_data.country) : '-'},
              {lead_data.city !== 'undefined' && lead_data.city !== null ? lead_data.city : ''},
-             {lead_data.state !== 'undefined' && lead_data.state !== null ? get_state(lead_data.state) : '-'},
              {lead_data.zipcode !== 'undefined' && lead_data.zipcode !== null ? lead_data.zipcode : '-'}
 
              </p>

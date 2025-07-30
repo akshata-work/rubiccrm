@@ -70,7 +70,7 @@ function AddClient() {
         street: '',
         zip: '',
         city: '',
-        country: '',
+        country: '1',//By defaulte India slected
         state: '',
         status: '',
         meeting_of_minutes: '',
@@ -239,6 +239,8 @@ function AddClient() {
     }
 
     //OnChange
+
+   const state_arr_list = StateList
     const [clear_check,setClear_check] = useState(true)
     const handleChange = (e) =>
     {
@@ -298,6 +300,26 @@ function AddClient() {
               //To store in local storage
            updatedFormData[name] = value;
         }
+        else if(name === 'country')
+    {
+      if(state_arr_list.length !== 0)
+      {
+         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
+         //console.log('state_arr_filter:',state_arr_filter)
+      if(state_arr_filter)
+      {
+       setState_arr(state_arr_filter.state_list)
+      }
+      else
+      {
+        setState_arr([])
+      }
+      }
+      setFormData({
+                ...formData,
+                [name]: value
+             })
+    }
          else
          {
              //newData[name] = value;
@@ -521,7 +543,7 @@ function AddClient() {
               street: formData.street,
               city: formData.city,
               state: formData.state,
-              //country: formData.country, //Uncomment oce added in api
+              country: formData.country, //Uncomment oce added in api
               pincode: formData.zip,
               assigned_to: selectedOptions.map((val)=>val.value).toString(),
               lead_id: lead_id !== '' ? lead_id : 0,
@@ -881,7 +903,22 @@ function AddClient() {
     }
 
    //States
-   const state_arr = StateList
+   const [state_arr,setState_arr] = useState([])
+   useEffect(()=>{
+    if(formData.country && state_arr_list.length !== 0)
+    {
+      const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
+      if(state_arr_filter)
+      {
+       setState_arr(state_arr_filter.state_list)
+      }
+      else
+      {
+        setState_arr([])
+      }
+      
+    }
+   },[])
 
    //Country
    const country_arr = CountryList

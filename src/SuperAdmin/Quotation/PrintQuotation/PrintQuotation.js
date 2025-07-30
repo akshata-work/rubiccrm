@@ -26,7 +26,7 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
     const getDetails = async() =>
     {
        const res_data = await GetQuotationAPI(download_id,auth_token)
-       console.log('res_data_print:',res_data)
+       //console.log('res_data_print:',res_data)
        if(res_data.status === '1')
        {
          setDetail(res_data.data)
@@ -261,11 +261,8 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
             <p className={styles.print_term_title}>Terms & Conditions</p>
             <ul className={styles.print_terms_ul}>
               <li>
-                Payment Terms:{" "}
-                {detail.quotation
-                  ? detail.quotation.terms !== "undefined" &&
-                    detail.quotation.terms !== null
-                    ? detail.quotation.terms
+               {detail.quotation
+                  ? detail.quotation.terms ? detail.quotation.terms
                     : "-"
                   : "-"}
               </li>

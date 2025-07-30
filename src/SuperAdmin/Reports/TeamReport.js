@@ -20,6 +20,7 @@ import Loader from '../../CommonComponents/Loader';
 import useGetSources from '../../CustomHooks/useGetSources';
 import TeamReportLayout from './ExportLayout/TeamReportLayout';
 import { StateList } from '../../CommonData/StateList';
+import { CountryList } from '../../CommonData/CountryList';
 
 function TeamReport() {
    const [clients,setClients] = useState([])
@@ -156,17 +157,42 @@ function TeamReport() {
    
      //State
      const state_arr = StateList
-     const getState = (id) =>
-     {
-        if(state_arr.length !== 0)
+    const getState = (state_id,country_id) =>
+         {
+               if(state_arr.length !== 0)
+                 {
+                 const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
+           if(state_arr_filter)
+           {
+            const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
+            if(state_id_arr)
             {
-              const result = state_arr.find((val)=>val.value === id)
-              if(result)
-              {
-                return result.name
-              }
+             return state_id_arr.name
             }
-     }
+           }
+           else
+           {
+             return ''
+           }   
+           }
+           else
+           {
+             return ''
+           }
+         }
+     
+         const country_arr = CountryList
+         const get_country = (id) =>
+         {
+            if(country_arr.length !== 0)
+                 {
+                   const result = country_arr.find((val)=>val.value === id.toString())
+                   if(result)
+                   {
+                     return result.name
+                   }
+                 }
+         }
      const headers = [
        { label: 'Company Name', key: 'company_name' },
        { label: 'Industry', key: 'industry_name' },
@@ -181,8 +207,9 @@ function TeamReport() {
        { label: 'Referred By', key: 'referred_by' },
        { label: 'Services', key: 'services' }, //array comes
        { label: 'Street', key: 'street' },
-       { label: 'City', key: 'city' },
+       {label: 'Country',key: 'country'},
        { label: 'State', key: 'state' },
+       { label: 'City', key: 'city' },
        { label: 'Pincode', key: 'pincode' },
        { label: 'Status', key: 'status_name' },
      ];
@@ -210,12 +237,24 @@ function TeamReport() {
                }
                else if(header.key === 'state')
                  {
-                   if(item.state !== 'undefined' && item.state !== null)
-                   {
-                     const name = getState(item.state) 
-                     return name
-                   }
+                    if(item.state && item.country)
+                {
+                  const name = getState(item.state,item.country) 
+                  return name
+                }
+                else
+                {
+                  return ''
+                }
                  }
+                 else if(header.key === 'country')
+              {
+                if(item.country)
+                {
+                  const name = get_country(item.country) 
+                  return name
+                }
+              }
            const value = item[header.key];
            return `"${value == null ? '' : value}"`;//handles if value is undefined or null
          });

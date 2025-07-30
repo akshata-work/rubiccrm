@@ -31,7 +31,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
         const getDetails = async() =>
         {
            const res_data = await GetProformaDetailAPI(download_id,auth_token)
-           //console.log('res_data_proforma_print:',res_data)
+           console.log('res_data_proforma_print:',res_data)
            if(res_data.status === '1')
            {
              setDetail(res_data.data)
@@ -62,7 +62,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
     {
       const amount = parseFloat(subtotal)
       const gst = (amount * parseInt(gst_percentage)) / 100;
-      return gst.toFixed(2);
+      return (gst / 2).toFixed(2); //cgst,sgst is half the total gst amt
     }
    
   }
@@ -76,6 +76,25 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
       ignoreZeroCurrency: false,
     },
   });
+
+  //Get Total
+  const get_total = (total,subtotal,gst_percen) =>
+  {
+    if(subtotal && gst_percen)
+    {
+      const gst_amt = get_gst_amt(subtotal,gst_percen)
+       const cgst = parseFloat(gst_amt); 
+  const sgst = parseFloat(gst_amt);
+  // console.log('cgst:',cgst)
+  // console.log('sgst:',sgst)
+  const total_amt = parseFloat(subtotal) + parseFloat(cgst) + parseFloat(sgst);
+      return total_amt.toFixed(2)
+    }
+    else
+    {
+      return total
+    }
+  }
   return (
     <>
       {Object.keys(detail || {}).length > 0 ? (
@@ -86,8 +105,12 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
             <div className={styles.invoice_div}>
               {/* Rubiq Info */}
               <div className={styles.invoice_company_info_main_div}>
+                <div className='d-flex gap-4'>
                 <div className={styles.invoice_company_logo_main_div}>
                   <img src={logo} alt="logo" className={styles.print_logo} />
+                  <p>
+
+                  </p>
                 </div>
 
                 <div className={styles.invoice_company_addr_main_div}>
@@ -115,6 +138,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                   <p className={styles.invoice_company_addr}>
                     UPI ID : rubiqsolutions9@hdfcbank <br></br>
                   </p>
+                </div>
                 </div>
 
                 <div className={styles.invoice_company_proforma_title_main_div}>
@@ -225,6 +249,8 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                           Item & Description
                         </th>
                         <th className={styles.item_des_tbl_hsn_col}>HSN/SAC</th>
+                        <th className={styles.item_des_tbl_hsn_col}>Qty</th>
+                        <th className={styles.item_des_tbl_hsn_col}>Rate</th>
                         <th className={styles.item_des_tbl_amt_col}>Amount</th>
                       </tr>
                     </thead>
@@ -235,9 +261,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                             <td className="text-center">{index + 1}</td>
                             <td>
                               <p className={styles.item_des_tbl_item}>
-                                {val.item_name !== "undefined" &&
-                                val.item_name !== null
-                                  ? val.item_name
+                                {val.item_name ? val.item_name
                                   : "-"}
                               </p>
                               {/* <p className={styles.item_des_tbl_desc}>
@@ -246,8 +270,15 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                             </td>
                             <td></td>
                             <td className="text-end">
-                              {val.amount !== "undefined" && val.amount !== null
-                                ? val.amount
+                              {val.quantity ? val.quantity
+                                : "-"}
+                            </td>
+                            <td className="text-end">
+                              {val.rate ? val.rate
+                                : "-"}
+                            </td>
+                            <td className="text-end">
+                              {val.amount ? val.amount
                                 : "-"}
                             </td>
                           </tr>
@@ -269,24 +300,37 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                     </p>
                     <p className={styles.invoice_total_word_amt}>
                       {detail.quotation
-                            ? detail.quotation.total !== "undefined" &&
-                              detail.quotation.total !== null
-                              ? `Indian Rupee ${toWords.convert(detail.quotation.total)}`
+                            ? detail.quotation.total ? 
+                            `Indian Rupee ${toWords.convert(get_total(detail.quotation.total,detail.quotation.sub_total,detail.quotation.gst_percentage))}`
                               : "-"
                             : "-"}
                     </p>
                   </div>
 
-                  <p className={styles.invoice_totat_word_title}>Notes</p>
+                 <div>
+                   <p className={styles.invoice_totat_word_title}>Notes</p>
 
                   <p className={styles.invoice_totat_word_title}>
                     {detail.quotation
-                      ? detail.quotation.note !== "undefined" &&
-                        detail.quotation.note !== null
-                        ? detail.quotation.note
+                      ? detail.quotation.note ? detail.quotation.note
                         : "-"
                       : "-"}
                   </p>
+                 </div>
+
+                 <div>
+                    <p className={styles.invoice_total_bank_details_title}>
+                      HDFC Bank Account Details
+                    </p>
+                    <p className={styles.invoice_totat_word_title}>
+                     Current Account : 50200006037531 <br></br>
+                     Account Name : Rubiq Solutions Pvt Ltd <br></br>
+                     Bank Name : HDFC Bank <br></br>
+                     Branch : Patto, Panjim - Goa <br></br>
+                     IFSC No : HDFC0001213 <br></br>
+                     Swift Code : HDFCINBBXXX <br></br>
+                    </p>
+                  </div>
                 </div>
                 {/* End of Content */}
 
@@ -333,7 +377,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                         {detail.quotation
                           ? detail.quotation.gst_percentage !== "undefined" &&
                             detail.quotation.gst_percentage !== null
-                            ? `(${detail.quotation.gst_percentage}%)`
+                            ? `(${parseInt(detail.quotation.gst_percentage)/2}%)`
                             : ""
                           : ""}
                       </p>
@@ -356,18 +400,14 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                       <p className={styles.invoice_total_amt_title}>
                         SGST
                         {detail.quotation
-                          ? detail.quotation.gst_percentage !== "undefined" &&
-                            detail.quotation.gst_percentage !== null
-                            ? `(${detail.quotation.gst_percentage}%)`
+                          ? detail.quotation.gst_percentage ? `(${parseInt(detail.quotation.gst_percentage)/2}%)`
                             : ""
                           : ""}
                       </p>
 
                       <p className={styles.invoice_total_amt}>
                         {detail.quotation
-                          ? detail.quotation.gst_percentage !== "undefined" &&
-                            detail.quotation.gst_percentage !== null
-                            ? get_gst_amt(detail.quotation.sub_total,
+                          ? detail.quotation.gst_percentage ? get_gst_amt(detail.quotation.sub_total,
                                       detail.quotation.gst_percentage)
                               : '-'
                           : "-"}
@@ -383,9 +423,8 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                       <p className={styles.invoice_total_amt}>
                         <b>
                           {detail.quotation
-                            ? detail.quotation.total !== "undefined" &&
-                              detail.quotation.total !== null
-                              ? `₹${detail.quotation.total}`
+                            ? detail.quotation.total ? 
+                            `₹${get_total(detail.quotation.total,detail.quotation.sub_total,detail.quotation.gst_percentage)}`
                               : "-"
                             : "-"}
                         </b>

@@ -29,6 +29,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
 import { StateList } from '../../CommonData/StateList';
+import { CountryList } from '../../CommonData/CountryList';
 
 
 
@@ -248,11 +249,36 @@ function ClientDetails() {
     //State
   //API integration
   const state_arr = StateList
-  const get_state = (id) =>
+  const get_state = (state_id,country_id) =>
     {
-       if(state_arr.length !== 0)
+          if(state_arr.length !== 0)
             {
-              const result = state_arr.find((val)=>val.value === id)
+            const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
+      if(state_arr_filter)
+      {
+       const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
+       if(state_id_arr)
+       {
+        return state_id_arr.name
+       }
+      }
+      else
+      {
+        return ''
+      }   
+      }
+      else
+      {
+        return ''
+      }
+    }
+
+    const country_arr = CountryList
+    const get_country = (id) =>
+    {
+       if(country_arr.length !== 0)
+            {
+              const result = country_arr.find((val)=>val.value === id.toString())
               if(result)
               {
                 return result.name
@@ -777,11 +803,14 @@ function ClientDetails() {
               clientData.street ?
               clientData.street : '-'
             }, {
+              clientData.country ?
+              get_country(clientData.country) : '-'
+            },{
+              ((clientData.state) && (clientData.country)) ?
+              get_state(clientData.state,clientData.country) : '-'
+            },{
               clientData.city ?
               clientData.city : '-'
-            }, {
-              clientData.state ?
-              get_state(clientData.state) : '-'
             }, {
               clientData.pincode ?
               clientData.pincode : '-'

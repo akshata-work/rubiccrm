@@ -45,12 +45,14 @@
     /* display: flex;
     justify-content: space-between;
     align-items: center; */
-    display: grid;
+    /* display: grid;
     grid-template-columns: repeat(3,1fr);
-    gap: 3%;
+    gap: 3%; */
     padding: 5px 6px 5px 10px;
     /* width: 80%; */
     border-bottom: 1px solid #9b9b9bfa;
+    display: flex;
+    justify-content: space-between;
 }
 
 
@@ -81,6 +83,7 @@
 .invoice_company_addr_main_div
 {
     width: 100%;
+    margin-bottom: 20px;
 }
 .invoice_company_addr
 {
@@ -95,7 +98,7 @@
     display: flex;
     align-items: end;
     justify-content: end;
-    height: 100%;
+    /* height: 100%; */
     /* margin-right:-100px; */
 }
 
@@ -104,7 +107,11 @@
    font-size: 26px;
    font-weight: 500;
    margin-bottom: 0px;
-   float: inline-end;
+   /* float: inline-end; */
+   height: 100%;
+    display: flex
+;
+    align-items: flex-end;
 }
 
 /* Date and other info */
@@ -295,13 +302,14 @@
 
 .invoice_total_words_amt_main_div
 {
-    border-left: 1px solid #9b9b9bfa;
+    /* border-left: 1px solid #9b9b9bfa; */
     width: 50%;
 }
 
 .invoice_total_amt_title_div
 {
     display: flex;
+    border-left: 1px solid #9b9b9bfa;
     padding: 1px 5px 0px 5px;
 }
 
@@ -328,6 +336,7 @@
 
 .invoice_stamp_main_div
 {
+    border-left: 1px solid #9b9b9bfa;
     border-top: 1px solid #9b9b9bfa;
     border-bottom: 1px solid #9b9b9bfa;
     width: 100%;
@@ -351,3 +360,12 @@
     margin-top: 5px;
 }
 /* End of Total amount and content */
+
+/* Rubiq bank details */
+.invoice_total_bank_details_title
+{
+    font-size: 10px;
+    font-weight: 900;
+    margin-bottom: 0px;
+    text-decoration: underline;
+}

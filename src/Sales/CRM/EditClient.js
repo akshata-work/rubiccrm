@@ -48,7 +48,7 @@ function EditClient() {
       zip: '',
       city: '',
       state: '',
-      country: '',
+      country: '1',//By defaulte India slected
       status: '',
       meeting_of_minutes: '',
       remarks: '',
@@ -137,7 +137,7 @@ function EditClient() {
        if(res_data.status === '1')
        {
            const data = res_data.data
-           //console.log('data:',data)
+           console.log('data:',data)
            setFormData({
             company_name: data.company_name !== 'undefined' && data.company_name !== null ? data.company_name : '',
             industry_type: data.industry_type !== 'undefined' && data.industry_type !== null ? data.industry_type : '',
@@ -153,9 +153,9 @@ function EditClient() {
             street: data.street !== 'undefined' && data.street !== null ? data.street : '',
             zip: data.pincode !== 'undefined' && data.pincode !== null ? data.pincode : '',
             city: data.city !== 'undefined' && data.city !== null ? data.city : '',
-            state: data.state !== 'undefined' && data.state !== null ? data.state : '',
+            state: data.state !== 'undefined' && data.state !== null ? getState(data.state,data.country) : '',
             status: data.status !== 'undefined' && data.status !== null ? data.status.toString() : '',
-            country: data.country ? data.country : '', //Check this once fixed from api
+            country: data.country ? data.country : '1', //Check this once fixed from api
             meeting_of_minutes: data.minutes_of_meeting !== 'undefined' && data.minutes_of_meeting !== null ? data.minutes_of_meeting : '',
             remarks: data.remarks !== 'undefined' && data.remarks !== null ? data.remarks : '',
            })
@@ -181,7 +181,33 @@ function EditClient() {
       setLoading(true)
        }
     }
+
+    //Get State
+    const getState = (state_id,country_id) =>
+    {
+      if(state_id && country_id)
+      {
+        const state_arr_filter = state_arr_list.find((val)=>val.country_id === country_id.toString())
+      if(state_arr_filter)
+      {
+       const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
+       if(state_id_arr)
+       {
+        return state_id_arr.value
+       }
+      }
+      else
+      {
+        return ''
+      }
+      }
+      else
+      {
+         return ''
+      }
+    }
   //OnChange
+   const state_arr_list = StateList
    const [clear_check,setClear_check] = useState(true)
   const handleChange = (e) =>
   {
@@ -229,6 +255,26 @@ function EditClient() {
              })
             }
         }
+        else if(name === 'country')
+    {
+      if(state_arr_list.length !== 0)
+      {
+         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
+         //console.log('state_arr_filter:',state_arr_filter)
+      if(state_arr_filter)
+      {
+       setState_arr(state_arr_filter.state_list)
+      }
+      else
+      {
+        setState_arr([])
+      }
+      }
+      setFormData({
+                ...formData,
+                [name]: value
+             })
+    }
        else
        {
            //newData[name] = value;
@@ -289,7 +335,7 @@ function EditClient() {
             street: formData.street,
             city: formData.city,
             state: formData.state,
-            //country: formData.country, //Uncomment this once added in api
+            country: formData.country, //Uncomment this once added in api
             pincode: formData.zip,
             assigned_to: selectedOptions.map((val)=>val.value).toString(),
             minutes_of_meeting: formData.meeting_of_minutes,
@@ -308,7 +354,7 @@ function EditClient() {
               body: JSON.stringify(res_body)
             })
             const res_data = await response.json()
-            //console.log('res_data:',res_data)
+           // console.log('res_data:',res_data)
             if(res_data.status === '1')
               {
                 setSave_check(false)
@@ -412,7 +458,22 @@ function EditClient() {
    const status_arr = AddStatusCRM
 
    //States
-   const state_arr = StateList
+      const [state_arr,setState_arr] = useState([])
+      useEffect(()=>{
+       if(formData.country && state_arr_list.length !== 0)
+       {
+         const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
+         if(state_arr_filter)
+         {
+          setState_arr(state_arr_filter.state_list)
+         }
+         else
+         {
+           setState_arr([])
+         }
+         
+       }
+      },[])
 
    //Country
    const country_arr = CountryList
