@@ -748,10 +748,11 @@ function CreateQuotation() {
                 </td>
                 <td>
                    <Form.Group>
-                  <Form.Control type='text'
+                  <Form.Control as='textarea'
+                                rows={1}
                                 name='service'
                                 placeholder='Enter Item Name'
-                                className={styles.add_form_input}
+                                className={`${styles.add_form_input} h-auto`}
                                 value={val.service}
                                 onChange={(e)=> handleChange_multiForms(e,index)}
                                  isInvalid={!!errors.item[index].service}/>

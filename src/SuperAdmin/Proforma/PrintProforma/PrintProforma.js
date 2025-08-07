@@ -261,7 +261,9 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                             <td className="text-center">{index + 1}</td>
                             <td>
                               <p className={styles.item_des_tbl_item}>
-                                {val.item_name ? val.item_name
+                                {val.item_name ? <div style={{ whiteSpace: 'pre-line' }}>
+    {val.item_name}
+  </div>
                                   : "-"}
                               </p>
                               {/* <p className={styles.item_des_tbl_desc}>

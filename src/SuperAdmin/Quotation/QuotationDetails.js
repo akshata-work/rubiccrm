@@ -302,8 +302,12 @@ function QuotationDetails() {
                 <td>{index+1}</td>
                 <td>
                 {
-              val.item_name !== 'undefined' && val.item_name !== null ?
-              val.item_name : '-'
+              val.item_name ?
+               
+              <div style={{ whiteSpace: 'pre-line' }}>
+    {val.item_name}
+  </div>
+              : '-'
             }
                 </td>
                 <td>

@@ -157,7 +157,9 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
                         <td>
                           {val.item_name !== "undefined" &&
                           val.item_name !== null
-                            ? val.item_name
+                            ? <div style={{ whiteSpace: 'pre-line' }}>
+    {val.item_name}
+  </div>
                             : "-"}
                         </td>
                         <td className="text-end">
