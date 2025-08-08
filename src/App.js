@@ -65,6 +65,10 @@ import AddPMS from './SuperAdmin/PMS/AddPMS';
 import Revenue from './SuperAdmin/CRM/Revenue';
 import SAListNotOnBoarded from './SuperAdmin/OnBoarding/ListNotOnBoarded/ListNotOnBoarded';
 import SAListOnBoarding from './SuperAdmin/OnBoarding/ListOnBoarding/ListOnBoarding';
+import State from './SuperAdmin/Master/State/State';
+import Country from './SuperAdmin/Master/Country/Country';
+import Designation from './SuperAdmin/Master/Designation/Designation';
+import Sources from './SuperAdmin/Master/Sources/Sources';
 
 
 //Sales
@@ -142,7 +146,36 @@ import TMTaskList from './TeamMember/TaskList/TaskList';
 import TMListTasks from './TeamMember/Tasks/ListTasks';
 import TMTaskDetail from './TeamMember/Tasks/TaskDetail';
 
+//Server Admin
+import { SASidebarList } from './ServerAdmin/SidebarList/SASidebarList';
+//Crm
+import SAViewClients from './ServerAdmin/CRM/ViewClients';
+import SAAddClient from './ServerAdmin/CRM/AddClient';
+import SAClientDetails from './ServerAdmin/CRM/ClientDetails';
+import SAEditClient from './ServerAdmin/CRM/EditClient';
+import SACRMServices from './ServerAdmin/CRM/Services/Services';
+
+//Proforma
+import SAListProforma from './ServerAdmin/Proforma/ListProforma';
+import SACreateProforma from './ServerAdmin/Proforma/CreateProforma';
+import SAProformaDetails from './ServerAdmin/Proforma/ProformaDetails';
+import SAProformaEdit from './ServerAdmin/Proforma/ProformaEdit';
+
+//Quotation
+import SAListQuotation from './ServerAdmin/Quotation/ListQuotation';
+import SACreateQuotation from './ServerAdmin/Quotation/CreateQuotation';
+import SAEditQuotation from './ServerAdmin/Quotation/EditQuotation';
+import SAQuotationDetails from './ServerAdmin/Quotation/QuotationDetails';
+
+//Server
+import SAListServer from './ServerAdmin/Server/ListServer';
+import SAServerDetails from './ServerAdmin/Server/ServerDetails';
+import SAListPackages from './ServerAdmin/Server/Packages/ListPackages';
+
 import DummyProformaPage from './SuperAdmin/Proforma/PrintProforma/DummyProformaPage';
+
+
+
 
 
 function App() {
@@ -247,6 +280,14 @@ function App() {
           <Route path='master-industries' element={<Industries/>}/>
           {/* Task Template */}
           <Route path='task-template' element={<TaskTemplate/>}/>
+          {/* Country */}
+          <Route path='country' element={<Country/>}/>
+           {/* State */}
+          <Route path='states' element={<State/>}/>
+          {/* Designation */}
+          <Route path='designation' element={<Designation/>}/>
+          {/* Sources */}
+          <Route path='sources' element={<Sources/>}/>
 
           {/* Reports */}
           <Route path='sales-report-form' element={<SalesSearchForm/>}/>
@@ -496,6 +537,61 @@ function App() {
           {/* Internal Tasks */}
            <Route path='internal-tasks' element={<TMListTasks/>}/>
           <Route path='internal-task-details' element={<TMTaskDetail/>}/>
+
+          </Route>
+        }
+
+        {/* Server Admin */}
+        {
+          //change the user name once added in the api
+          user_role === 'server_admin' && user_token !== '' &&
+           <Route path='/*'
+                 element={
+                  <ProtectedRoute>
+                    <div className='dashboard'>
+                      <Sidebar main_list={SASidebarList}
+                               sidebar_ref={sidebar_ref}
+                               drp_ref={drp_ref}
+                               drp_title_ref={drp_title_ref}
+                               openDropdown={openDropdown}
+                               setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_main_content_div' ref={main_content_div_ref}>
+                         <Navbar main_content_div_ref={main_content_div_ref}
+                                 sidebar_ref={sidebar_ref}
+                                 drp_ref={drp_ref}
+                                 openDropdown={openDropdown}
+                                 setOpenDropdown={setOpenDropdown}/>
+                      <div className='app_content_div'>
+                        <Outlet/>
+                      </div>
+                      </div>
+                    </div>
+                  </ProtectedRoute>
+                 }>
+          
+          {/* CRM */}
+          <Route path='view-clients' element={<SAViewClients/>}/>
+          <Route path='add-client' element={<SAAddClient/>}/>
+          <Route path='cilent-details' element={<SAClientDetails/>}/>
+          <Route path='edit-client' element={<SAEditClient/>}/>
+          <Route path='services' element={<SACRMServices/>}/>
+
+          {/* Proforma */}
+          <Route path='view-proforma' element={<SAListProforma/>}/>
+          <Route path='create-proforma' element={<SACreateProforma/>}/>
+          <Route path='proforma-details' element={<SAProformaDetails/>}/>
+          <Route path='edit-proforma' element={<SAProformaEdit/>}/>
+
+           {/* Quotation */}
+          <Route path='view-quotations' element={<SAListQuotation/>}/>
+          <Route path= 'create-quotation' element={<SACreateQuotation/>}/>
+          <Route path= 'edit-quotation' element={<SAEditQuotation/>}/>
+          <Route path= 'quotation-details' element={<SAQuotationDetails/>}/>
+
+           {/* Servers */}
+          <Route path='servers' element={<SAListServer/>}/>
+          <Route path='server-details' element={<SAServerDetails/>}/>
+          <Route path='packages' element={<SAListPackages/>}/>
 
           </Route>
         }

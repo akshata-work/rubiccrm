@@ -117,7 +117,7 @@ const gst_arr = AddGST
           date: data_quotation.invoice_date !== 'undefined' && data_quotation.invoice_date !== null ? data_quotation.invoice_date : '',
           addr: data_quotation.address !== 'undefined' && data_quotation.address !== null ? data_quotation.address : '',
           validity_date: data_quotation.validity_date !== 'undefined' && data_quotation.validity_date !== null ? data_quotation.validity_date : '',
-          item: data_items !== 'undefined' && data_items !== null ? 
+          item: data_items && data_items.length !== 0 ? 
                 data_items.map((val)=>({
                   service: val.item_name !== 'undefined' && val.item_name !== null ? val.item_name : '',
                   quantity: val.quantity !== 'undefined' && val.quantity !== null ? val.quantity : '',

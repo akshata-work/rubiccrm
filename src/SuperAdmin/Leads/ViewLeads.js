@@ -309,7 +309,10 @@ function ViewLeads() {
             tooltipEl.style.boxShadow = '0px 3px 5px 0px #0000001A';
             tooltipEl.style.transition = 'all 0.2s ease-out';
             // tooltipEl.style.zIndex = '10';
-            document.body.appendChild(tooltipEl);
+            // document.body.appendChild(tooltipEl); //This adds to the document body so it doesn't get removed when the page is changed before the chart tooltip is loaded
+            // ✅ Append inside the chart container, not document.body
+            const chartCanvas = context.chart.canvas;
+            chartCanvas.parentNode.appendChild(tooltipEl);
           }
           
           if (tooltipModel.opacity === 0) {

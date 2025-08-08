@@ -109,7 +109,7 @@ function Login() {
            dispatch(reg_id_val(res_data.reg_id))
            dispatch(role_val(res_data.user_role))
            dispatch(role_id_val(res_data.id)) //User Id
-           //dispatch(role_val('staff'))
+           //dispatch(role_val('server_admin'))
            dispatch(token_val(res_data.token))
            if(res_data.user_role === 'onboarding')
            {
@@ -124,6 +124,10 @@ function Login() {
            else if(res_data.user_role === 'sales')
            {
             navigate('/view-leads')
+           }
+           else if(res_data.user_role === 'server_admin') //Check the user_role name once added in the api
+           {
+            navigate('/view-clients')
            }
            else
            {

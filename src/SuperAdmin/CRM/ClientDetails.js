@@ -1018,13 +1018,13 @@ function ClientDetails() {
             })
         }
        <tr>
-        <td colSpan={6} className={styles.detail_service_total}>
+        <td colSpan={5} className={styles.detail_service_total}>
        
         Total Business Worth : 
         
         </td>
 
-        <td colSpan={2} className={styles.detail_service_total}
+        <td colSpan={1} className={styles.detail_service_total}
             style={{textAlign: 'left'}}>
           ₹ {get_total_fun()}
         </td>

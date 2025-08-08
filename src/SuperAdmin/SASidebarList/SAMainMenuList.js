@@ -262,6 +262,30 @@ export const SAMainMenuList = [
             menu_name: 'Task Template',
             menu_path: '/task-template',
              extra_paths: [] // Add related paths here
+        },
+        {
+            id: 5,
+            menu_name: 'Country',
+            menu_path: '/country',
+             extra_paths: [] // Add related paths here
+        },
+        {
+            id: 6,
+            menu_name: 'State',
+            menu_path: '/states',
+             extra_paths: [] // Add related paths here
+        },
+        {
+            id: 7,
+            menu_name: 'Designation',
+            menu_path: '/designation',
+             extra_paths: [] // Add related paths here
+        },
+        {
+            id: 8,
+            menu_name: 'Sources',
+            menu_path: '/sources',
+             extra_paths: [] // Add related paths here
         }
         ]
     },

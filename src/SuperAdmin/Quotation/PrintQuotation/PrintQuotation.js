@@ -155,11 +155,10 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
                       <tr key={index}>
                         <td>{index + 1}</td>
                         <td>
-                          {val.item_name !== "undefined" &&
-                          val.item_name !== null
-                            ? <div style={{ whiteSpace: 'pre-line' }}>
-    {val.item_name}
-  </div>
+                          {val.item_name ? 
+                          <div style={{ whiteSpace: 'pre-line' }}>
+                           {val.item_name}
+                          </div>
                             : "-"}
                         </td>
                         <td className="text-end">
@@ -264,7 +263,10 @@ function PrintQuotation({download_id,trigger,onReadyToPrint}) {
             <ul className={styles.print_terms_ul}>
               <li>
                {detail.quotation
-                  ? detail.quotation.terms ? detail.quotation.terms
+                  ? detail.quotation.terms ? 
+                  <div style={{ whiteSpace: 'pre-line' }}>
+                  {detail.quotation.terms}
+                  </div>
                     : "-"
                   : "-"}
               </li>

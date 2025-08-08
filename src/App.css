@@ -492,6 +492,34 @@ button
   }
   /* End of Button Loader */
 
+  /* Text area scrollbar */
+  /* Remove the scroll arrow buttons but keep scrollbar in Chrome/Edge/Safari */
+textarea::-webkit-scrollbar-button {
+  display: none;
+}
+/* Remove the resize handle (arrows) */
+
+/* Chrome, Edge, Safari scrollbar style */
+textarea::-webkit-scrollbar {
+  width: 5px; /* scrollbar width */
+}
+
+/* textarea::-webkit-scrollbar-track {
+  background: white; 
+} */
+
+textarea::-webkit-scrollbar-thumb {
+  background-color: #EDF1F5; /* scrollbar color */
+  border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background-color: #EDF1F5;
+  scrollbar-width: 4px;
+}
+
+  /* End of Text area scrollbar */
+
 /* Mobile View */
 @media only screen and (max-width: 500px)
 {

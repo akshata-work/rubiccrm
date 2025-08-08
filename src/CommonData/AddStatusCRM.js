@@ -1,3 +1,4 @@
+//This is used in masters and in CRM module
 export const AddStatusCRM = [
     {
         id: 1,
