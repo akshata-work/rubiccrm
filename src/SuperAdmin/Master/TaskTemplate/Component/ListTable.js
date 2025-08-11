@@ -67,7 +67,7 @@ function ListTable({task_check,setTask_check}) {
           //                 {
           //                   const data = res_data.data.map((val)=>({
           //                     ...val,
-          //                     status_name: val.status === 1 ? 'Active' : 'In Active'
+          //                     status_name: val.status ? val.status === 1 ? 'Active' : 'In Active' : '-'
           //                   }))
           //                   setData(data)
           //                   setOrignalDept(data)

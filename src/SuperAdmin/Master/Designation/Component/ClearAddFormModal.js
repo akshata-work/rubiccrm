@@ -13,13 +13,11 @@ function ClearAddFormModal(props) {
        
      props.setFormData({
             desgn_name: '',
-            description: '',
             status: ''
                })
 
      props.setErrors({
             desgn_name: '',
-            description: '',
             status: ''
                })
 

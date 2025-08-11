@@ -10,14 +10,13 @@ import button_loader from '../../../../assets/button_loader.gif'
 import Modal from 'react-bootstrap/Modal';
 //Icons
 import { IoClose } from "react-icons/io5";
-import GetDesignation from '../GetDesignation'
+import GetDesignationDetails from '../GetDesignationDetails'
 import ClearEditDataModal from './ClearEditDataModal'
 
 function Edit(props) {
     //FormData
                const [formData,setFormData] = useState({
                 desgn_name: '',
-                description: '',
                 status: ''
                })
            
@@ -32,27 +31,25 @@ function Edit(props) {
                            const auth_token = useSelector((state)=>state.crm_authData.token)
                            const getData = async() =>
                            {
-                          //     try
-                          // {
+                              try
+                          {
                             
-                          //   const res_data = await GetDesignation(auth_token)
+                            const res_data = await GetDesignationDetails(auth_token,props.val_id)
+                            //console.log('view_details:',res_data)
               
-                          //   if(res_data.status === '1')
-                          //   {
-                          //     const data_arr = res_data.data.filter((val)=>val.id === props.val_id)
-                          //     //console.log('val_id_data:',data_arr)
-                          //     const data = data_arr[0]
-                          //     setFormData({
-                          //       desgn_name: data.desgn_name ? data.desgn_name : '',
-                          //       description: data.department_desc ? data.department_desc : '',
-                          //       status: data.status !== 'undefined' && data.status !== null ? data.status : ''
-                          //     })
-                          //   }
-                          // }
-                          // catch(error)
-                          // {
-                          //     console.error('Application errors:',error)
-                          // }
+                            if(res_data.status === '1')
+                            {
+                               const data = res_data.data
+                              setFormData({
+                                desgn_name: data.designation ? data.designation : '',
+                                status: data.status !== 'undefined' && data.status !== null ? data.status : ''
+                              })
+                            }
+                          }
+                          catch(error)
+                          {
+                              console.error('Application errors:',error)
+                          }
                            }
            
                
@@ -99,54 +96,42 @@ function Edit(props) {
                     {
                       
                     const res_body = {
-                      desgn_name:formData.desgn_name,
-                      department_desc: formData.description,
+                      designation:formData.desgn_name,
                       status: formData.status,
                     }
                     //console.log('res_body_edit:',res_body)
-                    //Remove once api is integrated
-                    setFormData({
+                   
+                    const response = await fetch(`${process.env.REACT_APP_BASE_URL}designations/update/${props.val_id}`,{
+                        method: 'PUT',
+                        headers: {
+                          'Content-Type' : 'application/json',
+                          'x-auth-token' : auth_token
+                        },
+                        body: JSON.stringify(res_body)
+                      })
+        
+                      const res_data = await response.json()
+                      //console.log('res_data_edit:',res_data)
+                      if(res_data.status === '1')
+                      {
+                        setFormData({
                             desgn_name: '',
-                            description: '',
                             status: ''
                          })
                          setSave_check(false)
                          props.setToast_show(true)
-                         props.setApi_del_msg('Updated')
+                         props.setApi_del_msg(res_data.message)
                          props.setColor('green')
                       props.onHide()
-                    // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/update/${props.val_id}`,{
-                    //     method: 'PUT',
-                    //     headers: {
-                    //       'Content-Type' : 'application/json',
-                    //       'x-auth-token' : auth_token
-                    //     },
-                    //     body: JSON.stringify(res_body)
-                    //   })
-        
-                    //   const res_data = await response.json()
-                    //   //console.log('res_data_edit:',res_data)
-                    //   if(res_data.status === '1')
-                    //   {
-                    //     setFormData({
-                    //         desgn_name: '',
-                    //         description: '',
-                    //         status: ''
-                    //      })
-                    //      setSave_check(false)
-                    //      props.setToast_show(true)
-                    //      props.setApi_del_msg(res_data.message)
-                    //      props.setColor('green')
-                    //   props.onHide()
-                    //   }
-                    //   else
-                    //   {
-                    //     setSave_check(false)
-                    //     props.setToast_show(true)
-                    //      props.setApi_del_msg(res_data.error)
-                    //      props.setColor('red')
-                    //   props.onHide()
-                    //   }
+                      }
+                      else
+                      {
+                        setSave_check(false)
+                        props.setToast_show(true)
+                         props.setApi_del_msg(res_data.error)
+                         props.setColor('red')
+                      props.onHide()
+                      }
                     }
                     catch(error)
                     {
@@ -163,15 +148,12 @@ function Edit(props) {
                {
                    const {
                     desgn_name,
-                    description,
                     status
                    } = {...formData}
            
                    const newErrors = {}
            
                    if(desgn_name === '') {newErrors.desgn_name = 'Please enter the designation name'}
-          
-                   if(description === '') {newErrors.description = 'Please enter description'}
           
                    if(status === '') {newErrors.status = 'Please select the status'}
     
@@ -229,24 +211,6 @@ function Edit(props) {
          </Form.Control.Feedback>
        </Form.Group>
 
-
-     {/* Description	 */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Description <span>*</span>
-         </Form.Label>
-         <Form.Control as='textarea'
-                       rows={5}
-                       name='description'
-                       placeholder='Enter Description'
-                       className={`${styles.add_form_input} h-auto`}
-                       value={formData.description}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.description}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.description}
-         </Form.Control.Feedback>
-       </Form.Group>
 
         {/* Status */}
        <Form.Group className={styles.add_form_grp}>

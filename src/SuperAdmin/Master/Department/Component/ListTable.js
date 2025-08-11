@@ -50,7 +50,8 @@ function ListTable({dept_check,setDept_check}) {
                           {
                             const data = res_data.data.map((val)=>({
                               ...val,
-                              status_name: val.status === 1 ? 'Active' : 'In Active'
+                              status_name: val.status === 1 ? 'Active' : 
+                                           val.status === 0 ? 'In Active' : '-'
                             }))
                             setDeptdata(data)
                             setOrignalDept(data)
@@ -203,7 +204,7 @@ function ListTable({dept_check,setDept_check}) {
                           
                       </td>
                       <td>
-                      {val.status_name !== 'undefined' && val.status_name !== null ? val.status_name : '-'}
+                      {val.status_name}
                       </td>
 
                       

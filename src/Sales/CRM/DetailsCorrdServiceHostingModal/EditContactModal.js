@@ -3,10 +3,10 @@ import { Form, Modal } from 'react-bootstrap'
 
 //Css
 import styles from '../../../SuperAdmin/styles/CommonCSS/AddModal.module.css'
-import { AddCRMDesignation } from '../../../CommonData/AddCRMDesignation'
 import { useSelector } from 'react-redux'
 import { IoClose } from 'react-icons/io5'
 import ClearEditContactDataModal from './ClearEditContactDataModal'
+import useDesignation from '../../../CustomHooks/useDesignation'
 
 function EditContactModal(props) {
    // console.log('contact_data:',props.contact_data)
@@ -43,7 +43,7 @@ function EditContactModal(props) {
          const [clear_check,setClear_check] = useState(true)
         const handleChange = (e) =>
             {
-              
+             
                 const {name,value} = e.target
                 setClear_check(value !== '' ? false : true)
                 const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
@@ -216,7 +216,7 @@ function EditContactModal(props) {
          };
        
          //Designation
-         const desg_data = AddCRMDesignation
+         const desg_data = useDesignation()
   return (
     <>
     <Modal
@@ -326,9 +326,9 @@ function EditContactModal(props) {
                                    isInvalid={!!errors.designation}>
                                 <option value='' disabled>Select</option>
                                 {
-                                    desg_data.length !== 0 ?
+                                  desg_data.length !== 0 ?
                                     desg_data.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
+                                        return <option value={val.id} key={index}>{val.designation}</option>
                                     })
                                     :
                                     <option value='' disabled>0 Data</option>

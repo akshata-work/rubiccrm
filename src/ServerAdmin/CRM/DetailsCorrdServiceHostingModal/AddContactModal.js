@@ -3,11 +3,11 @@ import { Form, Modal } from 'react-bootstrap'
 
 //Css
 import styles from '../../../SuperAdmin/styles/CommonCSS/AddModal.module.css'
-import { AddCRMDesignation } from '../../../CommonData/AddCRMDesignation'
 import { useSelector } from 'react-redux'
 import useGetClients from '../../../CustomHooks/useGetClients'
 import { IoClose } from 'react-icons/io5'
 import ClearAddContactDataModal from './ClearAddContactDataModal'
+import useDesignation from '../../../CustomHooks/useDesignation'
 
 function AddContactModal(props) {
      //Add service
@@ -212,7 +212,7 @@ function AddContactModal(props) {
              };
            
              //Designation
-             const desg_data = AddCRMDesignation
+             const desg_data = useDesignation()
 
              //Clients
              const client_arr = useGetClients()
@@ -327,7 +327,7 @@ function AddContactModal(props) {
                                 {
                                     desg_data.length !== 0 ?
                                     desg_data.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
+                                        return <option value={val.id} key={index}>{val.designation}</option>
                                     })
                                     :
                                     <option value='' disabled>0 Data</option>

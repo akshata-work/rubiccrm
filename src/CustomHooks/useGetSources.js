@@ -18,7 +18,9 @@ function useGetSources() {
               const res_data = await response.json()
               if(res_data.status === '1')
               {
-                setSource(res_data.data)
+                //console.log('source:',res_data)
+                //const data = res_data.data.filter((val)=>val.status === 1) //If no match than empty array
+                setSource(res_data.data) 
               }
               else
               {

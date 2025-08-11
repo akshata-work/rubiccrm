@@ -15,14 +15,14 @@ function Designation() {
   return (
     <>
       <p className={styles.title}>
-        Departments
+        Designation
       </p>
 
       <Row className='m-0'>
         <Col lg={4} md={6}>
         <div className={`${styles.form_table_main_div} ${styles.form_table_scroll_div}`}>
         <p className={styles.sub_title}>
-          Add Department
+          Add Designation
         </p>
         <AddForm setAdd_check={setAdd_check}
                  setToast_show={setToast_show}
@@ -34,7 +34,7 @@ function Designation() {
         <Col lg={8} md={6} className={`${styles.list_tbl_col} ps-md-0`}>
         <div className={styles.form_table_main_div}>
         <p className={styles.sub_title}>
-         Department List
+         Designation List
         </p>
         <ListTable add_check={add_check} setAdd_check={setAdd_check}/>
         </div>

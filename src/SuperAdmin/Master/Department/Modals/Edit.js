@@ -48,7 +48,7 @@ function Edit(props) {
                                 dept_code: data.department_code !== 'undefined' && data.department_code !== null ? data.department_code : '',
                                 description: data.department_desc ? 
                                              data.department_desc !== 'undefined' && data.department_desc !== null ? data.department_desc : '' : '',
-                                status: data.status !== 'undefined' && data.status !== null ? data.status : ''
+                                status: data.status !== 'undefined' && data.status !== null ? data.status : '' //cannot check data.status ? since inactive come 0
                               })
                             }
                           }

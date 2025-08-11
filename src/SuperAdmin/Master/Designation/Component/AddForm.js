@@ -12,7 +12,6 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
            const [formData,setFormData] = useState({
             desgn_name: '',
-            description: '',
             status: ''
            })
        
@@ -63,57 +62,42 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                 {
                   
                 const res_body = {
-                  desgn_name:formData.desgn_name,
-                  department_desc: formData.description,
+                  designation:formData.desgn_name,
                   status: formData.status,
                 }
                 //console.log('res_body:',res_body)
 
-                //Remove once api is done
-                setFormData({
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}designations/add`,{
+                  method: 'POST',
+                  headers: {
+                    'Content-Type' : 'application/json',
+                    'x-auth-token' : auth_token
+                  },
+                  body: JSON.stringify(res_body)
+                })
+          
+                const res_data = await response.json()
+                //console.log('res_data:',res_data)
+                if(res_data.status === '1')
+                {
+                  setFormData({
                     desgn_name: '',
-                    description: '',
                     status: ''
                    })
                    setSave_check(false)
                    setToast_show(true)
-                   setApi_del_ter_msg('Added')
+                   setApi_del_ter_msg(res_data.message)
                    setColor('green')
                   setAdd_check(true)
                   setClear_check(true) //Disabling clear
-
-                // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/add`,{
-                //   method: 'POST',
-                //   headers: {
-                //     'Content-Type' : 'application/json',
-                //     'x-auth-token' : auth_token
-                //   },
-                //   body: JSON.stringify(res_body)
-                // })
-          
-                // const res_data = await response.json()
-                // //console.log('res_data:',res_data)
-                // if(res_data.status === '1')
-                // {
-                //   setFormData({
-                //     desgn_name: '',
-                //     description: '',
-                //     status: ''
-                //    })
-                //    setSave_check(false)
-                //    setToast_show(true)
-                //    setApi_del_ter_msg(res_data.message)
-                //    setColor('green')
-                //   setAdd_check(true)
-                //   setClear_check(true) //Disabling clear
-                // }
-                // else
-                // {
-                //   setSave_check(false)
-                //   setToast_show(true)
-                //   setApi_del_ter_msg(res_data.error)
-                //   setColor('red')
-                // }
+                }
+                else
+                {
+                  setSave_check(false)
+                  setToast_show(true)
+                  setApi_del_ter_msg(res_data.error)
+                  setColor('red')
+                }
               }
               catch(error)
               {
@@ -129,15 +113,12 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
            {
                const {
                 desgn_name,
-                description,
                 status
                } = {...formData}
        
                const newErrors = {}
        
                if(desgn_name === '') {newErrors.desgn_name = 'Please enter the designation name'}
-      
-               if(description === '') {newErrors.description = 'Please enter description'}
       
                if(status === '') {newErrors.status = 'Please select the status'}
 
@@ -175,24 +156,6 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                           isInvalid={!!errors.desgn_name}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.desgn_name}
-            </Form.Control.Feedback>
-          </Form.Group>
-
-        {/* Description	 */}
-       <Form.Group className={styles.add_form_grp}>
-            <Form.Label className={styles.add_form_label}>
-            Description	 <span>*</span>
-            </Form.Label>
-            <Form.Control as='textarea'
-                          rows={5}
-                          name='description'
-                          placeholder='Enter Description'
-                          className={`${styles.add_form_input} h-auto`}
-                          value={formData.description}
-                          onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.description}/>
-            <Form.Control.Feedback type='invalid'>
-                {errors.description}
             </Form.Control.Feedback>
           </Form.Group>
 

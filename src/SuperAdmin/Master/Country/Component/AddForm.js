@@ -12,6 +12,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
   //FormData
            const [formData,setFormData] = useState({
             country_name: '',
+             status: ''
            })
        
            const [errors,setErrors] = useState({})
@@ -62,50 +63,42 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                   
                 const res_body = {
                   country_name:formData.country_name,
+                  status: formData.status,
                 }
                 //console.log('res_body:',res_body)
 
                 //Remove this once api is received
-                setFormData({
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}countries/add`,{
+                  method: 'POST',
+                  headers: {
+                    'Content-Type' : 'application/json',
+                    'x-auth-token' : auth_token
+                  },
+                  body: JSON.stringify(res_body)
+                })
+          
+                const res_data = await response.json()
+                //console.log('res_data:',res_data)
+                if(res_data.status === '1')
+                {
+                  setFormData({
                     country_name: '',
+                    status: ''
                    })
-
-                setSave_check(false)
+                   setSave_check(false)
                    setToast_show(true)
-                   setApi_del_ter_msg('Country Added')
+                   setApi_del_ter_msg(res_data.message)
                    setColor('green')
                   setAdd_check(true)
                   setClear_check(true) //Disabling clear
-                // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/add`,{
-                //   method: 'POST',
-                //   headers: {
-                //     'Content-Type' : 'application/json',
-                //     'x-auth-token' : auth_token
-                //   },
-                //   body: JSON.stringify(res_body)
-                // })
-          
-                // const res_data = await response.json()
-                // //console.log('res_data:',res_data)
-                // if(res_data.status === '1')
-                // {
-                //   setFormData({
-                //     country_name: '',
-                //    })
-                //    setSave_check(false)
-                //    setToast_show(true)
-                //    setApi_del_ter_msg(res_data.message)
-                //    setColor('green')
-                //   setAdd_check(true)
-                //   setClear_check(true) //Disabling clear
-                // }
-                // else
-                // {
-                //   setSave_check(false)
-                //   setToast_show(true)
-                //   setApi_del_ter_msg(res_data.error)
-                //   setColor('red')
-                // }
+                }
+                else
+                {
+                  setSave_check(false)
+                  setToast_show(true)
+                  setApi_del_ter_msg(res_data.error)
+                  setColor('red')
+                }
               }
               catch(error)
               {
@@ -121,11 +114,14 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
            {
                const {
                 country_name,
+                status
                } = {...formData}
        
                const newErrors = {}
        
                if(country_name === '') {newErrors.country_name = 'Please enter the country name'}
+
+               if(status === '') {newErrors.status = 'Please select the status'}
 
                return newErrors
        
@@ -142,7 +138,9 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                        
                                                                                               
                      }
-           
+          
+   //Status
+    const status_arr = AddStatusCRM
   return (
     <>
        {/* Country Name */}
@@ -159,6 +157,34 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                           isInvalid={!!errors.country_name}/>
             <Form.Control.Feedback type='invalid'>
                 {errors.country_name}
+            </Form.Control.Feedback>
+          </Form.Group>
+
+            {/* Status */}
+          <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Status <span>*</span>
+            </Form.Label>
+            <Form.Select name='status'
+                         className={styles.add_form_input}
+                         value={formData.status}
+                         style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                          fontSize: formData.status === "" ? "13px" : "16px",
+                          fontWeight: formData.status === "" ? "300px" : "400", }} 
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.status}>
+                        <option value='' disabled>Select</option>
+                        {
+                          status_arr.length !== 0 ?
+                          status_arr.map((val,index)=>{
+                            return <option value={val.value} key={index}>{val.name}</option>
+                          })
+                          :
+                          <option value='' disabled>0 Data</option>
+                        }
+            </Form.Select>
+            <Form.Control.Feedback type='invalid'>
+                {errors.status}
             </Form.Control.Feedback>
           </Form.Group>
 

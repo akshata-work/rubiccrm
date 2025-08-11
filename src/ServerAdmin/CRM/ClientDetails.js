@@ -18,7 +18,6 @@ import { GetClientDetailAPI } from './GetClientDetailAPI';
 
 import { AddStatusCRM } from '../../CommonData/AddStatusCRM';
 import { format } from 'date-fns';
-import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation';
 import { AddPayScale } from '../../CommonData/AddPayScale';
 import Loader from '../../CommonComponents/Loader';
 
@@ -29,6 +28,7 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { StateList } from '../../CommonData/StateList';
 import { CountryList } from '../../CommonData/CountryList';
+import useDesignation from '../../CustomHooks/useDesignation';
 
 
 
@@ -188,16 +188,16 @@ function ClientDetails() {
     const status_arr = AddStatusCRM
 
     //Designation
-    const desgn_arr = AddCRMDesignation
+    const desgn_arr = useDesignation()
 
     const get_designation = (id) =>
     {
       if(desgn_arr.length !== 0)
       {
-        const result = desgn_arr.filter((val) => val.value === parseInt(id))
+        const result = desgn_arr.filter((val) => val.id === parseInt(id))
         if(result.length !== 0)
           {
-              return result[0].name
+              return result[0].designation
           }
           else
           {

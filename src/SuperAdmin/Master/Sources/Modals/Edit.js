@@ -10,7 +10,7 @@ import button_loader from '../../../../assets/button_loader.gif'
 import Modal from 'react-bootstrap/Modal';
 //Icons
 import { IoClose } from "react-icons/io5";
-import GetSourcesList from '../GetSourcesList'
+import GetSourcesDetails from '../GetSourcesDetails'
 import ClearEditDataModal from './ClearEditDataModal'
 
 function Edit(props) {
@@ -18,7 +18,7 @@ function Edit(props) {
                const [formData,setFormData] = useState({
                 src_name: '',
                 src_code: '',
-                description: '',
+                source_color: '',
                 status: ''
                })
            
@@ -33,29 +33,26 @@ function Edit(props) {
                            const auth_token = useSelector((state)=>state.crm_authData.token)
                            const getData = async() =>
                            {
-                            //Uncomment once api is done
-                          //     try
-                          // {
+                              try
+                          {
                             
-                          //   const res_data = await GetSourcesList(auth_token)
-              
-                          //   if(res_data.status === '1')
-                          //   {
-                          //     const data_arr = res_data.data.filter((val)=>val.id === props.val_id)
-                          //     //console.log('val_id_data:',data_arr)
-                          //     const data = data_arr[0]
-                          //     setFormData({
-                          //       src_name: data.src_name ? data.src_name : '',
-                          //       src_code: data.src_code ? data.src_code : '',
-                          //       description: data.department_desc  ? data.department_desc : '',
-                          //       status: data.status ? data.status : ''
-                          //     })
-                          //   }
-                          // }
-                          // catch(error)
-                          // {
-                          //     console.error('Application errors:',error)
-                          // }
+                            const res_data = await GetSourcesDetails(auth_token,props.val_id)
+                              console.log('val_id_data:',res_data)
+                            if(res_data.status === '1')
+                            {
+                              const data = res_data.data
+                              setFormData({
+                                src_name: data.source_name ? data.source_name : '',
+                                src_code: data.source_code ? data.source_code : '',
+                                source_color: data.source_color  ? data.source_color : '',
+                                status: data.status ? data.status : ''
+                              })
+                            }
+                          }
+                          catch(error)
+                          {
+                              console.error('Application errors:',error)
+                          }
                            }
            
                
@@ -69,8 +66,26 @@ function Edit(props) {
                   setClear_check(value !== '' ? false : true)
                   const newData = {...formData}
                   
+                                const regex = /^[#a-zA-Z0-9]*$/; //color regex
+
+              if(name === 'source_color')
+              {
+                if(regex.test(value))
+                {
                   newData[name] = value;
                   setFormData(newData) 
+                }
+                else
+                {
+                  newData[name] = '';
+                  setFormData(newData)
+                }
+              }
+              else
+              {
+                    newData[name] = value;
+              setFormData(newData) 
+              }
            
                    //Clearing errors
                    if(!!errors[name])
@@ -102,58 +117,48 @@ function Edit(props) {
                     {
                       
                     const res_body = {
-                      src_name:formData.src_name,
-                      src_code: formData.src_code,
-                      department_desc: formData.description,
-                      status: formData.status,
+                      reg_id: reg_id,
+                     source_name:formData.src_name,
+                     source_code: formData.src_code,
+                    source_color: formData.source_color,
+                    status: formData.status,
                     }
                     //console.log('res_body_edit:',res_body)
-                    //Remove once api is done
-                    setFormData({
-                            src_name: '',
-                            src_code: '',
-                            description: '',
-                            status: ''
+                   
+
+                    const response = await fetch(`${process.env.REACT_APP_BASE_URL}sources/update/${props.val_id}`,{
+                        method: 'PUT',
+                        headers: {
+                          'Content-Type' : 'application/json',
+                          'x-auth-token' : auth_token
+                        },
+                        body: JSON.stringify(res_body)
+                      })
+        
+                      const res_data = await response.json()
+                      //console.log('res_data_edit:',res_data)
+                      if(res_data.status === '1')
+                      {
+                        setFormData({
+                          src_name: '',
+                          src_code: '',
+                          source_color: '',
+                          status: ''
                          })
                          setSave_check(false)
                          props.setToast_show(true)
-                         props.setApi_del_msg('Updated')
+                         props.setApi_del_msg(res_data.message)
                          props.setColor('green')
                       props.onHide()
-
-                    // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/update/${props.val_id}`,{
-                    //     method: 'PUT',
-                    //     headers: {
-                    //       'Content-Type' : 'application/json',
-                    //       'x-auth-token' : auth_token
-                    //     },
-                    //     body: JSON.stringify(res_body)
-                    //   })
-        
-                    //   const res_data = await response.json()
-                    //   //console.log('res_data_edit:',res_data)
-                    //   if(res_data.status === '1')
-                    //   {
-                    //     setFormData({
-                    //         src_name: '',
-                    //         src_code: '',
-                    //         description: '',
-                    //         status: ''
-                    //      })
-                    //      setSave_check(false)
-                    //      props.setToast_show(true)
-                    //      props.setApi_del_msg(res_data.message)
-                    //      props.setColor('green')
-                    //   props.onHide()
-                    //   }
-                    //   else
-                    //   {
-                    //     setSave_check(false)
-                    //     props.setToast_show(true)
-                    //      props.setApi_del_msg(res_data.error)
-                    //      props.setColor('red')
-                    //   props.onHide()
-                    //   }
+                      }
+                      else
+                      {
+                        setSave_check(false)
+                        props.setToast_show(true)
+                         props.setApi_del_msg(res_data.error)
+                         props.setColor('red')
+                      props.onHide()
+                      }
                     }
                     catch(error)
                     {
@@ -166,28 +171,28 @@ function Edit(props) {
                
            
                //Validate
-               const validate = () =>
-               {
-                   const {
-                    src_name,
-                    src_code,
-                    description,
-                    status
-                   } = {...formData}
-           
-                   const newErrors = {}
-           
-                   if(src_name === '') {newErrors.src_name = 'Please enter the source name'}
-          
-                   if(src_code === '') {newErrors.src_code = 'Please enter the source code'}
-          
-                   if(description === '') {newErrors.description = 'Please enter description'}
-          
-                   if(status === '') {newErrors.status = 'Please select the status'}
-    
-                   return newErrors
-           
-               }
+                const validate = () =>
+           {
+               const {
+                src_name,
+                src_code,
+                source_color,
+                status
+               } = {...formData}
+       
+               const newErrors = {}
+       
+               if(src_name === '') {newErrors.src_name = 'Please enter the source name'}
+      
+               if(src_code === '') {newErrors.src_code = 'Please enter the source code'}
+      
+               if(source_color === '') {newErrors.source_color = 'Please enter source color'}
+      
+               if(status === '') {newErrors.status = 'Please select the status'}
+
+               return newErrors
+       
+           }
            
                //Close
                const [close_modal,setClose_modal] = useState(false)
@@ -215,7 +220,7 @@ function Edit(props) {
           className={styles.timeline_modal}>
           <Modal.Header className='d-flex justify-content-between align-items-center'>
            <p className={styles.timeline_modal_title}>
-                Edit Department
+                Edit Source
                 </p>
     
                 <IoClose className={styles.timeline_modal_icon} onClick={()=>close_fun()}/>
@@ -256,23 +261,22 @@ function Edit(props) {
          </Form.Control.Feedback>
        </Form.Group>
 
-     {/* Description	 */}
-    <Form.Group className={styles.add_form_grp}>
-         <Form.Label className={styles.add_form_label}>
-         Description	 <span>*</span>
-         </Form.Label>
-         <Form.Control as='textarea'
-                       rows={5}
-                       name='description'
-                       placeholder='Enter Description'
-                       className={`${styles.add_form_input} h-auto`}
-                       value={formData.description}
-                       onChange={(e)=> handleChange(e)}
-                       isInvalid={!!errors.description}/>
-         <Form.Control.Feedback type='invalid'>
-             {errors.description}
-         </Form.Control.Feedback>
-       </Form.Group>
+     {/* Source Color	 */}
+       <Form.Group className={styles.add_form_grp}>
+            <Form.Label className={styles.add_form_label}>
+            Source Color	 <span>*</span>
+            </Form.Label>
+            <Form.Control type='text'
+                          name='source_color'
+                          placeholder='Enter Source Color'
+                          className={`${styles.add_form_input} h-auto`}
+                          value={formData.source_color}
+                          onChange={(e)=> handleChange(e)}
+                          isInvalid={!!errors.source_color}/>
+            <Form.Control.Feedback type='invalid'>
+                {errors.source_color}
+            </Form.Control.Feedback>
+          </Form.Group>
 
         {/* Status */}
        <Form.Group className={styles.add_form_grp}>

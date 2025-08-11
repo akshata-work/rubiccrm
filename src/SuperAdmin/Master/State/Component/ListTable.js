@@ -53,31 +53,37 @@ function ListTable({add_check,setAdd_check}) {
           const auth_token = useSelector((state)=>state.crm_authData.token)
           const getFetchData = async() =>
           {
-            setData_list(dummy_data)
-            setOrignalData(dummy_data)
-            // try
-            //             {
-            //               const res_data = await GetStateList(auth_token)
-            //               //console.log('res_data_dept_list:',res_data)
-            //               if(res_data.status === '1')
-            //               {
-            //                 const data = res_data.data.map((val)=>({
-            //                   ...val,
-            //                   status_name: val.status === 1 ? 'Active' : 'In Active'
-            //                 }))
-            //                 setData_list(data)
-            //                 setOrignalData(data)
-            //               }
-            //               else
-            //               {
-            //                 setData_list([])
-            //                 setOrignalData([])
-            //               }
-            //             }
-            //             catch(error)
-            //             {
-            //                 console.error('Application errors:',error)
-            //             }
+            try
+                        {
+                          const response = await fetch(`${process.env.REACT_APP_BASE_URL}states/list`,{
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token': auth_token
+        }
+      })
+      const res_data = await response.json()
+                          //console.log('res_data_state_list:',res_data)
+                          if(res_data.status === '1')
+                          {
+                            const data = res_data.data.map((val)=>({
+                              ...val,
+                              status_name: val.status === 1 ? 'Active' : 
+                                           val.status === 0 ? 'In Active' : '-'
+                            }))
+                            setData_list(data)
+                            setOrignalData(data)
+                          }
+                          else
+                          {
+                            setData_list([])
+                            setOrignalData([])
+                          }
+                        }
+                        catch(error)
+                        {
+                            console.error('Application errors:',error)
+                        }
           }
          
       

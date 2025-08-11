@@ -3,7 +3,6 @@ import React, { lazy, useEffect, useRef, useState } from 'react'
 //Css
 import styles from '../../SuperAdmin/styles/CRM/AddClient.module.css'
 import { Col, Form, Row,InputGroup, Table } from 'react-bootstrap'
-import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import Select from 'react-select';

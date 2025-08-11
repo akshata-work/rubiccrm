@@ -13,7 +13,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
            const [formData,setFormData] = useState({
             src_name: '',
             src_code: '',
-            description: '',
+            source_color: '',
             status: ''
            })
        
@@ -30,8 +30,27 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
               const newData = {...formData}
               setClear_check(false)
               
-              newData[name] = value;
+              const regex = /^[#a-zA-Z0-9]*$/; //color regex
+
+              if(name === 'source_color')
+              {
+                if(regex.test(value))
+                {
+                  newData[name] = value;
+                  setFormData(newData) 
+                }
+                else
+                {
+                  newData[name] = '';
+                  setFormData(newData)
+                }
+              }
+              else
+              {
+                    newData[name] = value;
               setFormData(newData) 
+              }
+            
        
                //Clearing errors
                if(!!errors[name])
@@ -64,60 +83,47 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                 {
                   
                 const res_body = {
-                  src_name:formData.src_name,
-                  src_code: formData.src_code,
-                  department_desc: formData.description,
+                  reg_id: reg_id,
+                  source_name:formData.src_name,
+                  source_code: formData.src_code,
+                  source_color: formData.source_color,
                   status: formData.status,
                 }
                 //console.log('res_body:',res_body)
 
-                //Remove once api is done
-                setFormData({
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}sources/add`,{
+                  method: 'POST',
+                  headers: {
+                    'Content-Type' : 'application/json',
+                    'x-auth-token' : auth_token
+                  },
+                  body: JSON.stringify(res_body)
+                })
+          
+                const res_data = await response.json()
+                //console.log('res_data:',res_data)
+                if(res_data.status === '1')
+                {
+                  setFormData({
                     src_name: '',
                     src_code: '',
-                    description: '',
+                    source_color: '',
                     status: ''
                    })
                    setSave_check(false)
                    setToast_show(true)
-                   setApi_del_ter_msg('Added')
+                   setApi_del_ter_msg(res_data.message)
                    setColor('green')
                   setAdd_check(true)
                   setClear_check(true) //Disabling clear
-
-                // const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/add`,{
-                //   method: 'POST',
-                //   headers: {
-                //     'Content-Type' : 'application/json',
-                //     'x-auth-token' : auth_token
-                //   },
-                //   body: JSON.stringify(res_body)
-                // })
-          
-                // const res_data = await response.json()
-                // //console.log('res_data:',res_data)
-                // if(res_data.status === '1')
-                // {
-                //   setFormData({
-                //     src_name: '',
-                //     src_code: '',
-                //     description: '',
-                //     status: ''
-                //    })
-                //    setSave_check(false)
-                //    setToast_show(true)
-                //    setApi_del_ter_msg(res_data.message)
-                //    setColor('green')
-                //   setAdd_check(true)
-                //   setClear_check(true) //Disabling clear
-                // }
-                // else
-                // {
-                //   setSave_check(false)
-                //   setToast_show(true)
-                //   setApi_del_ter_msg(res_data.error)
-                //   setColor('red')
-                // }
+                }
+                else
+                {
+                  setSave_check(false)
+                  setToast_show(true)
+                  setApi_del_ter_msg(res_data.error)
+                  setColor('red')
+                }
               }
               catch(error)
               {
@@ -134,7 +140,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
                const {
                 src_name,
                 src_code,
-                description,
+                source_color,
                 status
                } = {...formData}
        
@@ -144,7 +150,7 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
       
                if(src_code === '') {newErrors.src_code = 'Please enter the source code'}
       
-               if(description === '') {newErrors.description = 'Please enter description'}
+               if(source_color === '') {newErrors.source_color = 'Please enter source color'}
       
                if(status === '') {newErrors.status = 'Please select the status'}
 
@@ -202,21 +208,20 @@ function AddForm({setAdd_check,setToast_show,setApi_del_ter_msg,setColor}) {
             </Form.Control.Feedback>
           </Form.Group>
 
-        {/* Description	 */}
+        {/* Source Color	 */}
        <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
-            Description	 <span>*</span>
+            Source Color	 <span>*</span>
             </Form.Label>
-            <Form.Control as='textarea'
-                          rows={5}
-                          name='description'
-                          placeholder='Enter Description'
+            <Form.Control type='text'
+                          name='source_color'
+                          placeholder='Enter Source Color'
                           className={`${styles.add_form_input} h-auto`}
-                          value={formData.description}
+                          value={formData.source_color}
                           onChange={(e)=> handleChange(e)}
-                          isInvalid={!!errors.description}/>
+                          isInvalid={!!errors.source_color}/>
             <Form.Control.Feedback type='invalid'>
-                {errors.description}
+                {errors.source_color}
             </Form.Control.Feedback>
           </Form.Group>
 

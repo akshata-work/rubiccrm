@@ -3,7 +3,6 @@ import React, { lazy, useEffect, useRef, useState } from 'react'
 //Css
 import styles from '../styles/CRM/AddClient.module.css'
 import { Col, Form, Row,InputGroup, Table } from 'react-bootstrap'
-import { AddCRMDesignation } from '../../CommonData/AddCRMDesignation'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import Select from 'react-select';
@@ -31,6 +30,7 @@ import { GetUserList } from '../../CommonFunctions/GetUserList'
 import button_loader from '../../assets/button_loader.gif'
 import { StateList } from '../../CommonData/StateList'
 import { CountryList } from '../../CommonData/CountryList'
+import useDesignation from '../../CustomHooks/useDesignation'
 
 
 
@@ -40,7 +40,7 @@ const EditServices = lazy(()=>import('./ServiceModal/EditServices'))
 
 function AddClient() {
 
-    const desg_data = AddCRMDesignation
+    const desg_data = useDesignation()
 
     //FormData
     const [formData,setFormData] = useState({
@@ -1316,7 +1316,7 @@ function AddClient() {
                                 {
                                   desg_data.length !== 0 ?
                                     desg_data.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
+                                        return <option value={val.id} key={index}>{val.designation}</option>
                                     })
                                     :
                                     <option value='' disabled>0 Data</option>

@@ -15,7 +15,6 @@ import NoDataFound from '../../../CommonComponent/NoDataFound';
 //Icons
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
-import GetCountryList from '../GetCountryList';
 import { useSelector } from 'react-redux';
 
 
@@ -39,45 +38,41 @@ function ListTable({add_check,setAdd_check}) {
             getFetchData()
           },[add_check,editModal,deleteModal])
 
-          const dummy_data = [
-            {
-              id: 1,
-              name: 'India',
-            },
-            {
-              id: 2,
-              name: 'UK',
-            }
-          ]
           
           const auth_token = useSelector((state)=>state.crm_authData.token)
           const getFetchData = async() =>
           {
-             setData_list(dummy_data)
-             setOrignalData(dummy_data)
-            // try
-            //             {
-            //               const res_data = await GetCountryList(auth_token)
-            //               //console.log('res_data_dept_list:',res_data)
-            //               if(res_data.status === '1')
-            //               {
-            //                 const data = res_data.data.map((val)=>({
-            //                   ...val,
-            //                   status_name: val.status === 1 ? 'Active' : 'In Active'
-            //                 }))
-            //                 setData_list(data)
-            //                 setOrignalData(data)
-            //               }
-            //               else
-            //               {
-            //                 setData_list([])
-            //                 setOrignalData([])
-            //               }
-            //             }
-            //             catch(error)
-            //             {
-            //                 console.error('Application errors:',error)
-            //             }
+            try
+                        {
+                          const response = await fetch(`${process.env.REACT_APP_BASE_URL}countries/list`,{
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token': auth_token
+        }
+      })
+      const res_data = await response.json()
+                          //console.log('res_data_country_list:',res_data)
+                          if(res_data.status === '1')
+                          {
+                            const data = res_data.data.map((val)=>({
+                              ...val,
+                              status_name: val.status === 1 ? 'Active' : 
+                                           val.status === 0 ? 'In Active' : '-'
+                            }))
+                            setData_list(data)
+                            setOrignalData(data)
+                          }
+                          else
+                          {
+                            setData_list([])
+                            setOrignalData([])
+                          }
+                        }
+                        catch(error)
+                        {
+                            console.error('Application errors:',error)
+                        }
           }
          
       
@@ -98,7 +93,8 @@ function ListTable({add_check,setAdd_check}) {
                   if(e.target.value !== '')
                   {
                       const filteredData = orignalData.filter((val)=>
-                      val.name?.toLowerCase().includes(e.target.value.toLowerCase())
+                      val.country_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.status_name?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
                       setData_list(filteredData)
                   }
@@ -173,7 +169,17 @@ function ListTable({add_check,setAdd_check}) {
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Country <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('name')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('country_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('country_name')}/>
+                              </div>
+                      </div>
+                  </th>
+
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Status <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_name')}/>
                               </div>
                       </div>
                   </th>
@@ -188,9 +194,13 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.name ? val.name : '-'}
+                          {val.country_name ? val.country_name : '-'}
                           </div>
                           
+                      </td>
+
+                      <td>
+                        {val.status_name}
                       </td>
 
                       
@@ -199,7 +209,7 @@ function ListTable({add_check,setAdd_check}) {
 
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
-                                //onClick={()=>edit_fun(val.id)}
+                                onClick={()=>edit_fun(val.id)}
                                 >
                              <FaRegEdit/>
                              <div className='action_text_div'>
@@ -209,7 +219,7 @@ function ListTable({add_check,setAdd_check}) {
 
                            {/* Delete */}
                            <div className='action_view_edit_del_div action_view_del_ter_div'
-                                //onClick={()=>delete_fun(val.id)}
+                                onClick={()=>delete_fun(val.id)}
                                 >
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>

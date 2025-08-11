@@ -15,7 +15,6 @@ import NoDataFound from '../../../CommonComponent/NoDataFound';
 //Icons
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
-import GetSourcesList from '../GetSourcesList';
 import { useSelector } from 'react-redux';
 
 
@@ -39,49 +38,37 @@ function ListTable({add_check,setAdd_check}) {
             getFetchData()
           },[add_check,editModal,deleteModal])
 
-          const dummy_data = [
-            {
-              id: 1,
-              name: 'Cold Call',
-              code: 'CC',
-              status: 'Active'
-            },
-            {
-              id: 2,
-              name: 'Existing Client',
-              code: 'EC',
-              status: 'Active'
-            }
-          ]
+       
           
           const auth_token = useSelector((state)=>state.crm_authData.token)
           const getFetchData = async() =>
           {
-             setData_list(dummy_data)
-             setOrignalData(dummy_data)
-            // try
-            //             {
-            //               const res_data = await GetSourcesList(auth_token)
-            //               //console.log('res_data_dept_list:',res_data)
-            //               if(res_data.status === '1')
-            //               {
-            //                 const data = res_data.data.map((val)=>({
-            //                   ...val,
-            //                   status_name: val.status === 1 ? 'Active' : 'In Active'
-            //                 }))
-            //                 setData_list(data)
-            //                 setOrignalData(data)
-            //               }
-            //               else
-            //               {
-            //                 setData_list([])
-            //                 setOrignalData([])
-            //               }
-            //             }
-            //             catch(error)
-            //             {
-            //                 console.error('Application errors:',error)
-            //             }
+            try
+                        {
+                          const response = await fetch(`${process.env.REACT_APP_BASE_URL}sources/list`,{
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token': auth_token
+        }
+      })
+      const res_data = await response.json()
+                          console.log('res_data_src_list:',res_data)
+                          if(res_data.status === '1')
+                          {
+                            setData_list(res_data.data)
+                            setOrignalData(res_data.data)
+                          }
+                          else
+                          {
+                            setData_list([])
+                            setOrignalData([])
+                          }
+                        }
+                        catch(error)
+                        {
+                            console.error('Application errors:',error)
+                        }
           }
          
       
@@ -102,9 +89,8 @@ function ListTable({add_check,setAdd_check}) {
                   if(e.target.value !== '')
                   {
                       const filteredData = orignalData.filter((val)=>
-                      val.code?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                      val.status?.toLowerCase().includes(e.target.value.toLowerCase()) 
+                      val.source_code?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.source_name?.toLowerCase().includes(e.target.value.toLowerCase()) 
                       )
                       setData_list(filteredData)
                   }
@@ -179,24 +165,16 @@ function ListTable({add_check,setAdd_check}) {
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Source Code <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('code')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('code')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source_code')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source_code')}/>
                               </div>
                       </div>
                   </th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
                           Source Name <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
-                              </div>
-                      </div>
-                  </th>
-                  <th>
-                  <div className='d-flex gap-2 align-items-center'>
-                          Status <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('source_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('source_name')}/>
                               </div>
                       </div>
                   </th>
@@ -211,16 +189,13 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.code ? val.code : '-'}
+                          {val.source_code ? val.source_code : '-'}
                           </div>
                           
                       </td>
                       <td>
-                      {val.name ? val.name : '-'}
+                      {val.source_name ? val.source_name : '-'}
                           
-                      </td>
-                      <td>
-                      {val.status ? val.status : '-'}
                       </td>
 
                       
@@ -229,7 +204,7 @@ function ListTable({add_check,setAdd_check}) {
 
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
-                                //onClick={()=>edit_fun(val.id)}
+                                onClick={()=>edit_fun(val.id)}
                                 >
                              <FaRegEdit/>
                              <div className='action_text_div'>
@@ -239,7 +214,7 @@ function ListTable({add_check,setAdd_check}) {
 
                            {/* Delete */}
                            <div className='action_view_edit_del_div action_view_del_ter_div'
-                                //onClick={()=>delete_fun(val.id)}
+                                onClick={()=>delete_fun(val.id)}
                                 >
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>

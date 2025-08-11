@@ -1,8 +1,8 @@
 import React from 'react'
 
-export const GetSourcesList = async(auth_token) => 
+export const GetSourcesDetails = async(auth_token,id) => 
 {
-    const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/list`,{
+    const response = await fetch(`${process.env.REACT_APP_BASE_URL}sources/view/${id}`,{
         method: 'GET',
         headers: {
             'x-auth-token': auth_token
@@ -13,4 +13,4 @@ export const GetSourcesList = async(auth_token) =>
       return res_data
 }
 
-export default GetSourcesList
+export default GetSourcesDetails
