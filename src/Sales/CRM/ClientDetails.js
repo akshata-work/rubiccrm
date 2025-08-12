@@ -193,6 +193,7 @@ function ClientDetails() {
 
     const get_designation = (id) =>
     {
+      //Id have changed since designation are coming from api
       if(desgn_arr.length !== 0)
       {
         const result = desgn_arr.filter((val) => val.id === parseInt(id))

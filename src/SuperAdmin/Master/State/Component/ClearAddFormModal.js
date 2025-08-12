@@ -13,20 +13,14 @@ function ClearAddFormDataModal(props) {
        
      props.setFormData({
                 country_id: '',
-            states: [
-              {
                 state_name: '',
-              }
-            ]
+                status: ''
                })
 
      props.setErrors({
                 country_id: '',
-            states: [
-              {
-                state_name: '',
-              }
-            ]
+            state_name: '',
+                status: ''
                })
 
      props.onHide()

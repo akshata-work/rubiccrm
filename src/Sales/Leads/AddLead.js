@@ -1033,7 +1033,7 @@ function AddLead() {
                       </Form.Group>
                       </Col>
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             City <span>*</span>
@@ -1054,7 +1054,7 @@ function AddLead() {
           
 
 
-          <Col lg={4} md={6}>
+          <Col lg={3} md={6}>
           <Form.Group className={styles.add_form_grp}>
             <Form.Label className={styles.add_form_label}>
             Pincode <span>*</span>

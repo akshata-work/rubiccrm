@@ -195,6 +195,7 @@ function ClientDetails() {
     {
       if(desgn_arr.length !== 0)
       {
+        //Id have changed since designation are coming from api
         const result = desgn_arr.filter((val) => val.id === parseInt(id))
         if(result.length !== 0)
           {

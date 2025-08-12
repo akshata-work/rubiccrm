@@ -28,11 +28,11 @@ function EditContactModal(props) {
                        const data = props.contact_data.contacts.filter((val) => val.id === props.edit_id)
                        //console.log('otherdetaildata:',data)
                        setLocaldata({
-                           full_name: data[0].full_name,
-                           email: data[0].email,
-                           phone: data[0].phone,
-                           dob: data[0].dob,
-                           designation: data[0].designation,
+                           full_name: data[0].full_name ? data[0].full_name : '',
+                           email: data[0].email ? data[0].email : '',
+                           phone: data[0].phone ? data[0].phone : '',
+                           dob: data[0].dob ? data[0].dob : '',
+                           designation: data[0].designation ? data[0].designation : '',
                        })
                        
                    }

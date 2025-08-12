@@ -12,21 +12,15 @@ function ClearEditDataModal(props) {
         props.setClear_check(true)
        
       props.setFormData({
-               country_id: '',
-            states: [
-              {
+                country_id: '',
                 state_name: '',
-              }
-            ]
+                status: ''
                })
 
      props.setErrors({
                 country_id: '',
-            states: [
-              {
-                state_name: '',
-              }
-            ]
+            state_name: '',
+                status: ''
                })
 
 

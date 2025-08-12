@@ -258,7 +258,7 @@ export const StateList = [
     {
         id: 4,
         value: '4',
-        name: 'Dubai City’'
+        name: 'Dubai City'
     },
     {
         id: 5,

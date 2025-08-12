@@ -9,29 +9,23 @@ import { useSelector } from 'react-redux'
 import Modal from 'react-bootstrap/Modal';
 //Icons
 import { IoClose } from "react-icons/io5";
-import GetStateList from '../GetStateList'
+import GetStateDetails from '../GetStateDetails'
 import ClearEditDataModal from './ClearEditDataModal'
 import button_loader from '../../../../assets/button_loader.gif'
-import { CountryList } from '../../../../CommonData/CountryList'
+import useCountries from '../../../../CustomHooks/useCountries'
 
 function Edit(props) {
     //FormData
                const [formData,setFormData] = useState({
-                country_id: '',
-            states: [
-              {
-                state_name: '',
-              }
-            ]
+               country_id: '',
+            state_name: '',
+            status: ''
                })
            
                const [errors,setErrors] = useState({
                            country_id: '',
-                           states: [
-                             {
-                               state_name: '',
-                             }
-                           ]
+            state_name: '',
+            status: ''
                           })
     
               
@@ -43,33 +37,25 @@ function Edit(props) {
                            const auth_token = useSelector((state)=>state.crm_authData.token)
                            const getData = async() =>
                            {
-                            //Uncomment once data is coming from api
-                    //           try
-                    //       {
+                              try
+                          {
                             
-                    //         const res_data = await GetStateList(auth_token)
-              
-                    //         if(res_data.status === '1')
-                    //         {
-                    //           const data_arr = res_data.data.filter((val)=>val.id === props.state_id)
-                    //           //console.log('state_id_data:',data_arr)
-                    //           const data = data_arr[0]
-                    //           setFormData({
-                    //             country_id: data.country_id ? data.country_id : '', //Check once data is coming from api
-                    //             states: data.states && data.states.length !== 0 ? //Check once data is coming from api
-                    //   data.states.map((val)=>({
-                    //     state_name: val.state_name ? val.state_name : '', //Check once data is coming from api
-                    //  })) 
-                    //  : {
-                    //   state_name: '',
-                    //  },
-                    //           })
-                    //         }
-                    //       }
-                    //       catch(error)
-                    //       {
-                    //           console.error('Application errors:',error)
-                    //       }
+                            const res_data = await GetStateDetails(auth_token,props.state_id)
+                            //console.log('state_id_data:',res_data)
+                            if(res_data.status === '1')
+                            {
+                              const data = res_data.data
+                              setFormData({
+                                country_id: data.country_id ? data.country_id : '',
+                                state_name: data.state_name ? data.state_name : '',
+                                status: data.status ? data.status : '',
+                              })
+                            }
+                          }
+                          catch(error)
+                          {
+                              console.error('Application errors:',error)
+                          }
                            }
            
                
@@ -97,43 +83,7 @@ function Edit(props) {
            }
            // End of OnChange
 
-           //Add_forms
-    const handleChange_multiForms = (e,id) =>
-      {
-         const {name,value} = e.target
-         const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
-         setClear_check(false)
-  
-         if(urlPattern.test(value))
-          {
-            setFormData((prevData)=>({
-              ...prevData,
-              states: prevData.states.map((form_val,index)=>
-                  id === index ? {...form_val,[name]: ''} : form_val
-              )
-            }))
-          }
-          else
-          {
-         setFormData((prevData)=>({
-              ...prevData,
-              states: prevData.states.map((form_val,index)=>
-                  id === index ? {...form_val,[name]: value} : form_val
-              )
-              }))
-          }
-           //Clearing the errors
-           if (errors.states && errors.states[id]?.[name]) {
-              setErrors((prevData) => ({
-                  ...prevData,
-                  states: prevData.states.map((form_val, index) =>
-                      id === index ? { ...form_val, [name]: '' } : form_val
-                  )
-              }));
-          }
          
-        
-      }
            
                //On Submit
                const reg_id = useSelector((state)=>state.crm_authData.reg_id)
@@ -150,63 +100,47 @@ function Edit(props) {
                   
                 const res_body = {
                   country_id:formData.country_id,
-                  states: formData.states,
+                  state_name: formData.state_name,
+                  status: formData.status
                 }
                 //console.log('res_body:',res_body)
-                //Remove once api are done
-                setFormData({
+                
+                   
+
+                const response = await fetch(`${process.env.REACT_APP_BASE_URL}states/update/${props.state_id}`,{
+                  method: 'PUT',
+                  headers: {
+                    'Content-Type' : 'application/json',
+                    'x-auth-token' : auth_token
+                  },
+                  body: JSON.stringify(res_body)
+                })
+          
+                const res_data = await response.json()
+                //console.log('res_data:',res_data)
+                if(res_data.status === '1')
+                {
+                  setFormData({
                     country_id: '',
-                    states: [
-                    {
-                      state_name: '',
-                    }
-                    ]
+                    state_name: '',
+                    status: ''
                    })
+                    setSave_check(false)
+                   props.setToast_show(true)
+                     props.onHide()
+                   props.setApi_del_msg(res_data.message)
+                   props.setColor('green')
+                   setClear_check(true) //Disabling clear
+                }
+                else
+                {
                    setSave_check(false)
                    props.setToast_show(true)
                    props.onHide()
-                   props.setApi_del_msg('Added Successfully')
-                   props.setColor('green')
+                   props.setApi_del_msg(res_data.error)
+                   props.setColor('red')
                    setClear_check(true) //Disabling clear
-                   
-
-                // const response = await fetch(`${process.env.REACT_APP_BASE_URL}autoTasks/add`,{
-                //   method: 'POST',
-                //   headers: {
-                //     'Content-Type' : 'application/json',
-                //     'x-auth-token' : auth_token
-                //   },
-                //   body: JSON.stringify(res_body)
-                // })
-          
-                // const res_data = await response.json()
-                // //console.log('res_data:',res_data)
-                // if(res_data.success)
-                // {
-                //   setFormData({
-                //     country_id: '',
-                //     states: [
-                //     {
-                //       state_name: '',
-                //     }
-                //     ]
-                //    })
-                //     setSave_check(false)
-                  //  props.setToast_show(true)
-                  //    props.onHide()
-                  //  props.setApi_del_msg('Added Successfully')
-                  //  props.setColor('green')
-                  //  setClear_check(true) //Disabling clear
-                // }
-                // else
-                // {
-                //    setSave_check(false)
-                  //  props.setToast_show(true)
-                  //  props.onHide()
-                  //  props.setApi_del_msg(res_data.error)
-                  //  props.setColor('red')
-                  //  setClear_check(true) //Disabling clear
-                // }
+                }
               }
               catch(error)
               {
@@ -227,9 +161,8 @@ function Edit(props) {
            {
             const newErrors = {
                 country_id: formData.country_id ? '' : 'Please select the country',
-                states: formData.states.map((info) => ({
-                    state_name: info.state_name ? '' : 'Please enter the state name',
-                })),
+                state_name: formData.state_name ? '' : 'Please enter the state name',
+                status: formData.status ? '' : 'Please select the status'
             };
         
             setErrors(newErrors);
@@ -260,55 +193,10 @@ function Edit(props) {
                                                                                                                 
                                        }
       //Country
-        const country_arr = CountryList //Once the list comes from api check the country_arr in country_id feild for status
+        const country_arr = useCountries() //Once the list comes from api check the country_arr in country_id feild for status
 
-         //Cancel Form
-  const cancel_form_fun = (id) =>
-    {
-     
-       if(formData.states.length !== 1)
-       {
-         setFormData((prevData)=>({
-           ...prevData,
-           states: prevData.states.filter((val,index)=>index!==id)
-         }))
-
-         setErrors((prevData)=>({
-          ...prevData,
-          states: prevData.states.filter((val,index)=>index!==id)
-        }))
- 
-       }
-     
-    }
-     // End of Cancel Forms
-
-     //Add Forms
-   const add_form_fun = () =>
-    {
-     
-        setFormData((prevData)=>({
-         ...prevData,
-         states: [
-             ...prevData.states,
-             {
-              state_name: '',
-             }
-         ]
-        }))
- 
-        //Because error need to be set for the index also
-        setErrors((prevErrors) => ({
-         ...prevErrors,
-         states: [
-             ...prevErrors.states,
-             {
-              state_name: ''
-             }
-         ]
-     }));
-     
-    }
+         //Status
+                const status_arr = AddStatusCRM
   return (
     <>
            <Modal
@@ -341,13 +229,10 @@ function Edit(props) {
                           isInvalid={!!errors.country_id}>
                         <option value='' disabled>Select</option>
                         {
-                          //     ((country_arr.length !== 0)&&
-                          //   (country_arr.filter((val)=>val.status !== 0).length !== 0)
-                          // ) 
-                          ((country_arr.length !== 0)) 
+                          country_arr.length !== 0
                             ?
-                              country_arr.filter((val)=>val.status !== 0).map((val,index)=>{
-                                return <option value={val.value} key={index}>{val.name}</option>
+                              country_arr.map((val,index)=>{
+                                return <option value={val.id} key={index}>{val.country_name}</option>
                               })
                               :
                               <option value='' disabled>0 Data</option>
@@ -358,57 +243,51 @@ function Edit(props) {
             </Form.Control.Feedback>
           </Form.Group>
 
+          {/* State Name */}
           <Form.Group className={styles.add_form_grp}>
           <Form.Label className={styles.add_form_label}>
-            States <span>*</span>
+            State Name <span>*</span>
           </Form.Label>
-          
-          {
-            formData.states.map((val,index)=>{
-              return <div key={index}>
-                <div className='d-flex justify-content-between align-items-center mb-3 gap-3'>
-                  <div className='d-flex align-items-center gap-3 w-100'>
-            <div>{index +1}.</div>
-            
-
-             {/* State Name */}
-              <Form.Group className='w-100'>
               <Form.Control type='text'
                             name='state_name'
                             placeholder='Enter State'
                             className={styles.add_form_input}
-                            value={val.state_name}
-                            onChange={(e)=> handleChange_multiForms(e,index)}
-                            isInvalid={!!errors.states[index].state_name}/>
+                            value={formData.state_name}
+                            onChange={(e)=> handleChange(e)}
+                            isInvalid={!!errors.state_name}/>
               <Form.Control.Feedback type='invalid'>
-                {errors.states[index].state_name}
+                {errors.state_name}
               </Form.Control.Feedback>
               </Form.Group>
-              </div>
 
-             <div className={styles.add_cancel_btn_main_div}>
-               <button className={`${styles.cross_btn} mt-0`} onClick={()=>cancel_form_fun(index)}>
-                  X
-              </button>
-              <div className={styles.add_cancel_btn_text_div}>
-                  Remove
-              </div>
-              </div>
-          </div>
-             
-
-              </div>
-            })
-          }
           
-
-          <div className={styles.add_multiform_btn_main_div}>
-        <button className={`${styles.cross_btn} w-auto mb-4 mt-0`}
-                onClick={()=>add_form_fun()}>
-            + Add
-        </button>
-        </div>
-          </Form.Group>
+           {/* Status */}
+                    <Form.Group className={styles.add_form_grp}>
+                      <Form.Label className={styles.add_form_label}>
+                      Status <span>*</span>
+                      </Form.Label>
+                      <Form.Select name='status'
+                                   className={styles.add_form_input}
+                                   value={formData.status}
+                                   style={{ color: formData.status === "" ? "#CBCBCB" : "#000000",
+                                    fontSize: formData.status === "" ? "13px" : "16px",
+                                    fontWeight: formData.status === "" ? "300px" : "400", }} 
+                                    onChange={(e)=> handleChange(e)}
+                                    isInvalid={!!errors.status}>
+                                  <option value='' disabled>Select</option>
+                                  {
+                                    status_arr.length !== 0 ?
+                                    status_arr.map((val,index)=>{
+                                      return <option value={val.value} key={index}>{val.name}</option>
+                                    })
+                                    :
+                                    <option value='' disabled>0 Data</option>
+                                  }
+                      </Form.Select>
+                      <Form.Control.Feedback type='invalid'>
+                          {errors.status}
+                      </Form.Control.Feedback>
+                    </Form.Group>
       
        
      

@@ -8,6 +8,7 @@ import useGetClients from '../../../CustomHooks/useGetClients'
 import { IoClose } from 'react-icons/io5'
 import ClearAddContactDataModal from './ClearAddContactDataModal'
 import useDesignation from '../../../CustomHooks/useDesignation'
+import button_loader from '../../../assets/button_loader.gif'
 
 function AddContactModal(props) {
      //Add service
@@ -89,13 +90,15 @@ function AddContactModal(props) {
         
             // Save
             const auth_token = useSelector((state)=>state.crm_authData.token)
-            
+            const [save_check,setSave_check] = useState(false)
             const save_fun = async() =>
             {
                 const formErrors = validateForm()
+                 setSave_check(true)
             if (Object.keys(formErrors).length > 0) //If returning true than submits
             {
                 setErrors(formErrors)
+                setSave_check(false)
             }
             else
             {
@@ -137,6 +140,7 @@ function AddContactModal(props) {
                       props.setApi_del_ter_msg(res_data.message)
                       props.setToast_show(true)
                       props.setColor('green')
+                      setSave_check(false)
                       }
                       else
                       {
@@ -144,6 +148,7 @@ function AddContactModal(props) {
                       props.setApi_del_ter_msg(res_data.message)
                       props.setToast_show(true)
                       props.setColor('red')
+                      setSave_check(false)
                       }
                     }
                     catch(error)
@@ -374,8 +379,15 @@ function AddContactModal(props) {
                 
 
          <div className={styles.add_btn_main_div}>
-                <button className={`${styles.save_btn} tbl_add_btn`} onClick={(e)=>save_fun(e)}>
-                   Save
+                <button className={`${styles.save_btn} tbl_add_btn`} 
+                        style={{pointerEvents : save_check ? 'none' : 'auto'}} 
+                        onClick={(e)=>save_fun(e)}>
+                   {
+               save_check ? 
+               <img src={button_loader} alt='loader' className='button_loader'/>
+               :
+               'Save'
+               }
                 </button>
         
                 <button className={styles.close_btn} onClick={()=>cancel_fun()}>

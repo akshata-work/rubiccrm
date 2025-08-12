@@ -15,8 +15,8 @@ import NoDataFound from '../../../CommonComponent/NoDataFound';
 //Icons
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBinLine } from "react-icons/ri";
-import GetStateList from '../GetStateList';
 import { useSelector } from 'react-redux';
+import useCountries from '../../../../CustomHooks/useCountries';
 
 
 
@@ -31,25 +31,14 @@ function ListTable({add_check,setAdd_check}) {
           const [orignalData,setOrignalData] = useState([])
           const [editModal,setEditModal] = useState(false)
           const [deleteModal,setDeleteModal] = useState(false)
-
+          const countries_arr = useCountries()
           useEffect(()=>{
             setAdd_check(false)
             //Status will be coming as 1 or 0 from the api need to convert it to Actve and InActive
             //API
             getFetchData()
-          },[add_check,editModal,deleteModal])
+          },[add_check,editModal,deleteModal,countries_arr])
           
-           const dummy_data = [
-            {
-              id: 1,
-              name: 'Goa',
-            },
-            {
-              id: 2,
-              name: 'Karnataka',
-            }
-          ]
-
           const auth_token = useSelector((state)=>state.crm_authData.token)
           const getFetchData = async() =>
           {
@@ -68,8 +57,9 @@ function ListTable({add_check,setAdd_check}) {
                           {
                             const data = res_data.data.map((val)=>({
                               ...val,
-                              status_name: val.status === 1 ? 'Active' : 
-                                           val.status === 0 ? 'In Active' : '-'
+                              status_name: val.status === '1' ? 'Active' : 
+                                           val.status === '0' ? 'In Active' : '-',
+                              country_name: val.country_id ? getCountry_name(val.country_id) : '-'
                             }))
                             setData_list(data)
                             setOrignalData(data)
@@ -86,6 +76,18 @@ function ListTable({add_check,setAdd_check}) {
                         }
           }
          
+          //Get Country name
+          const getCountry_name = (country_id) => 
+          {
+            if(countries_arr.length !== 0)
+            {
+              const result = countries_arr.find((val)=>val.id === country_id)
+              if(result)
+              {
+                return result.country_name
+              }
+            }
+          }
       
           //Sorting
           const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -104,7 +106,9 @@ function ListTable({add_check,setAdd_check}) {
                   if(e.target.value !== '')
                   {
                       const filteredData = orignalData.filter((val)=>
-                      val.name?.toLowerCase().includes(e.target.value.toLowerCase())
+                      val.state_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.country_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                      val.status_name?.toLowerCase().includes(e.target.value.toLowerCase())
                       )
                       setData_list(filteredData)
                   }
@@ -178,9 +182,25 @@ function ListTable({add_check,setAdd_check}) {
                   <th></th>
                   <th>
                   <div className='d-flex gap-2 align-items-center'>
+                          Country Name <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('country_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('country_name')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
                           State Name <div className='d-flex gap-0 flex-column'>
-                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('name')}/>
-                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('name')}/>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('state_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('state_name')}/>
+                              </div>
+                      </div>
+                  </th>
+                  <th>
+                  <div className='d-flex gap-2 align-items-center'>
+                          Status <div className='d-flex gap-0 flex-column'>
+                              <FaAngleUp className={styles.list_angle} onClick={() => handleSort('status_name')}/>
+                              <FaAngleDown className={styles.list_angle} onClick={() => handleSort('status_name')}/>
                               </div>
                       </div>
                   </th>
@@ -195,9 +215,17 @@ function ListTable({add_check,setAdd_check}) {
                       <td>
                           <div className={styles.list_info_img_div}>
                              
-                          {val.name  ? val.name : '-'}
+                          {val.country_name}
                           </div>
                           
+                      </td>
+
+                      <td>
+                        {val.state_name ? val.state_name : '-'}
+                      </td>
+
+                      <td>
+                        {val.status_name}
                       </td>
 
                       <td>
@@ -205,7 +233,7 @@ function ListTable({add_check,setAdd_check}) {
 
                            {/* Edit */}
                            <div className='action_view_edit_del_div'
-                                //onClick={()=>edit_fun(val.id)}
+                                onClick={()=>edit_fun(val.id)}
                                 >
                              <FaRegEdit/>
                              <div className='action_text_div'>
@@ -215,7 +243,7 @@ function ListTable({add_check,setAdd_check}) {
 
                            {/* Delete */}
                            <div className='action_view_edit_del_div action_view_del_ter_div'
-                                //onClick={()=>delete_fun(val.id)}
+                                onClick={()=>delete_fun(val.id)}
                                 >
                              <RiDeleteBinLine/>
                              <div className='action_text_div'>
