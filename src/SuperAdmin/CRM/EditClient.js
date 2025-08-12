@@ -19,8 +19,8 @@ import { GetClientDetailAPI } from './GetClientDetailAPI'
 import MessageToast from '../CommonComponent/MessageToast'
 import Loader from '../../CommonComponents/Loader'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
-import { StateList } from '../../CommonData/StateList'
-import { CountryList } from '../../CommonData/CountryList'
+import { GetStatesList } from '../../CommonFunctions/GetStatesList';
+import useCountries from '../../CustomHooks/useCountries';
 
 
 
@@ -136,7 +136,7 @@ function EditClient() {
        if(res_data.status === '1')
        {
            const data = res_data.data
-           console.log('data:',data)
+           //console.log('data:',data)
            setFormData({
             company_name: data.company_name !== 'undefined' && data.company_name !== null ? data.company_name : '',
             industry_type: data.industry_type !== 'undefined' && data.industry_type !== null ? data.industry_type : '',
@@ -152,7 +152,18 @@ function EditClient() {
             street: data.street !== 'undefined' && data.street !== null ? data.street : '',
             zip: data.pincode !== 'undefined' && data.pincode !== null ? data.pincode : '',
             city: data.city !== 'undefined' && data.city !== null ? data.city : '',
-            state: data.state !== 'undefined' && data.state !== null ? getState(data.state,data.country) : '',
+            state: (() => {
+  if (data.state) {
+    getState(data.country); // Call the function
+    return data.state;      // Assign the value
+  }
+  else
+  {
+    //When state is null
+    getState(data.country ? data.country : '1'); // Call the function
+    return '';      // Assign the value
+  }
+})(),
             status: data.status !== 'undefined' && data.status !== null ? data.status.toString() : '',
             country: data.country ? data.country : '1', //Check this once fixed from api
             meeting_of_minutes: data.minutes_of_meeting !== 'undefined' && data.minutes_of_meeting !== null ? data.minutes_of_meeting : '',
@@ -182,33 +193,17 @@ function EditClient() {
     }
 
     //Get State
-    const getState = (state_id,country_id) =>
+    const getState = async(country_id) =>
     {
-      if(state_id && country_id)
-      {
-        const state_arr_filter = state_arr_list.find((val)=>val.country_id === country_id.toString())
-      if(state_arr_filter)
-      {
-       const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
-       if(state_id_arr)
-       {
-        return state_id_arr.value
-       }
-      }
-      else
-      {
-        return ''
-      }
-      }
-      else
-      {
-         return ''
-      }
+      
+        const state_arr_filter = await GetStatesList(auth_token,country_id)
+              //console.log('state_arr_filter:',state_arr_filter)
+              setState_arr(state_arr_filter)
+      
     }
   //OnChange
-   const state_arr_list = StateList
    const [clear_check,setClear_check] = useState(true)
-  const handleChange = (e) =>
+  const handleChange = async(e) =>
   {
       const {name,value} = e.target
       setClear_check(value !== '' ? false : true)
@@ -256,19 +251,9 @@ function EditClient() {
         }
         else if(name === 'country')
     {
-      if(state_arr_list.length !== 0)
-      {
-         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
-         //console.log('state_arr_filter:',state_arr_filter)
-      if(state_arr_filter)
-      {
-       setState_arr(state_arr_filter.state_list)
-      }
-      else
-      {
-        setState_arr([])
-      }
-      }
+       const state_arr_filter = await GetStatesList(auth_token,value)
+            //console.log('state_arr_filter:',state_arr_filter)
+           setState_arr(state_arr_filter)
       setFormData({
                 ...formData,
                 [name]: value
@@ -458,24 +443,9 @@ function EditClient() {
 
    //States
       const [state_arr,setState_arr] = useState([])
-      useEffect(()=>{
-       if(formData.country && state_arr_list.length !== 0)
-       {
-         const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
-         if(state_arr_filter)
-         {
-          setState_arr(state_arr_filter.state_list)
-         }
-         else
-         {
-           setState_arr([])
-         }
-         
-       }
-      },[])
 
    //Country
-   const country_arr = CountryList
+   const country_arr = useCountries()
 
   return (
     <>
@@ -809,7 +779,7 @@ function EditClient() {
                                   {
                                     country_arr.length !== 0 ?
                                     country_arr.map((val,index)=>{
-                                      return <option value={val.value} key={index}>{val.name}</option>
+                                      return <option value={val.id} key={index}>{val.country_name}</option>
                                     })
                                     :
                                     <option value='' disabled>0 Data</option>
@@ -841,7 +811,7 @@ function EditClient() {
                         {
                           state_arr.length !== 0 ?
                           state_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.name}</option>
+                            return <option value={val.id} key={index}>{val.state_name}</option>
                           })
                           :
                           <option value='' disabled>0 Data</option>

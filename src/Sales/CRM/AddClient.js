@@ -28,9 +28,9 @@ import { FaCheck } from "react-icons/fa6";
 import { GetLeadsAPIData } from '../Leads/GetLeadsAPIData'
 import { GetUserList } from '../../CommonFunctions/GetUserList'
 import button_loader from '../../assets/button_loader.gif'
-import { StateList } from '../../CommonData/StateList'
-import { CountryList } from '../../CommonData/CountryList'
 import useDesignation from '../../CustomHooks/useDesignation'
+import { GetStatesList } from '../../CommonFunctions/GetStatesList';
+import useCountries from '../../CustomHooks/useCountries';
 
 
 
@@ -191,6 +191,7 @@ function AddClient() {
       const parsedData = JSON.parse(stored_data);
       //console.log('parsedData:',parsedData)
       setFormData(parsedData);
+      getStates(parsedData.country)
       //Setting assigned to data
       setSelectedOptions(parsedData.assigned_to.length !== 0 ? parsedData.assigned_to : getUser())
 
@@ -217,7 +218,27 @@ function AddClient() {
       console.error("Error parsing sessionStorage data:", error);
     }
       }
+      else
+      {
+        getStates(formData.country)
+      }
      },[])
+
+     //States
+   const [state_arr,setState_arr] = useState([])
+   const getStates = async(country_id) =>
+   {
+     if(country_id)
+    {
+      const state_arr_filter = await GetStatesList(auth_token,country_id)
+      //console.log('state_arr_filter:',state_arr_filter)
+      setState_arr(state_arr_filter)
+      
+    }
+   }
+
+   //Country
+   const country_arr = useCountries()
 
     //  Multiselect dropdown
     const onHandleChangeAssign = (selectedOptions) =>
@@ -240,9 +261,8 @@ function AddClient() {
 
     //OnChange
 
-   const state_arr_list = StateList
     const [clear_check,setClear_check] = useState(true)
-    const handleChange = (e) =>
+    const handleChange = async(e) =>
     {
         const {name,value} = e.target
         setClear_check(value !== '' ? false : true)
@@ -302,23 +322,16 @@ function AddClient() {
         }
         else if(name === 'country')
     {
-      if(state_arr_list.length !== 0)
-      {
-         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
-         //console.log('state_arr_filter:',state_arr_filter)
-      if(state_arr_filter)
-      {
-       setState_arr(state_arr_filter.state_list)
-      }
-      else
-      {
-        setState_arr([])
-      }
-      }
+      const state_arr_filter = await GetStatesList(auth_token,value)
+      //console.log('state_arr_filter:',state_arr_filter)
+     setState_arr(state_arr_filter)
+      
       setFormData({
                 ...formData,
                 [name]: value
              })
+      //To store in local storage
+           updatedFormData[name] = value;
     }
          else
          {
@@ -902,26 +915,7 @@ function AddClient() {
       }
     }
 
-   //States
-   const [state_arr,setState_arr] = useState([])
-   useEffect(()=>{
-    if(formData.country && state_arr_list.length !== 0)
-    {
-      const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
-      if(state_arr_filter)
-      {
-       setState_arr(state_arr_filter.state_list)
-      }
-      else
-      {
-        setState_arr([])
-      }
-      
-    }
-   },[])
-
-   //Country
-   const country_arr = CountryList
+   
   return (
     <>
     {
@@ -1710,7 +1704,7 @@ function AddClient() {
                         {
                           country_arr.length !== 0 ?
                           country_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.name}</option>
+                            return <option value={val.id} key={index}>{val.country_name}</option>
                           })
                           :
                           <option value='' disabled>0 Data</option>
@@ -1740,7 +1734,7 @@ function AddClient() {
                         {
                           state_arr.length !== 0 ?
                           state_arr.map((val,index)=>{
-                            return <option value={val.value} key={index}>{val.name}</option>
+                            return <option value={val.id} key={index}>{val.state_name}</option>
                           })
                           :
                           <option value='' disabled>0 Data</option>
