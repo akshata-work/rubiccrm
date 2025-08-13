@@ -294,10 +294,12 @@ function AddClient() {
             
             setFormData({
                       ...formData,
-                      [name]: value
+                      country: value,
+                state: ''
                    })
             //To store in local storage
                  updatedFormData[name] = value;
+           updatedFormData['state'] = '';
       setFormData({
                 ...formData,
                 [name]: value

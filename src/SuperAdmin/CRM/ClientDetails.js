@@ -28,8 +28,6 @@ import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
 import useDesignation from '../../CustomHooks/useDesignation';
-import { GetStatesList } from '../../CommonFunctions/GetStatesList';
-import useCountries from '../../CustomHooks/useCountries';
 
 
 
@@ -91,7 +89,7 @@ function ClientDetails() {
     const [my_hosting_arr,setMy_hosting_arr] = useState([])
     const get_client_details = async (id) =>
     {
-        const res_data = await GetClientDetailAPI(id,auth_token)
+        const res_data = await GetClientDetailAPI(id,auth_token) //Check once country and state name is added in api
         //console.log('res_data_detail:',res_data)
         if(res_data.status === '1')
         {
@@ -236,33 +234,6 @@ function ClientDetails() {
      sum + parseFloat(amt.serverPackage.cost) : sum, 0).toFixed(2);
      return total
     }
-
-    //State
-  //API integration
-  const get_state = (state_id,country_id) =>
-    {
-              //  const state_arr_filter = await GetStatesList(auth_token,country_id)
-              //  console.log('state_arr_filter:',state_arr_filter)
-              
-               
-      
-    }
-
-    const country_arr = useCountries()
-    const get_country = (id) =>
-    {
-       if(country_arr.length !== 0)
-            {
-              const result = country_arr.find((val)=>val.id === id)
-              if(result)
-              {
-                return result.country_name
-              }
-            }
-    }
-
-   
-
 
     //Edit service,coordination,hosting
     const [edit_service_id,setEdit_service_id] = useState()

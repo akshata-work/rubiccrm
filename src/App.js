@@ -100,6 +100,12 @@ import SalesCreateProforma from './Sales/Proforma/CreateProforma';
 import SalesProformaDetails from './Sales/Proforma/ProformaDetails';
 import SalesProformaEdit from './Sales/Proforma/ProformaEdit';
 
+//Quotation
+import SalesListQuotation from './Sales/Quotation/ListQuotation';
+import SalesCreateQuotation from './Sales/Quotation/CreateQuotation';
+import SalesEditQuotation from './Sales/Quotation/EditQuotation';
+import SalesQuotationDetails from './Sales/Quotation/QuotationDetails';
+
 
 //OnBoarding
 import { OnBoardingSidebar } from './OnBoarding/SideBarList/OnBoardingSidebar';
@@ -365,6 +371,12 @@ function App() {
            {/* Tasks */}
            <Route path='internal-tasks' element={<SalesListTasks/>}/>
           <Route path='internal-task-details' element={<SalesTaskDetail/>}/>
+
+           {/* Quotation */}
+          <Route path='view-quotations' element={<SalesListQuotation/>}/>
+          <Route path= 'create-quotation' element={<SalesCreateQuotation/>}/>
+          <Route path= 'edit-quotation' element={<SalesEditQuotation/>}/>
+          <Route path= 'quotation-details' element={<SalesQuotationDetails/>}/>
 
           {/* Proforma */}
           <Route path='view-proforma' element={<SalesListProforma/>}/>

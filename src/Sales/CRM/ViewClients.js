@@ -27,8 +27,6 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import AssignToModal from './ListActionModal/AssignToModal';
 import UpdateStatusModal from './ListActionModal/UpdateStatusModal';
 import { format } from 'date-fns';
-import { StateList } from '../../CommonData/StateList';
-import { CountryList } from '../../CommonData/CountryList';
 const Archieve = lazy(() => import('./Archieve'));
 
 function ViewClients() {
@@ -274,44 +272,7 @@ function ViewClients() {
     }
   }
 
-  //State
-  const state_arr = StateList
-  const getState = (state_id,country_id) =>
-     {
-           if(state_arr.length !== 0)
-             {
-             const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
-       if(state_arr_filter)
-       {
-        const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
-        if(state_id_arr)
-        {
-         return state_id_arr.name
-        }
-       }
-       else
-       {
-         return ''
-       }   
-       }
-       else
-       {
-         return ''
-       }
-     }
- 
-     const country_arr = CountryList
-     const get_country = (id) =>
-     {
-        if(country_arr.length !== 0)
-             {
-               const result = country_arr.find((val)=>val.value === id.toString())
-               if(result)
-               {
-                 return result.name
-               }
-             }
-     }
+
   const headers = [
     { label: 'Company Name', key: 'company_name' },
     { label: 'Industry', key: 'industry_name' },
@@ -326,8 +287,8 @@ function ViewClients() {
     { label: 'Referred By', key: 'referred_by' },
     { label: 'Services', key: 'services' }, //array comes
     { label: 'Street', key: 'street' },
-    {label: 'Country',key: 'country'},
-    { label: 'State', key: 'state' },
+    {label: 'Country',key: 'country_name'},
+    { label: 'State', key: 'state_name' },
     { label: 'City', key: 'city' },
     { label: 'Pincode', key: 'pincode' },
     { label: 'Status', key: 'status_name' },
@@ -354,26 +315,6 @@ function ViewClients() {
                 return name
               }
             }
-            else if(header.key === 'state')
-              {
-                if(item.state && item.country)
-                {
-                  const name = getState(item.state,item.country) 
-                  return name
-                }
-                else
-                {
-                  return ''
-                }
-              }
-               else if(header.key === 'country')
-              {
-                if(item.country)
-                {
-                  const name = get_country(item.country) 
-                  return name
-                }
-              }
         const value = item[header.key];
         return `"${value == null ? '' : value}"`;//handles if value is undefined or null
       });

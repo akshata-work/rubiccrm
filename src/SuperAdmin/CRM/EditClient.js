@@ -256,7 +256,8 @@ function EditClient() {
            setState_arr(state_arr_filter)
       setFormData({
                 ...formData,
-                [name]: value
+                country: value,
+                state: ''
              })
     }
        else

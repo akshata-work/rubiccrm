@@ -3,6 +3,7 @@ import { FiUsers } from "react-icons/fi";
 import { AiOutlineShop } from "react-icons/ai";
 import { CgNotes } from "react-icons/cg";
 import { LiaFileInvoiceSolid } from "react-icons/lia";
+import { TbGraph } from "react-icons/tb";
 
 export const SidebarList = [
     // {
@@ -126,5 +127,26 @@ export const SidebarList = [
                     extra_paths: [] // Add related paths here
                 }
             ]
-        },
+        },   
+        {
+                id: 5,
+                name: 'Quotations',
+                path: '/quotations',
+                submenu: true,
+                icon_val: TbGraph,
+                sub_menu_arr: [
+                    {
+                        id: 1,
+                        menu_name: 'View Quotations',
+                        menu_path: '/view-quotations',
+                        extra_paths: ['/quotation-details','/edit-quotation'] // Add related paths here
+                    },
+                    {
+                        id: 1,
+                        menu_name: 'Create Quotations',
+                        menu_path: '/create-quotation',
+                        extra_paths: [] // Add related paths here
+                    }
+                ]
+            }
 ]

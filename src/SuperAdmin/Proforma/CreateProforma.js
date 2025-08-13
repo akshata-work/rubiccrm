@@ -24,9 +24,7 @@ import EmailConfirmationModal from './EmailModal/EmailConfirmationModal';
 import EmailFormModal from './EmailModal/EmailFormModal';
 import button_loader from '../../assets/button_loader.gif'
 import { GetClientDetailAPI } from '../CRM/GetClientDetailAPI';
-import { StateList } from '../../CommonData/StateList';
 import { QuotationDiscount } from '../../CommonData/QuotationDiscount';
-import { CountryList } from '../../CommonData/CountryList';
 
 function CreateProforma() {
      //FormData
@@ -74,43 +72,7 @@ function CreateProforma() {
 
     //OnChange
     const [clear_check,setClear_check] = useState(true)
-    const state_arr = StateList
-      const getState = (state_id,country_id) =>
-        {
-              if(state_arr.length !== 0)
-                {
-                const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
-          if(state_arr_filter)
-          {
-           const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
-           if(state_id_arr)
-           {
-            return state_id_arr.name
-           }
-          }
-          else
-          {
-            return ''
-          }   
-          }
-          else
-          {
-            return ''
-          }
-        }
-
-         const country_arr = CountryList
-            const get_country = (id) =>
-            {
-               if(country_arr.length !== 0)
-                    {
-                      const result = country_arr.find((val)=>val.value === id.toString())
-                      if(result)
-                      {
-                        return result.name
-                      }
-                    }
-            }
+  
     const handleChange = async(e) =>
     {
       setApi_err('')
@@ -143,8 +105,8 @@ function CreateProforma() {
                           ? data.contacts[0].full_name
                           : data.company_name
                           ? data.company_name
-                          : "",
-                      addr: `${data.street ? data.street : ""},,${(data.country) ? get_country(data.country) : ""},${((data.state) && (data.country)) ? getState(data.state,data.country) : ""},${
+                          : "", //Check country and state name once added in api
+                      addr: `${data.street ? data.street : ""},${(data.country_name) ? data.country_name : ""},${(data.state_name) ? data.state_name : ""},${
                         data.city ? data.city : ""
                       }`,
                     });

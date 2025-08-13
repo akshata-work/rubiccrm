@@ -26,8 +26,6 @@ import { RiIndeterminateCircleLine } from "react-icons/ri";
 import { RiDeleteBin5Line } from "react-icons/ri";
 import useGetIndustries from '../../CustomHooks/useGetIndustries';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
-import { StateList } from '../../CommonData/StateList';
-import { CountryList } from '../../CommonData/CountryList';
 import useDesignation from '../../CustomHooks/useDesignation';
 
 
@@ -46,7 +44,7 @@ const DeleteContactModal = lazy(() => import('./DetailsCorrdServiceHostingModal/
 const MessageToast = lazy(() => import('../../SuperAdmin/CommonComponent/MessageToast')) ;
 
 
-//Update Status modal is removed
+//Update Status modal is removed,termination
 
 function ClientDetails() {
     const navigate = useNavigate()
@@ -173,15 +171,6 @@ function ClientDetails() {
    }
    
 
-
-
-    //Get only first two name assigned to
-    const get_two_names = (val) =>
-    {
-      const uniqueNames = [...new Set(val.split(',').map(name => name.trim()))];
-      const result = uniqueNames.slice(0, 2).join(' , ') + ' ...';
-      return result
-    }
    
 
     //Status
@@ -244,48 +233,6 @@ function ClientDetails() {
      sum + parseFloat(amt.serverPackage.cost) : sum, 0).toFixed(2);
      return total
     }
-
-    //State
-  //API integration
-  const state_arr = StateList
-  const get_state = (state_id,country_id) =>
-    {
-          if(state_arr.length !== 0)
-            {
-            const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
-      if(state_arr_filter)
-      {
-       const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
-       if(state_id_arr)
-       {
-        return state_id_arr.name
-       }
-      }
-      else
-      {
-        return ''
-      }   
-      }
-      else
-      {
-        return ''
-      }
-    }
-
-    const country_arr = CountryList
-    const get_country = (id) =>
-    {
-       if(country_arr.length !== 0)
-            {
-              const result = country_arr.find((val)=>val.value === id.toString())
-              if(result)
-              {
-                return result.name
-              }
-            }
-    }
-
-   
 
 
     //Edit service,coordination,hosting
@@ -788,11 +735,11 @@ function ClientDetails() {
               clientData.street ?
               clientData.street : '-'
             }, {
-              clientData.country ?
-              get_country(clientData.country) : '-'
+              clientData.country_name ?
+              clientData.country_name : '-'
             },{
-              ((clientData.state) && (clientData.country)) ?
-              get_state(clientData.state,clientData.country) : '-'
+              clientData.state_name ?
+              clientData.state_name : '-'
             },{
               clientData.city ?
               clientData.city : '-'

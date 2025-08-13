@@ -22,8 +22,8 @@ import Scrolltop from '../../CommonComponents/Scrolltop';
 import Loader from '../../CommonComponents/Loader';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { EstimatedRevenueLeads } from '../../CommonData/EstimatedRevenueLeads';
-import { StateList } from '../../CommonData/StateList';
-import { CountryList } from '../../CommonData/CountryList';
+import { GetStatesList } from '../../CommonFunctions/GetStatesList';
+import useCountries from '../../CustomHooks/useCountries';
 
 function EditLead() {
             
@@ -152,7 +152,18 @@ function EditLead() {
         street: data.street ? data.street : '',
         zip: data.zipcode ? data.zipcode : '',
         city: data.city ? data.city : '',
-        state: data.state  ? getState(data.state,data.country) : '',
+        state: (() => {
+  if (data.state) {
+    getState(data.country); // Call the function
+    return data.state;      // Assign the value
+  }
+  else
+  {
+    //When state is null
+    getState(data.country ? data.country : '1'); // Call the function
+    return '';      // Assign the value
+  }
+})(),
         country: data.country ? data.country : '1',
         lead_status: data.lead_status_id ? data.lead_status_id.toString() : '',
         lead_tag: data.lead_tag ? data.lead_tag : '',
@@ -190,39 +201,23 @@ function EditLead() {
   }
 
    //Get State
-    const getState = (state_id,country_id) =>
-    {
-      if(state_id && country_id)
-      {
-        const state_arr_filter = state_arr_list.find((val)=>val.country_id === country_id.toString())
-      if(state_arr_filter)
-      {
-       const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
-       if(state_id_arr)
+   const getState = async(country_id) =>
        {
-        return state_id_arr.value
+         
+           const state_arr_filter = await GetStatesList(auth_token,country_id)
+                 //console.log('state_arr_filter:',state_arr_filter)
+                 setState_arr(state_arr_filter)
+         
        }
-      }
-      else
-      {
-        return ''
-      }
-      }
-      else
-      {
-         return ''
-      }
-    }
     
     
   //Lead Status
   const lead_status = useLeadStatus()
          
   // OnChange
-  const state_arr_list = StateList
   const [refer_name_check,setRefer_name_check] = useState(false)
   const [clear_check,setClear_check] = useState(true)
-  const handleChange = (e) =>
+  const handleChange = async(e) =>
   {
                   setApi_msg('')
                   const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
@@ -290,21 +285,12 @@ function EditLead() {
                     }
                     else if(name === 'country')
     {
-      if(state_arr_list.length !== 0)
-      {
-         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
-         //console.log('state_arr_filter:',state_arr_filter)
-      if(state_arr_filter)
-      {
-       setState_arr(state_arr_filter.state_list)
-      }
-      else
-      {
-        setState_arr([])
-      }
-      }
-      newData[name] = value;
-      setFormData(newData) 
+      const state_arr_filter = await GetStatesList(auth_token,value)
+                  //console.log('state_arr_filter:',state_arr_filter)
+                 setState_arr(state_arr_filter)
+     newData[name] = value;
+      newData['state'] = '';
+            setFormData(newData)
     }
                     else
                     {
@@ -675,24 +661,9 @@ function EditLead() {
   
   //States
        const [state_arr,setState_arr] = useState([])
-       useEffect(()=>{
-        if(formData.country && state_arr_list.length !== 0)
-        {
-          const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
-          if(state_arr_filter)
-          {
-           setState_arr(state_arr_filter.state_list)
-          }
-          else
-          {
-            setState_arr([])
-          }
-          
-        }
-       },[])
   
        //Country
-          const country_arr = CountryList
+          const country_arr = useCountries()
   return (
     
     <>
@@ -985,7 +956,7 @@ function EditLead() {
                                                 {
                                                   country_arr.length !== 0 ?
                                                   country_arr.map((val,index)=>{
-                                                    return <option value={val.value} key={index}>{val.name}</option>
+                                                    return <option value={val.id} key={index}>{val.country_name}</option>
                                                   })
                                                   :
                                                   <option value='' disabled>0 Data</option>
@@ -1015,7 +986,7 @@ function EditLead() {
                                                 {
                                                   state_arr.length !== 0 ?
                                                   state_arr.map((val,index)=>{
-                                                    return <option value={val.value} key={index}>{val.name}</option>
+                                                    return <option value={val.id} key={index}>{val.state_name}</option>
                                                   })
                                                   :
                                                   <option value='' disabled>0 Data</option>

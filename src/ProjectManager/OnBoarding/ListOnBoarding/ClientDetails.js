@@ -19,8 +19,6 @@ import Loader from '../../../CommonComponents/Loader';
 
 //Icons
 import useGetIndustries from '../../../CustomHooks/useGetIndustries';
-import { StateList } from '../../../CommonData/StateList';
-import { CountryList } from '../../../CommonData/CountryList';
 
 const MessageToast = lazy(() => import('../../../SuperAdmin/CommonComponent/MessageToast')) ;
 
@@ -134,51 +132,6 @@ function ClientDetails() {
 
 
      
-
-    //State
-  //API integration
-  const state_arr = StateList
-  const get_state = (state_id,country_id) =>
-    {
-          if(state_arr.length !== 0)
-            {
-            const state_arr_filter = state_arr.find((val)=>val.country_id === country_id.toString())
-      if(state_arr_filter)
-      {
-       const state_id_arr = state_arr_filter.state_list.map((val)=>val.value === state_id.toString())
-       if(state_id_arr)
-       {
-        return state_id_arr.value
-       }
-      }
-      else
-      {
-        return ''
-      }   
-      }
-      else
-      {
-        return ''
-      }
-    }
-    
-    //Country List
-    const country_arr = CountryList
-        const get_country = (id) =>
-        {
-           if(country_arr.length !== 0)
-                {
-                  const result = country_arr.find((val)=>val.value === id.toString())
-                  if(result)
-                  {
-                    return result.name
-                  }
-                }
-        }
-   
-
-
-
       //Termination
          //Toast
          const [toast_show,setToast_show] = useState(false)
@@ -358,11 +311,11 @@ function ClientDetails() {
               clientData.city ?
               clientData.city : '-'
             }, {
-              clientData.country ?
-              get_country(clientData.country) : '-'
+              clientData.country_name ?
+              clientData.country_name : '-'
             },{
-              ((clientData.state) && (clientData.country)) ?
-              get_state(clientData.state,clientData.country) : '-'
+              clientData.state_name ?
+              clientData.state_name : '-'
             }, {
               clientData.pincode ?
               clientData.pincode : '-'

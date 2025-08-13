@@ -19,8 +19,8 @@ import useLeadStatus from '../../CustomHooks/useLeadStatus';
 import Scrolltop from '../../CommonComponents/Scrolltop';
 import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { EstimatedRevenueLeads } from '../../CommonData/EstimatedRevenueLeads';
-import { StateList } from '../../CommonData/StateList';
-import { CountryList } from '../../CommonData/CountryList';
+import { GetStatesList } from '../../CommonFunctions/GetStatesList';
+import useCountries from '../../CustomHooks/useCountries';
 
 function AddLead() {
    
@@ -102,6 +102,7 @@ function AddLead() {
           const parsedData = JSON.parse(stored_data);
           //console.log('parsedData:',parsedData)
           setFormData(parsedData);
+          getStates(parsedData.country)
     
           //Set errors for coordination point
           setErrors(({
@@ -122,13 +123,32 @@ function AddLead() {
           console.error("Error parsing sessionStorage data:", error);
         }
           }
+          else
+      {
+        getStates(formData.country)
+      }
          },[])
 
+          //States
+            const [state_arr,setState_arr] = useState([])
+            const getStates = async(country_id) =>
+            {
+              if(country_id)
+             {
+               const state_arr_filter = await GetStatesList(auth_token,country_id)
+               //console.log('state_arr_filter:',state_arr_filter)
+               setState_arr(state_arr_filter)
+               
+             }
+            }
+         
+            //Country
+            const country_arr = useCountries()
+
     // OnChange
-    const state_arr_list = StateList
     const [refer_name_check,setRefer_name_check] = useState(false)
     const [clear_check,setClear_check] = useState(true)
-    const handleChange = (e) =>
+    const handleChange = async(e) =>
     {
       setApi_err('')
       const urlPattern = /https?:\/\/[^\s]+/gi;  // 'i' flag added for case
@@ -198,20 +218,11 @@ function AddLead() {
         }
         else if(name === 'country')
     {
-      if(state_arr_list.length !== 0)
-      {
-         const state_arr_filter = state_arr_list.find((val)=>val.country_id === value)
-         //console.log('state_arr_filter:',state_arr_filter)
-      if(state_arr_filter)
-      {
-       setState_arr(state_arr_filter.state_list)
-      }
-      else
-      {
-        setState_arr([])
-      }
-      }
+       const state_arr_filter = await GetStatesList(auth_token,value)
+            //console.log('state_arr_filter:',state_arr_filter)
+           setState_arr(state_arr_filter)
       newData[name] = value;
+      newData['state'] = '';
             setFormData(newData) 
     }
         else
@@ -524,7 +535,7 @@ function AddLead() {
           body: JSON.stringify(res_body)
         })
         const res_data = await response.json()
-        console.log('res_data:',res_data)
+        //console.log('res_data:',res_data)
         if(res_data.status === '1')
         {
           setSave_check(false)
@@ -677,26 +688,6 @@ function AddLead() {
                           }
               }
 
-  //States
-     const [state_arr,setState_arr] = useState([])
-     useEffect(()=>{
-      if(formData.country && state_arr_list.length !== 0)
-      {
-        const state_arr_filter = state_arr_list.find((val)=>val.country_id === formData.country)
-        if(state_arr_filter)
-        {
-         setState_arr(state_arr_filter.state_list)
-        }
-        else
-        {
-          setState_arr([])
-        }
-        
-      }
-     },[])
-
-     //Country
-        const country_arr = CountryList
  
   return (
     <>
@@ -990,7 +981,7 @@ function AddLead() {
                                     {
                                       country_arr.length !== 0 ?
                                       country_arr.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
+                                        return <option value={val.id} key={index}>{val.country_name}</option>
                                       })
                                       :
                                       <option value='' disabled>0 Data</option>
@@ -1020,7 +1011,7 @@ function AddLead() {
                                     {
                                       state_arr.length !== 0 ?
                                       state_arr.map((val,index)=>{
-                                        return <option value={val.value} key={index}>{val.name}</option>
+                                        return <option value={val.id} key={index}>{val.state_name}</option>
                                       })
                                       :
                                       <option value='' disabled>0 Data</option>

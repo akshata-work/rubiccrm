@@ -112,7 +112,19 @@ function AddClient() {
               street: data.street !== 'undefined' && data.street !== null ? data.street : '',
               zip: data.zipcode !== 'undefined' && data.zipcode !== null ? data.zipcode : '',
               city: data.city !== 'undefined' && data.city !== null ? data.city : '',
-              state: data.state !== 'undefined' && data.state !== null ? data.state : '',
+              state: (() => {
+  if (data.state) {
+    getStates(data.country); // Call the function
+    return data.state;      // Assign the value
+  }
+  else
+  {
+    //When state is null
+    getStates(data.country ? data.country : '1'); // Call the function
+    return '';      // Assign the value
+  }
+})(),
+              country: data.country !== 'undefined' && data.country !== null ? data.country : '',
             })
           }
         }
@@ -220,7 +232,11 @@ function AddClient() {
       }
       else
       {
-        getStates(formData.country)
+        if(location.state === null)
+        {
+          getStates(formData.country)
+        }
+        
       }
      },[])
 
@@ -328,10 +344,12 @@ function AddClient() {
       
       setFormData({
                 ...formData,
-                [name]: value
+                country: value,
+                state: ''
              })
       //To store in local storage
            updatedFormData[name] = value;
+           updatedFormData['state'] = '';
     }
          else
          {
