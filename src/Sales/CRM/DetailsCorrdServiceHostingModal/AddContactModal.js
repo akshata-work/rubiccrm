@@ -200,7 +200,7 @@ function AddContactModal(props) {
          
                 if(dob === '')
                 {
-                 newErrors.dob = 'Please select date of birth'
+                // newErrors.dob = 'Please select date of birth'
                 }
                 
                 if(designation === '')
@@ -297,7 +297,7 @@ function AddContactModal(props) {
                                  <div>
                                  <Form.Group className={styles.add_form_grp}>
                     <Form.Label className={styles.add_form_label}>
-                    DOB <span>*</span>
+                    DOB <span></span>
                     </Form.Label>
                     <Form.Control type='date'
                                   max="1999-12-31"

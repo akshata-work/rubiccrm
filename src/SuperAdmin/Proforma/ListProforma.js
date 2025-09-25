@@ -253,6 +253,15 @@ function ListProforma() {
                     </th>
                     <th>
                         <div className='d-flex gap-2 align-items-center'>
+                          Company Name <div className='d-flex gap-0 flex-column'>
+                                 {/* 'name' This name the name coming from the api should be same */}
+                                <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('company_name')}/>
+                                <FaAngleDown className={styles.list_angle} onClick={() => handleSort('company_name')}/>
+                                </div>
+                        </div>
+                    </th>
+                    <th>
+                        <div className='d-flex gap-2 align-items-center'>
                             Client Name <div className='d-flex gap-0 flex-column'>
                                  {/* 'name' This name the name coming from the api should be same */}
                                 <FaAngleUp className={styles.list_angle}  onClick={() => handleSort('client_name')}/>
@@ -298,6 +307,12 @@ function ListProforma() {
                          <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
                                  onClick={() => detail_fun(val.id)}>
                         {val.invoice_number !== 'undefined' && val.invoice_number !== null ? val.invoice_number : '-'}
+                        </div>
+                        </td>
+                        <td>
+                           <div className={`${styles.list_info_img_div} ${styles.list_info_img_cursor_div}`} 
+                                 onClick={() => client_detail_fun(val.client_id)}>
+                            {val.client.company_name !== 'undefined' && val.client.company_name !== null ? val.client.company_name : '-'}
                         </div>
                         </td>
                         <td>

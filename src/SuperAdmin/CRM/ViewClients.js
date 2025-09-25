@@ -128,15 +128,19 @@ function ViewClients() {
 
         if(e.target.value !== '')
         {
-            const filteredData = originalClientData.filter((val) => 
-                val.company_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.industry_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.mobile_no?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.current_revenue?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.status_name?.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                val.created_date_format?.toLowerCase().includes(e.target.value.toLowerCase())
-            )
-            setClients(filteredData)
+          const filteredData = originalClientData.filter((val) => {
+            const search = e.target.value.toLowerCase();
+          
+            return (
+              val.company_name?.toLowerCase().includes(search) ||
+              val.industry_name?.toLowerCase().includes(search) ||
+              String(val.mobile_no || "").toLowerCase().includes(search) ||
+              String(val.current_revenue || "").toLowerCase().includes(search) ||
+              val.status_name?.toLowerCase().includes(search) ||
+              String(val.created_date_format || "").toLowerCase().includes(search)
+            );
+          });
+          setClients(filteredData);          
         }
         else
         {

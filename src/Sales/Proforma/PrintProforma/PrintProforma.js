@@ -67,6 +67,15 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
    
   }
 
+
+  const normalizeAddr = (str = "") =>
+    String(str)
+      .replace(/[，؛;]+/g, ",")            
+      .replace(/\s*,\s*(?:,\s*)+/g, ", ")  
+      .replace(/\s*,\s*/g, ", ")          
+      .replace(/^,|,$/g, "")              
+      .trim();
+
   //Converting amount to words
    const toWords = new ToWords({
     localeCode: 'en-IN',
@@ -151,7 +160,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
               <div className={styles.invoice_date_other_info_main_div}>
                 <div className={styles.invoice_date_other_info_div}>
                   <div className={styles.invoice_date_other_title_info_div}>
-                    <p className={styles.invoice_date_other_info_title}>#</p>
+                    <p className={styles.invoice_date_other_info_title}>Invoice Number</p>
                     <p className={styles.invoice_date_other_info}>
                       {detail.quotation
                         ? detail.quotation.invoice_number !== "undefined" &&
@@ -199,7 +208,7 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                     <p className={styles.invoice_date_other_info_title}>
                       Place Of Supply
                     </p>
-                    <p className={`${styles.invoice_date_other_info} m-0`}>:</p>
+                    <p className={`${styles.invoice_date_other_info} m-0`}>: Goa</p>
                   </div>
                 </div>
               </div>
@@ -212,12 +221,13 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                 {/* Address */}
                 <div className={styles.invoice_bill_addr_main_div}>
                   <div className={styles.invoice_bill_addr_company_name}>
-                    {detail.quotation
-                      ? detail.quotation.client_name !== "undefined" &&
-                        detail.quotation.client_name !== null
-                        ? detail.quotation.client_name
-                        : "-"
-                      : "-"}
+                  {detail.quotation
+      ? detail.quotation.client?.company_name ||
+        (detail.quotation.client_name !== "undefined" &&
+         detail.quotation.client_name !== null
+          ? detail.quotation.client_name
+          : "-")
+      : "-"}
                   </div>
 
                   <p className={styles.invoice_bill_addr}>
@@ -226,14 +236,22 @@ function PrintProforma({download_id,trigger,onReadyToPrint}) {
                     Bengaluru<br></br>
                     Karnataka<br></br>
                     India<br></br> */}
-                    {detail.quotation
-                      ? detail.quotation.address !== "undefined" &&
-                        detail.quotation.address !== null
-                        ? detail.quotation.address
-                        : "-"
-                      : "-"}
+                  {detail.quotation
+      ? detail.quotation.address !== "undefined" &&
+        detail.quotation.address !== null
+        ? normalizeAddr(detail.quotation.address)
+        : "-"
+      : "-"}
                     {/* GSTIN 29AATFJ2052N2ZO<br></br> */}
                   </p>
+
+                                   {/* GST No (only if includes_gst is true) */}
+  {detail.quotation?.includes_gst &&
+    detail.quotation.client?.gst_no && (
+      <p className={styles.invoice_bill_addr}>
+        GST No: {detail.quotation.client.gst_no}
+      </p>
+    )}
                 </div>
               </div>
               {/* End of BillTo */}

@@ -529,7 +529,7 @@ function ClientDetails() {
           Client Information
           </p>
           <Row>
-              <Col md={6}>
+              <Col md={12}>
           <Row>
               <Col md={5} xs={6}>
            <p className={styles.detail_content_title}>
@@ -651,7 +651,7 @@ function ClientDetails() {
 
               </Col>
 
-          <Col md={6}>
+          <Col md={12}>
           <Row>
               <Col md={5} xs={6}>
            <p className={styles.detail_content_title}>
@@ -745,23 +745,17 @@ function ClientDetails() {
            
            <Col md={10} xs={10} className={styles.details_addr_col_right}>
            <p className={styles.detail_content_info}>
-           {
-              clientData.street ?
-              clientData.street : '-'
-            }, {
-              clientData.country_name ?
-              clientData.country_name : '-'
-            },{
-              clientData.state_name ?
-              clientData.state_name : '-'
-            },{
-              clientData.city ?
-              clientData.city : '-'
-            }, {
-              clientData.pincode ?
-              clientData.pincode : '-'
-            }
-           </p>
+  {[
+    clientData.street,
+    clientData.country_name,
+    clientData.state_name,
+    clientData.city,
+    clientData.pincode
+  ]
+    .filter(Boolean)         
+    .join(", ")}             
+</p>
+
            </Col>
           </Row>
           
@@ -770,103 +764,74 @@ function ClientDetails() {
         
       </div>
 
-       {/* Coordination Point */}
-       {
-        clientData.contacts.length !== 0 &&
-       <div className={styles.detail_content_main_div}>
-        <div className={styles.client_detail_title_add_btn_main_div}>
-        <p className={`${styles.detail_content_main_title} mb-0`}>
-         Coordination Point
-        </p>
+{/* Coordination Point */}
+{clientData.contacts.length !== 0 &&
+  <div className={styles.detail_content_main_div}>
+    <div className={styles.client_detail_title_add_btn_main_div}>
+      <p className={`${styles.detail_content_main_title} mb-0`}>
+        Coordination Point
+      </p>
 
-        <button className={styles.client_detail_add_btn}
-                onClick={()=>add_contact()}>
-          + Add
-        </button>
-        </div>
-          
-          <div className={styles.detail_table_main_div}>
-        <Table className={styles.detail_table} responsive>
-      <thead>
-        <tr>
-          <th></th>
-          <th>Name</th>
-          <th>Designation</th>
-          <th>Email</th>
-          <th>Phone No.</th>
-          <th>Date of Birth</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-            clientData.contacts.map((val,index)=>{
-                return  <tr key={index}>
-                <td>{index+1}</td>
-                <td>
-                {
-              val.full_name ?
-              val.full_name : '-'
-            }
-                </td>
-                <td>
-                {
-              val.designation ?
-              get_designation(val.designation) : '-'
-            }
-                </td>
-                <td>
-                {
-              val.email ?
-              val.email : '-'
-            }
-                </td>
-                <td>
-                {
-              val.phone ?
-              val.phone : '-'
-            }
-                </td>
-                <td>
-                {
-              val.dob ?
-              format(new Date(val.dob),'dd MMM, yyyy') : '-'
-            }</td>
+      <button className={styles.client_detail_add_btn}
+              onClick={()=>add_contact()}>
+        + Add
+      </button>
+    </div>
+      
+    <div className={styles.detail_table_main_div}>
+      <Table className={styles.detail_table} responsive>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Email</th>
+            <th>Phone No.</th>
+            <th>Date of Birth</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            clientData.contacts
+              .filter(val => val.status === 1)   // ✅ filter contacts where status = 1
+              .map((val,index)=>{
+                return (
+                  <tr key={index}>
+                    <td>{index+1}</td>
+                    <td>{val.full_name || '-'}</td>
+                    <td>{val.designation ? get_designation(val.designation) : '-'}</td>
+                    <td>{val.email || '-'}</td>
+                    <td>{val.phone || '-'}</td>
+                    <td>{val.dob ? format(new Date(val.dob),'dd MMM, yyyy') : '-'}</td>
+                    <td>
+                      <div className={styles.client_serv_action_main_div}>
+                        {/* Edit */}
+                        <div className='action_view_edit_del_div'
+                             onClick={()=>edit_cor_service_host_fun(val.id,'contacts')}>
+                          <FaRegEdit/>
+                          <div className='action_text_div'>Edit</div>
+                        </div>
 
-            <td>
-            <div className={styles.client_serv_action_main_div}>
+                        {/* Delete */}
+                        <div className='action_view_edit_del_div action_view_del_ter_div'
+                             onClick={()=>delete_fun(val.id)}>
+                          <RiDeleteBin5Line/>
+                          <div className='action_text_div'>Delete</div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })
+          }
+        </tbody>
+      </Table>
+    </div>
+  </div>
+}
+{/* End of Coordination Point */}
 
-              {/* Edit */}
-              <div className='action_view_edit_del_div'
-                   onClick={()=>edit_cor_service_host_fun(val.id,'contacts')}>
-                <FaRegEdit/>
-                <div className='action_text_div'>
-                Edit
-                </div>
-              </div>
-
-              {/* Delete */}
-              <div className='action_view_edit_del_div action_view_del_ter_div'
-                   onClick={()=>delete_fun(val.id)}>
-                <RiDeleteBin5Line/>
-                <div className='action_text_div'>
-                Delete
-                </div>
-              </div>
-              </div>
-            </td>
-
-              </tr>
-            })
-        }
-       
-      </tbody>
-        </Table>
-       </div>
-        
-      </div>
-       }
-       {/* End of Coordination Point */}
 
         {/* Service Information */}
         {

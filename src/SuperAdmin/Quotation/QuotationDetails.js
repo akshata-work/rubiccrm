@@ -89,6 +89,14 @@ function QuotationDetails() {
           })
     }
 
+    const normalizeAddr = (str = "") =>
+      String(str)
+        .replace(/[，؛;]+/g, ",")            // normalize any odd punctuation
+        .replace(/\s*,\s*(?:,\s*)+/g, ", ")  // collapse multiple commas into one
+        .replace(/\s*,\s*/g, ", ")           // ensure single space after comma
+        .replace(/^,|,$/g, "")               // trim leading/trailing commas
+        .trim();
+        
     //Status
     const status_arr = QuotationPaymentStatus
     const get_status_fun = (id) =>
@@ -259,11 +267,10 @@ function QuotationDetails() {
            
            <Col md={7} xs={6}>
            <p className={styles.detail_content_info}>
-           {
-              quotationData.address !== 'undefined' && quotationData.address !== null ?
-              quotationData.address : '-'
-            }
-           </p>
+  {quotationData.address && quotationData.address !== "undefined"
+    ? normalizeAddr(quotationData.address)
+    : "-"}
+</p>
            </Col>
           </Row>
           

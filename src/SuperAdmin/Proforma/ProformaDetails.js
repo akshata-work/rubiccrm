@@ -112,6 +112,14 @@ function ProformaDetails() {
                         setUpdate_pay_status(true)
                     }
   
+                    const normalizeAddr = (str = "") =>
+                      String(str)
+                        .replace(/[，؛;]+/g, ",")            // normalize any odd punctuation
+                        .replace(/\s*,\s*(?:,\s*)+/g, ", ")  // collapse multiple commas into one
+                        .replace(/\s*,\s*/g, ", ")           // ensure single space after comma
+                        .replace(/^,|,$/g, "")               // trim leading/trailing commas
+                        .trim();
+
   //GST Amount
   const get_gst_amt = (subtotal,gst_percentage) =>
   {
@@ -258,12 +266,11 @@ function ProformaDetails() {
            </Col>
            
            <Col md={7} xs={6}>
-           <p className={styles.detail_content_info}>
-           {
-              quotationData.address !== 'undefined' && quotationData.address !== null ?
-              quotationData.address : '-'
-            }
-           </p>
+          <p className={styles.detail_content_info}>
+  {quotationData.address && quotationData.address !== "undefined"
+    ? normalizeAddr(quotationData.address)
+    : "-"}
+</p>
            </Col>
           </Row>
           

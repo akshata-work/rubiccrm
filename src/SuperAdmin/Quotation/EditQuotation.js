@@ -397,6 +397,19 @@ function EditQuotation() {
               }
       }
   
+        // utils
+        const normalizeAddr = (str = "") =>
+          String(str)
+            // normalize weird punctuation to a comma
+            .replace(/[，؛;]+/g, ",")
+            // collapse runs like ", , ,"
+            .replace(/\s*,\s*(?:,\s*)+/g, ", ")
+            // trim spaces around single commas
+            .replace(/\s*,\s*/g, ", ")
+            // remove leading/trailing commas/spaces
+            .replace(/^,\s*|\s*,\s*$/g, "")
+            .trim();  
+
       //Get Total  Amount
       const get_sub_total_amt = () =>
       {
@@ -694,14 +707,18 @@ function EditQuotation() {
             <Form.Label className={styles.add_form_label}>
             Address <span>*</span>
             </Form.Label>
-            <Form.Control type='text'
-                          name='addr'
-                          placeholder='Enter Address'
-                          className={styles.add_form_input}
-                          value={formData.addr}
-                          onChange={(e)=> handleChange(e)}
-                           isInvalid={!!errors.addr}
-                           />
+            <Form.Control
+    type="text"
+    name="addr"
+    placeholder="Enter Address"
+    className={styles.add_form_input}
+    value={normalizeAddr(formData.addr || "")}   
+    onChange={handleChange}                      
+    onBlur={(e) =>
+      setFormData(prev => ({ ...prev, addr: normalizeAddr(e.target.value) }))
+    }
+    isInvalid={!!errors.addr}
+  />
             <Form.Control.Feedback type='invalid'>
                 {errors.addr}
             </Form.Control.Feedback>

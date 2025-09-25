@@ -19,6 +19,8 @@ import { GetUserList } from '../../CommonFunctions/GetUserList';
 import { useSelector } from 'react-redux';
 import useGetDepartments from '../../CustomHooks/useGetDepartments';
 import useGetClients from '../../CustomHooks/useGetClients';
+import useGetAllClients from '../../CustomHooks/useGetAllClients';
+
 import { PMSPriority } from '../../CommonData/PMSPriority';
 import ClearPMSDataModal from './ClearPMSDataModal';
 import { useNavigate } from 'react-router-dom';
@@ -375,7 +377,7 @@ function AddPMS() {
       const dept = useGetDepartments()
 
       //clients
-      const clients = useGetClients()
+      const clients = useGetAllClients()
 
       //Priority
       const priority = PMSPriority

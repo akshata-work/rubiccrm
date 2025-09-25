@@ -5,6 +5,8 @@ import styles from '../../../styles/CommonCSS/AddModal.module.css'
 import { Col, Form, Row } from 'react-bootstrap'
 import { useSelector } from 'react-redux'
 import useGetClients from '../../../../CustomHooks/useGetClients'
+import useGetAllClients from '../../../../CustomHooks/useGetAllClients';
+
 import useGetServices from '../../../../CustomHooks/useGetServices'
 import { AddPayScale } from '../../../../CommonData/AddPayScale'
 import useGetServerList from '../../../../CustomHooks/useGetServerList'
@@ -352,7 +354,7 @@ const server_arr = useGetServerList()
  }
 
 //Clients
-const client_arr = useGetClients()
+const client_arr = useGetAllClients()
 
 //Service
  const service_arr_data = useGetServices()

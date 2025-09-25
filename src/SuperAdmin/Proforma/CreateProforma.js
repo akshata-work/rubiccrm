@@ -15,6 +15,8 @@ import { MdCurrencyRupee } from "react-icons/md";
 import logo_img from '../../assets/logo.png'
 import useGetServices from '../../CustomHooks/useGetServices';
 import useGetClients from '../../CustomHooks/useGetClients';
+import useGetAllClients from '../../CustomHooks/useGetAllClients';
+
 import { useSelector } from 'react-redux';
 import MessageToast from '../CommonComponent/MessageToast';
 import Scrolltop from '../../CommonComponents/Scrolltop';
@@ -371,6 +373,20 @@ function CreateProforma() {
       }
     }
 
+      // utils
+      const normalizeAddr = (str = "") =>
+        String(str)
+          // normalize weird punctuation to a comma
+          .replace(/[，؛;]+/g, ",")
+          // collapse runs like ", , ,"
+          .replace(/\s*,\s*(?:,\s*)+/g, ", ")
+          // trim spaces around single commas
+          .replace(/\s*,\s*/g, ", ")
+          // remove leading/trailing commas/spaces
+          .replace(/^,\s*|\s*,\s*$/g, "")
+          .trim();                       
+
+
     //Save Form
     const navigate = useNavigate()
     const auth_token = useSelector((state)=>state.crm_authData.token)
@@ -527,7 +543,7 @@ function CreateProforma() {
         },[service_arr_val])
 
     //Get Client
-    const client_details_arr = useGetClients()
+    const client_details_arr = useGetAllClients()
     //console.log('client_details:',client_details)
 
     //GST
@@ -643,21 +659,32 @@ function CreateProforma() {
        {/* Address & Validty Date */}
        <Row>
        <Col md={6}>
-      <Form.Group className={styles.add_form_grp}>
-          <Form.Label className={styles.add_form_label}>
-          Address <span>*</span>
-          </Form.Label>
-          <Form.Control type='text'
-                        name='addr'
-                        placeholder='Enter Address'
-                        className={styles.add_form_input}
-                        value={formData.addr}
-                        onChange={(e)=> handleChange(e)}
-                         isInvalid={!!errors.addr}/>
-          <Form.Control.Feedback type='invalid'>
-              {errors.addr}
-          </Form.Control.Feedback>
-        </Form.Group>
+     
+
+
+       <Form.Group className={styles.add_form_grp}>
+  <Form.Label className={styles.add_form_label}>
+    Address <span>*</span>
+  </Form.Label>
+
+  <Form.Control
+    type="text"
+    name="addr"
+    placeholder="Enter Address"
+    className={styles.add_form_input}
+    value={normalizeAddr(formData.addr || "")}   
+    onChange={handleChange}                      
+    onBlur={(e) =>
+      setFormData(prev => ({ ...prev, addr: normalizeAddr(e.target.value) }))
+    }
+    isInvalid={!!errors.addr}
+  />
+  <Form.Control.Feedback type="invalid">
+    {errors.addr}
+  </Form.Control.Feedback>
+</Form.Group>
+
+
       </Col>
        
       <Col md={6}>

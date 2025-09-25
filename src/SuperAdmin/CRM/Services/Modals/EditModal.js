@@ -10,6 +10,8 @@ import { IoClose } from "react-icons/io5";
 import { Col, Form, Row } from 'react-bootstrap';
 import { useState } from 'react';
 import useGetClients from '../../../../CustomHooks/useGetClients';
+import useGetAllClients from '../../../../CustomHooks/useGetAllClients';
+
 import { useSelector } from 'react-redux';
 import useGetServices from '../../../../CustomHooks/useGetServices';
 import { AddPayScale } from '../../../../CommonData/AddPayScale';
@@ -370,7 +372,7 @@ function EditModal(props) {
              }
     
         //Clients
-        const client_arr = useGetClients()
+        const client_arr = useGetAllClients()
     
         //Service
  const service_arr_data = useGetServices()
