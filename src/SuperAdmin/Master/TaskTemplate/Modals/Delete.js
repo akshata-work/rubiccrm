@@ -12,39 +12,38 @@ function Delete(props) {
                 const [api_local_msg,setApi_local_msg] = useState('')
                  const delete_lead = async () =>
                     {
-                        //console.log('id_val:',id)
-                        //API
-                      //  try
-                      //  {
-                      //   const response = await fetch(`${process.env.REACT_APP_BASE_URL}departments/delete/${props.dept_id}`,{
-                      //     method: 'PUT',
-                      //     headers: {
-                      //         'Content-Type' : 'application/json',
-                      //         'x-auth-token' : auth_token
-                      //     }
-                      // })
+                      try
+                      {
+                        
+                      const response = await fetch(`${process.env.REACT_APP_BASE_URL}autoTasks/template/delete/${props.val_id}`,{
+                          method: 'POST',
+                          headers: {
+                              'Content-Type' : 'application/json',
+                              'x-auth-token' : auth_token
+                          }
+                      })
               
-                      // const res_data = await response.json();
-                      // //console.log('res_data_delete:',res_data) //when the department delete is added on the status changes the department does'nt get deleted
-                      // if(res_data.status === '1')
-                      // {
-                      //     props.onHide()
-                      //     props.setApi_del_msg(res_data.message)
-                      //     props.setToast_show(true)
-                      //     props.setColor('green')
-                      // }
-                      // else
-                      // {   
-                      //   props.setApi_del_msg(res_data.error)
-                      //   props.setToast_show(true)
-                      //   props.setColor('red')
-                      //   props.onHide()
-                      // }
-                      //  }
-                      //  catch(error)
-                      //  {
-                      //   console.error('API error:',error)
-                      //  }
+                      const res_data = await response.json();
+                      //console.log('res_data_delete:',res_data) //when the department delete is added on the status changes the department does'nt get deleted
+                      if(res_data.status === '1')
+                      {
+                          props.onHide()
+                          props.setApi_del_msg(res_data.message)
+                          props.setToast_show(true)
+                          props.setColor('green')
+                      }
+                      else
+                      {   
+                        props.setApi_del_msg(res_data.error)
+                        props.setToast_show(true)
+                        props.setColor('red')
+                        props.onHide()
+                      }
+                    }
+                    catch(error)
+                    {
+                      console.error('API error:',error)
+                    }
                     }
                     const no_fun = () =>
                       {

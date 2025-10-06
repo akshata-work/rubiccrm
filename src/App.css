@@ -599,7 +599,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 /* End of Mini Screen */
 
- /* Screen 1200px to 1280px Styles for 13.5-inch MacBook Pro (M4)*/
+ /* Screen 1200px to 1280px Styles for 13.5-inch MacBook Pro (M4)
  @media screen and (min-width: 1200px) and (max-width: 1280px)
  {
   .app_main_content_div
@@ -609,7 +609,7 @@ textarea::-webkit-scrollbar-thumb:hover {
  }
  /* End of screen 1092px to 1199px */
 
-   /* Styles for 14-inch MacBook Pro (M2/M3/M4 Pro/Max) */
+   /* Styles for 14-inch MacBook Pro (M2/M3/M4 Pro/Max) 
  @media screen and (min-width: 1400px) and (max-width: 1512px) {
   .app_main_content_div
   {
@@ -618,7 +618,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
   /* End of Styles for 14-inch MacBook Pro (M2/M3/M4 Pro/Max) */
 
-  /* Screen 2470px to 3000px */
+  /* Screen 2470px to 3000px 
   @media only screen and (min-width: 2470px) and (max-width: 3000px)
   {
    .app_main_content_div
