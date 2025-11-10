@@ -114,14 +114,15 @@ function EditContactModal(props) {
             try
                   {
                     
-                  const res_body = {
-                    full_name:localData.full_name,
-                    email: localData.email,
-                    phone: localData.phone,
-                    dob: localData.dob,
-                    designation: localData.designation,
-                    company_id: props.clientId,
-                  }
+                    const res_body = {
+                      full_name: localData.full_name,
+                      email: localData.email,
+                      phone: localData.phone,
+                      designation: localData.designation,
+                      company_id: props.clientId,
+                      ...(localData.dob ? { dob: localData.dob } : {}), // include only if present
+                    };
+                    
                   //console.log('res_body:',res_body)
                   const response = await fetch(`${process.env.REACT_APP_BASE_URL}contact/edit/${props.edit_id}`,{
                     method: 'PUT',
@@ -164,56 +165,30 @@ function EditContactModal(props) {
             } 
         
     
-        const validateForm = () => {
-            const {
-                full_name,
-                email,
-                phone,
-                dob,
-                designation,
-            } = localData
-     
-            const newErrors = {}
-
-            const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-     
-            if(localData.full_name === '')
-            {
-             newErrors.full_name = 'Please enter full name'
-            }
-    
-            if(localData.email === '')
-            {
-             newErrors.email = 'Please enter email'
-            }
-
-            if(localData.email !== '' && localData.email.match(emailFormat) === null)
-            {
-                newErrors.email = 'Please enter valid email'
-            }
-     
-            if(phone === '')
-            {
-             newErrors.phone = 'Please enter phone'
-            }
-
-            if(phone !== '' && phone.length < 10)
-            {
-             newErrors.phone = 'Please enter valid phone'
-            }
-     
-            if(dob === '')
-            {
-             newErrors.dob = 'Please select date of birth'
-            }
+            const validateForm = () => {
+              const { full_name, email, phone, designation } = localData;
+              const newErrors = {};
+              const emailFormat = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
             
-            if(designation === '')
-            {
-             newErrors.designation = 'Please select designation'
-            }
-     
-            return newErrors
-         };
+              if (!full_name) newErrors.full_name = 'Please enter full name';
+            
+              if (!email) newErrors.email = 'Please enter email';
+              if (email && email.match(emailFormat) === null) {
+                newErrors.email = 'Please enter valid email';
+              }
+            
+              if (!phone) newErrors.phone = 'Please enter phone';
+              if (phone && phone.length < 10) {
+                newErrors.phone = 'Please enter valid phone';
+              }
+            
+              // DOB is optional – no check
+            
+              if (!designation) newErrors.designation = 'Please select designation';
+            
+              return newErrors;
+            };
+            
        
          //Designation
          const desg_data = useDesignation()
@@ -292,23 +267,24 @@ function EditContactModal(props) {
                        
                                  <div>
                                  <Form.Group className={styles.add_form_grp}>
-                    <Form.Label className={styles.add_form_label}>
-                    DOB <span>*</span>
-                    </Form.Label>
-                    <Form.Control type='date'
-                                  max="1999-12-31"
-                                  name='dob'
-                                  className={styles.add_form_input}
-                                  value={localData.dob}
-                                  style={{ color: localData.dob === "" ? "#CBCBCB" : "#000000",
-                                    fontSize: localData.dob === "" ? "13px" : "16px",
-                                    fontWeight: localData.dob === "" ? "300px" : "400", }} // Apply red color if placeholder is selected
-                                  onChange={(e)=> handleChange(e)}
-                                   isInvalid={!!errors.dob}/>
-                    <Form.Control.Feedback type='invalid'>
-                        {errors.dob}
-                    </Form.Control.Feedback>
-                  </Form.Group>
+  <Form.Label className={styles.add_form_label}>
+    DOB {/* no asterisk */}
+  </Form.Label>
+  <Form.Control
+    type="date"
+    max="1999-12-31"          // optional; remove/change if needed
+    name="dob"
+    className={styles.add_form_input}
+    value={localData.dob}
+    style={{
+      color: localData.dob === "" ? "#CBCBCB" : "#000000",
+      fontSize: localData.dob === "" ? "13px" : "16px",
+      fontWeight: localData.dob === "" ? "300px" : "400",
+    }}
+    onChange={handleChange}
+  />
+</Form.Group>
+
                                  </div>
                                 
                                  <div>
